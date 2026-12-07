@@ -219,3 +219,9 @@
     .ibans dd { gap: 8px; }
     .ibans code { font-size: 14px; letter-spacing: 0; }
   }
+
+  /* Donația cu cardul: alegerea monedei */
+  .currency-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .currency-pick .cp-label { color: var(--muted); font-size: 15px; width: 100%; }
+  .currency-pick .btn { padding-left: 22px; padding-right: 22px; }
+  .currency-pick .btn.outline { padding-left: 20px; padding-right: 20px; }
