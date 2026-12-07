@@ -6,6 +6,9 @@
  *  - trimite firmei o confirmare de primire.
  */
 const ASOC_EMAIL = 'brateprietene@gmail.com';
+// Adrese personale care primesc și ele o copie a fiecărui contract (separate prin virgulă).
+const COPIE_LA = ['alexandru.matza@gmail.com'];
+const ETICHETA = 'Contracte sponsorizare';
 const FOLDER_NAME = 'Contracte sponsorizare - site';
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -46,23 +49,25 @@ function doPost(e) {
       .map(([k, eticheta]) => `<tr><th align="left" style="padding:6px 12px;background:#f3f4f6">${eticheta}</th><td style="padding:6px 12px">${esc(d[k] || '')}</td></tr>`)
       .join('');
 
-    MailApp.sendEmail({
-      to: ASOC_EMAIL,
+    const subiect = `Contract de sponsorizare – ${curat(d.firma)} (${curat(d.suma)} lei)`;
+    const html =
+      `<p>Contract de sponsorizare primit de pe site. Contractul semnat de firmă e atașat și salvat în Drive, în folderul „${FOLDER_NAME}”.</p>` +
+      `<table border="1" cellspacing="0" style="border-collapse:collapse;border-color:#ddd">${randuri}</table>` +
+      `<p>Apăsați <b>Reply</b> și atașați contractul contrasemnat: răspunsul ajunge direct la firmă.</p>`;
+    // Trimis prin GmailApp ca să putem pune mesajul în Inbox: Gmail nu pune în Inbox emailurile trimise către propria adresă.
+    const mesaj = GmailApp.createDraft(ASOC_EMAIL, subiect, 'Contract de sponsorizare primit de pe site.', {
+      htmlBody: html,
       replyTo: d.email,
       name: 'Site Brațe Prietene',
-      subject: `Contract de sponsorizare – ${curat(d.firma)} (${curat(d.suma)} lei)`,
-      htmlBody:
-        `<p>Contract de sponsorizare primit de pe site. Contractul semnat de firmă e atașat și salvat în Drive, în folderul „${FOLDER_NAME}”.</p>` +
-        `<table border="1" cellspacing="0" style="border-collapse:collapse;border-color:#ddd">${randuri}</table>` +
-        `<p>Apăsați <b>Reply</b> și atașați contractul contrasemnat: răspunsul ajunge direct la firmă.</p>`,
+      cc: COPIE_LA.join(','),
       attachments: [pdf]
-    });
+    }).send();
+    const eticheta = GmailApp.getUserLabelByName(ETICHETA) || GmailApp.createLabel(ETICHETA);
+    mesaj.getThread().moveToInbox().markUnread().addLabel(eticheta);
 
-    MailApp.sendEmail({
-      to: d.email,
+    GmailApp.sendEmail(d.email, 'Am primit contractul de sponsorizare – Asociația Brațe Prietene', 'Am primit contractul de sponsorizare. Îl semnăm și vi-l trimitem înapoi pe această adresă de email. Vă mulțumim pentru sprijin! Asociația Brațe Prietene', {
       replyTo: ASOC_EMAIL,
       name: 'Asociația Brațe Prietene',
-      subject: 'Am primit contractul de sponsorizare – Asociația Brațe Prietene',
       htmlBody:
         '<p>Bună ziua,</p>' +
         '<p>Am primit contractul de sponsorizare. Îl semnăm și vi-l trimitem înapoi pe această adresă de email.</p>' +
