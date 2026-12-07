@@ -2,6 +2,7 @@
   'use strict';
 
   const ASOC_EMAIL = 'brateprietene@gmail.com';
+  const I = window.I18N || { t: (k) => k, onChange() {} };
 
   // Afișarea secțiunii pentru firme
   const section = document.getElementById('companii');
@@ -9,15 +10,18 @@
   function arata(scroll) {
     if (!section) return;
     section.hidden = false;
-    if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.textContent = 'Ascunde sponsorizarea pentru firme'; }
+    if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.textContent = I.t('firms.hide'); }
     if (scroll) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function ascunde() {
     section.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = 'Sponsorizare pentru firme';
+    toggle.textContent = I.t('firms.show');
     toggle.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+  function textToggle() { if (toggle) toggle.textContent = I.t(section && !section.hidden ? 'firms.hide' : 'firms.show'); }
+  textToggle();
+  I.onChange(textToggle);
   if (toggle) toggle.addEventListener('click', () => (section.hidden ? arata(true) : ascunde()));
   if (location.hash === '#companii') arata(true);
   window.addEventListener('hashchange', () => { if (location.hash === '#companii') arata(true); });
@@ -43,7 +47,7 @@
   genBtn.addEventListener('click', async () => {
     if (!valid()) return;
     genBtn.disabled = true;
-    genStatus.textContent = 'Se generează contractul…';
+    genStatus.textContent = I.t('js.generating');
     try {
       const f = date();
       const bytes = await window.BratePrieteneContract.genereaza(f);
@@ -53,10 +57,10 @@
       a.download = `Contract-sponsorizare-Brate-Prietene-${slug(f.firma)}.pdf`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      genStatus.textContent = 'Contractul a fost descărcat. După ce îl semnați, continuați cu pasul 2.';
+      genStatus.textContent = I.t('js.generated');
     } catch (err) {
       console.error(err);
-      genStatus.textContent = 'Contractul nu a putut fi generat. Reîncărcați pagina și încercați din nou, sau scrieți-ne la ' + ASOC_EMAIL + '.';
+      genStatus.textContent = I.t('js.genError') + ASOC_EMAIL + '.';
     } finally {
       genBtn.disabled = false;
     }
@@ -77,6 +81,6 @@
       '\n\nVă rog să ne trimiteți contractul semnat de asociație pe adresa ' + (f.email || '') + '.\n\nMulțumesc,\n' + (f.contact || '');
     const subiect = `Contract de sponsorizare – ${f.firma || ''} (${f.suma || '?'} lei)`;
     window.location.href = `mailto:${ASOC_EMAIL}?subject=${encodeURIComponent(subiect)}&body=${encodeURIComponent(corp)}`;
-    sendStatus.textContent = 'S-a deschis aplicația de email. Nu uitați să atașați contractul semnat înainte să trimiteți.';
+    sendStatus.textContent = I.t('js.mailOpened');
   });
 })();

@@ -1,0 +1,327 @@
+/*
+ * Traducerea site-ului: română (implicit), engleză, germană.
+ *
+ * Textul românesc stă direct în HTML. Elementele traductibile au:
+ *   data-i18n="cheie"                    → conținutul (HTML) e înlocuit cu traducerea
+ *   data-i18n-attr="placeholder:cheie"   → atribute (mai multe, separate prin virgulă)
+ * Pentru română se refolosește conținutul original din HTML.
+ * Textele din JavaScript se iau cu window.I18N.t('cheie').
+ */
+(function () {
+  'use strict';
+
+  const LIMBI = ['ro', 'en', 'de'];
+
+  const DICT = {
+    en: {
+      'meta.title': 'Brațe Prietene Association',
+      'meta.description': 'No one should fight illness alone. The Brațe Prietene Association helps cancer patients access modern, personalized treatments.',
+      'lang.label': 'Language',
+
+      'hero.title': 'No one should fight illness <em>alone</em>.',
+      'hero.text': 'The Brațe Prietene Association helps cancer patients access modern, personalized treatments, offering the support they need from diagnosis to recovery.',
+      'hero.support': 'Support us',
+      'hero.contact': 'Contact us',
+
+      'projects.title': 'Our projects',
+
+      'support.title': 'Support us',
+      'support.lead': 'Every donation goes directly to the association’s account and supports cancer patients.',
+      'card.title': 'Donate by card',
+      'card.text': 'Choose the amount and donate securely through Stripe, directly to the association’s account. Amounts are in Romanian lei (RON); your bank converts them automatically.',
+      'card.button': 'Donate',
+      'tax.title': 'Redirect 3.5% of your income tax',
+      'tax.text': 'For people who pay income tax in Romania: you can direct 3.5% of it to the association at no cost by filling in Form 230 online, from the start of the year until May 25. The form is in Romanian.',
+      'tax.button': 'Redirect',
+      'firms.cta': '<strong>Do you represent a company?</strong> Companies registered in Romania can support the association through a sponsorship contract, including by redirecting up to 20% of their corporate income tax.',
+      'firms.show': 'Sponsorship for companies',
+      'firms.hide': 'Hide company sponsorship',
+
+      'co.title': 'Sponsorship for companies',
+      'co.lead': 'Companies can support the association through a sponsorship contract. If the company pays corporate income tax in Romania, the amount can be redirected from that tax: up to 20% of the corporate income tax, capped at 0.75% of turnover. The association is listed in the Romanian register of entities eligible for tax deductions (Registrul entităților).',
+      'co.s1': 'Fill in the company details and download the contract',
+      'f.firma': 'Company name',
+      'f.sediu': 'Registered office',
+      'f.sediu.ph': 'Street, number, town, county',
+      'f.regcom': 'Trade Register no.',
+      'f.cui': 'CUI (tax ID)',
+      'f.iban': 'IBAN',
+      'f.banca': 'Bank',
+      'f.reprezentant': 'Legal representative',
+      'f.reprezentant.ph': 'Full name',
+      'f.calitate': 'Position',
+      'f.suma': 'Amount (lei)',
+      'f.data_plata': 'Payment by <span class="opt">(optional)</span>',
+      'f.contact': 'Contact person',
+      'f.email': 'Email (the signed contract will be sent here)',
+      'f.telefon': 'Phone <span class="opt">(optional)</span>',
+      'co.gen': 'Download the contract for signing (PDF)',
+      'co.genHint': 'The contract is generated instantly from the details above. It is in Romanian, under Romanian law. Sign it electronically, or print, sign and scan it as a PDF.',
+      'co.s2': 'Send the signed contract',
+      'co.s2text': 'The button opens your email app with the recipient, subject and company details already filled in. Attach the signed contract and send the email.',
+      'co.send': 'Send the contract for signing',
+      'co.s2fine': 'If no email app opens, send the signed contract to <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.',
+      'co.s3badge': 'The association’s step',
+      'co.s3': 'Receive the contract signed by the association',
+      'co.s3text': 'The association signs the contract and sends it back to the email address in the form.',
+      'co.s3warn': 'Transfer the amount only after you receive the contract signed by both parties.',
+      'co.s4': 'Transfer the amount',
+      'co.s4text': 'Transfer the amount to the account in the contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.',
+      'co.s4tax': 'If you redirect the amount from corporate income tax, also file Form 177 in SPV (the ANAF online portal) with the contract details, by the deadline of the annual corporate income tax return.',
+      'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
+
+      'contact.title': 'Contact',
+      'contact.phone': 'Phone',
+      'footer.org': '<strong>Brațe Prietene Association</strong> · Tax ID (CIF) 54572354 · Cluj-Napoca, Romania',
+
+      'js.readStory': 'Read the story →',
+      'js.loading': 'Loading…',
+      'js.ongoing': 'ongoing',
+      'js.details': 'Details',
+      'js.gallery': 'Gallery',
+      'js.ctaText': 'You can support this project with a donation to the association’s account.',
+      'js.ctaButton': 'Support this project',
+      'js.notFound': 'Project not found. <a href="./">Back to the home page</a>',
+      'js.loadError': 'The content could not be loaded. Please reload the page.',
+      'js.untranslated': 'This page has not been translated into English yet, so it is shown in Romanian.',
+      'tip.Tratament': 'Treatment',
+      'tip.Consult': 'Consultation',
+      'tip.Studiu clinic': 'Clinical trial',
+      'tip.Investigație': 'Tests & scans',
+      'tip.Etapă importantă': 'Milestone',
+      'js.generating': 'Generating the contract…',
+      'js.generated': 'The contract has been downloaded. Once you have signed it, continue with step 2.',
+      'js.genError': 'The contract could not be generated. Reload the page and try again, or write to us at ',
+      'js.mailOpened': 'Your email app has opened. Remember to attach the signed contract before sending.'
+    },
+
+    de: {
+      'meta.title': 'Verein Brațe Prietene',
+      'meta.description': 'Den Kampf gegen die Krankheit führt niemand allein. Der Verein Brațe Prietene unterstützt Krebspatienten beim Zugang zu modernen, personalisierten Therapien.',
+      'lang.label': 'Sprache',
+
+      'hero.title': 'Den Kampf gegen die Krankheit führt niemand <em>allein</em>.',
+      'hero.text': 'Der Verein Brațe Prietene unterstützt Krebspatienten beim Zugang zu modernen, personalisierten Therapien – von der Diagnose bis zur Genesung.',
+      'hero.support': 'Unterstützen Sie uns',
+      'hero.contact': 'Kontakt',
+
+      'projects.title': 'Unsere Projekte',
+
+      'support.title': 'Unterstützen Sie uns',
+      'support.lead': 'Jede Spende geht direkt auf das Konto des Vereins und hilft Krebspatienten.',
+      'card.title': 'Mit Karte spenden',
+      'card.text': 'Wählen Sie den Betrag und spenden Sie sicher über Stripe, direkt auf das Konto des Vereins. Die Beträge sind in rumänischen Lei (RON); Ihre Bank rechnet sie automatisch um.',
+      'card.button': 'Spenden',
+      'tax.title': '3,5 % der Einkommensteuer zuweisen',
+      'tax.text': 'Für alle, die in Rumänien Einkommensteuer zahlen: Mit dem Formular 230 können Sie dem Verein kostenlos 3,5 % Ihrer Einkommensteuer zuweisen, online von Jahresbeginn bis zum 25. Mai. Das Formular ist auf Rumänisch.',
+      'tax.button': 'Zuweisen',
+      'firms.cta': '<strong>Vertreten Sie ein Unternehmen?</strong> In Rumänien registrierte Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen und dafür bis zu 20 % ihrer Körperschaftsteuer umwidmen.',
+      'firms.show': 'Sponsoring für Unternehmen',
+      'firms.hide': 'Unternehmenssponsoring ausblenden',
+
+      'co.title': 'Sponsoring für Unternehmen',
+      'co.lead': 'Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen. Zahlt das Unternehmen in Rumänien Körperschaftsteuer, kann der Betrag aus dieser Steuer umgewidmet werden: bis zu 20 % der Körperschaftsteuer, höchstens 0,75 % des Umsatzes. Der Verein ist im rumänischen Register der steuerbegünstigten Einrichtungen (Registrul entităților) eingetragen.',
+      'co.s1': 'Firmendaten eingeben und Vertrag herunterladen',
+      'f.firma': 'Firmenname',
+      'f.sediu': 'Firmensitz',
+      'f.sediu.ph': 'Straße, Hausnummer, Ort, Kreis',
+      'f.regcom': 'Handelsregisternummer',
+      'f.cui': 'CUI (Steuernummer)',
+      'f.iban': 'IBAN',
+      'f.banca': 'Bank',
+      'f.reprezentant': 'Gesetzlicher Vertreter',
+      'f.reprezentant.ph': 'Vor- und Nachname',
+      'f.calitate': 'Funktion',
+      'f.suma': 'Betrag (Lei)',
+      'f.data_plata': 'Zahlung bis <span class="opt">(optional)</span>',
+      'f.contact': 'Ansprechpartner',
+      'f.email': 'E-Mail (hierhin senden wir den unterzeichneten Vertrag)',
+      'f.telefon': 'Telefon <span class="opt">(optional)</span>',
+      'co.gen': 'Vertrag zur Unterschrift herunterladen (PDF)',
+      'co.genHint': 'Der Vertrag wird sofort aus den obigen Angaben erstellt, auf Rumänisch und nach rumänischem Recht. Unterschreiben Sie ihn elektronisch oder drucken, unterschreiben und scannen Sie ihn als PDF.',
+      'co.s2': 'Unterschriebenen Vertrag senden',
+      'co.s2text': 'Die Schaltfläche öffnet Ihr E-Mail-Programm mit Empfänger, Betreff und Firmendaten. Hängen Sie den unterschriebenen Vertrag an und senden Sie die E-Mail.',
+      'co.send': 'Vertrag zur Gegenzeichnung senden',
+      'co.s2fine': 'Falls sich kein E-Mail-Programm öffnet, senden Sie den unterschriebenen Vertrag an <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.',
+      'co.s3badge': 'Schritt des Vereins',
+      'co.s3': 'Sie erhalten den vom Verein unterschriebenen Vertrag',
+      'co.s3text': 'Der Verein unterschreibt den Vertrag und schickt ihn an die E-Mail-Adresse aus dem Formular zurück.',
+      'co.s3warn': 'Überweisen Sie den Betrag erst, wenn Sie den von beiden Seiten unterschriebenen Vertrag erhalten haben.',
+      'co.s4': 'Betrag überweisen',
+      'co.s4text': 'Überweisen Sie den Betrag auf das Konto aus dem Vertrag: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.',
+      'co.s4tax': 'Wenn Sie den Betrag aus der Körperschaftsteuer umwidmen, reichen Sie zusätzlich das Formular 177 im SPV (Online-Portal der ANAF) mit den Vertragsdaten ein, bis zur Frist der jährlichen Körperschaftsteuererklärung.',
+      'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
+
+      'contact.title': 'Kontakt',
+      'contact.phone': 'Telefon',
+      'footer.org': '<strong>Verein Brațe Prietene</strong> · Steuernummer (CIF) 54572354 · Cluj-Napoca, Rumänien',
+
+      'js.readStory': 'Zur Geschichte →',
+      'js.loading': 'Wird geladen …',
+      'js.ongoing': 'laufend',
+      'js.details': 'Details',
+      'js.gallery': 'Galerie',
+      'js.ctaText': 'Sie können dieses Projekt mit einer Spende auf das Konto des Vereins unterstützen.',
+      'js.ctaButton': 'Projekt unterstützen',
+      'js.notFound': 'Projekt nicht gefunden. <a href="./">Zurück zur Startseite</a>',
+      'js.loadError': 'Der Inhalt konnte nicht geladen werden. Bitte laden Sie die Seite neu.',
+      'js.untranslated': 'Diese Seite ist noch nicht ins Deutsche übersetzt und wird daher auf Rumänisch angezeigt.',
+      'tip.Tratament': 'Behandlung',
+      'tip.Consult': 'Konsultation',
+      'tip.Studiu clinic': 'Klinische Studie',
+      'tip.Investigație': 'Untersuchung',
+      'tip.Etapă importantă': 'Meilenstein',
+      'js.generating': 'Der Vertrag wird erstellt …',
+      'js.generated': 'Der Vertrag wurde heruntergeladen. Fahren Sie nach der Unterschrift mit Schritt 2 fort.',
+      'js.genError': 'Der Vertrag konnte nicht erstellt werden. Laden Sie die Seite neu und versuchen Sie es noch einmal, oder schreiben Sie uns an ',
+      'js.mailOpened': 'Ihr E-Mail-Programm wurde geöffnet. Vergessen Sie nicht, den unterschriebenen Vertrag anzuhängen.'
+    },
+
+    // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
+    ro: {
+      'meta.title': 'Asociația Brațe Prietene',
+      'lang.label': 'Limba',
+      'firms.show': 'Sponsorizare pentru firme',
+      'firms.hide': 'Ascunde sponsorizarea pentru firme',
+      'js.readStory': 'Citește povestea →',
+      'js.loading': 'Se încarcă…',
+      'js.ongoing': 'în curs',
+      'js.details': 'Detalii',
+      'js.gallery': 'Galerie',
+      'js.ctaText': 'Poți sprijini acest proiect printr-o donație în contul asociației.',
+      'js.ctaButton': 'Susține proiectul',
+      'js.notFound': 'Proiectul nu a fost găsit. <a href="./">Înapoi la pagina principală</a>',
+      'js.loadError': 'Conținutul nu a putut fi încărcat. Reîncărcați pagina.',
+      'js.untranslated': '',
+      'js.generating': 'Se generează contractul…',
+      'js.generated': 'Contractul a fost descărcat. După ce îl semnați, continuați cu pasul 2.',
+      'js.genError': 'Contractul nu a putut fi generat. Reîncărcați pagina și încercați din nou, sau scrieți-ne la ',
+      'js.mailOpened': 'S-a deschis aplicația de email. Nu uitați să atașați contractul semnat înainte să trimiteți.'
+    }
+  };
+
+  const NUME = { ro: 'Română', en: 'English', de: 'Deutsch' };
+  const original = new Map(); // element → { html, attrs }
+  const ascultatori = [];
+
+  function stocare(cheie, valoare) {
+    try {
+      if (valoare === undefined) return localStorage.getItem(cheie);
+      localStorage.setItem(cheie, valoare);
+    } catch (e) { /* stocare indisponibilă */ }
+    return null;
+  }
+
+  // Ordinea: ?lang= din adresă → alegerea salvată → limba browserului → română
+  function detecteaza() {
+    const dinUrl = new URLSearchParams(location.search).get('lang');
+    if (LIMBI.includes(dinUrl)) return dinUrl;
+    const salvata = stocare('lang');
+    if (LIMBI.includes(salvata)) return salvata;
+    const pref = (navigator.languages || [navigator.language || 'ro']).map((l) => String(l).slice(0, 2).toLowerCase());
+    if (pref.includes('ro')) return 'ro'; // românii din diaspora au adesea browserul în altă limbă
+    if (pref[0] === 'de') return 'de';
+    if (pref[0] === 'en') return 'en';
+    return 'ro';
+  }
+
+  let limba = detecteaza();
+
+  function t(cheie) {
+    const d = DICT[limba] || {};
+    if (cheie in d) return d[cheie];
+    return (DICT.ro && DICT.ro[cheie]) || '';
+  }
+
+  function salveazaOriginal(el) {
+    if (original.has(el)) return;
+    const attrs = {};
+    (el.getAttribute('data-i18n-attr') || '').split(',').forEach((p) => {
+      const [a] = p.split(':').map((s) => s.trim());
+      if (a) attrs[a] = el.getAttribute(a);
+    });
+    original.set(el, { html: el.innerHTML, attrs });
+  }
+
+  function aplica(radacina) {
+    const root = radacina || document;
+    root.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach((el) => {
+      salveazaOriginal(el);
+      const orig = original.get(el);
+      const cheie = el.getAttribute('data-i18n');
+      if (cheie) {
+        const val = limba === 'ro' ? orig.html : (DICT[limba] || {})[cheie];
+        if (val !== undefined && el.innerHTML !== val) el.innerHTML = val;
+      }
+      (el.getAttribute('data-i18n-attr') || '').split(',').forEach((p) => {
+        const [a, k] = p.split(':').map((s) => s.trim());
+        if (!a || !k) return;
+        const val = limba === 'ro' ? orig.attrs[a] : (DICT[limba] || {})[k];
+        if (val === null || val === undefined) el.removeAttribute(a); else el.setAttribute(a, val);
+      });
+    });
+
+    if (!radacina) {
+      document.documentElement.lang = limba;
+      if (document.body && document.body.dataset.titlu !== 'dinamic') document.title = t('meta.title');
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) {
+        if (!desc.dataset.ro) desc.dataset.ro = desc.content;
+        desc.content = limba === 'ro' ? desc.dataset.ro : t('meta.description');
+      }
+      document.querySelectorAll('.lang-switch button').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === limba));
+      });
+      const nav = document.querySelector('.lang-switch');
+      if (nav) nav.setAttribute('aria-label', t('lang.label'));
+      // Linkurile interne păstrează limba aleasă
+      document.querySelectorAll('a[data-i18n-link]').forEach((a) => { a.href = link(a.getAttribute('data-i18n-link')); });
+    }
+  }
+
+  // Adaugă ?lang= la un link intern (doar pentru engleză și germană)
+  function link(href) {
+    const u = new URL(href, location.href);
+    if (limba === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', limba);
+    return (u.pathname.split('/').pop() || './') + u.search + u.hash;
+  }
+
+  function seteaza(noua) {
+    if (!LIMBI.includes(noua) || noua === limba) return;
+    limba = noua;
+    stocare('lang', noua);
+    const u = new URL(location.href);
+    if (noua === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', noua);
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+    aplica();
+    ascultatori.forEach((fn) => { try { fn(limba); } catch (e) { console.error(e); } });
+  }
+
+  function comutator() {
+    const loc = document.querySelector('header .wrap');
+    if (!loc || loc.querySelector('.lang-switch')) return;
+    const nav = document.createElement('nav');
+    nav.className = 'lang-switch';
+    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-pressed="false">${l.toUpperCase()}</button>`).join('');
+    nav.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-lang]');
+      if (b) seteaza(b.dataset.lang);
+    });
+    loc.appendChild(nav);
+  }
+
+  window.I18N = {
+    get lang() { return limba; },
+    limbi: LIMBI,
+    t,
+    link,
+    aplica,
+    seteaza,
+    onChange(fn) { ascultatori.push(fn); }
+  };
+
+  function init() { comutator(); aplica(); }
+  // Scriptul e încărcat la finalul paginii, deci conținutul există deja: traducem imediat, fără să
+  // apară o clipă textul românesc.
+  if (document.querySelector('footer')) init(); else document.addEventListener('DOMContentLoaded', init);
+})();

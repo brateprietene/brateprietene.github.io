@@ -1,96 +1,290 @@
 {
-  "proiecte": [
-    {
-      "titlu": "Povestea lui Alex",
-      "slug": "povestea-lui-alex",
-      "publicat": true,
-      "rezumat": "Alex are carcinom adenoid chistic metastatic, un cancer rar al glandelor salivare. Din noiembrie 2026 urmează un tratament experimental într-un studiu clinic din Atlanta.",
-      "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
-      "imagine_descriere": "Tată, să nu te oprești!",
-      "text": "## Cine sunt\n\nMă numesc Alex Mâță. Sunt inginer software din Cluj, soț și tată a doi băieți, Andrei și Bogdan, de 16 și 11 ani. Din 2016 am făcut sport de anduranță: alergări, înot, ture pe bicicletă, triatloane. Din 2017 mănânc o alimentație bazată pe alimente integrale de origine vegetală, ca urmare a 15 ani de pietre la rinichi, cu multe episoade de durere și operații de tot felul.\n\n## Cum a început\n\nÎn 2017 am început să am anumite simptome ciudate (vertij, durere în urechea stângă). Am făcut investigații (RMN, control ORL și stomatologic). Diagnosticul a fost că durerea la ureche e cauzată de bruxism și inflamația articulației temporo-mandibulare. RMN-ul de cap a concluzionat că totul e normal. Ulterior, am observat un nodul sub ureche care nu durea. Din nou, am cerut părerea doctorilor și mi s-a dat aceeași explicație. Am mai stat câțiva ani până în 2022, când mi s-a blocat complet mandibula și nu am mai putut deschide complet gura. Am început investigații (consult chirurgie maxilo-facială, ecografie, RMN, 2 biopsii). Am fost diagnosticat cu o tumoră benignă de glandă parotidă (glanda salivară de sub ureche), iar după încă un an de discuții și întrebări și răspunsuri, am fost operat abia în iulie 2023, când ajunsese la 4 cm. La reinterpretarea RMN-ului făcut în 2017, tumora era deja acolo și avea 25 mm. La a treia biopsie, pe tumoarea scoasă, concluzia a fost aceeași, că e o tumoră benignă de glandă salivară. Așa că am stat liniștit...\n\nÎn februarie 2025 au început durerile de spate, urmate de controale la ortoped, reumatolog, medic de recuperare, fizio și kinetoterapie. În iunie 2025, după un maraton dificil, durerile au devenit insuportabile, așa că am făcut un RMN de coloană, unde s-au văzut niște leziuni suspecte. Biopsia dintr-una dintre vertebre a arătat ce era de fapt: **carcinom adenoid chistic (ACC)**, subtipul solid, stadiul 4C, cu metastaze pe coloană. ACC e un cancer rar al glandelor salivare, iar forma solidă e cea mai agresivă.\n\n## Demersurile de până acum\n\nDrumul de la diagnostic până la tratamentul din Atlanta, pas cu pas.\n\n[cronologie]\n\n## Atlanta\n\nDin noiembrie 2026 sunt în Atlanta, la [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), într-un studiu clinic cu [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), medicamentul propus în Boston, un anticorp conjugat care țintește direct celulele tumorale (cele care exprimă pe suprafață proteina [B7-H4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11584030/)). Prima doză am primit-o pe 6 noiembrie 2026. Urmează câte o doză la 28 de zile și scanări RMN la fiecare 6 săptămâni, ca să vedem dacă funcționează.\n\n## Lupta de zi cu zi\n\nCel mai greu e să fiu departe de soție și de copii. Am zile cu dureri și oboseală, dar încerc să rămân activ: m-am întors la sală, îmi notez zilnic simptomele pentru echipa medicală și îmi păstrez alimentația.\n\n## Costurile\n\nNu am asigurare medicală în SUA. Plătim noi tot ce nu acoperă studiul clinic: drumurile, cazarea, traiul aici și o parte din consultații și investigații.\n\n**Costuri plătite la început**\n\n- consultația inițială: 1.800 $\n- RMN-ul inițial: \\~8.200 $\n- depozit la spital: 100.000 $ (spitalul scade din el o parte din costurile care apar pe parcurs, iar ce rămâne necheltuit mi se va returna)\n\n**Costuri lunare**\n\n- denosumab, pe care nu am voie să-l întrerup, la fiecare 28 de zile: \\~3.300 $\n- chiria lunară a apartamentului de lângă spital (Airbnb, cu 50% reducere pentru pacienți oncologici): 1.500 $\n- RMN-uri de control la fiecare 6 săptămâni: 2.600–4.500 $ fiecare, în funcție de clinică\n\n## De ce Brațe Prietene\n\nACC e atât de rar, încât în română aproape nu găsești informații despre el. În ultimii ani am învățat să citesc rezultatele, să caut studii clinice și să vorbesc cu medici din alte țări. Vreau ca alți bolnavi de ACC să nu mai treacă singuri prin asta.\n\nDeocamdată, eu sunt singurul beneficiar al asociației, iar președinta ei este soția mea. Donațiile intră în contul asociației și acoperă costurile tratamentului meu. Vom arăta public cum au fost folosiți banii și intenționăm ca, după ce reușim să trecem împreună peste hopul ăsta, să alocăm atât resursele asociației, cât și atât cât putem din energia și timpul nostru altor pacienți care suferă de această boală.",
-      "galerie": [],
-      "cronologie": [
-        {
-          "data": "Septembrie 2025 – prezent",
-          "detalii": "Tratament cu [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_ro.pdf) (Xgeva), început în septembrie 2025 și continuat până azi. Nu am voie să îl întrerup.",
-          "in_curs": true,
-          "rezumat": "Injecție lunară care protejează oasele afectate de metastaze.",
-          "tip": "Tratament",
-          "titlu": "Denosumab, pentru oase"
-        },
-        {
-          "data": "Septembrie 2025 – februarie 2026",
-          "detalii": "În cazul ACC, chimioterapia are rezultate modeste și are mai mult rol paleativ. În lipsă de altceva la momentul respectiv, am început greul protocol CAP (ciclofosfamidă, doxorubicină, cisplatină), care a stabilizat boala și mi-a „cumpărat” timp pentru a căuta alte tratamente.",
-          "in_curs": false,
-          "rezumat": "Ciclofosfamidă, doxorubicină și cisplatină, în România. A stabilizat boala și mi-a „cumpărat” timp.",
-          "tip": "Tratament",
-          "titlu": "Chimioterapie CAP, 8 cicluri"
-        },
-        {
-          "data": "Octombrie 2025",
-          "detalii": "Consult și investigații amănunțite la [Gustave Roussy](https://www.gustaveroussy.fr/en), Paris, fără nicio propunere de tratament.",
-          "in_curs": false,
-          "rezumat": "Consult și investigații amănunțite, fără nicio propunere de tratament.",
-          "tip": "Consult",
-          "titlu": "Gustave Roussy, Paris"
-        },
-        {
-          "data": "Decembrie 2025",
-          "detalii": "Consult la [Antoine Lacassagne](https://www.centreantoinelacassagne.org/), Nisa, finalizat cu o propunere de participare la studiul clinic [REM-422](https://clinicaltrials.gov/study/NCT06118086), care avea să înceapă cândva în 2026 (blocat atunci de proceduri birocratice).",
-          "in_curs": false,
-          "rezumat": "Propunere de participare la studiul clinic REM-422, care urma să înceapă în 2026.",
-          "tip": "Consult",
-          "titlu": "Antoine Lacassagne, Nisa"
-        },
-        {
-          "data": "Martie 2026",
-          "detalii": "Consult la [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, unde există un [Centru pentru Cancerele Rare de Cap și Gât](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). Finalizat cu o propunere de participare la studiul clinic [Emi-Le](https://clinicaltrials.gov/study/NCT05377996).\n\nDin păcate, unul dintre criteriile de eligibilitate pentru studiu era prezența a cel puțin unei leziuni (metastaze) măsurabile radiologic. Având la momentul respectiv doar metastaze osoase, care sunt considerate ca fiind nemăsurabile radiologic ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), nu am fost admis în studiu la momentul respectiv. Am rămas înțeleși că ne vom reauzi atunci când boala va progresa (doctorul m-a asigurat că asta se va întâmpla în următoarele luni) și voi avea metastaze măsurabile (la organe, nu la oase).",
-          "in_curs": false,
-          "rezumat": "Propunere pentru studiul Emi-Le, dar nu eram eligibil: aveam doar metastaze osoase, care nu se pot măsura.",
-          "tip": "Consult",
-          "titlu": "Dana-Farber, Boston"
-        },
-        {
-          "data": "Aprilie – septembrie 2026",
-          "detalii": "[Abemaciclib](https://verzenio.lilly.com/), la recomandarea medicului de la Dana-Farber. L-am primit gratuit în România după ce am câștigat un proces cu CNAS.",
-          "in_curs": false,
-          "rezumat": "La recomandarea medicului de la Dana-Farber. L-am primit gratuit după un proces câștigat cu CNAS.",
-          "tip": "Tratament",
-          "titlu": "Abemaciclib"
-        },
-        {
-          "data": "Iunie 2026",
-          "detalii": "Am fost contactat de echipa din Nisa pentru a participa la studiul REM-422, care între timp începuse recrutarea. La momentul respectiv încă aveam metastaze doar osoase, așa că nu mă calificam.",
-          "in_curs": false,
-          "rezumat": "Echipa din Nisa m-a contactat, dar tot nu mă calificam: aveam doar metastaze osoase.",
-          "tip": "Studiu clinic",
-          "titlu": "REM-422 începe recrutarea"
-        },
-        {
-          "data": "Septembrie 2026",
-          "detalii": "RMN-ul a arătat că boala avansează: leziuni noi în ficat, oasele bazinului și ale femurului. Leziunile din ficat se pot măsura, așa că deveneam eligibil pentru studiile clinice.",
-          "in_curs": false,
-          "rezumat": "Leziuni noi în ficat, în oasele bazinului și în femur. Acum devenisem eligibil pentru studii.",
-          "tip": "Investigație",
-          "titlu": "RMN: boala avansează"
-        },
-        {
-          "data": "Septembrie – octombrie 2026",
-          "detalii": "Am contactat Dana-Farber pentru începerea screeningului (evaluării) pentru studiu, dar, din păcate, mi s-a spus că studiul nu mai recrutează. Am contactat centrele din Nisa și Paris (unde devenisem de asemenea eligibil), dar mi-au spus că nici ele nu mai primesc pacienți în studiul REM-422. Așa că am început să contactez toate firmele producătoare de medicamente și centrele care apăreau online ca având studii clinice încă în derulare. M-am lovit de refuzuri. Doar de refuzuri... „Nu mai acceptăm pacienți”. Am insistat, am mai sunat, am scris mailuri… până la urmă mi s-a deschis o ușă și am ajuns în Atlanta.",
-          "in_curs": false,
-          "rezumat": "„Nu mai acceptăm pacienți.” Refuzuri peste refuzuri, până când s-a deschis o ușă.",
-          "tip": "Studiu clinic",
-          "titlu": "Căutarea unui studiu deschis"
-        },
-        {
-          "data": "6 noiembrie 2026",
-          "detalii": "Prima doză din studiul clinic cu [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), la [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Urmează câte o doză la 28 de zile și scanări la fiecare 6 săptămâni.",
-          "in_curs": false,
-          "rezumat": "Am intrat în studiul clinic Emi-Le la Emory Winship Cancer Institute.",
-          "tip": "Etapă importantă",
-          "titlu": "Atlanta: prima doză de Emi-Le"
-        }
-      ]
-    }
-  ]
+  "ro": {
+    "proiecte": [
+      {
+        "titlu": "Povestea lui Alex",
+        "slug": "povestea-lui-alex",
+        "publicat": true,
+        "rezumat": "Alex are carcinom adenoid chistic metastatic, un cancer rar al glandelor salivare. Din noiembrie 2026 urmează un tratament experimental într-un studiu clinic din Atlanta.",
+        "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
+        "imagine_descriere": "Tată, să nu te oprești!",
+        "text": "## Cine sunt\n\nMă numesc Alex Mâță. Sunt inginer software din Cluj, soț și tată a doi băieți, Andrei și Bogdan, de 16 și 11 ani. Din 2016 am făcut sport de anduranță: alergări, înot, ture pe bicicletă, triatloane. Din 2017 mănânc o alimentație bazată pe alimente integrale de origine vegetală, ca urmare a 15 ani de pietre la rinichi, cu multe episoade de durere și operații de tot felul.\n\n## Cum a început\n\nÎn 2017 am început să am anumite simptome ciudate (vertij, durere în urechea stângă). Am făcut investigații (RMN, control ORL și stomatologic). Diagnosticul a fost că durerea la ureche e cauzată de bruxism și inflamația articulației temporo-mandibulare. RMN-ul de cap a concluzionat că totul e normal. Ulterior, am observat un nodul sub ureche care nu durea. Din nou, am cerut părerea doctorilor și mi s-a dat aceeași explicație. Am mai stat câțiva ani până în 2022, când mi s-a blocat complet mandibula și nu am mai putut deschide complet gura. Am început investigații (consult chirurgie maxilo-facială, ecografie, RMN, 2 biopsii). Am fost diagnosticat cu o tumoră benignă de glandă parotidă (glanda salivară de sub ureche), iar după încă un an de discuții și întrebări și răspunsuri, am fost operat abia în iulie 2023, când ajunsese la 4 cm. La reinterpretarea RMN-ului făcut în 2017, tumora era deja acolo și avea 25 mm. La a treia biopsie, pe tumoarea scoasă, concluzia a fost aceeași, că e o tumoră benignă de glandă salivară. Așa că am stat liniștit...\n\nÎn februarie 2025 au început durerile de spate, urmate de controale la ortoped, reumatolog, medic de recuperare, fizio și kinetoterapie. În iunie 2025, după un maraton dificil, durerile au devenit insuportabile, așa că am făcut un RMN de coloană, unde s-au văzut niște leziuni suspecte. Biopsia dintr-una dintre vertebre a arătat ce era de fapt: **carcinom adenoid chistic (ACC)**, subtipul solid, stadiul 4C, cu metastaze pe coloană. ACC e un cancer rar al glandelor salivare, iar forma solidă e cea mai agresivă.\n\n## Demersurile de până acum\n\nDrumul de la diagnostic până la tratamentul din Atlanta, pas cu pas.\n\n[cronologie]\n\n## Atlanta\n\nDin noiembrie 2026 sunt în Atlanta, la [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), într-un studiu clinic cu [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), medicamentul propus în Boston, un anticorp conjugat care țintește direct celulele tumorale (cele care exprimă pe suprafață proteina [B7-H4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11584030/)). Prima doză am primit-o pe 6 noiembrie 2026. Urmează câte o doză la 28 de zile și scanări RMN la fiecare 6 săptămâni, ca să vedem dacă funcționează.\n\n## Lupta de zi cu zi\n\nCel mai greu e să fiu departe de soție și de copii. Am zile cu dureri și oboseală, dar încerc să rămân activ: m-am întors la sală, îmi notez zilnic simptomele pentru echipa medicală și îmi păstrez alimentația.\n\n## Costurile\n\nNu am asigurare medicală în SUA. Plătim noi tot ce nu acoperă studiul clinic: drumurile, cazarea, traiul aici și o parte din consultații și investigații.\n\n**Costuri plătite la început**\n\n- consultația inițială: 1.800 $\n- RMN-ul inițial: \\~8.200 $\n- depozit la spital: 100.000 $ (spitalul scade din el o parte din costurile care apar pe parcurs, iar ce rămâne necheltuit mi se va returna)\n\n**Costuri lunare**\n\n- denosumab, pe care nu am voie să-l întrerup, la fiecare 28 de zile: \\~3.300 $\n- chiria lunară a apartamentului de lângă spital (Airbnb, cu 50% reducere pentru pacienți oncologici): 1.500 $\n- RMN-uri de control la fiecare 6 săptămâni: 2.600–4.500 $ fiecare, în funcție de clinică\n\n## De ce Brațe Prietene\n\nACC e atât de rar, încât în română aproape nu găsești informații despre el. În ultimii ani am învățat să citesc rezultatele, să caut studii clinice și să vorbesc cu medici din alte țări. Vreau ca alți bolnavi de ACC să nu mai treacă singuri prin asta.\n\nDeocamdată, eu sunt singurul beneficiar al asociației, iar președinta ei este soția mea. Donațiile intră în contul asociației și acoperă costurile tratamentului meu. Vom arăta public cum au fost folosiți banii și intenționăm ca, după ce reușim să trecem împreună peste hopul ăsta, să alocăm atât resursele asociației, cât și atât cât putem din energia și timpul nostru altor pacienți care suferă de această boală.",
+        "galerie": [],
+        "cronologie": [
+          {
+            "data": "Septembrie 2025 – prezent",
+            "detalii": "Tratament cu [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_ro.pdf) (Xgeva), început în septembrie 2025 și continuat până azi. Nu am voie să îl întrerup.",
+            "in_curs": true,
+            "rezumat": "Injecție lunară care protejează oasele afectate de metastaze.",
+            "tip": "Tratament",
+            "titlu": "Denosumab, pentru oase"
+          },
+          {
+            "data": "Septembrie 2025 – februarie 2026",
+            "detalii": "În cazul ACC, chimioterapia are rezultate modeste și are mai mult rol paleativ. În lipsă de altceva la momentul respectiv, am început greul protocol CAP (ciclofosfamidă, doxorubicină, cisplatină), care a stabilizat boala și mi-a „cumpărat” timp pentru a căuta alte tratamente.",
+            "in_curs": false,
+            "rezumat": "Ciclofosfamidă, doxorubicină și cisplatină, în România. A stabilizat boala și mi-a „cumpărat” timp.",
+            "tip": "Tratament",
+            "titlu": "Chimioterapie CAP, 8 cicluri"
+          },
+          {
+            "data": "Octombrie 2025",
+            "detalii": "Consult și investigații amănunțite la [Gustave Roussy](https://www.gustaveroussy.fr/en), Paris, fără nicio propunere de tratament.",
+            "in_curs": false,
+            "rezumat": "Consult și investigații amănunțite, fără nicio propunere de tratament.",
+            "tip": "Consult",
+            "titlu": "Gustave Roussy, Paris"
+          },
+          {
+            "data": "Decembrie 2025",
+            "detalii": "Consult la [Antoine Lacassagne](https://www.centreantoinelacassagne.org/), Nisa, finalizat cu o propunere de participare la studiul clinic [REM-422](https://clinicaltrials.gov/study/NCT06118086), care avea să înceapă cândva în 2026 (blocat atunci de proceduri birocratice).",
+            "in_curs": false,
+            "rezumat": "Propunere de participare la studiul clinic REM-422, care urma să înceapă în 2026.",
+            "tip": "Consult",
+            "titlu": "Antoine Lacassagne, Nisa"
+          },
+          {
+            "data": "Martie 2026",
+            "detalii": "Consult la [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, unde există un [Centru pentru Cancerele Rare de Cap și Gât](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). Finalizat cu o propunere de participare la studiul clinic [Emi-Le](https://clinicaltrials.gov/study/NCT05377996).\n\nDin păcate, unul dintre criteriile de eligibilitate pentru studiu era prezența a cel puțin unei leziuni (metastaze) măsurabile radiologic. Având la momentul respectiv doar metastaze osoase, care sunt considerate ca fiind nemăsurabile radiologic ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), nu am fost admis în studiu la momentul respectiv. Am rămas înțeleși că ne vom reauzi atunci când boala va progresa (doctorul m-a asigurat că asta se va întâmpla în următoarele luni) și voi avea metastaze măsurabile (la organe, nu la oase).",
+            "in_curs": false,
+            "rezumat": "Propunere pentru studiul Emi-Le, dar nu eram eligibil: aveam doar metastaze osoase, care nu se pot măsura.",
+            "tip": "Consult",
+            "titlu": "Dana-Farber, Boston"
+          },
+          {
+            "data": "Aprilie – septembrie 2026",
+            "detalii": "[Abemaciclib](https://verzenio.lilly.com/), la recomandarea medicului de la Dana-Farber. L-am primit gratuit în România după ce am câștigat un proces cu CNAS.",
+            "in_curs": false,
+            "rezumat": "La recomandarea medicului de la Dana-Farber. L-am primit gratuit după un proces câștigat cu CNAS.",
+            "tip": "Tratament",
+            "titlu": "Abemaciclib"
+          },
+          {
+            "data": "Iunie 2026",
+            "detalii": "Am fost contactat de echipa din Nisa pentru a participa la studiul REM-422, care între timp începuse recrutarea. La momentul respectiv încă aveam metastaze doar osoase, așa că nu mă calificam.",
+            "in_curs": false,
+            "rezumat": "Echipa din Nisa m-a contactat, dar tot nu mă calificam: aveam doar metastaze osoase.",
+            "tip": "Studiu clinic",
+            "titlu": "REM-422 începe recrutarea"
+          },
+          {
+            "data": "Septembrie 2026",
+            "detalii": "RMN-ul a arătat că boala avansează: leziuni noi în ficat, oasele bazinului și ale femurului. Leziunile din ficat se pot măsura, așa că deveneam eligibil pentru studiile clinice.",
+            "in_curs": false,
+            "rezumat": "Leziuni noi în ficat, în oasele bazinului și în femur. Acum devenisem eligibil pentru studii.",
+            "tip": "Investigație",
+            "titlu": "RMN: boala avansează"
+          },
+          {
+            "data": "Septembrie – octombrie 2026",
+            "detalii": "Am contactat Dana-Farber pentru începerea screeningului (evaluării) pentru studiu, dar, din păcate, mi s-a spus că studiul nu mai recrutează. Am contactat centrele din Nisa și Paris (unde devenisem de asemenea eligibil), dar mi-au spus că nici ele nu mai primesc pacienți în studiul REM-422. Așa că am început să contactez toate firmele producătoare de medicamente și centrele care apăreau online ca având studii clinice încă în derulare. M-am lovit de refuzuri. Doar de refuzuri... „Nu mai acceptăm pacienți”. Am insistat, am mai sunat, am scris mailuri… până la urmă mi s-a deschis o ușă și am ajuns în Atlanta.",
+            "in_curs": false,
+            "rezumat": "„Nu mai acceptăm pacienți.” Refuzuri peste refuzuri, până când s-a deschis o ușă.",
+            "tip": "Studiu clinic",
+            "titlu": "Căutarea unui studiu deschis"
+          },
+          {
+            "data": "6 noiembrie 2026",
+            "detalii": "Prima doză din studiul clinic cu [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), la [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Urmează câte o doză la 28 de zile și scanări la fiecare 6 săptămâni.",
+            "in_curs": false,
+            "rezumat": "Am intrat în studiul clinic Emi-Le la Emory Winship Cancer Institute.",
+            "tip": "Etapă importantă",
+            "titlu": "Atlanta: prima doză de Emi-Le"
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "proiecte": [
+      {
+        "titlu": "Alex's story",
+        "slug": "povestea-lui-alex",
+        "publicat": true,
+        "rezumat": "Alex has metastatic adenoid cystic carcinoma, a rare cancer of the salivary glands. Since November 2026 he has been receiving an experimental treatment in a clinical trial in Atlanta.",
+        "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
+        "imagine_descriere": "Dad, don't stop!",
+        "text": "## Who I am\n\nMy name is Alex Mâță. I'm a software engineer from Cluj, a husband, and the father of two boys, Andrei and Bogdan, aged 16 and 11. Since 2016 I've done endurance sports: running, swimming, cycling, triathlons. Since 2017 I've eaten a whole-food, plant-based diet, after 15 years of kidney stones, with many bouts of pain and all kinds of surgeries.\n\n## How it started\n\nIn 2017 I started having some strange symptoms (vertigo, pain in my left ear). I had tests (MRI, ENT and dental check-ups). The diagnosis was that the ear pain was caused by bruxism and inflammation of the temporomandibular joint. The head MRI concluded that everything was normal. Later, I noticed a painless lump below my ear. Again, I asked the doctors and got the same explanation. A few more years went by, until 2022, when my jaw locked and I could no longer fully open my mouth. I started another round of tests (oral and maxillofacial surgery consultation, ultrasound, MRI, 2 biopsies). I was diagnosed with a benign tumor of the parotid gland (the salivary gland below the ear), and after another year of discussions, questions and answers, I finally had surgery in July 2023, by which time it had grown to 4 cm. When the 2017 MRI was re-read, the tumor was already there, measuring 25 mm. The third biopsy, on the removed tumor, came to the same conclusion: a benign salivary gland tumor. So I stopped worrying...\n\nIn February 2025 the back pain started, followed by visits to the orthopedist, the rheumatologist and a rehabilitation doctor, physiotherapy and kinesiotherapy. In June 2025, after a tough marathon, the pain became unbearable, so I had a spine MRI, which showed some suspicious lesions. The biopsy of one of the vertebrae showed what it really was: **adenoid cystic carcinoma (ACC)**, solid subtype, stage 4C, with metastases in the spine. ACC is a rare cancer of the salivary glands, and the solid form is the most aggressive.\n\n## What I've done so far\n\nThe road from diagnosis to treatment in Atlanta, step by step.\n\n[cronologie]\n\n## Atlanta\n\nSince November 2026 I've been in Atlanta, at [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), in a clinical trial of [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), the drug proposed in Boston: an antibody-drug conjugate that targets tumor cells directly (those that carry the protein [B7-H4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11584030/) on their surface). I received my first dose on November 6, 2026. Next come one dose every 28 days and MRI scans every 6 weeks, to see whether it works.\n\n## The day-to-day fight\n\nThe hardest part is being far from my wife and children. I have days with pain and fatigue, but I try to stay active: I've gone back to the gym, I log my symptoms every day for the medical team, and I stick to my diet.\n\n## The costs\n\nI have no health insurance in the US. We pay for everything the clinical trial doesn't cover: travel, accommodation, living here, and some of the consultations and tests.\n\n**Upfront costs**\n\n- initial consultation: $1,800\n- initial MRI: \\~$8,200\n- hospital deposit: $100,000 (the hospital deducts some of the costs that come up along the way, and whatever is left unspent will be returned to me)\n\n**Monthly costs**\n\n- denosumab, which I must not interrupt, every 28 days: \\~$3,300\n- monthly rent for the apartment near the hospital (Airbnb, with a 50% discount for cancer patients): $1,500\n- follow-up MRIs every 6 weeks: $2,600–4,500 each, depending on the clinic\n\n## Why Brațe Prietene\n\nACC is so rare that you can hardly find any information about it in Romanian. Over the past few years I've learned to read test results, search for clinical trials and talk to doctors in other countries. I want other people with ACC not to have to go through this alone.\n\nFor now, I am the association's only beneficiary, and its president is my wife. Donations go into the association's account and cover the costs of my treatment. We will show publicly how the money was used, and once we get over this hurdle together, we intend to dedicate both the association's resources and as much of our own energy and time as we can to other patients with this disease.",
+        "galerie": [],
+        "cronologie": [
+          {
+            "data": "September 2025 – present",
+            "tip": "Tratament",
+            "in_curs": true,
+            "titlu": "Denosumab, for the bones",
+            "rezumat": "A monthly injection that protects bones affected by metastases.",
+            "detalii": "Treatment with [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_en.pdf) (Xgeva), started in September 2025 and continued to this day. I must not interrupt it."
+          },
+          {
+            "data": "September 2025 – February 2026",
+            "tip": "Tratament",
+            "in_curs": false,
+            "titlu": "CAP chemotherapy, 8 cycles",
+            "rezumat": "Cyclophosphamide, doxorubicin and cisplatin, in Romania. It stabilized the disease and “bought” me time.",
+            "detalii": "In ACC, chemotherapy has modest results and its role is mostly palliative. With nothing else available at the time, I started the tough CAP protocol (cyclophosphamide, doxorubicin, cisplatin), which stabilized the disease and “bought” me time to look for other treatments."
+          },
+          {
+            "data": "October 2025",
+            "tip": "Consult",
+            "in_curs": false,
+            "titlu": "Gustave Roussy, Paris",
+            "rezumat": "Consultation and thorough tests, with no treatment proposal.",
+            "detalii": "Consultation and thorough tests at [Gustave Roussy](https://www.gustaveroussy.fr/en), Paris, with no treatment proposal."
+          },
+          {
+            "data": "December 2025",
+            "tip": "Consult",
+            "in_curs": false,
+            "titlu": "Antoine Lacassagne, Nice",
+            "rezumat": "An offer to join the REM-422 clinical trial, due to start in 2026.",
+            "detalii": "Consultation at [Antoine Lacassagne](https://www.centreantoinelacassagne.org/), Nice, ending with an offer to join the [REM-422](https://clinicaltrials.gov/study/NCT06118086) clinical trial, which was due to start sometime in 2026 (held up at the time by red tape)."
+          },
+          {
+            "data": "March 2026",
+            "tip": "Consult",
+            "in_curs": false,
+            "titlu": "Dana-Farber, Boston",
+            "rezumat": "An offer to join the Emi-Le trial, but I wasn't eligible: I only had bone metastases, which can't be measured.",
+            "detalii": "Consultation at [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, which has a [Center for Salivary and Rare Head and Neck Cancers](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). It ended with an offer to join the [Emi-Le](https://clinicaltrials.gov/study/NCT05377996) clinical trial.\n\nUnfortunately, one of the trial's eligibility criteria was having at least one radiologically measurable lesion (metastasis). Since at the time I only had bone metastases, which are considered non-measurable ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), I wasn't admitted to the trial then. We agreed to get back in touch once the disease progressed (the doctor assured me this would happen within the next few months) and I had measurable metastases (in organs, not in bones)."
+          },
+          {
+            "data": "April – September 2026",
+            "tip": "Tratament",
+            "in_curs": false,
+            "titlu": "Abemaciclib",
+            "rezumat": "Recommended by the Dana-Farber doctor. I got it free of charge after winning a lawsuit against Romania's national health insurance fund.",
+            "detalii": "[Abemaciclib](https://verzenio.lilly.com/), on the recommendation of the Dana-Farber doctor. I received it free of charge in Romania after winning a lawsuit against CNAS, the national health insurance fund."
+          },
+          {
+            "data": "June 2026",
+            "tip": "Studiu clinic",
+            "in_curs": false,
+            "titlu": "REM-422 starts recruiting",
+            "rezumat": "The Nice team contacted me, but I still didn't qualify: I only had bone metastases.",
+            "detalii": "The team in Nice contacted me about taking part in the REM-422 trial, which had meanwhile started recruiting. At the time I still had only bone metastases, so I didn't qualify."
+          },
+          {
+            "data": "September 2026",
+            "tip": "Investigație",
+            "in_curs": false,
+            "titlu": "MRI: the disease is progressing",
+            "rezumat": "New lesions in the liver, the pelvic bones and the femur. Now I had become eligible for trials.",
+            "detalii": "The MRI showed that the disease was progressing: new lesions in the liver, the pelvic bones and the femur. The liver lesions can be measured, so I was becoming eligible for clinical trials."
+          },
+          {
+            "data": "September – October 2026",
+            "tip": "Studiu clinic",
+            "in_curs": false,
+            "titlu": "Searching for an open trial",
+            "rezumat": "“We're no longer accepting patients.” Rejection after rejection, until a door opened.",
+            "detalii": "I contacted Dana-Farber to start screening (the eligibility assessment) for the trial, but unfortunately I was told it was no longer recruiting. I contacted the centers in Nice and Paris (where I had also become eligible), but they told me they weren't taking patients into the REM-422 trial anymore either. So I started contacting every drug company and every center listed online as still running clinical trials. I kept running into rejections. Nothing but rejections... “We're no longer accepting patients.” I insisted, called again, wrote emails… eventually a door opened and I made it to Atlanta."
+          },
+          {
+            "data": "November 6, 2026",
+            "tip": "Etapă importantă",
+            "in_curs": false,
+            "titlu": "Atlanta: first dose of Emi-Le",
+            "rezumat": "I joined the Emi-Le clinical trial at Emory Winship Cancer Institute.",
+            "detalii": "First dose in the [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304) clinical trial at [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Next come one dose every 28 days and scans every 6 weeks."
+          }
+        ]
+      }
+    ]
+  },
+  "de": {
+    "proiecte": [
+      {
+        "titlu": "Alex' Geschichte",
+        "slug": "povestea-lui-alex",
+        "publicat": true,
+        "rezumat": "Alex hat ein metastasiertes adenoid-zystisches Karzinom, einen seltenen Krebs der Speicheldrüsen. Seit November 2026 erhält er eine experimentelle Behandlung in einer klinischen Studie in Atlanta.",
+        "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
+        "imagine_descriere": "Papa, hör nicht auf!",
+        "text": "## Wer ich bin\n\nIch heiße Alex Mâță. Ich bin Softwareentwickler aus Cluj, Ehemann und Vater von zwei Jungen, Andrei und Bogdan, 16 und 11 Jahre alt. Seit 2016 mache ich Ausdauersport: Laufen, Schwimmen, Radfahren, Triathlon. Seit 2017 ernähre ich mich vollwertig und pflanzlich – nach 15 Jahren mit Nierensteinen, vielen Schmerzattacken und Operationen aller Art.\n\n## Wie alles begann\n\n2017 bekam ich seltsame Symptome (Schwindel, Schmerzen im linken Ohr). Ich ließ mich untersuchen (MRT, HNO- und Zahnarztkontrolle). Die Diagnose: Die Ohrenschmerzen kämen von Bruxismus (Zähneknirschen) und einer Entzündung des Kiefergelenks. Das Kopf-MRT ergab, dass alles in Ordnung sei. Später bemerkte ich einen schmerzlosen Knoten unter dem Ohr. Wieder fragte ich die Ärzte und bekam dieselbe Erklärung. Es vergingen noch einige Jahre, bis 2022 mein Kiefer blockierte und ich den Mund nicht mehr ganz öffnen konnte. Es folgten weitere Untersuchungen (Mund-Kiefer-Gesichtschirurgie, Ultraschall, MRT, 2 Biopsien). Die Diagnose lautete: gutartiger Tumor der Ohrspeicheldrüse (der Speicheldrüse unter dem Ohr). Nach einem weiteren Jahr voller Gespräche, Fragen und Antworten wurde ich erst im Juli 2023 operiert, als der Tumor bereits 4 cm groß war. Bei der Nachbefundung des MRT von 2017 zeigte sich, dass der Tumor schon damals da war und 25 mm maß. Auch die dritte Biopsie, am entfernten Tumor, kam zum selben Ergebnis: ein gutartiger Speicheldrüsentumor. Also war ich beruhigt ...\n\nIm Februar 2025 begannen die Rückenschmerzen, gefolgt von Terminen beim Orthopäden, beim Rheumatologen und beim Reha-Arzt, Physiotherapie und Krankengymnastik. Im Juni 2025, nach einem schweren Marathon, wurden die Schmerzen unerträglich. Ein MRT der Wirbelsäule zeigte verdächtige Läsionen. Die Biopsie aus einem der Wirbel zeigte, was es wirklich war: ein **adenoid-zystisches Karzinom (ACC)**, solider Subtyp, Stadium 4C, mit Metastasen in der Wirbelsäule. Das ACC ist ein seltener Krebs der Speicheldrüsen, und die solide Form ist die aggressivste.\n\n## Was ich bisher unternommen habe\n\nDer Weg von der Diagnose bis zur Behandlung in Atlanta, Schritt für Schritt.\n\n[cronologie]\n\n## Atlanta\n\nSeit November 2026 bin ich in Atlanta, am [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), in einer klinischen Studie mit [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), dem in Boston vorgeschlagenen Medikament: einem Antikörper-Wirkstoff-Konjugat, das gezielt Tumorzellen angreift (solche, die auf ihrer Oberfläche das Protein [B7-H4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11584030/) tragen). Die erste Dosis habe ich am 6. November 2026 bekommen. Es folgen alle 28 Tage eine Dosis und alle 6 Wochen ein MRT, um zu sehen, ob die Behandlung wirkt.\n\n## Der tägliche Kampf\n\nAm schwersten ist es, weit weg von meiner Frau und meinen Kindern zu sein. Es gibt Tage mit Schmerzen und Erschöpfung, aber ich versuche, aktiv zu bleiben: Ich trainiere wieder im Fitnessstudio, notiere jeden Tag meine Symptome für das Behandlungsteam und bleibe bei meiner Ernährung.\n\n## Die Kosten\n\nIch habe in den USA keine Krankenversicherung. Wir zahlen alles, was die Studie nicht abdeckt: Reisen, Unterkunft, Lebenshaltung hier und einen Teil der Konsultationen und Untersuchungen.\n\n**Kosten zu Beginn**\n\n- Erstkonsultation: 1.800 $\n- erstes MRT: \\~8.200 $\n- Kaution beim Krankenhaus: 100.000 $ (das Krankenhaus zieht davon einen Teil der anfallenden Kosten ab; was nicht verbraucht wird, bekomme ich zurück)\n\n**Monatliche Kosten**\n\n- Denosumab, das ich nicht unterbrechen darf, alle 28 Tage: \\~3.300 $\n- Monatsmiete für die Wohnung in Kliniknähe (Airbnb, mit 50 % Rabatt für Krebspatienten): 1.500 $\n- Kontroll-MRTs alle 6 Wochen: 2.600–4.500 $ pro Untersuchung, je nach Klinik\n\n## Warum Brațe Prietene\n\nDas ACC ist so selten, dass man auf Rumänisch kaum Informationen darüber findet. In den letzten Jahren habe ich gelernt, Befunde zu lesen, nach klinischen Studien zu suchen und mit Ärzten in anderen Ländern zu sprechen. Ich möchte, dass andere ACC-Patienten das nicht mehr allein durchstehen müssen.\n\nIm Moment bin ich der einzige Begünstigte des Vereins, und seine Vorsitzende ist meine Frau. Die Spenden gehen auf das Konto des Vereins und decken die Kosten meiner Behandlung. Wir werden öffentlich zeigen, wofür das Geld verwendet wurde, und wenn wir diese Hürde gemeinsam genommen haben, wollen wir die Mittel des Vereins und so viel von unserer eigenen Kraft und Zeit wie möglich anderen Patienten mit dieser Krankheit widmen.",
+        "galerie": [],
+        "cronologie": [
+          {
+            "data": "September 2025 – heute",
+            "tip": "Tratament",
+            "in_curs": true,
+            "titlu": "Denosumab für die Knochen",
+            "rezumat": "Eine monatliche Spritze, die die von Metastasen betroffenen Knochen schützt.",
+            "detalii": "Behandlung mit [Denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_de.pdf) (Xgeva), begonnen im September 2025 und bis heute fortgesetzt. Ich darf sie nicht unterbrechen."
+          },
+          {
+            "data": "September 2025 – Februar 2026",
+            "tip": "Tratament",
+            "in_curs": false,
+            "titlu": "CAP-Chemotherapie, 8 Zyklen",
+            "rezumat": "Cyclophosphamid, Doxorubicin und Cisplatin, in Rumänien. Sie hat die Krankheit stabilisiert und mir Zeit „erkauft“.",
+            "detalii": "Beim ACC bringt Chemotherapie nur bescheidene Ergebnisse und hat eher eine palliative Rolle. Da es damals nichts anderes gab, begann ich das harte CAP-Protokoll (Cyclophosphamid, Doxorubicin, Cisplatin), das die Krankheit stabilisierte und mir Zeit „erkaufte“, um nach anderen Behandlungen zu suchen."
+          },
+          {
+            "data": "Oktober 2025",
+            "tip": "Consult",
+            "in_curs": false,
+            "titlu": "Gustave Roussy, Paris",
+            "rezumat": "Konsultation und gründliche Untersuchungen, ohne Behandlungsvorschlag.",
+            "detalii": "Konsultation und gründliche Untersuchungen am [Gustave Roussy](https://www.gustaveroussy.fr/en), Paris, ohne Behandlungsvorschlag."
+          },
+          {
+            "data": "Dezember 2025",
+            "tip": "Consult",
+            "in_curs": false,
+            "titlu": "Antoine Lacassagne, Nizza",
+            "rezumat": "Das Angebot, an der klinischen Studie REM-422 teilzunehmen, die 2026 beginnen sollte.",
+            "detalii": "Konsultation am [Antoine Lacassagne](https://www.centreantoinelacassagne.org/), Nizza, mit dem Angebot, an der klinischen Studie [REM-422](https://clinicaltrials.gov/study/NCT06118086) teilzunehmen, die irgendwann 2026 beginnen sollte (damals durch Bürokratie blockiert)."
+          },
+          {
+            "data": "März 2026",
+            "tip": "Consult",
+            "in_curs": false,
+            "titlu": "Dana-Farber, Boston",
+            "rezumat": "Das Angebot für die Emi-Le-Studie – aber ich kam nicht infrage: Ich hatte nur Knochenmetastasen, die sich nicht messen lassen.",
+            "detalii": "Konsultation am [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, das ein [Zentrum für Speicheldrüsenkrebs und seltene Kopf-Hals-Tumoren](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers) hat. Ergebnis: das Angebot, an der klinischen Studie [Emi-Le](https://clinicaltrials.gov/study/NCT05377996) teilzunehmen.\n\nLeider war eines der Einschlusskriterien mindestens eine radiologisch messbare Läsion (Metastase). Da ich damals nur Knochenmetastasen hatte, die als nicht messbar gelten ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), wurde ich zu diesem Zeitpunkt nicht in die Studie aufgenommen. Wir vereinbarten, uns wieder zu melden, sobald die Krankheit fortschreitet (der Arzt versicherte mir, dass das in den nächsten Monaten passieren würde) und ich messbare Metastasen habe (in Organen, nicht in den Knochen)."
+          },
+          {
+            "data": "April – September 2026",
+            "tip": "Tratament",
+            "in_curs": false,
+            "titlu": "Abemaciclib",
+            "rezumat": "Auf Empfehlung des Arztes am Dana-Farber. Ich bekam es kostenlos, nachdem ich einen Prozess gegen die rumänische Krankenkasse gewonnen hatte.",
+            "detalii": "[Abemaciclib](https://verzenio.lilly.com/), auf Empfehlung des Arztes am Dana-Farber. Ich bekam es in Rumänien kostenlos, nachdem ich einen Prozess gegen die CNAS, die staatliche Krankenkasse, gewonnen hatte."
+          },
+          {
+            "data": "Juni 2026",
+            "tip": "Studiu clinic",
+            "in_curs": false,
+            "titlu": "REM-422 beginnt mit der Rekrutierung",
+            "rezumat": "Das Team aus Nizza meldete sich, aber ich kam immer noch nicht infrage: Ich hatte nur Knochenmetastasen.",
+            "detalii": "Das Team in Nizza kontaktierte mich wegen der Teilnahme an der REM-422-Studie, die inzwischen mit der Rekrutierung begonnen hatte. Damals hatte ich immer noch nur Knochenmetastasen, also kam ich nicht infrage."
+          },
+          {
+            "data": "September 2026",
+            "tip": "Investigație",
+            "in_curs": false,
+            "titlu": "MRT: Die Krankheit schreitet fort",
+            "rezumat": "Neue Läsionen in der Leber, in den Beckenknochen und im Oberschenkelknochen. Damit kam ich nun für Studien infrage.",
+            "detalii": "Das MRT zeigte, dass die Krankheit fortschreitet: neue Läsionen in der Leber, in den Beckenknochen und im Oberschenkelknochen. Die Leberläsionen lassen sich messen, damit kam ich nun für klinische Studien infrage."
+          },
+          {
+            "data": "September – Oktober 2026",
+            "tip": "Studiu clinic",
+            "in_curs": false,
+            "titlu": "Die Suche nach einer offenen Studie",
+            "rezumat": "„Wir nehmen keine Patienten mehr auf.“ Absage um Absage, bis sich eine Tür öffnete.",
+            "detalii": "Ich kontaktierte Dana-Farber, um mit dem Screening (der Eignungsprüfung) für die Studie zu beginnen, aber leider hieß es, die Studie nehme keine Patienten mehr auf. Ich kontaktierte die Zentren in Nizza und Paris (wo ich inzwischen ebenfalls infrage kam), aber auch dort nahm man keine Patienten mehr in die REM-422-Studie auf. Also begann ich, alle Pharmafirmen und alle Zentren anzuschreiben, die online noch laufende klinische Studien hatten. Ich stieß auf Absagen. Nur auf Absagen ... „Wir nehmen keine Patienten mehr auf.“ Ich blieb hartnäckig, rief wieder an, schrieb E-Mails … bis sich schließlich eine Tür öffnete und ich nach Atlanta kam."
+          },
+          {
+            "data": "6. November 2026",
+            "tip": "Etapă importantă",
+            "in_curs": false,
+            "titlu": "Atlanta: erste Dosis Emi-Le",
+            "rezumat": "Ich wurde in die klinische Studie Emi-Le am Emory Winship Cancer Institute aufgenommen.",
+            "detalii": "Erste Dosis in der klinischen Studie mit [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304) am [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Es folgen alle 28 Tage eine Dosis und alle 6 Wochen Scans."
+          }
+        ]
+      }
+    ]
+  }
 }

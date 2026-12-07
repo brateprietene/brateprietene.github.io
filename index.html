@@ -15,6 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" hreflang="ro" href="https://brateprietene.github.io/">
+<link rel="alternate" hreflang="en" href="https://brateprietene.github.io/?lang=en">
+<link rel="alternate" hreflang="de" href="https://brateprietene.github.io/?lang=de">
 </head>
 <body>
 
@@ -38,41 +41,41 @@
       </g>
     </svg>
     <div class="wrap">
-      <h1>Lupta cu boala nu se duce în <em>singurătate</em>.</h1>
+      <h1 data-i18n="hero.title">Lupta cu boala nu se duce în <em>singurătate</em>.</h1>
       <div class="rule"></div>
-      <p>Asociația Brațe Prietene sprijină accesul pacienților oncologici la tratamente moderne și personalizate, oferind sprijinul necesar de la diagnostic până la vindecare.</p>
+      <p data-i18n="hero.text">Asociația Brațe Prietene sprijină accesul pacienților oncologici la tratamente moderne și personalizate, oferind sprijinul necesar de la diagnostic până la vindecare.</p>
       <div class="actions">
-        <a class="btn" href="#sustine">Susține-ne</a>
-        <a class="btn outline" href="#contact">Contactează-ne</a>
+        <a class="btn" href="#sustine" data-i18n="hero.support">Susține-ne</a>
+        <a class="btn outline" href="#contact" data-i18n="hero.contact">Contactează-ne</a>
       </div>
     </div>
   </section>
 
   <section class="projects" id="proiecte" hidden>
     <div class="wrap">
-      <h2>Proiectele asociației</h2>
+      <h2 data-i18n="projects.title">Proiectele asociației</h2>
       <div class="project-list" id="proiecte-lista"></div>
     </div>
   </section>
 
   <section class="support" id="sustine">
     <div class="wrap">
-      <h2>Susține-ne</h2>
-      <p class="lead">Fiecare donație ajunge direct în contul asociației și sprijină pacienții oncologici.</p>
+      <h2 data-i18n="support.title">Susține-ne</h2>
+      <p class="lead" data-i18n="support.lead">Fiecare donație ajunge direct în contul asociației și sprijină pacienții oncologici.</p>
       <div class="ways">
         <div class="way">
-          <h3>Donează cu cardul</h3>
-          <p>Alegi suma și donezi în siguranță, prin Stripe, direct în contul asociației.</p>
-          <a class="btn" href="https://donate.stripe.com/test_3cIbJ00Br0FC8V64gabAs00" target="_blank" rel="noopener">Donează</a>
+          <h3 data-i18n="card.title">Donează cu cardul</h3>
+          <p data-i18n="card.text">Alegi suma și donezi în siguranță, prin Stripe, direct în contul asociației.</p>
+          <a class="btn" href="https://donate.stripe.com/test_3cIbJ00Br0FC8V64gabAs00" target="_blank" rel="noopener" data-i18n="card.button">Donează</a>
         </div>
         <div class="way">
-          <h3>Redirecționează 3,5% din impozit</h3>
-          <p>Dacă ești salariat, poți direcționa gratuit 3,5% din impozitul pe venit către asociație, completând online Formularul 230. Formularul se poate completa de la începutul anului până pe 25 mai.</p>
-          <button type="button" class="btn f230ro-lansare">Redirecționează</button>
+          <h3 data-i18n="tax.title">Redirecționează 3,5% din impozit</h3>
+          <p data-i18n="tax.text">Dacă ești salariat, poți direcționa gratuit 3,5% din impozitul pe venit către asociație, completând online Formularul 230. Formularul se poate completa de la începutul anului până pe 25 mai.</p>
+          <button type="button" class="btn f230ro-lansare" data-i18n="tax.button">Redirecționează</button>
         </div>
       </div>
       <div class="firms-cta">
-        <p><strong>Reprezinți o firmă?</strong> Poți sprijini asociația printr-un contract de sponsorizare, inclusiv redirecționând până la 20% din impozitul pe profit.</p>
+        <p data-i18n="firms.cta"><strong>Reprezinți o firmă?</strong> Poți sprijini asociația printr-un contract de sponsorizare, inclusiv redirecționând până la 20% din impozitul pe profit.</p>
         <button type="button" class="btn outline" id="show-companies" aria-expanded="false" aria-controls="companii">Sponsorizare pentru firme</button>
       </div>
     </div>
@@ -80,80 +83,80 @@
 
   <section class="companies" id="companii" hidden>
     <div class="wrap">
-      <h3 class="group">Sponsorizare pentru firme</h3>
-      <p class="lead">Firmele pot susține asociația printr-un contract de sponsorizare. Dacă firma plătește impozit pe profit, suma poate fi redirecționată din impozit: până la 20% din impozitul pe profit, în limita a 0,75% din cifra de afaceri. Asociația este înscrisă în Registrul entităților pentru care se acordă deduceri fiscale.</p>
+      <h3 class="group" data-i18n="co.title">Sponsorizare pentru firme</h3>
+      <p class="lead" data-i18n="co.lead">Firmele pot susține asociația printr-un contract de sponsorizare. Dacă firma plătește impozit pe profit, suma poate fi redirecționată din impozit: până la 20% din impozitul pe profit, în limita a 0,75% din cifra de afaceri. Asociația este înscrisă în Registrul entităților pentru care se acordă deduceri fiscale.</p>
 
       <form class="sponsor" id="sponsor-form">
         <ol class="steps">
           <li class="step">
             <span class="num">1</span>
             <div class="body">
-              <h4>Completează datele firmei și descarcă contractul</h4>
+              <h4 data-i18n="co.s1">Completează datele firmei și descarcă contractul</h4>
               <div class="fields">
-                <label class="wide">Denumirea firmei<input name="firma" required autocomplete="organization"></label>
-                <label class="wide">Sediul social<input name="sediu" required placeholder="Strada, număr, localitate, județ"></label>
-                <label>Nr. Registrul Comerțului<input name="regcom" required placeholder="J12/1234/2020"></label>
-                <label>CUI<input name="cui" required placeholder="RO12345678" pattern="(RO|ro)?\s?[0-9]{2,10}"></label>
-                <label>IBAN<input name="iban" required placeholder="RO49AAAA1B31007593840000" pattern="[Rr][Oo][0-9]{2}\s?([A-Za-z0-9]\s?){20}"></label>
-                <label>Banca<input name="banca" required></label>
-                <label>Reprezentant legal<input name="reprezentant" required placeholder="Nume și prenume"></label>
-                <label>Funcția<input name="calitate" required placeholder="Administrator"></label>
-                <label>Suma (lei)<input name="suma" type="number" min="1" step="0.01" required inputmode="decimal"></label>
-                <label><span>Plata până la data de <span class="opt">(opțional)</span></span><input name="data_plata" type="date"></label>
-                <label>Persoana de contact<input name="contact" required autocomplete="name"></label>
-                <label>Email (aici primiți contractul semnat)<input name="email" type="email" required autocomplete="email"></label>
-                <label><span>Telefon <span class="opt">(opțional)</span></span><input name="telefon" type="tel" autocomplete="tel"></label>
+                <label class="wide"><span data-i18n="f.firma">Denumirea firmei</span><input name="firma" required autocomplete="organization"></label>
+                <label class="wide"><span data-i18n="f.sediu">Sediul social</span><input name="sediu" required placeholder="Strada, număr, localitate, județ" data-i18n-attr="placeholder:f.sediu.ph"></label>
+                <label><span data-i18n="f.regcom">Nr. Registrul Comerțului</span><input name="regcom" required placeholder="J12/1234/2020"></label>
+                <label><span data-i18n="f.cui">CUI</span><input name="cui" required placeholder="RO12345678" pattern="(RO|ro)?\s?[0-9]{2,10}"></label>
+                <label><span data-i18n="f.iban">IBAN</span><input name="iban" required placeholder="RO49AAAA1B31007593840000" pattern="[Rr][Oo][0-9]{2}\s?([A-Za-z0-9]\s?){20}"></label>
+                <label><span data-i18n="f.banca">Banca</span><input name="banca" required></label>
+                <label><span data-i18n="f.reprezentant">Reprezentant legal</span><input name="reprezentant" required placeholder="Nume și prenume" data-i18n-attr="placeholder:f.reprezentant.ph"></label>
+                <label><span data-i18n="f.calitate">Funcția</span><input name="calitate" required placeholder="Administrator"></label>
+                <label><span data-i18n="f.suma">Suma (lei)</span><input name="suma" type="number" min="1" step="0.01" required inputmode="decimal"></label>
+                <label><span data-i18n="f.data_plata">Plata până la data de <span class="opt">(opțional)</span></span><input name="data_plata" type="date"></label>
+                <label><span data-i18n="f.contact">Persoana de contact</span><input name="contact" required autocomplete="name"></label>
+                <label><span data-i18n="f.email">Email (aici primiți contractul semnat)</span><input name="email" type="email" required autocomplete="email"></label>
+                <label><span data-i18n="f.telefon">Telefon <span class="opt">(opțional)</span></span><input name="telefon" type="tel" autocomplete="tel"></label>
               </div>
               <div class="after-fields">
-                <button type="button" class="btn" id="gen-contract">Descarcă contractul pentru semnat (PDF)</button>
+                <button type="button" class="btn" id="gen-contract" data-i18n="co.gen">Descarcă contractul pentru semnat (PDF)</button>
                 <p class="status" id="gen-status" role="status"></p>
-                <p class="hint">Contractul se generează pe loc, cu datele de mai sus. Semnați-l electronic sau tipăriți-l, semnați-l și scanați-l ca PDF.</p>
+                <p class="hint" data-i18n="co.genHint">Contractul se generează pe loc, cu datele de mai sus. Semnați-l electronic sau tipăriți-l, semnați-l și scanați-l ca PDF.</p>
               </div>
             </div>
           </li>
           <li class="step">
             <span class="num">2</span>
             <div class="body">
-              <h4>Trimite contractul semnat</h4>
-              <p>Butonul deschide aplicația de email cu destinatarul, subiectul și datele firmei deja completate. Atașați contractul semnat și trimiteți emailul.</p>
-              <button type="submit" class="btn" id="send-contract">Trimite contractul pentru semnare</button>
+              <h4 data-i18n="co.s2">Trimite contractul semnat</h4>
+              <p data-i18n="co.s2text">Butonul deschide aplicația de email cu destinatarul, subiectul și datele firmei deja completate. Atașați contractul semnat și trimiteți emailul.</p>
+              <button type="submit" class="btn" id="send-contract" data-i18n="co.send">Trimite contractul pentru semnare</button>
               <p class="status" id="send-status" role="status"></p>
-              <p class="fine">Dacă nu se deschide nicio aplicație de email, trimiteți contractul semnat la <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.</p>
+              <p class="fine" data-i18n="co.s2fine">Dacă nu se deschide nicio aplicație de email, trimiteți contractul semnat la <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.</p>
             </div>
           </li>
           <li class="step assoc">
             <span class="num">3</span>
             <div class="body">
-              <span class="badge">Pasul asociației</span>
-              <h4>Primiți contractul semnat de asociație</h4>
-              <p>Asociația semnează contractul și vi-l trimite înapoi pe adresa de email din formular.</p>
-              <p class="warn">Virați suma numai după ce primiți contractul semnat de ambele părți.</p>
+              <span class="badge" data-i18n="co.s3badge">Pasul asociației</span>
+              <h4 data-i18n="co.s3">Primiți contractul semnat de asociație</h4>
+              <p data-i18n="co.s3text">Asociația semnează contractul și vi-l trimite înapoi pe adresa de email din formular.</p>
+              <p class="warn" data-i18n="co.s3warn">Virați suma numai după ce primiți contractul semnat de ambele părți.</p>
             </div>
           </li>
           <li class="step">
             <span class="num">4</span>
             <div class="body">
-              <h4>Virează suma</h4>
-              <p>Virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.</p>
-              <p>Dacă redirecționați suma din impozitul pe profit, depuneți și Formularul 177 în SPV, cu datele contractului, până la termenul declarației anuale de impozit pe profit.</p>
+              <h4 data-i18n="co.s4">Virează suma</h4>
+              <p data-i18n="co.s4text">Virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.</p>
+              <p data-i18n="co.s4tax">Dacă redirecționați suma din impozitul pe profit, depuneți și Formularul 177 în SPV, cu datele contractului, până la termenul declarației anuale de impozit pe profit.</p>
             </div>
           </li>
         </ol>
-        <p class="fine">Datele introduse rămân pe dispozitivul dumneavoastră: contractul se generează în browser, iar emailul îl trimiteți chiar dumneavoastră.</p>
+        <p class="fine" data-i18n="co.privacy">Datele introduse rămân pe dispozitivul dumneavoastră: contractul se generează în browser, iar emailul îl trimiteți chiar dumneavoastră.</p>
       </form>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2>Contact</h2>
+      <h2 data-i18n="contact.title">Contact</h2>
       <div class="grid">
         <div class="item">
           <div class="label">Email</div>
           <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>
         </div>
         <div class="item">
-          <div class="label">Telefon</div>
+          <div class="label" data-i18n="contact.phone">Telefon</div>
           <a href="tel:+40720809333">0720 809 333</a>
         </div>
         <div class="item">
@@ -171,11 +174,12 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Asociația Brațe Prietene</strong> · CIF 54572354 · Cluj-Napoca, România</p>
+    <p data-i18n="footer.org"><strong>Asociația Brațe Prietene</strong> · CIF 54572354 · Cluj-Napoca, România</p>
     <p>© <span id="y">2026</span> Asociația Brațe Prietene</p>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script src="https://formular230.ro/share/9e07e2f402d"></script>
 <script src="assets/pdf-lib.min.js" defer></script>
 <script src="assets/fontkit.umd.min.js" defer></script>

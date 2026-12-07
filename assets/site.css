@@ -178,3 +178,12 @@
   .tl-milestone { --tl: #2e7d5b; }
   .tl-milestone .tl-card { background: #f1f8f4; }
   .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -28px; top: 20px; }
+
+  /* Comutator de limbă */
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .lang-switch { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang-switch button { font: 600 13px/1 "Source Sans 3", system-ui, sans-serif; letter-spacing: 0.06em; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer; }
+  .lang-switch button:hover { color: var(--accent); }
+  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .untranslated { background: #fff7e8; border: 1px solid #ecd9b5; border-radius: 10px; padding: 10px 14px; color: var(--muted); font-size: 15px; }

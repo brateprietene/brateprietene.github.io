@@ -9,7 +9,14 @@ backend:
 
 site_url: https://brateprietene.github.io
 display_url: https://brateprietene.github.io
-logo_url: /logo.png
+logo:
+  src: /logo.png
+
+# Limbile site-ului. Româna e versiunea de bază; engleza și germana se completează alături.
+i18n:
+  structure: single_file
+  locales: [ro, en, de]
+  default_locale: ro
 
 media_folder: /assets/proiecte
 public_folder: /assets/proiecte
@@ -27,6 +34,7 @@ media_libraries:
 collections:
   - name: continut
     label: Proiectele asociației
+    i18n: true
     editor:
       preview: false
     files:
@@ -34,43 +42,56 @@ collections:
         label: Proiecte
         file: content/proiecte.json
         format: json
+        i18n: true
         fields:
           - name: proiecte
             label: Proiecte
             label_singular: Proiect
             widget: list
+            i18n: true
             summary: "{{fields.titlu}}"
             fields:
               - name: titlu
+                i18n: true
+                required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                 label: Titlu
                 widget: string
               - name: slug
+                i18n: duplicate
                 label: Adresa paginii
                 hint: "Doar litere mici, cifre și cratime, fără diacritice. Ex.: povestea-lui-alex"
                 widget: string
                 pattern: ["^[a-z0-9-]+$", "Folosiți doar litere mici, cifre și cratime."]
               - name: publicat
+                i18n: duplicate
                 label: Publicat pe site
                 hint: Bifați ca proiectul să apară pe site.
                 widget: boolean
                 default: false
               - name: rezumat
+                i18n: true
+                required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                 label: Rezumat
                 hint: Apare pe pagina principală, sub titlu.
                 widget: text
               - name: imagine
+                i18n: duplicate
                 label: Imagine principală
                 widget: image
                 required: false
               - name: imagine_descriere
+                i18n: true
                 label: Descrierea imaginii principale
                 widget: string
                 required: false
               - name: text
+                i18n: true
+                required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                 label: Povestea
-                hint: "Scrieți [cronologie] pe un rând separat acolo unde vreți să apară cronologia de mai jos."
+                hint: "Scrieți [cronologie] pe un rând separat acolo unde vreți să apară cronologia de mai jos (la fel și în engleză și germană)."
                 widget: markdown
               - name: cronologie
+                i18n: true
                 label: Cronologie
                 label_singular: Etapă
                 widget: list
@@ -78,30 +99,40 @@ collections:
                 summary: "{{fields.data}} – {{fields.titlu}}"
                 fields:
                   - name: data
+                    i18n: true
+                    required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                     label: Data sau perioada
                     hint: "Ex.: Martie 2026 sau Septembrie 2025 – februarie 2026"
                     widget: string
                   - name: tip
+                    i18n: duplicate
                     label: Tip
                     widget: select
                     options: [Tratament, Consult, Studiu clinic, Investigație, Etapă importantă]
                     default: Consult
                   - name: in_curs
+                    i18n: duplicate
                     label: În curs
                     widget: boolean
                     default: false
                     required: false
                   - name: titlu
+                    i18n: true
+                    required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                     label: Titlu
                     widget: string
                   - name: rezumat
+                    i18n: true
+                    required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                     label: Rezumat (o frază, mereu vizibil)
                     widget: text
                   - name: detalii
+                    i18n: true
                     label: Detalii (se deschid la „Detalii”)
                     widget: markdown
                     required: false
               - name: galerie
+                i18n: true
                 label: Galerie foto
                 label_singular: Fotografie
                 widget: list
@@ -109,9 +140,11 @@ collections:
                 summary: "{{fields.descriere}}"
                 fields:
                   - name: imagine
+                    i18n: duplicate
                     label: Imagine
                     widget: image
                   - name: descriere
+                    i18n: true
                     label: Descriere
                     widget: string
                     required: false
