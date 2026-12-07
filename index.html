@@ -66,7 +66,7 @@
 
   section.contact { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 64px 0; }
   h2 { font: 600 30px/1.2 "Lora", Georgia, serif; margin: 0 0 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
   .item { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
   .item .label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
   .item a, .item div.value { font-size: 19px; font-weight: 600; color: var(--ink); text-decoration: none; word-break: break-word; }
@@ -82,7 +82,7 @@
   .way .actions { align-self: flex-start; }
   .btn.outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 12px 24px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  section.companies { padding: 0 0 64px; }
+  section.companies { padding: 40px 0 64px; }
   h3.group { font: 600 22px/1.3 "Lora", Georgia, serif; margin: 40px 0 6px; color: var(--accent); }
   .companies .lead { color: var(--muted); max-width: 38em; margin: 0 0 20px; }
   .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
@@ -105,9 +105,16 @@
   .status { font-size: 15px; margin: 10px 0 0 !important; }
   .fine { font-size: 14px; margin: 12px 0 0 !important; }
   .only-177 { display: none; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .fallback { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: #fff7ec; border: 1px solid #f0d9b8; }
-  .fallback p { color: var(--ink); margin: 0 0 12px; }
+  .firms-cta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 20px 24px; border: 1px dashed #c9cfd6; border-radius: 14px; }
+  .firms-cta p { margin: 0; color: var(--muted); max-width: 36em; }
+  .firms-cta strong { color: var(--ink); }
+  .after-fields { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .after-fields .hint { font-size: 15px; margin: 10px 0 0; }
+  .step.assoc { background: var(--bg); border-style: dashed; }
+  .step.assoc .num { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--copper); margin-top: 6px; }
+  .step.assoc h4 { margin-top: 2px; }
+  .warn { color: var(--ink) !important; font-weight: 600; }
   .sponsor.is-177 .only-177 { display: block; }
   footer { padding: 36px 0 48px; color: var(--muted); font-size: 15px; }
   footer p { margin: 4px 0; }
@@ -163,8 +170,7 @@
     <div class="wrap">
       <h2>Susține-ne</h2>
       <p class="lead">Fiecare donație ajunge direct în contul asociației și sprijină pacienții oncologici.</p>
-      <h3 class="group">Persoane fizice</h3>
-      <div class="ways" style="margin-top:16px">
+      <div class="ways">
         <div class="way">
           <h3>Donează cu cardul</h3>
           <p>Alegi suma și donezi în siguranță, prin Stripe, direct în contul asociației.</p>
@@ -176,22 +182,24 @@
           <button type="button" class="btn f230ro-lansare">Redirecționează</button>
         </div>
       </div>
+      <div class="firms-cta">
+        <p><strong>Reprezinți o firmă?</strong> Poți sprijini asociația printr-un contract de sponsorizare, inclusiv redirecționând până la 20% din impozitul pe profit.</p>
+        <button type="button" class="btn outline" id="show-companies" aria-expanded="false" aria-controls="companii">Sponsorizare pentru firme</button>
+      </div>
     </div>
   </section>
 
-  <section class="companies" id="companii">
+  <section class="companies" id="companii" hidden>
     <div class="wrap">
-      <h3 class="group">Companii</h3>
+      <h3 class="group">Sponsorizare pentru firme</h3>
       <p class="lead">Firmele pot susține asociația printr-un contract de sponsorizare. Dacă firma plătește impozit pe profit, suma poate fi redirecționată din impozit: până la 20% din impozitul pe profit, în limita a 0,75% din cifra de afaceri. Asociația este înscrisă în Registrul entităților pentru care se acordă deduceri fiscale.</p>
 
       <form class="sponsor" id="sponsor-form">
-        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-
         <ol class="steps">
           <li class="step">
             <span class="num">1</span>
             <div class="body">
-              <h4>Completează datele firmei</h4>
+              <h4>Completează datele firmei și descarcă contractul</h4>
               <div class="kind">
                 <label><input type="radio" name="tip" value="Sponsorizare" checked> Sponsorizare</label>
                 <label><input type="radio" name="tip" value="Sponsorizare cu redirecționare din impozitul pe profit (Formular 177)"> Sponsorizare redirecționată din impozitul pe profit (Formular 177)</label>
@@ -211,41 +219,42 @@
                 <label>Email (aici primiți contractul semnat)<input name="email" type="email" required autocomplete="email"></label>
                 <label><span>Telefon <span class="opt">(opțional)</span></span><input name="telefon" type="tel" autocomplete="tel"></label>
               </div>
+              <div class="after-fields">
+                <button type="button" class="btn" id="gen-contract">Descarcă contractul pentru semnat (PDF)</button>
+                <p class="status" id="gen-status" role="status"></p>
+                <p class="hint">Contractul se generează pe loc, cu datele de mai sus. Semnați-l electronic sau tipăriți-l, semnați-l și scanați-l ca PDF.</p>
+              </div>
             </div>
           </li>
           <li class="step">
             <span class="num">2</span>
             <div class="body">
-              <h4>Descarcă și semnează contractul</h4>
-              <p>Contractul se generează cu datele de mai sus. Semnați-l electronic sau tipăriți-l, semnați-l și scanați-l ca PDF.</p>
-              <button type="button" class="btn" id="gen-contract">Descarcă contractul precompletat (PDF)</button>
-              <p class="status" id="gen-status" role="status"></p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="num">3</span>
-            <div class="body">
               <h4>Trimite contractul semnat</h4>
-              <p>Asociația îl semnează și vi-l trimite înapoi pe adresa de email de la pasul 1.</p>
-              <label class="file">Contractul semnat (PDF, maximum 10 MB)<input type="file" name="attachment" accept="application/pdf,.pdf" required></label>
+              <p>Butonul deschide aplicația de email cu destinatarul, subiectul și datele firmei deja completate. Atașați contractul semnat și trimiteți emailul.</p>
               <button type="submit" class="btn" id="send-contract">Trimite contractul pentru semnare</button>
               <p class="status" id="send-status" role="status"></p>
-              <div class="fallback" id="send-fallback" hidden>
-                <p><strong>Trimiteți-ne contractul pe email.</strong> Butonul deschide un email către asociație cu datele firmei completate. Atașați PDF-ul semnat înainte să-l trimiteți.</p>
-                <a class="btn outline" href="mailto:brateprietene@gmail.com">Deschide emailul</a>
-              </div>
-              <p class="fine">Datele sunt folosite doar pentru încheierea contractului de sponsorizare.</p>
+              <p class="fine">Dacă nu se deschide nicio aplicație de email, trimiteți contractul semnat la <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.</p>
+            </div>
+          </li>
+          <li class="step assoc">
+            <span class="num">3</span>
+            <div class="body">
+              <span class="badge">Pasul asociației</span>
+              <h4>Primiți contractul semnat de asociație</h4>
+              <p>Asociația semnează contractul și vi-l trimite înapoi pe adresa de email din formular.</p>
+              <p class="warn">Virați suma numai după ce primiți contractul semnat de ambele părți.</p>
             </div>
           </li>
           <li class="step">
             <span class="num">4</span>
             <div class="body">
               <h4>Virează suma</h4>
-              <p>După ce primiți contractul semnat de asociație, virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.</p>
+              <p>Virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.</p>
               <p class="only-177">Pentru redirecționare, depuneți Formularul 177 în SPV, împreună cu datele contractului, până la termenul declarației anuale de impozit pe profit.</p>
             </div>
           </li>
         </ol>
+        <p class="fine">Datele introduse rămân pe dispozitivul dumneavoastră: contractul se generează în browser, iar emailul îl trimiteți chiar dumneavoastră.</p>
       </form>
     </div>
   </section>
@@ -263,12 +272,8 @@
           <a href="tel:+40720809333">0720 809 333</a>
         </div>
         <div class="item">
-          <div class="label">Oraș</div>
-          <div class="value">Cluj-Napoca, jud. Cluj</div>
-        </div>
-        <div class="item">
           <div class="label">Facebook</div>
-          <a href="https://www.facebook.com/profile.php?id=61597432974547" target="_blank" rel="noopener">Brațe Prietene pe Facebook</a>
+          <a href="https://www.facebook.com/profile.php?id=61597432974547" target="_blank" rel="noopener">Brațe Prietene</a>
         </div>
       </div>
     </div>

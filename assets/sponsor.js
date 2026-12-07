@@ -1,26 +1,40 @@
 (function () {
   'use strict';
 
-  // Adresa scriptului Google al asociației (Deploy → Web app → URL). Gol = se folosește direct varianta prin email.
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyCpZYH6UTcfWjhEVf0Aomj8cDiAGGB25O3OLNgq5qqVvDwHgc22GKxo_fYOrY8kRaa/exec';
   const ASOC_EMAIL = 'brateprietene@gmail.com';
-  const MAX_BYTES = 10 * 1024 * 1024;
+
+  // Afișarea secțiunii pentru firme
+  const section = document.getElementById('companii');
+  const toggle = document.getElementById('show-companies');
+  function arata(scroll) {
+    if (!section) return;
+    section.hidden = false;
+    if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.textContent = 'Ascunde sponsorizarea pentru firme'; }
+    if (scroll) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function ascunde() {
+    section.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = 'Sponsorizare pentru firme';
+    toggle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  if (toggle) toggle.addEventListener('click', () => (section.hidden ? arata(true) : ascunde()));
+  if (location.hash === '#companii') arata(true);
+  window.addEventListener('hashchange', () => { if (location.hash === '#companii') arata(true); });
 
   const form = document.getElementById('sponsor-form');
   if (!form) return;
   const genBtn = document.getElementById('gen-contract');
   const genStatus = document.getElementById('gen-status');
-  const sendBtn = document.getElementById('send-contract');
   const sendStatus = document.getElementById('send-status');
-  const fallback = document.getElementById('send-fallback');
-  const step1 = form.querySelectorAll('.fields input, .kind input');
+  const campuri = form.querySelectorAll('.fields input, .kind input');
 
   const date = () => Object.fromEntries(new FormData(form).entries());
   const slug = (t) => (t || 'firma').normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'firma';
 
-  function valid(list) {
-    for (const el of list) {
+  function valid() {
+    for (const el of campuri) {
       if (!el.checkValidity()) { el.reportValidity(); el.focus(); return false; }
     }
     return true;
@@ -31,7 +45,7 @@
   });
 
   genBtn.addEventListener('click', async () => {
-    if (!valid(step1)) return;
+    if (!valid()) return;
     genBtn.disabled = true;
     genStatus.textContent = 'Se generează contractul…';
     try {
@@ -43,7 +57,7 @@
       a.download = `Contract-sponsorizare-Brate-Prietene-${slug(f.firma)}.pdf`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      genStatus.textContent = 'Contractul a fost descărcat. După ce îl semnați, îl încărcați la pasul 3.';
+      genStatus.textContent = 'Contractul a fost descărcat. După ce îl semnați, continuați cu pasul 2.';
     } catch (err) {
       console.error(err);
       genStatus.textContent = 'Contractul nu a putut fi generat. Reîncărcați pagina și încercați din nou, sau scrieți-ne la ' + ASOC_EMAIL + '.';
@@ -58,52 +72,15 @@
     data_plata: 'Plata până la data de', contact: 'Persoana de contact', email: 'Email', telefon: 'Telefon'
   };
 
-  function arataEmail(f) {
-    const corp = 'Bună ziua,\n\nVă trimit contractul de sponsorizare semnat (atașat).\n\n' +
-      Object.entries(ETICHETE).map(([k, l]) => `${l}: ${f[k] || '-'}`).join('\n') +
-      '\n\nVă rog să ni-l trimiteți semnat pe această adresă.\n';
-    const link = `mailto:${ASOC_EMAIL}?subject=${encodeURIComponent('Contract de sponsorizare – ' + (f.firma || ''))}&body=${encodeURIComponent(corp)}`;
-    fallback.querySelector('a').href = link;
-    fallback.hidden = false;
-    fallback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  const citeste = (file) => new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(String(r.result).split(',')[1]);
-    r.onerror = () => rej(r.error);
-    r.readAsDataURL(file);
-  });
-
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    const fileInput = form.querySelector('input[type=file]');
-    const file = fileInput.files[0];
-    if (file.size > MAX_BYTES) {
-      sendStatus.textContent = 'Fișierul depășește 10 MB. Încărcați o versiune mai mică a contractului.';
-      return;
-    }
+    if (!valid()) return;
     const f = date();
-    delete f.attachment;
-    fallback.hidden = true;
-
-    if (!ENDPOINT) { arataEmail(f); sendStatus.textContent = ''; return; }
-
-    sendBtn.disabled = true;
-    sendStatus.textContent = 'Se trimite contractul…';
-    try {
-      const payload = { ...f, fileName: file.name, fileBase64: await citeste(file) };
-      const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
-      const out = await r.json();
-      if (!out.ok) throw new Error(out.error || 'Eroare la trimitere');
-      window.location.href = 'contract-trimis.html';
-    } catch (err) {
-      console.error(err);
-      sendStatus.textContent = 'Trimiterea automată nu a funcționat. Trimiteți-ne contractul pe email, ca mai jos.';
-      arataEmail(f);
-    } finally {
-      sendBtn.disabled = false;
-    }
+    const corp = 'Bună ziua,\n\nVă trimit atașat contractul de sponsorizare semnat de firma noastră.\n\n' +
+      Object.entries(ETICHETE).map(([k, l]) => `${l}: ${f[k] || '-'}`).join('\n') +
+      '\n\nVă rog să ne trimiteți contractul semnat de asociație pe adresa ' + (f.email || '') + '.\n\nMulțumesc,\n' + (f.contact || '');
+    const subiect = `Contract de sponsorizare – ${f.firma || ''} (${f.suma || '?'} lei)`;
+    window.location.href = `mailto:${ASOC_EMAIL}?subject=${encodeURIComponent(subiect)}&body=${encodeURIComponent(corp)}`;
+    sendStatus.textContent = 'S-a deschis aplicația de email. Nu uitați să atașați contractul semnat înainte să trimiteți.';
   });
 })();
