@@ -172,6 +172,7 @@
   .tl-card summary::after { content: "▾"; transition: transform .15s; }
   .tl-card details[open] summary::after { transform: rotate(180deg); }
   .prose .tl-more p { font-size: 17px; line-height: 1.6; margin: 10px 0 0; }
+  .tl-history { --tl: #7b8591; }
   .tl-treat { --tl: #a8693a; }
   .tl-consult { --tl: #15456f; }
   .tl-trial { --tl: #5b7c99; }

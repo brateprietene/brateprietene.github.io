@@ -76,7 +76,7 @@
 
   // Cronologie
   const TIPURI = {
-    'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'milestone'
+    'Istoric medical': 'history', 'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'milestone'
   };
   const numeTip = (tip) => (I.lang === 'ro' ? tip : (I.t('tip.' + tip) || tip));
 

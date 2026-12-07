@@ -108,7 +108,7 @@ collections:
                     i18n: duplicate
                     label: Tip
                     widget: select
-                    options: [Tratament, Consult, Studiu clinic, Investigație, Etapă importantă]
+                    options: [Istoric medical, Tratament, Consult, Studiu clinic, Investigație, Etapă importantă]
                     default: Consult
                   - name: in_curs
                     i18n: duplicate
