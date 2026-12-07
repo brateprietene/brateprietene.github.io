@@ -68,7 +68,39 @@ collections:
                 required: false
               - name: text
                 label: Povestea
+                hint: "Scrieți [cronologie] pe un rând separat acolo unde vreți să apară cronologia de mai jos."
                 widget: markdown
+              - name: cronologie
+                label: Cronologie
+                label_singular: Etapă
+                widget: list
+                required: false
+                summary: "{{fields.data}} – {{fields.titlu}}"
+                fields:
+                  - name: data
+                    label: Data sau perioada
+                    hint: "Ex.: Martie 2026 sau Septembrie 2025 – februarie 2026"
+                    widget: string
+                  - name: tip
+                    label: Tip
+                    widget: select
+                    options: [Tratament, Consult, Studiu clinic, Investigație, Etapă importantă]
+                    default: Consult
+                  - name: in_curs
+                    label: În curs
+                    widget: boolean
+                    default: false
+                    required: false
+                  - name: titlu
+                    label: Titlu
+                    widget: string
+                  - name: rezumat
+                    label: Rezumat (o frază, mereu vizibil)
+                    widget: text
+                  - name: detalii
+                    label: Detalii (se deschid la „Detalii”)
+                    widget: markdown
+                    required: false
               - name: galerie
                 label: Galerie foto
                 label_singular: Fotografie

@@ -150,3 +150,31 @@
     .project-card img { height: 220px; min-height: 0; }
     .project-card .pc-body { padding: 20px; }
   }
+
+  /* Cronologie */
+  .tl-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 4px 0 20px; font-size: 15px; color: var(--muted); }
+  .tl-legend li { display: flex; align-items: center; gap: 8px; }
+  .tl-legend .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--tl); display: inline-block; }
+  .timeline { list-style: none; margin: 0 0 8px; padding: 0 0 0 28px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: #d6dbe1; }
+  .prose .timeline li { font-size: inherit; line-height: inherit; }
+  .tl-item { position: relative; margin: 0 0 16px; }
+  .tl-item > .dot { position: absolute; left: -26px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--tl); box-shadow: 0 0 0 4px var(--bg); }
+  .tl-card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--tl); border-radius: 12px; padding: 16px 20px; }
+  .tl-date { font-size: 14px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--tl); }
+  .tl-live { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; background: var(--tl); color: #fff; vertical-align: 1px; }
+  .prose .tl-card h3 { font: 600 20px/1.3 "Lora", Georgia, serif; margin: 4px 0 6px; }
+  .prose .tl-card .tl-sum { font-size: 17px; line-height: 1.55; margin: 0; color: var(--muted); }
+  .tl-card details { margin-top: 10px; }
+  .tl-card summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: 16px; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  .tl-card summary::-webkit-details-marker { display: none; }
+  .tl-card summary::after { content: "▾"; transition: transform .15s; }
+  .tl-card details[open] summary::after { transform: rotate(180deg); }
+  .prose .tl-more p { font-size: 17px; line-height: 1.6; margin: 10px 0 0; }
+  .tl-treat { --tl: #a8693a; }
+  .tl-consult { --tl: #15456f; }
+  .tl-trial { --tl: #5b7c99; }
+  .tl-scan { --tl: #b4413c; }
+  .tl-milestone { --tl: #2e7d5b; }
+  .tl-milestone .tl-card { background: #f1f8f4; }
+  .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -28px; top: 20px; }

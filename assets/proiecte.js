@@ -35,6 +35,32 @@
     }
   }
 
+  // Cronologie
+  const TIPURI = {
+    'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'milestone'
+  };
+  function cronologie(items) {
+    const list = (items || []).filter((x) => x && x.titlu);
+    if (!list.length) return '';
+    const folosite = [...new Set(list.map((x) => x.tip).filter((t) => TIPURI[t]))];
+    const legenda = folosite.length > 1
+      ? `<ul class="tl-legend">${folosite.map((t) => `<li class="tl-${TIPURI[t]}"><span class="dot"></span>${esc(t)}</li>`).join('')}</ul>`
+      : '';
+    return `${legenda}<ol class="timeline">${list.map((x) => {
+      const cls = TIPURI[x.tip] || 'consult';
+      const det = (x.detalii || '').trim();
+      return `<li class="tl-item tl-${cls}">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <div class="tl-date">${esc(x.data)}${x.in_curs ? ' <span class="tl-live">în curs</span>' : ''}</div>
+          <h3>${esc(x.titlu)}</h3>
+          ${x.rezumat ? `<p class="tl-sum">${esc(x.rezumat)}</p>` : ''}
+          ${det ? `<details><summary>Detalii</summary><div class="tl-more">${window.marked.parse(det)}</div></details>` : ''}
+        </div>
+      </li>`;
+    }).join('')}</ol>`;
+  }
+
   // Pagina unui proiect
   async function pagina() {
     const el = document.getElementById('proiect');
@@ -49,7 +75,7 @@
         <h1>${esc(p.titlu)}</h1>
         ${p.rezumat ? `<p class="lead">${esc(p.rezumat)}</p>` : ''}
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
-        <div class="prose">${window.marked.parse(p.text || '')}</div>
+        <div class="prose">${window.marked.parse(p.text || '').replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))}</div>
         ${galerie.length ? `<h2>Galerie</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}" alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         <div class="support-cta">
           <p>Poți sprijini acest proiect printr-o donație în contul asociației.</p>
