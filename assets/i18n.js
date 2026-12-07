@@ -14,6 +14,12 @@
 
   const DICT = {
     en: {
+      'thanks.title': 'Thank you for your donation!',
+      'thanks.text': 'Your payment has been received and goes to the Brațe Prietene Association’s account. Every contribution helps us keep the treatment going.',
+      'thanks.receipt': 'Stripe will email you a receipt for the payment.',
+      'thanks.home': 'Back to the website',
+      'thanks.story': 'Read Alex’s story',
+      'thanks.share': 'You can also help by sharing Alex’s story with friends and family.',
       'meta.title': 'Brațe Prietene Association',
       'meta.description': 'No one should fight illness alone. The Brațe Prietene Association helps cancer patients access modern, personalized treatments.',
       'lang.label': 'Language',
@@ -96,6 +102,12 @@
     },
 
     de: {
+      'thanks.title': 'Vielen Dank für Ihre Spende!',
+      'thanks.text': 'Ihre Zahlung ist eingegangen und geht auf das Konto des Vereins Brațe Prietene. Jeder Beitrag hilft uns, die Behandlung fortzusetzen.',
+      'thanks.receipt': 'Den Zahlungsbeleg erhalten Sie von Stripe per E-Mail.',
+      'thanks.home': 'Zurück zur Website',
+      'thanks.story': 'Alex’ Geschichte lesen',
+      'thanks.share': 'Sie helfen uns auch, wenn Sie Alex’ Geschichte an Freunde und Familie weitergeben.',
       'meta.title': 'Verein Brațe Prietene',
       'meta.description': 'Den Kampf gegen die Krankheit führt niemand allein. Der Verein Brațe Prietene unterstützt Krebspatienten beim Zugang zu modernen, personalisierten Therapien.',
       'lang.label': 'Sprache',
@@ -179,6 +191,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'thanks.title': 'Mulțumim pentru donație!',
       'meta.title': 'Asociația Brațe Prietene',
       'lang.label': 'Limba',
       'firms.show': 'Sponsorizare pentru firme',
