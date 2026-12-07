@@ -2,7 +2,7 @@
   'use strict';
 
   // Adresa scriptului Google al asociației (Deploy → Web app → URL). Gol = se folosește direct varianta prin email.
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyCpZYH6UTcfWjhEVf0Aomj8cDiAGGB25O3OLNgq5qqVvDwHgc22GKxo_fYOrY8kRaa/exec';
   const ASOC_EMAIL = 'brateprietene@gmail.com';
   const MAX_BYTES = 10 * 1024 * 1024;
 
