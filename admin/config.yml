@@ -108,13 +108,19 @@ collections:
                     i18n: duplicate
                     label: Tip
                     widget: select
-                    options: [Istoric medical, Tratament, Consult, Studiu clinic, Investigație, Etapă importantă]
+                    options: [Istoric medical, Tratament, Consult, Studiu clinic, Investigație]
                     default: Consult
                   - name: in_curs
                     i18n: duplicate
                     label: În curs
                     widget: boolean
                     default: false
+                    required: false
+                  - name: separator
+                    i18n: true
+                    label: Separator înaintea etapei (opțional)
+                    hint: "Un text scurt afișat ca o bandă închisă înaintea acestei etape. De aici, linia cronologiei devine roșie."
+                    widget: string
                     required: false
                   - name: titlu
                     i18n: true

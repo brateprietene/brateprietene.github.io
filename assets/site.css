@@ -157,7 +157,15 @@
   .tl-legend li { display: flex; align-items: center; gap: 8px; }
   .tl-legend .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--tl); display: inline-block; }
   .timeline { list-style: none; margin: 0 0 8px; padding: 0 0 0 28px; position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: #d6dbe1; }
+  /* Linia cronologiei: fiecare etapă își desenează segmentul (centrul liniei la 9px de marginea listei).
+     Înainte de separator: linie punctată, gri; după: linie continuă, roșu închis. */
+  .tl-item::before { content: ""; position: absolute; left: -20px; top: 0; bottom: -16px; border-left: 2px dashed #c3c9d0; }
+  .tl-item.tl-after::before { left: -20.5px; border-left: 3px solid #7a1f1f; }
+  .tl-item:first-child::before { top: 22px; }
+  .tl-item:last-child::before { bottom: auto; height: 22px; }
+  .tl-divider { position: relative; list-style: none; margin: 10px 0 24px -28px; padding: 22px 24px 22px 28px; background: #1c2228; color: #fff; border-radius: 12px; border-left: 6px solid #7a1f1f; box-shadow: 0 10px 28px rgba(28, 34, 40, 0.25); }
+  .tl-divider span { display: block; font: 600 22px/1.35 "Lora", Georgia, serif; letter-spacing: 0.005em; }
+  .tl-divider + .tl-item::before { top: -24px; }
   .prose .timeline li { font-size: inherit; line-height: inherit; }
   .tl-item { position: relative; margin: 0 0 16px; }
   .tl-item > .dot { position: absolute; left: -27px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--tl); box-shadow: 0 0 0 4px var(--bg); }

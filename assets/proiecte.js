@@ -23,7 +23,7 @@
   }
 
   const TEXTE = ['titlu', 'rezumat', 'imagine_descriere', 'text'];
-  const TEXTE_ETAPA = ['data', 'titlu', 'rezumat', 'detalii'];
+  const TEXTE_ETAPA = ['data', 'titlu', 'rezumat', 'detalii', 'separator'];
   const plin = (v) => typeof v === 'string' ? v.trim() !== '' : v != null;
 
   // Proiectele publicate, cu textele în limba curentă. Fiecare are `_tradus` (false = afișat în română).
@@ -76,7 +76,7 @@
 
   // Cronologie
   const TIPURI = {
-    'Istoric medical': 'history', 'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'milestone'
+    'Istoric medical': 'history', 'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'trial'
   };
   const numeTip = (tip) => (I.lang === 'ro' ? tip : (I.t('tip.' + tip) || tip));
 
@@ -87,10 +87,14 @@
     const legenda = folosite.length > 1
       ? `<ul class="tl-legend">${folosite.map((t) => `<li class="tl-${TIPURI[t]}"><span class="dot"></span>${esc(numeTip(t))}</li>`).join('')}</ul>`
       : '';
+    let dupa = false; // după un separator, linia cronologiei se schimbă
     return `${legenda}<ol class="timeline">${list.map((x) => {
       const cls = TIPURI[x.tip] || 'consult';
       const det = (x.detalii || '').trim();
-      return `<li class="tl-item tl-${cls}">
+      const sep = (x.separator || '').trim();
+      let inainte = '';
+      if (sep) { inainte = `<li class="tl-divider" role="separator"><span>${esc(sep)}</span></li>`; dupa = true; }
+      return `${inainte}<li class="tl-item tl-${cls}${dupa ? ' tl-after' : ''}">
         <span class="dot" aria-hidden="true"></span>
         <div class="tl-card">
           <div class="tl-date">${esc(x.data)}${x.in_curs ? ` <span class="tl-live">${esc(I.t('js.ongoing'))}</span>` : ''}</div>
