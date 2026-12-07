@@ -1,0 +1,85 @@
+backend:
+  name: github
+  repo: brateprietene/brateprietene.github.io
+  branch: main
+  commit_messages:
+    update: "Actualizează {{collection}} „{{slug}}” (din administrare)"
+    uploadMedia: "Încarcă „{{path}}” (din administrare)"
+    deleteMedia: "Șterge „{{path}}” (din administrare)"
+
+site_url: https://brateprietene.github.io
+display_url: https://brateprietene.github.io
+logo_url: /logo.png
+
+media_folder: /assets/proiecte
+public_folder: /assets/proiecte
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+collections:
+  - name: continut
+    label: Proiectele asociației
+    editor:
+      preview: false
+    files:
+      - name: proiecte
+        label: Proiecte
+        file: content/proiecte.json
+        format: json
+        fields:
+          - name: proiecte
+            label: Proiecte
+            label_singular: Proiect
+            widget: list
+            summary: "{{fields.titlu}}"
+            fields:
+              - name: titlu
+                label: Titlu
+                widget: string
+              - name: slug
+                label: Adresa paginii
+                hint: "Doar litere mici, cifre și cratime, fără diacritice. Ex.: povestea-lui-alex"
+                widget: string
+                pattern: ["^[a-z0-9-]+$", "Folosiți doar litere mici, cifre și cratime."]
+              - name: publicat
+                label: Publicat pe site
+                hint: Bifați ca proiectul să apară pe site.
+                widget: boolean
+                default: false
+              - name: rezumat
+                label: Rezumat
+                hint: Apare pe pagina principală, sub titlu.
+                widget: text
+              - name: imagine
+                label: Imagine principală
+                widget: image
+                required: false
+              - name: imagine_descriere
+                label: Descrierea imaginii principale
+                widget: string
+                required: false
+              - name: text
+                label: Povestea
+                widget: markdown
+              - name: galerie
+                label: Galerie foto
+                label_singular: Fotografie
+                widget: list
+                required: false
+                summary: "{{fields.descriere}}"
+                fields:
+                  - name: imagine
+                    label: Imagine
+                    widget: image
+                  - name: descriere
+                    label: Descriere
+                    widget: string
+                    required: false
