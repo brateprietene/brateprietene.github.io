@@ -105,6 +105,9 @@
   .status { font-size: 15px; margin: 10px 0 0 !important; }
   .fine { font-size: 14px; margin: 12px 0 0 !important; }
   .only-177 { display: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .fallback { margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: #fff7ec; border: 1px solid #f0d9b8; }
+  .fallback p { color: var(--ink); margin: 0 0 12px; }
   .sponsor.is-177 .only-177 { display: block; }
   footer { padding: 36px 0 48px; color: var(--muted); font-size: 15px; }
   footer p { margin: 4px 0; }
@@ -181,12 +184,8 @@
       <h3 class="group">Companii</h3>
       <p class="lead">Firmele pot susține asociația printr-un contract de sponsorizare. Dacă firma plătește impozit pe profit, suma poate fi redirecționată din impozit: până la 20% din impozitul pe profit, în limita a 0,75% din cifra de afaceri. Asociația este înscrisă în Registrul entităților pentru care se acordă deduceri fiscale.</p>
 
-      <form class="sponsor" id="sponsor-form" action="https://formsubmit.co/brateprietene@gmail.com" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="Contract de sponsorizare">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_replyto" value="">
-        <input type="hidden" name="_next" value="https://brateprietene.github.io/contract-trimis.html">
-        <input type="hidden" name="_autoresponse" value="Am primit contractul de sponsorizare. Îl semnăm și vi-l trimitem înapoi pe această adresă de email. Vă mulțumim pentru sprijin! Asociația Brațe Prietene">
+      <form class="sponsor" id="sponsor-form">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
 
         <ol class="steps">
           <li class="step">
@@ -229,7 +228,12 @@
               <h4>Trimite contractul semnat</h4>
               <p>Asociația îl semnează și vi-l trimite înapoi pe adresa de email de la pasul 1.</p>
               <label class="file">Contractul semnat (PDF, maximum 10 MB)<input type="file" name="attachment" accept="application/pdf,.pdf" required></label>
-              <button type="submit" class="btn">Trimite contractul pentru semnare</button>
+              <button type="submit" class="btn" id="send-contract">Trimite contractul pentru semnare</button>
+              <p class="status" id="send-status" role="status"></p>
+              <div class="fallback" id="send-fallback" hidden>
+                <p><strong>Trimiteți-ne contractul pe email.</strong> Butonul deschide un email către asociație cu datele firmei completate. Atașați PDF-ul semnat înainte să-l trimiteți.</p>
+                <a class="btn outline" href="mailto:brateprietene@gmail.com">Deschide emailul</a>
+              </div>
               <p class="fine">Datele sunt folosite doar pentru încheierea contractului de sponsorizare.</p>
             </div>
           </li>
