@@ -87,20 +87,20 @@
             "separator": ""
           },
           {
-            "data": "Septembrie 2025 – prezent",
-            "detalii": "Tratament cu [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_ro.pdf) (Xgeva), început în septembrie 2025 și continuat până azi, câte o injecție la 4 săptămâni.\n\n**Cum funcționează.** Metastazele osoase stimulează celulele care descompun osul (osteoclastele) să lucreze mai mult decât trebuie, așa că osul se subțiază și se poate fractura. Denosumab e un anticorp care blochează semnalul care activează osteoclastele (proteina RANKL). Așa, oasele afectate sunt protejate de fracturi și de alte complicații, cum ar fi compresia pe măduva spinării.\n\n**De ce nu îl pot întrerupe.** Efectul lui durează doar cât timp e în corp. Dacă îl opresc brusc, osteoclastele se reactivează și lucrează și mai intens decât înainte (efect de rebound): osul pierde repede ce a câștigat, iar riscul de fracturi vertebrale, chiar mai multe deodată, crește. De aceea, dacă trebuie oprit, se face doar planificat, de exemplu cu trecerea la un alt medicament pentru oase.",
-            "in_curs": true,
-            "rezumat": "Injecție lunară care protejează oasele afectate de metastaze. Nu am voie să o întrerup.",
-            "tip": "Tratament",
-            "titlu": "Denosumab, pentru oase"
-          },
-          {
             "data": "Septembrie 2025 – februarie 2026",
             "detalii": "În cazul ACC, chimioterapia are rezultate modeste și are mai mult rol paleativ. În lipsă de altceva la momentul respectiv, am început greul protocol CAP (ciclofosfamidă, doxorubicină, cisplatină), care a stabilizat boala și mi-a „cumpărat” timp pentru a căuta alte tratamente.",
             "in_curs": false,
             "rezumat": "Ciclofosfamidă, doxorubicină și cisplatină, în România. A stabilizat boala și mi-a „cumpărat” timp.",
             "tip": "Tratament",
             "titlu": "Chimioterapie CAP, 8 cicluri"
+          },
+          {
+            "data": "Septembrie 2025 – prezent",
+            "detalii": "Tratament cu [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_ro.pdf) (Xgeva), început în septembrie 2025 și continuat până azi, câte o injecție la 4 săptămâni.\n\n**Cum funcționează.** Metastazele osoase stimulează celulele care descompun osul (osteoclastele) să lucreze mai mult decât trebuie, așa că osul se subțiază și se poate fractura. Denosumab e un anticorp care blochează semnalul care activează osteoclastele (proteina RANKL). Așa, oasele afectate sunt protejate de fracturi și de alte complicații, cum ar fi compresia pe măduva spinării.\n\n**De ce nu îl pot întrerupe.** Efectul lui durează doar cât timp e în corp. Dacă îl opresc brusc, osteoclastele se reactivează și lucrează și mai intens decât înainte (efect de rebound): osul pierde repede ce a câștigat, iar riscul de fracturi vertebrale, chiar mai multe deodată, crește. De aceea, dacă trebuie oprit, se face doar planificat, de exemplu cu trecerea la un alt medicament pentru oase.",
+            "in_curs": true,
+            "rezumat": "Injecție lunară care protejează oasele afectate de metastaze. Nu am voie să o întrerup.",
+            "tip": "Tratament",
+            "titlu": "Denosumab, pentru oase"
           },
           {
             "data": "Octombrie 2025",
@@ -274,20 +274,20 @@
             "separator": ""
           },
           {
-            "data": "September 2025 – present",
-            "tip": "Tratament",
-            "in_curs": true,
-            "titlu": "Denosumab, for the bones",
-            "rezumat": "A monthly injection that protects bones affected by metastases. I must not interrupt it.",
-            "detalii": "Treatment with [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_en.pdf) (Xgeva), started in September 2025 and continued to this day, one injection every 4 weeks.\n\n**How it works.** Bone metastases push the cells that break down bone (osteoclasts) to work harder than they should, so the bone thins and can fracture. Denosumab is an antibody that blocks the signal that switches osteoclasts on (the protein RANKL). This protects the affected bones from fractures and other complications, such as pressure on the spinal cord.\n\n**Why I can't interrupt it.** Its effect only lasts while it's in the body. If I stop it abruptly, the osteoclasts switch back on and work even harder than before (a rebound effect): the bone quickly loses what it gained, and the risk of vertebral fractures, even several at once, goes up. That's why, if it has to be stopped, it's only done in a planned way, for example by switching to another bone medicine."
-          },
-          {
             "data": "September 2025 – February 2026",
             "tip": "Tratament",
             "in_curs": false,
             "titlu": "CAP chemotherapy, 8 cycles",
             "rezumat": "Cyclophosphamide, doxorubicin and cisplatin, in Romania. It stabilized the disease and “bought” me time.",
             "detalii": "In ACC, chemotherapy has modest results and its role is mostly palliative. With nothing else available at the time, I started the tough CAP protocol (cyclophosphamide, doxorubicin, cisplatin), which stabilized the disease and “bought” me time to look for other treatments."
+          },
+          {
+            "data": "September 2025 – present",
+            "tip": "Tratament",
+            "in_curs": true,
+            "titlu": "Denosumab, for the bones",
+            "rezumat": "A monthly injection that protects bones affected by metastases. I must not interrupt it.",
+            "detalii": "Treatment with [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_en.pdf) (Xgeva), started in September 2025 and continued to this day, one injection every 4 weeks.\n\n**How it works.** Bone metastases push the cells that break down bone (osteoclasts) to work harder than they should, so the bone thins and can fracture. Denosumab is an antibody that blocks the signal that switches osteoclasts on (the protein RANKL). This protects the affected bones from fractures and other complications, such as pressure on the spinal cord.\n\n**Why I can't interrupt it.** Its effect only lasts while it's in the body. If I stop it abruptly, the osteoclasts switch back on and work even harder than before (a rebound effect): the bone quickly loses what it gained, and the risk of vertebral fractures, even several at once, goes up. That's why, if it has to be stopped, it's only done in a planned way, for example by switching to another bone medicine."
           },
           {
             "data": "October 2025",
@@ -461,20 +461,20 @@
             "separator": ""
           },
           {
-            "data": "September 2025 – heute",
-            "tip": "Tratament",
-            "in_curs": true,
-            "titlu": "Denosumab für die Knochen",
-            "rezumat": "Eine monatliche Spritze, die die von Metastasen betroffenen Knochen schützt. Ich darf sie nicht unterbrechen.",
-            "detalii": "Behandlung mit [Denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_de.pdf) (Xgeva), begonnen im September 2025 und bis heute fortgesetzt, eine Spritze alle 4 Wochen.\n\n**Wie es wirkt.** Knochenmetastasen treiben die Zellen, die Knochen abbauen (Osteoklasten), zu mehr Arbeit an als nötig, sodass der Knochen dünner wird und brechen kann. Denosumab ist ein Antikörper, der das Signal blockiert, das die Osteoklasten aktiviert (das Protein RANKL). So werden die betroffenen Knochen vor Brüchen und anderen Komplikationen geschützt, etwa vor Druck auf das Rückenmark.\n\n**Warum ich es nicht unterbrechen darf.** Die Wirkung hält nur an, solange es im Körper ist. Setze ich es abrupt ab, werden die Osteoklasten wieder aktiv und arbeiten noch stärker als zuvor (Rebound-Effekt): Der Knochen verliert schnell, was er gewonnen hat, und das Risiko für Wirbelbrüche, auch mehrere gleichzeitig, steigt. Deshalb wird es, wenn nötig, nur geplant abgesetzt, zum Beispiel mit dem Wechsel auf ein anderes Knochenmedikament."
-          },
-          {
             "data": "September 2025 – Februar 2026",
             "tip": "Tratament",
             "in_curs": false,
             "titlu": "CAP-Chemotherapie, 8 Zyklen",
             "rezumat": "Cyclophosphamid, Doxorubicin und Cisplatin, in Rumänien. Sie hat die Krankheit stabilisiert und mir Zeit „erkauft“.",
             "detalii": "Beim ACC bringt Chemotherapie nur bescheidene Ergebnisse und hat eher eine palliative Rolle. Da es damals nichts anderes gab, begann ich das harte CAP-Protokoll (Cyclophosphamid, Doxorubicin, Cisplatin), das die Krankheit stabilisierte und mir Zeit „erkaufte“, um nach anderen Behandlungen zu suchen."
+          },
+          {
+            "data": "September 2025 – heute",
+            "tip": "Tratament",
+            "in_curs": true,
+            "titlu": "Denosumab für die Knochen",
+            "rezumat": "Eine monatliche Spritze, die die von Metastasen betroffenen Knochen schützt. Ich darf sie nicht unterbrechen.",
+            "detalii": "Behandlung mit [Denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_de.pdf) (Xgeva), begonnen im September 2025 und bis heute fortgesetzt, eine Spritze alle 4 Wochen.\n\n**Wie es wirkt.** Knochenmetastasen treiben die Zellen, die Knochen abbauen (Osteoklasten), zu mehr Arbeit an als nötig, sodass der Knochen dünner wird und brechen kann. Denosumab ist ein Antikörper, der das Signal blockiert, das die Osteoklasten aktiviert (das Protein RANKL). So werden die betroffenen Knochen vor Brüchen und anderen Komplikationen geschützt, etwa vor Druck auf das Rückenmark.\n\n**Warum ich es nicht unterbrechen darf.** Die Wirkung hält nur an, solange es im Körper ist. Setze ich es abrupt ab, werden die Osteoklasten wieder aktiv und arbeiten noch stärker als zuvor (Rebound-Effekt): Der Knochen verliert schnell, was er gewonnen hat, und das Risiko für Wirbelbrüche, auch mehrere gleichzeitig, steigt. Deshalb wird es, wenn nötig, nur geplant abgesetzt, zum Beispiel mit dem Wechsel auf ein anderes Knochenmedikament."
           },
           {
             "data": "Oktober 2025",
