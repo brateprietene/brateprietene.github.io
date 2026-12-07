@@ -8,7 +8,8 @@
     iban: 'RO03BTRLRONCRT0DE8383501',
     banca: 'Banca Transilvania',
     reprezentant: 'MAȚĂ GEORGIANA-MARIA',
-    email: 'brateprietene@gmail.com'
+    email: 'brateprietene@gmail.com',
+    sediu: 'Cluj-Napoca, Str. Plopilor, nr. 26, bl. N1, etaj II, ap. 5, jud. Cluj'
   };
   const GOL = '__________';
 
@@ -40,7 +41,7 @@
       H('Articolul 1 - Parti contractante'),
       P(['1.1. ', [firma, true], `, cu sediul in ${val(f.sediu)}, inregistrata la Oficiul Registrului Comertului sub nr. ${val(f.regcom)}, CUI ${val(f.cui)}, avand cont bancar ${val(f.iban)} deschis la ${val(f.banca)}, reprezentata prin ${val(f.reprezentant)} in calitate de ${val(f.calitate)}, denumita in continuare `, ['SPONSOR', true], ',']),
       P(['si']),
-      P(['1.2. ', [ASOC.nume, true], `, persoana juridica cu scop nepatrimonial, cu sediul in Cluj-Napoca, ${GOL}, jud. Cluj, cod fiscal ${ASOC.cf}, cont IBAN ${ASOC.iban} deschis la ${ASOC.banca}, reprezentata legal prin `, [ASOC.reprezentant, true], ' in calitate de presedinte, denumita in continuare ', ['BENEFICIAR', true], '.']),
+      P(['1.2. ', [ASOC.nume, true], `, persoana juridica cu scop nepatrimonial, cu sediul in ${ASOC.sediu}, cod fiscal ${ASOC.cf}, cont IBAN ${ASOC.iban} deschis la ${ASOC.banca}, reprezentata legal prin `, [ASOC.reprezentant, true], ' in calitate de presedinte, denumita in continuare ', ['BENEFICIAR', true], '.']),
 
       H('Articolul 2 - Obiectul contractului'),
       P([`2.1. Obiectul contractului consta in sponsorizarea in lei a beneficiarului de catre sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectueaza in lei, in contul indicat de catre beneficiar, prin ordin de plata, pana la data de ${data(f.data_plata)}.`]),
@@ -80,7 +81,7 @@
       P([`Email: ${val(f.email)}`], { after: 0 }),
       P([`Persoana de contact: ${val(f.contact)}`]),
       P([['Beneficiar', true]], { before: 4 }),
-      P([`Adresa: Cluj-Napoca, ${GOL}, jud. Cluj`], { after: 0 }),
+      P([`Adresa: ${ASOC.sediu}`], { after: 0 }),
       P([`Email: ${ASOC.email}`], { after: 0 }),
       P([`Persoana de contact: ${ASOC.reprezentant}`]),
 
