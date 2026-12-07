@@ -7,7 +7,7 @@
     cf: '54572354',
     iban: 'RO03BTRLRONCRT0DE8383501',
     banca: 'Banca Transilvania',
-    reprezentant: 'MAȚĂ GEORGIANA-MARIA',
+    reprezentant: 'MÂȚĂ GEORGIANA-MARIA',
     email: 'brateprietene@gmail.com',
     sediu: 'Cluj-Napoca, Str. Plopilor, nr. 26, bl. N1, etaj II, ap. 5, jud. Cluj'
   };
