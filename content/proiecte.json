@@ -64,8 +64,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Biopsia din vertebră: cancer",
-            "rezumat": "Leziunile de pe coloană erau metastaze. Cancer, dar nu se știa de unde pornește.",
-            "detalii": "Biopsia dintr-una dintre vertebre a arătat că leziunile de pe coloană erau metastaze ale unui cancer. Nu se putea spune însă de ce tip e și de unde pornește.",
+            "rezumat": "Metastaze de adenocarcinom pe coloană. Cancer, dar nu se știa de unde pornește.",
+            "detalii": "Biopsia dintr-una dintre vertebre a arătat că leziunile de pe coloană erau metastaze de tip adenocarcinom, adică ale unui cancer care pornește dintr-un țesut glandular. Nu se putea spune însă de unde pornește. Adenocarcinomul poate porni din multe organe, de aceea a urmat o căutare atât de amplă.",
             "separator": "Din acest moment, știu că am cancer."
           },
           {
@@ -82,8 +82,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Diagnosticul: carcinom adenoid chistic",
-            "rezumat": "Recitirea blocurilor de parafină din 2023 a arătat de unde pornise totul: ACC, subtip solid, stadiul 4C.",
-            "detalii": "Țesutul tumorii scoase în 2023 se păstrează în blocuri de parafină. În septembrie 2025 au fost recitite, iar concluzia a fost că tumora era, de fapt, **carcinom adenoid chistic (ACC)**, subtipul solid. Abia atunci am avut diagnosticul complet: ACC, stadiul 4C, cu metastaze pe coloană.\n\nACC e un cancer rar al glandelor salivare, iar forma solidă e cea mai agresivă.",
+            "rezumat": "Recitirea blocurilor de parafină din 2023 a arătat de unde pornise totul: ACC, subtipul solid.",
+            "detalii": "Țesutul tumorii scoase în 2023 se păstrează în blocuri de parafină. În septembrie 2025 au fost recitite, iar concluzia a fost că tumora era, de fapt, **carcinom adenoid chistic (ACC)**, subtipul solid. Abia atunci am avut diagnosticul: ACC cu metastaze pe coloană.\n\nACC e un cancer rar al glandelor salivare, iar forma solidă e cea mai agresivă.",
             "separator": ""
           },
           {
@@ -120,7 +120,7 @@
           },
           {
             "data": "Martie 2026",
-            "detalii": "Consult la [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, unde există un [Centru pentru Cancerele Rare de Cap și Gât](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). Înainte de consult, biopsia a fost repetată. Pe baza rezultatului histopatologic și a tiparului solid, forma agresivă a ACC, medicul mi-a recomandat studiul clinic cu [Emi-Le](https://clinicaltrials.gov/study/NCT05377996).\n\nDin păcate, unul dintre criteriile de eligibilitate pentru studiu era prezența a cel puțin unei leziuni (metastaze) măsurabile radiologic. Având la momentul respectiv doar metastaze osoase, care sunt considerate ca fiind nemăsurabile radiologic ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), nu am fost admis în studiu la momentul respectiv. Am rămas înțeleși că ne vom reauzi atunci când boala va progresa (doctorul m-a asigurat că asta se va întâmpla în următoarele luni) și voi avea metastaze măsurabile (la organe, nu la oase).",
+            "detalii": "Consult la [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, unde există un [Centru pentru Cancerele Rare de Cap și Gât](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). Înainte de consult, biopsia a fost repetată. Pe baza rezultatului histopatologic și a tiparului solid, forma agresivă a ACC, medicul mi-a recomandat studiul clinic cu [Emi-Le](https://clinicaltrials.gov/study/NCT05377996). Tot aici s-a stabilit stadiul bolii: stadiul 4C.\n\nDin păcate, unul dintre criteriile de eligibilitate pentru studiu era prezența a cel puțin unei leziuni (metastaze) măsurabile radiologic. Având la momentul respectiv doar metastaze osoase, care sunt considerate ca fiind nemăsurabile radiologic ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), nu am fost admis în studiu la momentul respectiv. Am rămas înțeleși că ne vom reauzi atunci când boala va progresa (doctorul m-a asigurat că asta se va întâmpla în următoarele luni) și voi avea metastaze măsurabile (la organe, nu la oase).",
             "in_curs": false,
             "rezumat": "Recomandare pentru studiul Emi-Le, dar nu eram eligibil: aveam doar metastaze osoase, care nu se pot măsura.",
             "tip": "Consult",
@@ -251,8 +251,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Vertebra biopsy: cancer",
-            "rezumat": "The spine lesions were metastases. Cancer, but no one knew where it started.",
-            "detalii": "The biopsy of one of the vertebrae showed that the spine lesions were metastases of a cancer. But it couldn't tell what type it was or where it started.",
+            "rezumat": "Adenocarcinoma metastases in the spine. Cancer, but no one knew where it started.",
+            "detalii": "The biopsy of one of the vertebrae showed that the spine lesions were adenocarcinoma metastases, meaning a cancer that starts in glandular tissue. But it couldn't tell where it started. Adenocarcinoma can start in many organs, which is why such a broad search followed.",
             "separator": "From this moment on, I know I have cancer."
           },
           {
@@ -269,8 +269,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "The diagnosis: adenoid cystic carcinoma",
-            "rezumat": "Re-examining the paraffin blocks from 2023 showed where it all began: ACC, solid subtype, stage 4C.",
-            "detalii": "The tissue from the tumor removed in 2023 is kept in paraffin blocks. In September 2025 they were re-examined, and the conclusion was that the tumor had actually been **adenoid cystic carcinoma (ACC)**, solid subtype. Only then did I have the full diagnosis: ACC, stage 4C, with metastases in the spine.\n\nACC is a rare cancer of the salivary glands, and the solid form is the most aggressive.",
+            "rezumat": "Re-examining the paraffin blocks from 2023 showed where it all began: ACC, solid subtype.",
+            "detalii": "The tissue from the tumor removed in 2023 is kept in paraffin blocks. In September 2025 they were re-examined, and the conclusion was that the tumor had actually been **adenoid cystic carcinoma (ACC)**, solid subtype. Only then did I have the diagnosis: ACC with metastases in the spine.\n\nACC is a rare cancer of the salivary glands, and the solid form is the most aggressive.",
             "separator": ""
           },
           {
@@ -311,7 +311,7 @@
             "in_curs": false,
             "titlu": "Dana-Farber, Boston",
             "rezumat": "Emi-Le trial recommended, but I wasn't eligible: I only had bone metastases, which can't be measured.",
-            "detalii": "Consultation at [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, which has a [Center for Salivary and Rare Head and Neck Cancers](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). Before the consultation, the biopsy was repeated. Based on the histopathology and the solid pattern, the aggressive form of ACC, the doctor recommended the clinical trial of [Emi-Le](https://clinicaltrials.gov/study/NCT05377996).\n\nUnfortunately, one of the trial's eligibility criteria was having at least one radiologically measurable lesion (metastasis). Since at the time I only had bone metastases, which are considered non-measurable ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), I wasn't admitted to the trial then. We agreed to get back in touch once the disease progressed (the doctor assured me this would happen within the next few months) and I had measurable metastases (in organs, not in bones)."
+            "detalii": "Consultation at [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, which has a [Center for Salivary and Rare Head and Neck Cancers](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers). Before the consultation, the biopsy was repeated. Based on the histopathology and the solid pattern, the aggressive form of ACC, the doctor recommended the clinical trial of [Emi-Le](https://clinicaltrials.gov/study/NCT05377996). This is also where the disease was staged: stage 4C.\n\nUnfortunately, one of the trial's eligibility criteria was having at least one radiologically measurable lesion (metastasis). Since at the time I only had bone metastases, which are considered non-measurable ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), I wasn't admitted to the trial then. We agreed to get back in touch once the disease progressed (the doctor assured me this would happen within the next few months) and I had measurable metastases (in organs, not in bones)."
           },
           {
             "data": "April – September 2026",
@@ -438,8 +438,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Wirbelbiopsie: Krebs",
-            "rezumat": "Die Läsionen an der Wirbelsäule waren Metastasen. Krebs – aber niemand wusste, wo er seinen Ursprung hatte.",
-            "detalii": "Die Biopsie aus einem der Wirbel zeigte, dass die Läsionen an der Wirbelsäule Metastasen eines Krebses waren. Welcher Art er war und wo er seinen Ursprung hatte, ließ sich aber nicht sagen.",
+            "rezumat": "Adenokarzinom-Metastasen in der Wirbelsäule. Krebs – aber niemand wusste, wo er seinen Ursprung hatte.",
+            "detalii": "Die Biopsie aus einem der Wirbel zeigte, dass die Läsionen an der Wirbelsäule Metastasen eines Adenokarzinoms waren, also eines Krebses, der von Drüsengewebe ausgeht. Wo er seinen Ursprung hatte, ließ sich aber nicht sagen. Ein Adenokarzinom kann von vielen Organen ausgehen, deshalb folgte eine so umfangreiche Suche.",
             "separator": "Von diesem Moment an weiß ich: Ich habe Krebs."
           },
           {
@@ -456,8 +456,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Die Diagnose: adenoid-zystisches Karzinom",
-            "rezumat": "Die Neubefundung der Paraffinblöcke von 2023 zeigte, wo alles begonnen hatte: ACC, solider Subtyp, Stadium 4C.",
-            "detalii": "Das Gewebe des 2023 entfernten Tumors wird in Paraffinblöcken aufbewahrt. Im September 2025 wurde es neu befundet, mit dem Ergebnis, dass der Tumor tatsächlich ein **adenoid-zystisches Karzinom (ACC)** war, solider Subtyp. Erst da hatte ich die vollständige Diagnose: ACC, Stadium 4C, mit Metastasen in der Wirbelsäule.\n\nDas ACC ist ein seltener Krebs der Speicheldrüsen, und die solide Form ist die aggressivste.",
+            "rezumat": "Die Neubefundung der Paraffinblöcke von 2023 zeigte, wo alles begonnen hatte: ACC, solider Subtyp.",
+            "detalii": "Das Gewebe des 2023 entfernten Tumors wird in Paraffinblöcken aufbewahrt. Im September 2025 wurde es neu befundet, mit dem Ergebnis, dass der Tumor tatsächlich ein **adenoid-zystisches Karzinom (ACC)** war, solider Subtyp. Erst da hatte ich die Diagnose: ACC mit Metastasen in der Wirbelsäule.\n\nDas ACC ist ein seltener Krebs der Speicheldrüsen, und die solide Form ist die aggressivste.",
             "separator": ""
           },
           {
@@ -498,7 +498,7 @@
             "in_curs": false,
             "titlu": "Dana-Farber, Boston",
             "rezumat": "Empfehlung für die Emi-Le-Studie – aber ich kam nicht infrage: Ich hatte nur Knochenmetastasen, die sich nicht messen lassen.",
-            "detalii": "Konsultation am [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, das ein [Zentrum für Speicheldrüsenkrebs und seltene Kopf-Hals-Tumoren](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers) hat. Vor der Konsultation wurde die Biopsie wiederholt. Auf Grundlage des feingeweblichen Befunds und des soliden Musters, der aggressiven Form des ACC, empfahl mir der Arzt die klinische Studie mit [Emi-Le](https://clinicaltrials.gov/study/NCT05377996).\n\nLeider war eines der Einschlusskriterien mindestens eine radiologisch messbare Läsion (Metastase). Da ich damals nur Knochenmetastasen hatte, die als nicht messbar gelten ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), wurde ich zu diesem Zeitpunkt nicht in die Studie aufgenommen. Wir vereinbarten, uns wieder zu melden, sobald die Krankheit fortschreitet (der Arzt versicherte mir, dass das in den nächsten Monaten passieren würde) und ich messbare Metastasen habe (in Organen, nicht in den Knochen)."
+            "detalii": "Konsultation am [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, das ein [Zentrum für Speicheldrüsenkrebs und seltene Kopf-Hals-Tumoren](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers) hat. Vor der Konsultation wurde die Biopsie wiederholt. Auf Grundlage des feingeweblichen Befunds und des soliden Musters, der aggressiven Form des ACC, empfahl mir der Arzt die klinische Studie mit [Emi-Le](https://clinicaltrials.gov/study/NCT05377996). Hier wurde auch das Stadium festgelegt: Stadium 4C.\n\nLeider war eines der Einschlusskriterien mindestens eine radiologisch messbare Läsion (Metastase). Da ich damals nur Knochenmetastasen hatte, die als nicht messbar gelten ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), wurde ich zu diesem Zeitpunkt nicht in die Studie aufgenommen. Wir vereinbarten, uns wieder zu melden, sobald die Krankheit fortschreitet (der Arzt versicherte mir, dass das in den nächsten Monaten passieren würde) und ich messbare Metastasen habe (in Organen, nicht in den Knochen)."
           },
           {
             "data": "April – September 2026",
