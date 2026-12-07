@@ -55,7 +55,7 @@
   .item a, .item div.value { font-size: 19px; font-weight: 600; color: var(--ink); text-decoration: none; word-break: break-word; }
   .item a:hover { color: var(--accent); }
 
-  section.support { padding: 64px 0 0; }
+  section.support { padding: 64px 0; }
   .support .lead { color: var(--muted); max-width: 36em; margin: -12px 0 28px; }
   .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .way { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
@@ -65,7 +65,7 @@
   .way .actions { align-self: flex-start; }
   .btn.outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 12px 24px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  section.companies { padding: 40px 0 64px; }
+  section.companies { padding: 0 0 64px; }
   h3.group { font: 600 22px/1.3 "Lora", Georgia, serif; margin: 40px 0 6px; color: var(--accent); }
   .companies .lead { color: var(--muted); max-width: 38em; margin: 0 0 20px; }
   .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
@@ -139,6 +139,7 @@
   .prose h2, .article h2 { font: 600 26px/1.25 "Lora", Georgia, serif; margin: 36px 0 12px; }
   .prose p, .prose li { font-size: 19px; line-height: 1.7; }
   .prose ul, .prose ol { padding-left: 22px; }
+  .prose ol.timeline { padding-left: 28px; } /* linia e la 8–10px; bulinele se centrează pe ea */
   .prose img { max-width: 100%; border-radius: 10px; }
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
   .gallery figure { margin: 0; }
@@ -159,7 +160,7 @@
   .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: #d6dbe1; }
   .prose .timeline li { font-size: inherit; line-height: inherit; }
   .tl-item { position: relative; margin: 0 0 16px; }
-  .tl-item > .dot { position: absolute; left: -26px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--tl); box-shadow: 0 0 0 4px var(--bg); }
+  .tl-item > .dot { position: absolute; left: -27px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--tl); box-shadow: 0 0 0 4px var(--bg); }
   .tl-card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--tl); border-radius: 12px; padding: 16px 20px; }
   .tl-date { font-size: 14px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--tl); }
   .tl-live { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; background: var(--tl); color: #fff; vertical-align: 1px; }
@@ -177,7 +178,7 @@
   .tl-scan { --tl: #b4413c; }
   .tl-milestone { --tl: #2e7d5b; }
   .tl-milestone .tl-card { background: #f1f8f4; }
-  .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -28px; top: 20px; }
+  .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -29px; top: 20px; }
 
   /* Comutator de limbă */
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -197,3 +198,24 @@
   .thanks-card p { color: var(--muted); }
   .thanks-card .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 26px 0 18px; }
   .thanks-card .fine { font-size: 15px; margin: 0; }
+
+  /* Transfer bancar */
+  .way.bank { grid-column: 1 / -1; }
+  .way.bank > p { flex: none; margin-bottom: 16px; }
+  .ibans { margin: 0 0 16px; display: grid; gap: 8px; }
+  .ibans > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .ibans dt { min-width: 150px; color: var(--muted); font-size: 15px; }
+  .ibans dd { margin: 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ibans code { font: 600 17px/1.3 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--ink); letter-spacing: 0.02em; }
+  .bank-meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; color: var(--muted); font-size: 15px; }
+  .bank-meta strong { color: var(--ink); font-weight: 600; }
+  button.copy { font: 600 13px/1 "Source Sans 3", system-ui, sans-serif; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+  button.copy:hover { border-color: var(--accent); }
+  button.copy.done { background: #2e7d5b; border-color: #2e7d5b; color: #fff; }
+  .ibans code { white-space: nowrap; }
+  @media (max-width: 520px) {
+    .way.bank { padding: 20px 16px; }
+    .ibans > div { padding: 10px 12px; }
+    .ibans dd { gap: 8px; }
+    .ibans code { font-size: 14px; letter-spacing: 0; }
+  }

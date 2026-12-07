@@ -14,6 +14,17 @@
 
   const DICT = {
     en: {
+      'bank.title': 'Bank transfer',
+      'bank.text': 'You can donate directly to the association’s account from any bank, in Romania or abroad. Choose the account in the currency you are sending.',
+      'bank.ron': 'Romanian lei (RON)',
+      'bank.eur': 'Euro (EUR)',
+      'bank.usd': 'US dollars (USD)',
+      'bank.holder': 'Account holder',
+      'bank.bank': 'Bank',
+      'bank.ref': 'Payment reference',
+      'bank.refValue': 'Donation',
+      'bank.copy': 'Copy',
+      'bank.copied': 'Copied',
       'thanks.title': 'Thank you for your donation!',
       'thanks.text': 'Your payment has been received and goes to the Brațe Prietene Association’s account. Every contribution helps us keep the treatment going.',
       'thanks.receipt': 'Stripe will email you a receipt for the payment.',
@@ -102,6 +113,17 @@
     },
 
     de: {
+      'bank.title': 'Banküberweisung',
+      'bank.text': 'Sie können direkt auf das Konto des Vereins spenden, von jeder Bank, im In- und Ausland. Wählen Sie das Konto in der Währung Ihrer Überweisung.',
+      'bank.ron': 'Rumänische Lei (RON)',
+      'bank.eur': 'Euro (EUR)',
+      'bank.usd': 'US-Dollar (USD)',
+      'bank.holder': 'Kontoinhaber',
+      'bank.bank': 'Bank',
+      'bank.ref': 'Verwendungszweck',
+      'bank.refValue': 'Spende',
+      'bank.copy': 'Kopieren',
+      'bank.copied': 'Kopiert',
       'thanks.title': 'Vielen Dank für Ihre Spende!',
       'thanks.text': 'Ihre Zahlung ist eingegangen und geht auf das Konto des Vereins Brațe Prietene. Jeder Beitrag hilft uns, die Behandlung fortzusetzen.',
       'thanks.receipt': 'Den Zahlungsbeleg erhalten Sie von Stripe per E-Mail.',
@@ -191,6 +213,8 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'bank.copy': 'Copiază',
+      'bank.copied': 'Copiat',
       'thanks.title': 'Mulțumim pentru donație!',
       'meta.title': 'Asociația Brațe Prietene',
       'lang.label': 'Limba',
