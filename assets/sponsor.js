@@ -27,7 +27,7 @@
   const genBtn = document.getElementById('gen-contract');
   const genStatus = document.getElementById('gen-status');
   const sendStatus = document.getElementById('send-status');
-  const campuri = form.querySelectorAll('.fields input, .kind input');
+  const campuri = form.querySelectorAll('.fields input');
 
   const date = () => Object.fromEntries(new FormData(form).entries());
   const slug = (t) => (t || 'firma').normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -39,10 +39,6 @@
     }
     return true;
   }
-
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'tip') form.classList.toggle('is-177', e.target.value.includes('177'));
-  });
 
   genBtn.addEventListener('click', async () => {
     if (!valid()) return;
@@ -67,7 +63,7 @@
   });
 
   const ETICHETE = {
-    tip: 'Tip', firma: 'Denumirea firmei', sediu: 'Sediul social', regcom: 'Nr. Registrul Comerțului', cui: 'CUI',
+    firma: 'Denumirea firmei', sediu: 'Sediul social', regcom: 'Nr. Registrul Comerțului', cui: 'CUI',
     iban: 'IBAN', banca: 'Banca', reprezentant: 'Reprezentant legal', calitate: 'Funcția', suma: 'Suma (lei)',
     data_plata: 'Plata până la data de', contact: 'Persoana de contact', email: 'Email', telefon: 'Telefon'
   };
