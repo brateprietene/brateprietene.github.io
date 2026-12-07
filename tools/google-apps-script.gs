@@ -29,6 +29,7 @@ const CAMPURI = [
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    console.log('Cerere primită de la %s (%s)', d.firma, d.email);
     if (d.website) return raspuns({ ok: true }); // câmp-capcană pentru boți
     if (!d.firma || !d.email || !d.fileBase64) throw new Error('Lipsesc date obligatorii.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) throw new Error('Adresă de email invalidă.');
@@ -68,8 +69,10 @@ function doPost(e) {
         '<p>Vă mulțumim pentru sprijin!<br>Asociația Brațe Prietene</p>'
     });
 
+    console.log('Emailuri trimise; contract salvat în Drive: %s', fisier.getName());
     return raspuns({ ok: true });
   } catch (err) {
+    console.error('Eroare: %s', err && err.stack || err);
     return raspuns({ ok: false, error: String(err && err.message || err) });
   }
 }
