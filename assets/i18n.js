@@ -32,7 +32,7 @@
       'thanks.story': 'Read Alex’s story',
       'thanks.share': 'You can also help by sharing Alex’s story with friends and family.',
       'meta.title': 'Brațe Prietene Association',
-      'meta.description': 'No one should fight illness alone. The Brațe Prietene Association helps cancer patients access modern, personalized treatments.',
+      'meta.description': 'No one should fight illness alone. The Brațe Prietene Association helps cancer patients, especially people with adenoid cystic carcinoma (ACC), access modern, personalized treatments.',
       'lang.label': 'Language',
 
       'hero.title': 'No one should fight illness <em>alone</em>.',
@@ -43,7 +43,7 @@
       'projects.title': 'Our projects',
 
       'support.title': 'Support us',
-      'support.lead': 'Every donation goes directly to the association’s account and supports cancer patients.',
+      'support.lead': 'Every donation goes directly to the association’s account and supports cancer patients, especially people with adenoid cystic carcinoma (ACC).',
       'card.title': 'Donate by card',
       'card.text': 'Choose the currency and the amount, and donate securely through Stripe, directly to the association’s account.',
       'card.in': 'Donate in:',
@@ -135,7 +135,7 @@
       'thanks.story': 'Alex’ Geschichte lesen',
       'thanks.share': 'Sie helfen uns auch, wenn Sie Alex’ Geschichte an Freunde und Familie weitergeben.',
       'meta.title': 'Verein Brațe Prietene',
-      'meta.description': 'Den Kampf gegen die Krankheit führt niemand allein. Der Verein Brațe Prietene unterstützt Krebspatienten beim Zugang zu modernen, personalisierten Therapien.',
+      'meta.description': 'Den Kampf gegen die Krankheit führt niemand allein. Der Verein Brațe Prietene unterstützt Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC), beim Zugang zu modernen, personalisierten Therapien.',
       'lang.label': 'Sprache',
 
       'hero.title': 'Den Kampf gegen die Krankheit führt niemand <em>allein</em>.',
@@ -146,7 +146,7 @@
       'projects.title': 'Unsere Projekte',
 
       'support.title': 'Unterstützen Sie uns',
-      'support.lead': 'Jede Spende geht direkt auf das Konto des Vereins und hilft Krebspatienten.',
+      'support.lead': 'Jede Spende geht direkt auf das Konto des Vereins und hilft Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC).',
       'card.title': 'Mit Karte spenden',
       'card.text': 'Wählen Sie Währung und Betrag und spenden Sie sicher über Stripe, direkt auf das Konto des Vereins.',
       'card.in': 'Spenden in:',
