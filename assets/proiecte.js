@@ -85,7 +85,7 @@
       if (feat && plin(a.apel)) {
         const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
         feat.innerHTML = `
-          ${cur.imagine ? `<img class="feat-img" src="${img(cur.imagine)}" alt="${esc(cur.imagine_descriere || cur.titlu)}">` : ''}
+          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}" alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
           <div class="feat-body">
             ${a.eticheta ? `<p class="eyebrow">${esc(a.eticheta)}</p>` : ''}
             <h2>${esc(a.titlu || cur.titlu)}</h2>
