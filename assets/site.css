@@ -16,7 +16,7 @@
     font: 400 18px/1.6 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   a { color: var(--accent); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
 
   header { padding: 28px 0; }
   .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
@@ -49,15 +49,15 @@
 
   section.contact { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 64px 0; }
   h2 { font: 600 30px/1.2 "Lora", Georgia, serif; margin: 0 0 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr)); gap: 20px; }
   .item { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
   .item .label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
   .item a, .item div.value { font-size: 19px; font-weight: 600; color: var(--ink); text-decoration: none; word-break: break-word; }
   .item a:hover { color: var(--accent); }
 
   section.support { padding: 64px 0; }
-  .support .lead { color: var(--muted); max-width: 36em; margin: -12px 0 28px; }
-  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .support .lead { color: var(--muted); max-width: 52em; margin: -12px 0 28px; }
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .way { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
   .way h3 { font: 600 21px/1.3 "Lora", Georgia, serif; margin: 0 0 8px; }
   .way p { color: var(--muted); margin: 0 0 20px; flex: 1; }
@@ -129,7 +129,7 @@
 
   /* Pagina unui proiect */
   .article { padding: 48px 0 72px; }
-  .article .wrap { max-width: 760px; }
+  .article .wrap { max-width: 860px; }
   .article h1 { font: 600 clamp(32px, 5vw, 46px)/1.15 "Lora", Georgia, serif; color: var(--accent); margin: 0 0 14px; }
   .article .lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
   .article .cover { margin: 0 0 32px; }
@@ -268,12 +268,26 @@
   .feat-text strong { color: var(--accent); }
   .feat .cta-actions { margin-top: 20px; }
   section.mission { padding: 56px 0 0; }
-  .wrap.narrow { max-width: 760px; }
+  .mission .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 48px; align-items: start; }
+  .mission .wrap > h2 { grid-row: 1 / span 6; }
   .mission h2 { margin-top: 0; }
+  .mission .wrap > p:first-of-type { margin-top: 6px; }
+  .mission .wrap > p { grid-column: 2; margin: 0 0 16px; }
   .mission p { font-size: 18px; line-height: 1.65; color: var(--ink); }
   @media (max-width: 760px) {
     .feat { grid-template-columns: 1fr; }
     .feat-img { min-height: 0; height: 260px; }
     .feat-body { padding: 22px 20px; }
     .feat h2 { font-size: 25px; }
+  }
+
+  @media (max-width: 900px) {
+    .mission .wrap { display: block; }
+  }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .ways, .grid { grid-template-columns: 1fr; }
   }
