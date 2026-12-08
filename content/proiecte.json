@@ -35,10 +35,6 @@
             "separator": "",
             "imagini": [
               {
-                "imagine": "/assets/proiecte/cronologie/andrei.webp",
-                "descriere": "Cu soția și Andrei"
-              },
-              {
                 "imagine": "/assets/proiecte/cronologie/bogdan.webp",
                 "descriere": "Familia noastră, după ce s-a născut Bogdan"
               }
@@ -289,10 +285,6 @@
             "separator": "",
             "imagini": [
               {
-                "imagine": "/assets/proiecte/cronologie/andrei.webp",
-                "descriere": "With my wife and Andrei"
-              },
-              {
                 "imagine": "/assets/proiecte/cronologie/bogdan.webp",
                 "descriere": "Our family after Bogdan was born"
               }
@@ -542,10 +534,6 @@
             "detalii": "",
             "separator": "",
             "imagini": [
-              {
-                "imagine": "/assets/proiecte/cronologie/andrei.webp",
-                "descriere": "Mit meiner Frau und Andrei"
-              },
               {
                 "imagine": "/assets/proiecte/cronologie/bogdan.webp",
                 "descriere": "Unsere Familie nach Bogdans Geburt"
