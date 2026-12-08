@@ -41,6 +41,10 @@
         const tc = (t.cronologie || [])[j] || {};
         const r = { ...c };
         TEXTE_ETAPA.forEach((k) => { if (plin(tc[k])) r[k] = tc[k]; });
+        r.imagini = (c.imagini || []).map((g, n) => {
+          const tg = (tc.imagini || [])[n] || {};
+          return { ...g, descriere: plin(tg.descriere) ? tg.descriere : g.descriere };
+        });
         return r;
       });
       m.galerie = (p.galerie || []).map((g, j) => {
@@ -121,6 +125,16 @@
   };
   const numeTip = (tip) => (I.lang === 'ro' ? tip : (I.t('tip.' + tip) || tip));
 
+  // Pozele unei etape: una mare sau mai multe, una lângă alta
+  function poze(lista) {
+    const ok = (lista || []).filter((g) => g && g.imagine);
+    if (!ok.length) return '';
+    return `<div class="tl-photos n${Math.min(ok.length, 3)}">${ok.map((g) => `<figure>
+        <a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}" alt="${esc(g.descriere || '')}" loading="lazy"></a>
+        ${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}
+      </figure>`).join('')}</div>`;
+  }
+
   function cronologie(items) {
     const list = (items || []).filter((x) => x && x.titlu);
     if (!list.length) return '';
@@ -138,6 +152,7 @@
           <div class="tl-date">${esc(x.data)}${x.in_curs ? ` <span class="tl-live">${esc(I.t('js.ongoing'))}</span>` : ''}</div>
           <h3>${esc(x.titlu)}</h3>
           ${x.rezumat ? `<p class="tl-sum">${esc(x.rezumat)}</p>` : ''}
+          ${poze(x.imagini)}
           ${det ? `<details><summary>${esc(I.t('js.details'))}</summary><div class="tl-more">${window.marked.parse(det)}</div></details>` : ''}
         </div>
       </li>`;

@@ -145,6 +145,15 @@ collections:
                     required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                     label: Rezumat (o frază, mereu vizibil)
                     widget: text
+                  - name: imagini
+                    label: Poze
+                    label_singular: Poză
+                    widget: list
+                    i18n: true
+                    required: false
+                    fields:
+                      - { name: imagine, label: Imagine, widget: image, i18n: duplicate }
+                      - { name: descriere, label: "Descriere scurtă", widget: string, i18n: true, required: false }
                   - name: detalii
                     i18n: true
                     label: Detalii (se deschid la „Detalii”)
