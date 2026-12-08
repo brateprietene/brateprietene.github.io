@@ -171,9 +171,9 @@
           },
           {
             "data": "Septembrie 2026",
-            "detalii": "RMN-ul a arătat că boala avansează: leziuni noi în ficat, oasele bazinului și ale femurului. Leziunile din ficat se pot măsura, așa că deveneam eligibil pentru studiile clinice.",
+            "detalii": "RMN-ul a arătat că boala avansează: leziuni noi în ficat și în femur, iar leziunile din oasele bazinului s-au extins. Leziunile din ficat se pot măsura, așa că deveneam eligibil pentru studiile clinice.",
             "in_curs": false,
-            "rezumat": "Leziuni noi în ficat, în oasele bazinului și în femur. Acum devenisem eligibil pentru studii.",
+            "rezumat": "Leziuni noi în ficat și în femur, iar cele din oasele bazinului s-au extins. Acum devenisem eligibil pentru studii.",
             "tip": "Investigație",
             "titlu": "RMN: boala avansează"
           },
@@ -388,8 +388,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "MRI: the disease is progressing",
-            "rezumat": "New lesions in the liver, the pelvic bones and the femur. Now I had become eligible for trials.",
-            "detalii": "The MRI showed that the disease was progressing: new lesions in the liver, the pelvic bones and the femur. The liver lesions can be measured, so I was becoming eligible for clinical trials."
+            "rezumat": "New lesions in the liver and the femur, and the pelvic bone lesions had grown. Now I had become eligible for trials.",
+            "detalii": "The MRI showed that the disease was progressing: new lesions in the liver and the femur, and the lesions in the pelvic bones had grown. The liver lesions can be measured, so I was becoming eligible for clinical trials."
           },
           {
             "data": "September 2026",
@@ -602,8 +602,8 @@
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "MRT: Die Krankheit schreitet fort",
-            "rezumat": "Neue Läsionen in der Leber, in den Beckenknochen und im Oberschenkelknochen. Damit kam ich nun für Studien infrage.",
-            "detalii": "Das MRT zeigte, dass die Krankheit fortschreitet: neue Läsionen in der Leber, in den Beckenknochen und im Oberschenkelknochen. Die Leberläsionen lassen sich messen, damit kam ich nun für klinische Studien infrage."
+            "rezumat": "Neue Läsionen in der Leber und im Oberschenkelknochen, und die Läsionen in den Beckenknochen hatten sich ausgedehnt. Damit kam ich nun für Studien infrage.",
+            "detalii": "Das MRT zeigte, dass die Krankheit fortschreitet: neue Läsionen in der Leber und im Oberschenkelknochen, und die Läsionen in den Beckenknochen hatten sich ausgedehnt. Die Leberläsionen lassen sich messen, damit kam ich nun für klinische Studien infrage."
           },
           {
             "data": "September 2026",
