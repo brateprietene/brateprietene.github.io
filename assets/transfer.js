@@ -21,6 +21,19 @@
     b._t = setTimeout(() => { b.textContent = I.t('bank.copy'); b.classList.remove('done'); }, 1800);
   });
 
+  // Zelle: numărul de telefon apare doar după clic
+  const zBtn = document.getElementById('zelle-show');
+  if (zBtn) {
+    zBtn.addEventListener('click', () => {
+      const p = ['943', '238', '3530'];
+      const tel = document.getElementById('zelle-tel');
+      tel.textContent = '+1 (' + p[0] + ') ' + p[1] + '-' + p[2];
+      document.getElementById('zelle-copy').setAttribute('data-copy', '+1' + p.join(''));
+      document.getElementById('zelle-number').hidden = false;
+      zBtn.hidden = true;
+    });
+  }
+
   // Donația cu cardul: moneda evidențiată după limba paginii (română → lei, engleză/germană → euro)
   function evidentiaza() {
     const lang = (window.I18N && window.I18N.lang) || 'ro';

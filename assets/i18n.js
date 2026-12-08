@@ -14,6 +14,11 @@
 
   const DICT = {
     en: {
+      'zelle.title': 'Zelle (from the US)',
+      'zelle.text': 'If you have an account with a US bank, you can send dollars with Zelle, straight from your banking app, with no fees.',
+      'zelle.warn': '<strong>Please note:</strong> with Zelle, the money goes to Alex’s personal US account, in dollars, not to the association’s account. We include these donations in our public reporting too.',
+      'zelle.show': 'Show the Zelle number',
+      'zelle.label': 'Zelle phone:',
       'nav.story': 'Alex’s story',
       'nav.support': 'Support',
       'nav.contact': 'Contact',
@@ -130,6 +135,11 @@
     },
 
     de: {
+      'zelle.title': 'Zelle (aus den USA)',
+      'zelle.text': 'Wenn Sie ein Konto bei einer US-Bank haben, können Sie mit Zelle Dollar senden, direkt aus Ihrer Banking-App und ohne Gebühren.',
+      'zelle.warn': '<strong>Hinweis:</strong> Bei Zelle geht das Geld auf Alex’ privates Konto in den USA, in Dollar, nicht auf das Konto des Vereins. Auch diese Spenden legen wir öffentlich offen.',
+      'zelle.show': 'Zelle-Nummer anzeigen',
+      'zelle.label': 'Zelle-Telefon:',
       'nav.story': 'Alex’ Geschichte',
       'nav.support': 'Unterstützen',
       'nav.contact': 'Kontakt',
@@ -278,6 +288,12 @@
   };
 
   const NUME = { ro: 'Română', en: 'English', de: 'Deutsch' };
+  // Steaguri desenate (emoji-urile cu steaguri nu apar pe Windows)
+  const STEAG = {
+    ro: '<svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
+    en: '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fuk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fuk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fuk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+    de: '<svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>'
+  };
   const original = new Map(); // element → { html, attrs }
   const ascultatori = [];
 
@@ -379,7 +395,7 @@
     if (!loc || loc.querySelector('.lang-switch')) return;
     const nav = document.createElement('nav');
     nav.className = 'lang-switch';
-    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-pressed="false">${l.toUpperCase()}</button>`).join('');
+    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${l.toUpperCase()}</span></button>`).join('');
     nav.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-lang]');
       if (b) seteaza(b.dataset.lang);
