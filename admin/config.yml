@@ -33,11 +33,24 @@ media_libraries:
 
 collections:
   - name: continut
-    label: Proiectele asociației
+    label: Conținutul site-ului
     i18n: true
     editor:
       preview: false
     files:
+      - name: acasa
+        label: Pagina principală
+        file: content/acasa.json
+        format: json
+        i18n: true
+        fields:
+          - { name: eticheta, label: "Etichetă (deasupra titlului)", widget: string, i18n: true, required: false }
+          - { name: titlu, label: "Titlu: pe cine sprijinim acum", widget: string, i18n: true, required: [ro] }
+          - { name: apel, label: "Text: pe cine sprijinim și pentru ce merg donațiile", widget: markdown, i18n: true, required: [ro], hint: "Apare pe pagina principală, lângă poza proiectului curent (primul proiect publicat)." }
+          - { name: buton_donatie, label: "Textul butonului de donație", widget: string, i18n: true, required: [ro] }
+          - { name: buton_poveste, label: "Textul butonului spre poveste", widget: string, i18n: true, required: [ro] }
+          - { name: misiune_titlu, label: "Titlu: misiunea", widget: string, i18n: true, required: [ro] }
+          - { name: misiune_text, label: "Text: misiunea asociației", widget: markdown, i18n: true, required: [ro] }
       - name: proiecte
         label: Proiecte
         file: content/proiecte.json

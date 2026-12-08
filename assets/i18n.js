@@ -46,10 +46,10 @@
       'hero.support': 'Support us',
       'hero.contact': 'Contact us',
 
-      'projects.title': 'Our projects',
+      'projects.title': 'Other projects of the association',
 
       'support.title': 'Support us',
-      'support.lead': 'Every donation goes directly to the association’s account and supports cancer patients, especially people with adenoid cystic carcinoma (ACC).',
+      'support.lead': 'Donations go directly to the association’s account. Right now, all of them go to Alex’s treatment.',
       'card.title': 'Donate by card',
       'card.text': 'Choose the currency and the amount, and donate securely through Stripe, directly to the association’s account.',
       'card.in': 'Donate in:',
@@ -157,10 +157,10 @@
       'hero.support': 'Unterstützen Sie uns',
       'hero.contact': 'Kontakt',
 
-      'projects.title': 'Unsere Projekte',
+      'projects.title': 'Weitere Projekte des Vereins',
 
       'support.title': 'Unterstützen Sie uns',
-      'support.lead': 'Jede Spende geht direkt auf das Konto des Vereins und hilft Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC).',
+      'support.lead': 'Spenden gehen direkt auf das Konto des Vereins. Derzeit fließen alle in Alex’ Behandlung.',
       'card.title': 'Mit Karte spenden',
       'card.text': 'Wählen Sie Währung und Betrag und spenden Sie sicher über Stripe, direkt auf das Konto des Vereins.',
       'card.in': 'Spenden in:',

@@ -51,14 +51,55 @@
     }).filter(Boolean);
   }
 
-  // Pagina principală: lista de proiecte
+  // Textele paginii principale (content/acasa.json), pe limbi; ce lipsește se ia din română
+  let dateAcasa = null;
+  async function acasa() {
+    if (!dateAcasa) {
+      try {
+        const r = await fetch('content/acasa.json', { cache: 'no-cache' });
+        dateAcasa = r.ok ? await r.json() : {};
+      } catch (e) { dateAcasa = {}; }
+    }
+    const ro = dateAcasa.ro || {};
+    const tr = dateAcasa[I.lang] || {};
+    const out = { ...ro };
+    Object.keys(tr).forEach((k) => { if (plin(tr[k])) out[k] = tr[k]; });
+    return out;
+  }
+
+  // Pagina principală: proiectul curent (primul publicat), misiunea și celelalte proiecte
   async function lista() {
     const section = document.getElementById('proiecte');
     const grid = document.getElementById('proiecte-lista');
     if (!section || !grid) return;
     try {
-      const lst = proiecte(await incarca());
-      if (!lst.length) return;
+      const toate = proiecte(await incarca());
+      if (!toate.length) return;
+      const a = await acasa();
+      const cur = toate[0];
+      const feat = document.getElementById('proiect-curent');
+      if (feat && plin(a.apel)) {
+        const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
+        feat.innerHTML = `
+          ${cur.imagine ? `<img class="feat-img" src="${img(cur.imagine)}" alt="${esc(cur.imagine_descriere || cur.titlu)}">` : ''}
+          <div class="feat-body">
+            ${a.eticheta ? `<p class="eyebrow">${esc(a.eticheta)}</p>` : ''}
+            <h2>${esc(a.titlu || cur.titlu)}</h2>
+            <div class="feat-text">${md(a.apel)}</div>
+            <div class="cta-actions">
+              <a class="btn" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
+              <a class="btn outline" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
+            </div>
+          </div>`;
+        document.getElementById('acum').hidden = false;
+        const mis = document.getElementById('misiune-continut');
+        if (mis && plin(a.misiune_text)) {
+          mis.innerHTML = `<h2>${esc(a.misiune_titlu || '')}</h2>${md(a.misiune_text)}`;
+          document.getElementById('misiune').hidden = false;
+        }
+      }
+      const lst = feat && plin(a.apel) ? toate.slice(1) : toate;
+      if (!lst.length) { section.hidden = true; return; }
       grid.innerHTML = lst.map((p) => `
         <a class="project-card" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
           ${p.imagine ? `<img src="${img(p.imagine)}" alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
