@@ -318,10 +318,15 @@
   }
 
   /* Antet fix, translucid, care se micșorează la derulare */
-  header { position: sticky; top: 0; z-index: 30; background: rgba(250, 247, 242, 0.82); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: padding .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  /* Antetul e fix (scos din fluxul paginii), iar spațiul lui e rezervat prin padding-ul din body.
+     Așa, micșorarea la derulare nu mai mută conținutul și nu mai poate intra în buclă (pâlpâire). */
+  body { padding-top: 120px; }
+  @media (max-width: 560px) { body { padding-top: 100px; } }
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(250, 247, 242, 0.82); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: padding .25s ease, border-color .25s ease, box-shadow .25s ease; }
   header.scrolled { padding: 10px 0; border-bottom-color: var(--line); box-shadow: 0 4px 18px rgba(21, 69, 111, .06); }
   .brand img { transition: height .25s ease; }
   header.scrolled .brand img { height: 42px; }
+  header.no-anim, header.no-anim .brand img { transition: none !important; }
   header .wrap { flex-wrap: nowrap; }
   .main-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
   .main-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 999px; transition: background .15s, color .15s; }

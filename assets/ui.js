@@ -7,14 +7,34 @@
   const faraMiscare = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.querySelector('header');
 
-  // Antetul: mai compact și cu umbră după primii pixeli derulați
-  let ultim = null;
+  // Antetul: mai compact și cu umbră după ce începi să derulezi.
+  // Spațiul rezervat sus are mereu înălțimea antetului complet, deci pagina nu se mișcă.
+  let compact = false;
+  function rezerva() {
+    if (!header) return;
+    header.classList.add('no-anim');
+    header.classList.remove('scrolled');
+    const h = header.offsetHeight;          // înălțimea antetului complet
+    header.classList.toggle('scrolled', compact);
+    void header.offsetHeight;
+    header.classList.remove('no-anim');
+    document.body.style.paddingTop = h + 'px';
+  }
   function antet() {
-    const sus = window.scrollY > 12;
-    if (sus !== ultim && header) { header.classList.toggle('scrolled', sus); ultim = sus; }
+    if (!header) return;
+    const y = window.scrollY;
+    // prag dublu, ca să nu comute încontinuu în jurul aceleiași poziții
+    const nou = compact ? y > 8 : y > 48;
+    if (nou !== compact) { compact = nou; header.classList.toggle('scrolled', compact); }
   }
   window.addEventListener('scroll', antet, { passive: true });
+  let t = null;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(rezerva, 120); });
   antet();
+  rezerva();
+  // după ce se încarcă fonturile și comutatorul de limbă, înălțimea poate varia puțin
+  window.addEventListener('load', rezerva);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(rezerva);
 
   // Apariția lină a elementelor când intră în ecran
   const SELECTOR = '.feat, .mission .wrap, .support h2, .way, .firms-cta, #contact h2, #contact .item, .toc, .prose > h2, .tl-item, .tl-divider, .cta-box, .support-cta, .thanks-card';
