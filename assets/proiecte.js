@@ -83,20 +83,17 @@
   function cronologie(items) {
     const list = (items || []).filter((x) => x && x.titlu);
     if (!list.length) return '';
-    const folosite = [...new Set(list.map((x) => x.tip).filter((t) => TIPURI[t]))];
-    const legenda = folosite.length > 1
-      ? `<ul class="tl-legend">${folosite.map((t) => `<li class="tl-${TIPURI[t]}"><span class="dot"></span>${esc(numeTip(t))}</li>`).join('')}</ul>`
-      : '';
     let dupa = false; // după un separator, linia cronologiei se schimbă
-    return `${legenda}<ol class="timeline">${list.map((x) => {
+    return `<ol class="timeline">${list.map((x) => {
       const cls = TIPURI[x.tip] || 'consult';
       const det = (x.detalii || '').trim();
       const sep = (x.separator || '').trim();
       let inainte = '';
       if (sep) { inainte = `<li class="tl-divider" role="separator"><span>${esc(sep)}</span></li>`; dupa = true; }
       return `${inainte}<li class="tl-item tl-${cls}${dupa ? ' tl-after' : ''}">
-        <span class="dot" aria-hidden="true"></span>
+        <span class="dot" title="${esc(numeTip(x.tip))}" aria-hidden="true"></span>
         <div class="tl-card">
+          <span class="sr-only">${esc(numeTip(x.tip))}: </span>
           <div class="tl-date">${esc(x.data)}${x.in_curs ? ` <span class="tl-live">${esc(I.t('js.ongoing'))}</span>` : ''}</div>
           <h3>${esc(x.titlu)}</h3>
           ${x.rezumat ? `<p class="tl-sum">${esc(x.rezumat)}</p>` : ''}
@@ -104,6 +101,72 @@
         </div>
       </li>`;
     }).join('')}</ol>`;
+  }
+
+  // Caseta de donație, inserată în text acolo unde apare [donatie]
+  function casetaDonatie() {
+    return `<aside class="cta-box">
+      <h3>${esc(I.t('js.boxTitle'))}</h3>
+      <p>${esc(I.t('js.boxText'))}</p>
+      <div class="cta-actions">
+        <a class="btn" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.donate'))}</a>
+        <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
+      </div>
+    </aside>`;
+  }
+
+  // Cuprinsul, din titlurile secțiunilor
+  function cuprins(el) {
+    const h2 = [...el.querySelectorAll('.prose > h2')];
+    if (h2.length < 3) return;
+    const slug = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    h2.forEach((h) => { h.id = slug(h.textContent); });
+    const nav = document.createElement('nav');
+    nav.className = 'toc';
+    nav.setAttribute('aria-label', I.t('js.toc'));
+    nav.innerHTML = `<span class="toc-label">${esc(I.t('js.toc'))}</span>` +
+      h2.map((h) => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join('');
+    const prose = el.querySelector('.prose');
+    prose.parentNode.insertBefore(nav, prose);
+  }
+
+  // Distribuire: meniul nativ al telefonului sau, pe calculator, copierea linkului
+  async function distribuie(btn, titlu) {
+    const url = location.href.split('#')[0];
+    if (navigator.share) {
+      try { await navigator.share({ title: titlu, url }); } catch (e) { /* anulat */ }
+      return;
+    }
+    try { await navigator.clipboard.writeText(url); } catch (e) { return; }
+    const vechi = btn.textContent;
+    btn.textContent = I.t('js.copied');
+    setTimeout(() => { btn.textContent = vechi; }, 2000);
+  }
+
+  // Butonul „Donează” care apare la derulare și dispare lângă casetele de donație
+  let plutitor = null;
+  function butonPlutitor() {
+    if (!plutitor) {
+      plutitor = document.createElement('a');
+      plutitor.className = 'float-donate';
+      document.body.appendChild(plutitor);
+      const vizibile = new Set();
+      const actualizeaza = () => {
+        const departe = window.scrollY > 700;
+        plutitor.classList.toggle('show', departe && vizibile.size === 0);
+      };
+      plutitor._obs = new IntersectionObserver((ent) => {
+        ent.forEach((e) => { if (e.isIntersecting) vizibile.add(e.target); else vizibile.delete(e.target); });
+        actualizeaza();
+      });
+      window.addEventListener('scroll', actualizeaza, { passive: true });
+      plutitor._act = actualizeaza;
+    }
+    plutitor.href = I.link('./#sustine');
+    plutitor.textContent = I.t('js.donate');
+    plutitor._obs.disconnect();
+    document.querySelectorAll('.cta-box, .support-cta').forEach((x) => plutitor._obs.observe(x));
+    plutitor._act();
   }
 
   // Pagina unui proiect
@@ -116,24 +179,34 @@
       if (!p) { el.innerHTML = `<p class="lead">${I.t('js.notFound')}</p>`; return; }
       document.title = `${p.titlu} – ${I.t('meta.title')}`;
       const galerie = (p.galerie || []).filter((g) => g && g.imagine);
-      const deschise = new Set([...el.querySelectorAll('details[open]')].map((d) => d.closest('.tl-item')).map((li) => [...li.parentNode.children].indexOf(li)));
+      const etape = () => [...el.querySelectorAll('.timeline > .tl-item')];
+      const deschise = new Set(etape().map((li, i) => (li.querySelector('details[open]') ? i : -1)).filter((i) => i >= 0));
       el.innerHTML = `
         ${p._tradus ? '' : `<p class="untranslated">${esc(I.t('js.untranslated'))}</p>`}
         <div${p._tradus ? '' : ' lang="ro"'}>
         <h1>${esc(p.titlu)}</h1>
         ${p.rezumat ? `<p class="lead">${esc(p.rezumat)}</p>` : ''}
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
-        <div class="prose">${window.marked.parse(p.text || '').replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))}</div>
+        <div class="prose">${window.marked.parse(p.text || '')
+          .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))
+          .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())}</div>
         ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}" alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         </div>
         <div class="support-cta">
           <p>${esc(I.t('js.ctaText'))}</p>
-          <a class="btn" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.ctaButton'))}</a>
+          <div class="cta-actions">
+            <a class="btn" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.ctaButton'))}</a>
+            <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
+          </div>
         </div>`;
       // La schimbarea limbii, etapele deschise rămân deschise
-      el.querySelectorAll('.timeline > .tl-item').forEach((li, i) => {
+      etape().forEach((li, i) => {
         if (deschise.has(i)) { const d = li.querySelector('details'); if (d) d.open = true; }
       });
+      cuprins(el);
+      el.querySelectorAll('.js-share').forEach((b) => b.addEventListener('click', () => distribuie(b, p.titlu)));
+      butonPlutitor();
+      if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
     } catch (e) {
       console.error(e);
       el.innerHTML = `<p class="lead">${esc(I.t('js.loadError'))}</p>`;

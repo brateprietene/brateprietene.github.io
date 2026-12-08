@@ -88,7 +88,7 @@ collections:
                 i18n: true
                 required: [ro]  # obligatoriu doar în română; ce lipsește în EN/DE apare în română
                 label: Povestea
-                hint: "Scrieți [cronologie] pe un rând separat acolo unde vreți să apară cronologia de mai jos (la fel și în engleză și germană)."
+                hint: "Pe rânduri separate: [cronologie] = locul cronologiei de mai jos; [donatie] = caseta cu butoanele Donează și Distribuie. La fel în engleză și germană."
                 widget: markdown
               - name: cronologie
                 i18n: true

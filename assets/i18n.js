@@ -14,6 +14,12 @@
 
   const DICT = {
     en: {
+      'js.toc': 'On this page',
+      'js.donate': 'Donate',
+      'js.share': 'Share the story',
+      'js.copied': 'Link copied',
+      'js.boxTitle': 'You can help',
+      'js.boxText': 'By bank transfer (no fees) or by card, in lei, euros or dollars. Every amount matters, and so does every share.',
       'bank.title': 'Bank transfer',
       'bank.text': 'You can donate directly to the association’s account from any bank, in Romania or abroad. Choose the account in the currency you are sending.',
       'bank.ron': 'Romanian lei (RON)',
@@ -119,6 +125,12 @@
     },
 
     de: {
+      'js.toc': 'Auf dieser Seite',
+      'js.donate': 'Spenden',
+      'js.share': 'Geschichte teilen',
+      'js.copied': 'Link kopiert',
+      'js.boxTitle': 'Sie können helfen',
+      'js.boxText': 'Per Banküberweisung (ohne Gebühren) oder mit Karte, in Lei, Euro oder Dollar. Jeder Betrag zählt, und jedes Teilen auch.',
       'bank.title': 'Banküberweisung',
       'bank.text': 'Sie können direkt auf das Konto des Vereins spenden, von jeder Bank, im In- und Ausland. Wählen Sie das Konto in der Währung Ihrer Überweisung.',
       'bank.ron': 'Rumänische Lei (RON)',
@@ -225,6 +237,12 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'js.toc': 'Pe această pagină',
+      'js.donate': 'Donează',
+      'js.share': 'Distribuie povestea',
+      'js.copied': 'Link copiat',
+      'js.boxTitle': 'Poți ajuta',
+      'js.boxText': 'Prin transfer bancar (fără comision) sau cu cardul, în lei, euro sau dolari. Orice sumă contează, la fel și fiecare distribuire.',
       'bank.copy': 'Copiază',
       'bank.copied': 'Copiat',
       'thanks.title': 'Mulțumim pentru donație!',

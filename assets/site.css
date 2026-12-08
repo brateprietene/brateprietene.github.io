@@ -236,3 +236,23 @@
   .currency-pick .cp-label { color: var(--muted); font-size: 15px; width: 100%; }
   .currency-pick .btn { padding-left: 22px; padding-right: 22px; }
   .currency-pick .btn.outline { padding-left: 20px; padding-right: 20px; }
+
+  /* Pagina poveștii: cuprins, caseta de donație, distribuire, butonul plutitor */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .toc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 32px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .toc .toc-label { width: 100%; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .toc a { font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+  .toc a:hover { border-color: var(--accent); }
+  .prose h2 { scroll-margin-top: 16px; }
+  .cta-box { margin: 28px 0 8px; padding: 22px 24px; background: #15456f; color: #fff; border-radius: 14px; }
+  .cta-box h3 { font: 600 22px/1.3 "Lora", Georgia, serif; margin: 0 0 6px; color: #fff; }
+  .prose .cta-box p { color: rgba(255,255,255,.88); font-size: 17px; margin: 0 0 16px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cta-box .btn { background: #f8f3ea; color: var(--accent); }
+  .cta-box .btn.outline { background: transparent; color: #f8f3ea; border-color: #f8f3ea; }
+  .prose .cta-box a { text-decoration: none; }
+  .support-cta .cta-actions { justify-content: center; }
+  button.btn.outline { border: 2px solid var(--accent); background: transparent; color: var(--accent); }
+  .float-donate { position: fixed; right: 16px; bottom: 16px; z-index: 20; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 999px; box-shadow: 0 8px 24px rgba(21,69,111,.35); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .float-donate.show { opacity: 1; transform: none; pointer-events: auto; }
+  @media (prefers-reduced-motion: reduce) { .float-donate { transition: none; } }
