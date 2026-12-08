@@ -91,7 +91,7 @@
             <h2>${esc(a.titlu || cur.titlu)}</h2>
             <div class="feat-text">${md(a.apel)}</div>
             <div class="cta-actions">
-              <a class="btn" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
+              <a class="btn donate" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
               <a class="btn outline" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
             </div>
           </div>`;
@@ -167,7 +167,7 @@
       <h3>${esc(I.t('js.boxTitle'))}</h3>
       <p>${esc(I.t('js.boxText'))}</p>
       <div class="cta-actions">
-        <a class="btn" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.donate'))}</a>
+        <a class="btn donate" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.donate'))}</a>
         <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
       </div>
     </aside>`;
@@ -253,7 +253,7 @@
         <div class="support-cta">
           <p>${esc(I.t('js.ctaText'))}</p>
           <div class="cta-actions">
-            <a class="btn" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.ctaButton'))}</a>
+            <a class="btn donate" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.ctaButton'))}</a>
             <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
           </div>
         </div>`;

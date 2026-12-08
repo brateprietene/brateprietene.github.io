@@ -1,9 +1,13 @@
   :root {
-    --accent: #15456f;        /* albastrul din logo */
-    --copper: #a8693a;        /* cupru din logo, puțin mai închis pentru contrast */
+    --accent: #15456f;        /* încredere: albastrul din logo */
+    --copper: #a8693a;        /* căldură: cuprul din logo */
+    --warm: #b4502f;          /* empatie și dorința de a ajuta: butoanele de donație */
+    --warm-dark: #973f23;
+    --hope: #2f7a66;          /* speranță: verde-teal, pentru momentele bune */
+    --hope-soft: #eaf3ef;
     --ink: #1f2a36;
     --muted: #5a6570;
-    --bg: #f8f6f2;
+    --bg: #faf7f2;
     --card: #ffffff;
     --line: #e4e1da;
   }
@@ -26,7 +30,9 @@
   .hero {
     position: relative; overflow: hidden; text-align: center; color: #f8f3ea;
     padding: 96px 0 104px;
-    background: radial-gradient(ellipse 70% 90% at 50% 45%, #1d5687 0%, #15456f 55%, #0f3556 100%);
+    background:
+      radial-gradient(ellipse 55% 40% at 50% 112%, rgba(232, 160, 95, .42) 0%, rgba(232, 160, 95, 0) 70%),
+      radial-gradient(ellipse 70% 90% at 50% 45%, #1d5687 0%, #15456f 55%, #0f3556 100%);
   }
   .hero .arcs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .hero .wrap { position: relative; }
@@ -312,7 +318,7 @@
   }
 
   /* Antet fix, translucid, care se micșorează la derulare */
-  header { position: sticky; top: 0; z-index: 30; background: rgba(248, 246, 242, 0.82); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: padding .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  header { position: sticky; top: 0; z-index: 30; background: rgba(250, 247, 242, 0.82); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: padding .25s ease, border-color .25s ease, box-shadow .25s ease; }
   header.scrolled { padding: 10px 0; border-bottom-color: var(--line); box-shadow: 0 4px 18px rgba(21, 69, 111, .06); }
   .brand img { transition: height .25s ease; }
   header.scrolled .brand img { height: 42px; }
@@ -342,3 +348,17 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     header, .brand img, .btn { transition: none; }
   }
+
+  /* Paleta: încredere (albastru), empatie și ajutor (cărămiziu cald), speranță (verde-teal) */
+  .btn.donate, .hero .btn.donate, .cta-box .btn.donate { background: var(--warm); color: #fff; border: 2px solid var(--warm); padding: 12px 24px; }
+  .btn.donate:hover { background: var(--warm-dark); border-color: var(--warm-dark); filter: none; box-shadow: 0 8px 20px rgba(180, 80, 47, .28); }
+  .btn.donate.outline { background: transparent; color: var(--warm); }
+  .btn.donate.outline:hover { background: rgba(180, 80, 47, .08); color: var(--warm-dark); box-shadow: none; }
+  .main-nav a.nav-donate, .float-donate { background: var(--warm); color: #fff; }
+  .main-nav a.nav-donate:hover { background: var(--warm-dark); filter: none; }
+  .float-donate { box-shadow: 0 8px 24px rgba(180, 80, 47, .35); }
+  section.mission { background: var(--hope-soft); padding: 56px 0; margin-top: 56px; border-top: 1px solid #d7e8e0; border-bottom: 1px solid #d7e8e0; }
+  .mission h2 { color: var(--hope); }
+  .feat .eyebrow { color: var(--warm); }
+  button.copy.done, .thanks-card .check { background: var(--hope); border-color: var(--hope); }
+  .tl-live { background: var(--hope); }
