@@ -292,7 +292,7 @@
   // Ordinea: ?lang= din adresă → alegerea salvată → limba browserului → română
   function detecteaza() {
     const dinUrl = new URLSearchParams(location.search).get('lang');
-    if (LIMBI.includes(dinUrl)) return dinUrl;
+    if (LIMBI.includes(dinUrl)) { stocare('lang', dinUrl); return dinUrl; } // limba din link rămâne aleasă și pe paginile următoare
     const salvata = stocare('lang');
     if (LIMBI.includes(salvata)) return salvata;
     const pref = (navigator.languages || [navigator.language || 'ro']).map((l) => String(l).slice(0, 2).toLowerCase());
