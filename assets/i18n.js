@@ -14,6 +14,11 @@
 
   const DICT = {
     en: {
+      'nav.story': 'Alex’s story',
+      'nav.support': 'Support',
+      'nav.contact': 'Contact',
+      'nav.donate': 'Donate',
+      'nav.home': 'Home',
       'js.toc': 'On this page',
       'js.donate': 'Donate',
       'js.share': 'Share the story',
@@ -125,6 +130,11 @@
     },
 
     de: {
+      'nav.story': 'Alex’ Geschichte',
+      'nav.support': 'Unterstützen',
+      'nav.contact': 'Kontakt',
+      'nav.donate': 'Spenden',
+      'nav.home': 'Startseite',
       'js.toc': 'Auf dieser Seite',
       'js.donate': 'Spenden',
       'js.share': 'Geschichte teilen',

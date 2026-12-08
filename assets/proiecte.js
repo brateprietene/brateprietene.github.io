@@ -96,6 +96,7 @@
             </div>
           </div>`;
         document.getElementById('acum').hidden = false;
+        if (window.UI) window.UI.reveal(document);
         const mis = document.getElementById('misiune-continut');
         if (mis && plin(a.misiune_text)) {
           mis.innerHTML = `<h2>${esc(a.misiune_titlu || '')}</h2>${md(a.misiune_text)}`;
@@ -114,6 +115,7 @@
           </div>
         </a>`).join('');
       section.hidden = false;
+      if (window.UI) window.UI.reveal(document);
     } catch (e) {
       console.error(e);
     }
@@ -260,6 +262,7 @@
         if (deschise.has(i)) { const d = li.querySelector('details'); if (d) d.open = true; }
       });
       cuprins(el);
+      if (window.UI) window.UI.reveal(el);
       el.querySelectorAll('.js-share').forEach((b) => b.addEventListener('click', () => distribuie(b, p.titlu)));
       butonPlutitor();
       if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
