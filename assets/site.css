@@ -367,3 +367,16 @@
   .feat .eyebrow { color: var(--warm); }
   button.copy.done, .thanks-card .check { background: var(--hope); border-color: var(--hope); }
   .tl-live { background: var(--hope); }
+
+  /* O singură poză într-o etapă: se vede întreagă, fără decupare */
+  .tl-photos.n1 img, .tl-photos.n2 img { height: auto; aspect-ratio: auto; max-height: 560px; }
+  @media (max-width: 560px) {
+    .tl-photos.n1 img, .tl-photos.n2 img { height: auto; }
+    /* antet mai scund pe telefon: numele pe cel mult două rânduri */
+    .brand { gap: 10px; }
+    .brand span { font-size: 17px; line-height: 1.2; max-width: 11em; }
+    .lang-switch button { padding: 7px 9px; font-size: 12px; }
+  }
+  @media (max-width: 560px) {
+    .tl-photos.n3 img, .tl-photos.n3 figure:first-child img { height: auto; aspect-ratio: 3 / 2; }
+  }
