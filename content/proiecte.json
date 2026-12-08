@@ -26,29 +26,18 @@
             ]
           },
           {
-            "data": "2010",
+            "data": "2010 – 2015",
             "tip": "Familie",
             "in_curs": false,
-            "titlu": "M-am căsătorit și am devenit tată",
-            "rezumat": "S-a născut Andrei, primul nostru băiat.",
+            "titlu": "M-am căsătorit cu Georgiana și am devenit tată de două ori",
+            "rezumat": "În 2010 s-a născut Andrei, iar în 2015, Bogdan.",
             "detalii": "",
             "separator": "",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/andrei.webp",
                 "descriere": "Cu soția și Andrei"
-              }
-            ]
-          },
-          {
-            "data": "2015",
-            "tip": "Familie",
-            "in_curs": false,
-            "titlu": "S-a născut Bogdan",
-            "rezumat": "Al doilea nostru băiat.",
-            "detalii": "",
-            "separator": "",
-            "imagini": [
+              },
               {
                 "imagine": "/assets/proiecte/cronologie/bogdan.webp",
                 "descriere": "Familia noastră, după ce s-a născut Bogdan"
@@ -150,47 +139,28 @@
             "imagini": []
           },
           {
-            "data": "August 2025",
+            "data": "August – septembrie 2025",
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Diagnosticul: carcinom adenoid chistic",
-            "rezumat": "Blocurile de parafină din 2023, recitite și comparate cu metastaza din coloană: tumora din parotidă era ACC, iar de acolo porniseră metastazele.",
-            "detalii": "Țesutul tumorii scoase în 2023 se păstrează în blocuri de parafină. În august 2025 au fost recitite și comparate cu biopsia metastazei din coloană. Așa s-a stabilit clar ce fusese, de fapt, tumora din parotidă: **carcinom adenoid chistic (ACC)**, subtipul solid. Și tot așa s-a stabilit că ea fusese punctul de plecare pentru metastazele de pe coloană.\n\nAbia atunci am avut diagnosticul: ACC cu metastaze pe coloană. ACC e un cancer rar al glandelor salivare, iar forma solidă e cea mai agresivă.",
-            "separator": "",
-            "imagini": []
-          },
-          {
-            "data": "August – septembrie 2025",
-            "tip": "Consult",
-            "in_curs": false,
-            "titlu": "A doua părere, în opt țări",
-            "rezumat": "Am căutat tratamente și a doua părere în Turcia, Israel, Franța, Germania, Austria, Spania, Olanda și Italia.",
-            "detalii": "",
+            "rezumat": "Blocurile de parafină din 2023, recitite și comparate cu metastaza din coloană: tumora din parotidă era ACC. Apoi am cerut a doua părere în opt țări.",
+            "detalii": "Țesutul tumorii scoase în 2023 se păstrează în blocuri de parafină. În august 2025 au fost recitite și comparate cu biopsia metastazei din coloană. Așa s-a stabilit clar ce fusese, de fapt, tumora din parotidă: **carcinom adenoid chistic (ACC)**, subtipul solid. Și tot așa s-a stabilit că ea fusese punctul de plecare pentru metastazele de pe coloană.\n\nAbia atunci am avut diagnosticul: ACC cu metastaze pe coloană. ACC e un cancer rar al glandelor salivare, iar forma solidă e cea mai agresivă.\n\n**A doua părere.** După diagnostic, am căutat tratamente și a doua părere în Turcia, Israel, Franța, Germania, Austria, Spania, Olanda și Italia.",
             "separator": "",
             "imagini": []
           },
           {
             "data": "Septembrie 2025 – februarie 2026",
-            "detalii": "În cazul ACC, chimioterapia are rezultate modeste și are mai mult rol paleativ. În lipsă de altceva la momentul respectiv, am început greul protocol CAP (ciclofosfamidă, doxorubicină, cisplatină), care a stabilizat boala și mi-a „cumpărat” timp pentru a căuta alte tratamente.",
+            "detalii": "**Chimioterapia CAP, 8 cicluri.** În cazul ACC, chimioterapia are rezultate modeste și are mai mult rol paleativ. În lipsă de altceva la momentul respectiv, am început greul protocol CAP (ciclofosfamidă, doxorubicină, cisplatină), care a stabilizat boala și mi-a „cumpărat” timp pentru a căuta alte tratamente.\n\n**Denosumab, pentru oase.** Tratament cu [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_ro.pdf) (Xgeva), început în septembrie 2025 și continuat până azi, câte o injecție la 4 săptămâni.\n\n**Cum funcționează.** Metastazele osoase stimulează celulele care descompun osul (osteoclastele) să lucreze mai mult decât trebuie, așa că osul se subțiază și se poate fractura. Denosumab e un anticorp care blochează semnalul care activează osteoclastele (proteina RANKL). Așa, oasele afectate sunt protejate de fracturi și de alte complicații, cum ar fi compresia pe măduva spinării.\n\n**De ce nu îl pot întrerupe.** Efectul lui durează doar cât timp e în corp. Dacă îl opresc brusc, osteoclastele se reactivează și lucrează și mai intens decât înainte (efect de rebound): osul pierde repede ce a câștigat, iar riscul de fracturi vertebrale, chiar mai multe deodată, crește. De aceea, dacă trebuie oprit, se face doar planificat, de exemplu cu trecerea la un alt medicament pentru oase.",
             "in_curs": false,
-            "rezumat": "Ciclofosfamidă, doxorubicină și cisplatină, în România. A stabilizat boala și mi-a „cumpărat” timp.",
+            "rezumat": "8 cicluri de chimioterapie, care au stabilizat boala. În paralel, denosumab pentru oase, pe care îl fac și azi.",
             "tip": "Tratament",
-            "titlu": "Chimioterapie CAP, 8 cicluri",
+            "titlu": "Chimioterapie CAP și denosumab",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/chimioterapie.webp",
                 "descriere": "La chimioterapie"
               }
             ]
-          },
-          {
-            "data": "Septembrie 2025 – prezent",
-            "detalii": "Tratament cu [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_ro.pdf) (Xgeva), început în septembrie 2025 și continuat până azi, câte o injecție la 4 săptămâni.\n\n**Cum funcționează.** Metastazele osoase stimulează celulele care descompun osul (osteoclastele) să lucreze mai mult decât trebuie, așa că osul se subțiază și se poate fractura. Denosumab e un anticorp care blochează semnalul care activează osteoclastele (proteina RANKL). Așa, oasele afectate sunt protejate de fracturi și de alte complicații, cum ar fi compresia pe măduva spinării.\n\n**De ce nu îl pot întrerupe.** Efectul lui durează doar cât timp e în corp. Dacă îl opresc brusc, osteoclastele se reactivează și lucrează și mai intens decât înainte (efect de rebound): osul pierde repede ce a câștigat, iar riscul de fracturi vertebrale, chiar mai multe deodată, crește. De aceea, dacă trebuie oprit, se face doar planificat, de exemplu cu trecerea la un alt medicament pentru oase.",
-            "in_curs": true,
-            "rezumat": "Injecție lunară care protejează oasele afectate de metastaze. Nu am voie să o întrerup.",
-            "tip": "Tratament",
-            "titlu": "Denosumab, pentru oase",
-            "imagini": []
           },
           {
             "data": "Octombrie 2025",
@@ -266,36 +236,18 @@
             "imagini": []
           },
           {
-            "data": "28 septembrie 2026",
+            "data": "28 septembrie – 6 noiembrie 2026",
             "tip": "Studiu clinic",
             "in_curs": false,
-            "titlu": "Sosirea în Atlanta",
-            "rezumat": "Prima lună și jumătate am stat la un prieten de aici, fost coleg de liceu.",
-            "detalii": "Am ajuns în Atlanta pe 28 septembrie 2026. Prima lună și jumătate am stat la un prieten de aici, fost coleg de liceu, care m-a primit în casa lui. Îi sunt profund recunoscător.",
+            "titlu": "Atlanta: o lună grea, apoi o gură de oxigen",
+            "rezumat": "Am ajuns pe 28 septembrie. A urmat o lună grea, iar pe 6 noiembrie am primit prima doză de Emi-Le, la Emory Winship Cancer Institute.",
+            "detalii": "**Sosirea.** Am ajuns în Atlanta pe 28 septembrie 2026. Prima lună și jumătate am stat la un prieten de aici, fost coleg de liceu, care m-a primit în casa lui. Îi sunt profund recunoscător.\n\n**O lună grea.** Octombrie a fost o lună grea. Au fost amânări peste amânări și blocaje la programarea RMN-ului, așa că până la urmă am făcut RMN-ul în alte două spitale, pe foarte mulți bani. Am avut un accident de mașină pe autostradă. Și am început să mă simt rău: frisoane, dureri, insomnii, mobilitate scăzută.\n\n**Prima doză de Emi-Le: o gură de oxigen.** Prima doză din studiul clinic cu [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), la [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Urmează câte o doză la 28 de zile și scanări la fiecare 6 săptămâni.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/atlanta.webp",
                 "descriere": "Atlanta, toamna 2026"
               }
             ]
-          },
-          {
-            "data": "Octombrie 2026",
-            "tip": "Investigație",
-            "in_curs": false,
-            "titlu": "O lună grea",
-            "rezumat": "Amânări, RMN-uri plătite scump, un accident de mașină și primele semne că nu mă simt bine.",
-            "detalii": "Octombrie a fost o lună grea. Au fost amânări peste amânări și blocaje la programarea RMN-ului, așa că până la urmă am făcut RMN-ul în alte două spitale, pe foarte mulți bani. Am avut un accident de mașină pe autostradă. Și am început să mă simt rău: frisoane, dureri, insomnii, mobilitate scăzută.",
-            "imagini": []
-          },
-          {
-            "data": "6 noiembrie 2026",
-            "detalii": "Prima doză din studiul clinic cu [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304), la [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Urmează câte o doză la 28 de zile și scanări la fiecare 6 săptămâni.",
-            "in_curs": false,
-            "rezumat": "După o lună grea, am intrat în studiul clinic Emi-Le la Emory Winship Cancer Institute.",
-            "tip": "Studiu clinic",
-            "titlu": "Prima doză de Emi-Le: o gură de oxigen",
-            "imagini": []
           }
         ]
       }
@@ -328,29 +280,18 @@
             ]
           },
           {
-            "data": "2010",
+            "data": "2010 – 2015",
             "tip": "Familie",
             "in_curs": false,
-            "titlu": "I got married and became a father",
-            "rezumat": "Andrei, our first son, was born.",
+            "titlu": "I married Georgiana and became a father twice",
+            "rezumat": "Andrei was born in 2010, and Bogdan in 2015.",
             "detalii": "",
             "separator": "",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/andrei.webp",
                 "descriere": "With my wife and Andrei"
-              }
-            ]
-          },
-          {
-            "data": "2015",
-            "tip": "Familie",
-            "in_curs": false,
-            "titlu": "Bogdan was born",
-            "rezumat": "Our second son.",
-            "detalii": "",
-            "separator": "",
-            "imagini": [
+              },
               {
                 "imagine": "/assets/proiecte/cronologie/bogdan.webp",
                 "descriere": "Our family after Bogdan was born"
@@ -452,22 +393,12 @@
             "imagini": []
           },
           {
-            "data": "August 2025",
+            "data": "August – September 2025",
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "The diagnosis: adenoid cystic carcinoma",
-            "rezumat": "The 2023 paraffin blocks, re-examined and compared with the spine metastasis: the parotid tumor was ACC, and that is where the metastases came from.",
-            "detalii": "The tissue from the tumor removed in 2023 is kept in paraffin blocks. In August 2025 the blocks were re-examined and compared with the biopsy of the spine metastasis. This made it clear what the parotid tumor had actually been: **adenoid cystic carcinoma (ACC)**, solid subtype. It also established that this tumor was where the spine metastases had come from.\n\nOnly then did I have the diagnosis: ACC with metastases in the spine. ACC is a rare cancer of the salivary glands, and the solid form is the most aggressive.",
-            "separator": "",
-            "imagini": []
-          },
-          {
-            "data": "August – September 2025",
-            "tip": "Consult",
-            "in_curs": false,
-            "titlu": "A second opinion, in eight countries",
-            "rezumat": "I looked for treatments and second opinions in Turkey, Israel, France, Germany, Austria, Spain, the Netherlands and Italy.",
-            "detalii": "",
+            "rezumat": "The 2023 paraffin blocks, re-examined and compared with the spine metastasis: the parotid tumor was ACC. Then I sought second opinions in eight countries.",
+            "detalii": "The tissue from the tumor removed in 2023 is kept in paraffin blocks. In August 2025 the blocks were re-examined and compared with the biopsy of the spine metastasis. This made it clear what the parotid tumor had actually been: **adenoid cystic carcinoma (ACC)**, solid subtype. It also established that this tumor was where the spine metastases had come from.\n\nOnly then did I have the diagnosis: ACC with metastases in the spine. ACC is a rare cancer of the salivary glands, and the solid form is the most aggressive.\n\n**A second opinion.** After the diagnosis, I looked for treatments and second opinions in Turkey, Israel, France, Germany, Austria, Spain, the Netherlands and Italy.",
             "separator": "",
             "imagini": []
           },
@@ -475,24 +406,15 @@
             "data": "September 2025 – February 2026",
             "tip": "Tratament",
             "in_curs": false,
-            "titlu": "CAP chemotherapy, 8 cycles",
-            "rezumat": "Cyclophosphamide, doxorubicin and cisplatin, in Romania. It stabilized the disease and “bought” me time.",
-            "detalii": "In ACC, chemotherapy has modest results and its role is mostly palliative. With nothing else available at the time, I started the tough CAP protocol (cyclophosphamide, doxorubicin, cisplatin), which stabilized the disease and “bought” me time to look for other treatments.",
+            "titlu": "CAP chemotherapy and denosumab",
+            "rezumat": "8 cycles of chemotherapy, which stabilized the disease. Alongside it, denosumab for my bones, which I still take today.",
+            "detalii": "**CAP chemotherapy, 8 cycles.** In ACC, chemotherapy has modest results and its role is mostly palliative. With nothing else available at the time, I started the tough CAP protocol (cyclophosphamide, doxorubicin, cisplatin), which stabilized the disease and “bought” me time to look for other treatments.\n\n**Denosumab, for the bones.** Treatment with [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_en.pdf) (Xgeva), started in September 2025 and continued to this day, one injection every 4 weeks.\n\n**How it works.** Bone metastases push the cells that break down bone (osteoclasts) to work harder than they should, so the bone thins and can fracture. Denosumab is an antibody that blocks the signal that switches osteoclasts on (the protein RANKL). This protects the affected bones from fractures and other complications, such as pressure on the spinal cord.\n\n**Why I can't interrupt it.** Its effect only lasts while it's in the body. If I stop it abruptly, the osteoclasts switch back on and work even harder than before (a rebound effect): the bone quickly loses what it gained, and the risk of vertebral fractures, even several at once, goes up. That's why, if it has to be stopped, it's only done in a planned way, for example by switching to another bone medicine.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/chimioterapie.webp",
                 "descriere": "During chemotherapy"
               }
             ]
-          },
-          {
-            "data": "September 2025 – present",
-            "tip": "Tratament",
-            "in_curs": true,
-            "titlu": "Denosumab, for the bones",
-            "rezumat": "A monthly injection that protects bones affected by metastases. I must not interrupt it.",
-            "detalii": "Treatment with [denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_en.pdf) (Xgeva), started in September 2025 and continued to this day, one injection every 4 weeks.\n\n**How it works.** Bone metastases push the cells that break down bone (osteoclasts) to work harder than they should, so the bone thins and can fracture. Denosumab is an antibody that blocks the signal that switches osteoclasts on (the protein RANKL). This protects the affected bones from fractures and other complications, such as pressure on the spinal cord.\n\n**Why I can't interrupt it.** Its effect only lasts while it's in the body. If I stop it abruptly, the osteoclasts switch back on and work even harder than before (a rebound effect): the bone quickly loses what it gained, and the risk of vertebral fractures, even several at once, goes up. That's why, if it has to be stopped, it's only done in a planned way, for example by switching to another bone medicine.",
-            "imagini": []
           },
           {
             "data": "October 2025",
@@ -568,36 +490,18 @@
             "imagini": []
           },
           {
-            "data": "September 28, 2026",
+            "data": "September 28 – November 6, 2026",
             "tip": "Studiu clinic",
             "in_curs": false,
-            "titlu": "Arriving in Atlanta",
-            "rezumat": "For the first month and a half I stayed with a friend here, a former high school classmate.",
-            "detalii": "I arrived in Atlanta on September 28, 2026. For the first month and a half I stayed with a friend here, a former high school classmate, who took me into his home. I am deeply grateful to him.",
+            "titlu": "Atlanta: a hard month, then a breath of fresh air",
+            "rezumat": "I arrived on September 28. A hard month followed, and on November 6 I received my first dose of Emi-Le at Emory Winship Cancer Institute.",
+            "detalii": "**Arriving.** I arrived in Atlanta on September 28, 2026. For the first month and a half I stayed with a friend here, a former high school classmate, who took me into his home. I am deeply grateful to him.\n\n**A hard month.** October was a hard month. There were delay after delay and the MRI scheduling got stuck, so in the end I had the MRI done at two other hospitals, for a great deal of money. I had a car accident on the highway. And I started feeling unwell: chills, pain, insomnia, reduced mobility.\n\n**First dose of Emi-Le: a breath of fresh air.** First dose in the [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304) clinical trial at [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Next come one dose every 28 days and scans every 6 weeks.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/atlanta.webp",
                 "descriere": "Atlanta, fall 2026"
               }
             ]
-          },
-          {
-            "data": "October 2026",
-            "tip": "Investigație",
-            "in_curs": false,
-            "titlu": "A hard month",
-            "rezumat": "Delays, very expensive MRIs, a car accident and the first signs that I wasn’t feeling well.",
-            "detalii": "October was a hard month. There were delay after delay and the MRI scheduling got stuck, so in the end I had the MRI done at two other hospitals, for a great deal of money. I had a car accident on the highway. And I started feeling unwell: chills, pain, insomnia, reduced mobility.",
-            "imagini": []
-          },
-          {
-            "data": "November 6, 2026",
-            "tip": "Studiu clinic",
-            "in_curs": false,
-            "titlu": "First dose of Emi-Le: a breath of fresh air",
-            "rezumat": "After a hard month, I joined the Emi-Le clinical trial at Emory Winship Cancer Institute.",
-            "detalii": "First dose in the [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304) clinical trial at [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Next come one dose every 28 days and scans every 6 weeks.",
-            "imagini": []
           }
         ]
       }
@@ -630,29 +534,18 @@
             ]
           },
           {
-            "data": "2010",
+            "data": "2010 – 2015",
             "tip": "Familie",
             "in_curs": false,
-            "titlu": "Ich habe geheiratet und bin Vater geworden",
-            "rezumat": "Andrei, unser erster Sohn, kam zur Welt.",
+            "titlu": "Ich habe Georgiana geheiratet und bin zweimal Vater geworden",
+            "rezumat": "2010 kam Andrei zur Welt, 2015 Bogdan.",
             "detalii": "",
             "separator": "",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/andrei.webp",
                 "descriere": "Mit meiner Frau und Andrei"
-              }
-            ]
-          },
-          {
-            "data": "2015",
-            "tip": "Familie",
-            "in_curs": false,
-            "titlu": "Bogdan kam zur Welt",
-            "rezumat": "Unser zweiter Sohn.",
-            "detalii": "",
-            "separator": "",
-            "imagini": [
+              },
               {
                 "imagine": "/assets/proiecte/cronologie/bogdan.webp",
                 "descriere": "Unsere Familie nach Bogdans Geburt"
@@ -754,22 +647,12 @@
             "imagini": []
           },
           {
-            "data": "August 2025",
+            "data": "August – September 2025",
             "tip": "Investigație",
             "in_curs": false,
             "titlu": "Die Diagnose: adenoid-zystisches Karzinom",
-            "rezumat": "Die Paraffinblöcke von 2023, neu befundet und mit der Wirbelsäulenmetastase verglichen: Der Tumor der Ohrspeicheldrüse war ein ACC, und von dort stammten die Metastasen.",
-            "detalii": "Das Gewebe des 2023 entfernten Tumors wird in Paraffinblöcken aufbewahrt. Im August 2025 wurden die Blöcke neu befundet und mit der Biopsie der Wirbelsäulenmetastase verglichen. So stand eindeutig fest, was der Tumor der Ohrspeicheldrüse tatsächlich gewesen war: ein **adenoid-zystisches Karzinom (ACC)**, solider Subtyp. Und ebenso, dass von diesem Tumor die Metastasen in der Wirbelsäule ausgegangen waren.\n\nErst da hatte ich die Diagnose: ACC mit Metastasen in der Wirbelsäule. Das ACC ist ein seltener Krebs der Speicheldrüsen, und die solide Form ist die aggressivste.",
-            "separator": "",
-            "imagini": []
-          },
-          {
-            "data": "August – September 2025",
-            "tip": "Consult",
-            "in_curs": false,
-            "titlu": "Eine zweite Meinung, in acht Ländern",
-            "rezumat": "Ich habe in der Türkei, in Israel, Frankreich, Deutschland, Österreich, Spanien, den Niederlanden und Italien nach Behandlungen und zweiten Meinungen gesucht.",
-            "detalii": "",
+            "rezumat": "Die Paraffinblöcke von 2023, neu befundet und mit der Wirbelsäulenmetastase verglichen: Der Tumor der Ohrspeicheldrüse war ein ACC. Danach holte ich zweite Meinungen in acht Ländern ein.",
+            "detalii": "Das Gewebe des 2023 entfernten Tumors wird in Paraffinblöcken aufbewahrt. Im August 2025 wurden die Blöcke neu befundet und mit der Biopsie der Wirbelsäulenmetastase verglichen. So stand eindeutig fest, was der Tumor der Ohrspeicheldrüse tatsächlich gewesen war: ein **adenoid-zystisches Karzinom (ACC)**, solider Subtyp. Und ebenso, dass von diesem Tumor die Metastasen in der Wirbelsäule ausgegangen waren.\n\nErst da hatte ich die Diagnose: ACC mit Metastasen in der Wirbelsäule. Das ACC ist ein seltener Krebs der Speicheldrüsen, und die solide Form ist die aggressivste.\n\n**Eine zweite Meinung.** Nach der Diagnose habe ich in der Türkei, in Israel, Frankreich, Deutschland, Österreich, Spanien, den Niederlanden und Italien nach Behandlungen und zweiten Meinungen gesucht.",
             "separator": "",
             "imagini": []
           },
@@ -777,24 +660,15 @@
             "data": "September 2025 – Februar 2026",
             "tip": "Tratament",
             "in_curs": false,
-            "titlu": "CAP-Chemotherapie, 8 Zyklen",
-            "rezumat": "Cyclophosphamid, Doxorubicin und Cisplatin, in Rumänien. Sie hat die Krankheit stabilisiert und mir Zeit „erkauft“.",
-            "detalii": "Beim ACC bringt Chemotherapie nur bescheidene Ergebnisse und hat eher eine palliative Rolle. Da es damals nichts anderes gab, begann ich das harte CAP-Protokoll (Cyclophosphamid, Doxorubicin, Cisplatin), das die Krankheit stabilisierte und mir Zeit „erkaufte“, um nach anderen Behandlungen zu suchen.",
+            "titlu": "CAP-Chemotherapie und Denosumab",
+            "rezumat": "8 Zyklen Chemotherapie, die die Krankheit stabilisiert haben. Parallel dazu Denosumab für die Knochen, das ich bis heute bekomme.",
+            "detalii": "**CAP-Chemotherapie, 8 Zyklen.** Beim ACC bringt Chemotherapie nur bescheidene Ergebnisse und hat eher eine palliative Rolle. Da es damals nichts anderes gab, begann ich das harte CAP-Protokoll (Cyclophosphamid, Doxorubicin, Cisplatin), das die Krankheit stabilisierte und mir Zeit „erkaufte“, um nach anderen Behandlungen zu suchen.\n\n**Denosumab für die Knochen.** Behandlung mit [Denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_de.pdf) (Xgeva), begonnen im September 2025 und bis heute fortgesetzt, eine Spritze alle 4 Wochen.\n\n**Wie es wirkt.** Knochenmetastasen treiben die Zellen, die Knochen abbauen (Osteoklasten), zu mehr Arbeit an als nötig, sodass der Knochen dünner wird und brechen kann. Denosumab ist ein Antikörper, der das Signal blockiert, das die Osteoklasten aktiviert (das Protein RANKL). So werden die betroffenen Knochen vor Brüchen und anderen Komplikationen geschützt, etwa vor Druck auf das Rückenmark.\n\n**Warum ich es nicht unterbrechen darf.** Die Wirkung hält nur an, solange es im Körper ist. Setze ich es abrupt ab, werden die Osteoklasten wieder aktiv und arbeiten noch stärker als zuvor (Rebound-Effekt): Der Knochen verliert schnell, was er gewonnen hat, und das Risiko für Wirbelbrüche, auch mehrere gleichzeitig, steigt. Deshalb wird es, wenn nötig, nur geplant abgesetzt, zum Beispiel mit dem Wechsel auf ein anderes Knochenmedikament.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/chimioterapie.webp",
                 "descriere": "Bei der Chemotherapie"
               }
             ]
-          },
-          {
-            "data": "September 2025 – heute",
-            "tip": "Tratament",
-            "in_curs": true,
-            "titlu": "Denosumab für die Knochen",
-            "rezumat": "Eine monatliche Spritze, die die von Metastasen betroffenen Knochen schützt. Ich darf sie nicht unterbrechen.",
-            "detalii": "Behandlung mit [Denosumab](https://ec.europa.eu/health/documents/community-register/2019/20190628145318/anx_145318_de.pdf) (Xgeva), begonnen im September 2025 und bis heute fortgesetzt, eine Spritze alle 4 Wochen.\n\n**Wie es wirkt.** Knochenmetastasen treiben die Zellen, die Knochen abbauen (Osteoklasten), zu mehr Arbeit an als nötig, sodass der Knochen dünner wird und brechen kann. Denosumab ist ein Antikörper, der das Signal blockiert, das die Osteoklasten aktiviert (das Protein RANKL). So werden die betroffenen Knochen vor Brüchen und anderen Komplikationen geschützt, etwa vor Druck auf das Rückenmark.\n\n**Warum ich es nicht unterbrechen darf.** Die Wirkung hält nur an, solange es im Körper ist. Setze ich es abrupt ab, werden die Osteoklasten wieder aktiv und arbeiten noch stärker als zuvor (Rebound-Effekt): Der Knochen verliert schnell, was er gewonnen hat, und das Risiko für Wirbelbrüche, auch mehrere gleichzeitig, steigt. Deshalb wird es, wenn nötig, nur geplant abgesetzt, zum Beispiel mit dem Wechsel auf ein anderes Knochenmedikament.",
-            "imagini": []
           },
           {
             "data": "Oktober 2025",
@@ -870,36 +744,18 @@
             "imagini": []
           },
           {
-            "data": "28. September 2026",
+            "data": "28. September – 6. November 2026",
             "tip": "Studiu clinic",
             "in_curs": false,
-            "titlu": "Ankunft in Atlanta",
-            "rezumat": "Die ersten anderthalb Monate wohnte ich bei einem Freund hier, einem ehemaligen Schulkameraden.",
-            "detalii": "Am 28. September 2026 kam ich in Atlanta an. Die ersten anderthalb Monate wohnte ich bei einem Freund hier, einem ehemaligen Schulkameraden, der mich bei sich aufgenommen hat. Ich bin ihm zutiefst dankbar.",
+            "titlu": "Atlanta: ein schwerer Monat, dann endlich wieder durchatmen",
+            "rezumat": "Am 28. September kam ich an. Es folgte ein schwerer Monat, und am 6. November bekam ich am Emory Winship Cancer Institute die erste Dosis Emi-Le.",
+            "detalii": "**Die Ankunft.** Am 28. September 2026 kam ich in Atlanta an. Die ersten anderthalb Monate wohnte ich bei einem Freund hier, einem ehemaligen Schulkameraden, der mich bei sich aufgenommen hat. Ich bin ihm zutiefst dankbar.\n\n**Ein schwerer Monat.** Der Oktober war ein schwerer Monat. Es gab eine Verschiebung nach der anderen, und die Terminvergabe für das MRT kam nicht voran, sodass ich das MRT am Ende in zwei anderen Krankenhäusern machen ließ, für sehr viel Geld. Ich hatte einen Autounfall auf der Autobahn. Und es ging mir zunehmend schlecht: Schüttelfrost, Schmerzen, Schlaflosigkeit, eingeschränkte Beweglichkeit.\n\n**Erste Dosis Emi-Le: endlich wieder durchatmen.** Erste Dosis in der klinischen Studie mit [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304) am [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Es folgen alle 28 Tage eine Dosis und alle 6 Wochen Scans.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/atlanta.webp",
                 "descriere": "Atlanta, Herbst 2026"
               }
             ]
-          },
-          {
-            "data": "Oktober 2026",
-            "tip": "Investigație",
-            "in_curs": false,
-            "titlu": "Ein schwerer Monat",
-            "rezumat": "Verschiebungen, sehr teure MRTs, ein Autounfall und die ersten Anzeichen, dass es mir nicht gut ging.",
-            "detalii": "Der Oktober war ein schwerer Monat. Es gab eine Verschiebung nach der anderen, und die Terminvergabe für das MRT kam nicht voran, sodass ich das MRT am Ende in zwei anderen Krankenhäusern machen ließ, für sehr viel Geld. Ich hatte einen Autounfall auf der Autobahn. Und es ging mir zunehmend schlecht: Schüttelfrost, Schmerzen, Schlaflosigkeit, eingeschränkte Beweglichkeit.",
-            "imagini": []
-          },
-          {
-            "data": "6. November 2026",
-            "tip": "Studiu clinic",
-            "in_curs": false,
-            "titlu": "Erste Dosis Emi-Le: endlich wieder durchatmen",
-            "rezumat": "Nach einem schweren Monat wurde ich in die klinische Studie Emi-Le am Emory Winship Cancer Institute aufgenommen.",
-            "detalii": "Erste Dosis in der klinischen Studie mit [Emi-Le](https://winshipmd.winship.emory.edu/clinical-trials/22304) am [Emory Winship Cancer Institute](https://winshipcancer.emory.edu/), Atlanta. Es folgen alle 28 Tage eine Dosis und alle 6 Wochen Scans.",
-            "imagini": []
           }
         ]
       }
