@@ -1,3 +1,8 @@
 {
-  "sponsori": []
+  "sponsori": [
+    {
+      "nume": "Asociația Suedia",
+      "logo": "/assets/sponsori/asociatia-suedia.webp"
+    }
+  ]
 }

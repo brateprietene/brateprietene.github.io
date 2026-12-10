@@ -108,7 +108,7 @@
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
       'sponsors.title': 'Our supporters',
-      'sponsors.lead': 'Companies that support the association through sponsorship contracts. Thank you!',
+      'sponsors.lead': 'Organizations and companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
       'contact.phone': 'Phone',
       'footer.org': '<strong>Brațe Prietene Association</strong> · Tax ID (CIF) 54572354 · Cluj-Napoca, Romania',
@@ -234,7 +234,7 @@
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
       'sponsors.title': 'Unsere Unterstützer',
-      'sponsors.lead': 'Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
+      'sponsors.lead': 'Organisationen und Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
       'contact.phone': 'Telefon',
       'footer.org': '<strong>Verein Brațe Prietene</strong> · Steuernummer (CIF) 54572354 · Cluj-Napoca, Rumänien',

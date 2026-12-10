@@ -52,22 +52,22 @@ collections:
           - { name: misiune_titlu, label: "Titlu: misiunea", widget: string, i18n: true, required: [ro] }
           - { name: misiune_text, label: "Text: misiunea asociației", widget: markdown, i18n: true, required: [ro] }
       - name: sponsori
-        label: Firme care ne sprijină
+        label: Sponsori (organizații și firme)
         file: content/sponsori.json
         format: json
         i18n: false
         fields:
           - name: sponsori
-            label: Firme sponsoare
-            label_singular: Firmă
-            hint: "Adaugă doar firmele care și-au dat acordul în scris. Apar pe pagina principală, în ordinea de aici. Fără nicio firmă, secțiunea nu apare."
+            label: Sponsori
+            label_singular: Sponsor
+            hint: "Adaugă doar sponsorii care și-au dat acordul în scris. Apar pe pagina principală, în ordinea de aici. Fără niciun sponsor, secțiunea nu apare."
             widget: list
             required: false
             summary: "{{fields.nume}}"
             fields:
-              - { name: nume, label: "Numele firmei", widget: string }
+              - { name: nume, label: "Numele (firmă sau organizație)", widget: string }
               - { name: logo, label: "Logo (opțional)", widget: image, required: false, media_folder: /assets/sponsori, public_folder: /assets/sponsori, hint: "De preferat PNG cu fundal transparent sau SVG. Fără logo, apare numele." }
-              - { name: link, label: "Site-ul firmei (opțional)", widget: string, required: false, hint: "Adresa completă, cu https://. Doar numele și linkul, fără sloganuri sau oferte." }
+              - { name: link, label: "Site-ul (opțional)", widget: string, required: false, hint: "Adresa completă, cu https://. Doar numele și linkul, fără sloganuri sau oferte." }
       - name: proiecte
         label: Proiecte
         file: content/proiecte.json
