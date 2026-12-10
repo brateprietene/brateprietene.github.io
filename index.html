@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202612101421">
+<link rel="stylesheet" href="assets/site.css?v=202612101428">
 <link rel="alternate" hreflang="ro" href="https://brateprietene.github.io/">
 <link rel="alternate" hreflang="en" href="https://brateprietene.github.io/?lang=en">
 <link rel="alternate" hreflang="de" href="https://brateprietene.github.io/?lang=de">
@@ -24,14 +24,20 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#">
-      <img src="logo.png" alt="Logo Asociația Brațe Prietene" onerror="this.style.display='none'">
-      <span>Asociația Brațe Prietene</span>
-    </a>
+    <div class="head-left">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="Logo Asociația Brațe Prietene" onerror="this.style.display='none'">
+        <span>Asociația Brațe Prietene</span>
+      </a>
+      <div class="social">
+        <a href="mailto:brateprietene@gmail.com" aria-label="Email: brateprietene@gmail.com" title="brateprietene@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#15456f"/><rect x="6" y="7.8" width="12" height="8.6" rx="1.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6.6 8.6l5.4 4.2 5.4-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+        <a href="https://www.facebook.com/brateprietene" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.2z"/></svg></a>
+        <a href="https://www.instagram.com/brateprietene/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-h)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg></a>
+      </div>
+    </div>
     <nav class="main-nav" aria-label="Meniu">
       <a href="proiect.html?p=povestea-lui-alex" data-i18n-link="proiect.html?p=povestea-lui-alex" data-i18n="nav.story">Povestea lui Alex</a>
       <a href="#sustine" data-i18n="nav.support">Susține</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
       <a class="nav-donate" href="#sustine" data-i18n="nav.donate">Donează</a>
     </nav>
   </div>
@@ -53,7 +59,6 @@
       <p data-i18n="hero.text">Asociația Brațe Prietene sprijină pacienții oncologici, în special pe cei cu carcinom adenoid chistic (ACC), un cancer rar al glandelor salivare, să ajungă la tratamente moderne și personalizate, de la diagnostic până la vindecare.</p>
       <div class="actions">
         <a class="btn donate" href="#sustine" data-i18n="hero.support">Susține-ne</a>
-        <a class="btn outline" href="#contact" data-i18n="hero.contact">Contactează-ne</a>
       </div>
     </div>
   </section>
@@ -212,48 +217,31 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 data-i18n="contact.title">Contact</h2>
-      <div class="grid">
-        <div class="item">
-          <div class="label">Email</div>
-          <a class="soc" href="mailto:brateprietene@gmail.com"><svg class="soc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#15456f"/><rect x="6" y="7.8" width="12" height="8.6" rx="1.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6.6 8.6l5.4 4.2 5.4-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>brateprietene@gmail.com</span></a>
-        </div>
-        <div class="item">
-          <div class="label" data-i18n="contact.phone">Telefon</div>
-          <a class="soc" href="tel:+40720809333"><svg class="soc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2e7d5b"/><path fill="#fff" d="M9.3 6.4c.3-.3.8-.3 1.1 0l1.5 1.9c.2.3.2.8-.1 1.1l-.9.9c.6 1.3 1.6 2.4 2.9 3l.9-.9c.3-.3.8-.3 1.1-.1l1.9 1.5c.3.3.3.8 0 1.1l-1 1.1c-.6.6-1.5.8-2.3.5-3-1.1-5.3-3.4-6.4-6.4-.3-.8-.1-1.7.5-2.3z"/></svg><span>+40 720 809 333</span></a>
-        </div>
-        <div class="item">
-          <div class="label">Facebook</div>
-          <a class="soc" href="https://www.facebook.com/brateprietene" target="_blank" rel="noopener"><svg class="soc-ic fb" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.2z"/></svg><span>Brațe Prietene</span></a>
-        </div>
-        <div class="item">
-          <div class="label">Instagram</div>
-          <a class="soc" href="https://www.instagram.com/brateprietene/" target="_blank" rel="noopener"><svg class="soc-ic ig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg><span>@brateprietene</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p data-i18n="footer.org"><strong>Asociația Brațe Prietene</strong> · CIF 54572354 · Cluj-Napoca, România</p>
+    <div class="foot-org"><p data-i18n="footer.org"><strong>Asociația Brațe Prietene</strong> · CIF 54572354 · Cluj-Napoca, România</p>
+    <div class="social">
+        <a href="mailto:brateprietene@gmail.com" aria-label="Email: brateprietene@gmail.com" title="brateprietene@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#15456f"/><rect x="6" y="7.8" width="12" height="8.6" rx="1.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6.6 8.6l5.4 4.2 5.4-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+        <a href="https://www.facebook.com/brateprietene" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.2z"/></svg></a>
+        <a href="https://www.instagram.com/brateprietene/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-f" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-f)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg></a>
+      </div>
+    </div>
     <p>© <span id="y">2026</span> Asociația Brațe Prietene</p>
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=202612101421"></script>
-<script src="assets/ui.js?v=202612101421"></script>
+<script src="assets/i18n.js?v=202612101428"></script>
+<script src="assets/ui.js?v=202612101428"></script>
 <script src="https://formular230.ro/share/9e07e2f402d"></script>
-<script src="assets/pdf-lib.min.js?v=202612101421" defer></script>
-<script src="assets/fontkit.umd.min.js?v=202612101421" defer></script>
-<script src="assets/contract.js?v=202612101421" defer></script>
-<script src="assets/sponsor.js?v=202612101421" defer></script>
-<script src="assets/transfer.js?v=202612101421"></script>
-<script src="assets/marked.umd.js?v=202612101421"></script>
-<script src="assets/proiecte.js?v=202612101421" defer></script>
+<script src="assets/pdf-lib.min.js?v=202612101428" defer></script>
+<script src="assets/fontkit.umd.min.js?v=202612101428" defer></script>
+<script src="assets/contract.js?v=202612101428" defer></script>
+<script src="assets/sponsor.js?v=202612101428" defer></script>
+<script src="assets/transfer.js?v=202612101428"></script>
+<script src="assets/marked.umd.js?v=202612101428"></script>
+<script src="assets/proiecte.js?v=202612101428" defer></script>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>

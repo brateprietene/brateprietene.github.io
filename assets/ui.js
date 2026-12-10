@@ -37,7 +37,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(rezerva);
 
   // Apariția lină a elementelor când intră în ecran
-  const SELECTOR = '.feat, .mission .wrap, .support h2, .way, .firms-cta, #contact h2, #contact .item, .toc, .prose > h2, .tl-item, .tl-divider, .cta-box, .support-cta, .thanks-card';
+  const SELECTOR = '.feat, .mission .wrap, .support h2, .way, .firms-cta, .toc, .prose > h2, .tl-item, .tl-divider, .cta-box, .support-cta, .thanks-card';
   const obs = (!faraMiscare && 'IntersectionObserver' in window)
     ? new IntersectionObserver((ent) => {
       ent.forEach((e) => {
