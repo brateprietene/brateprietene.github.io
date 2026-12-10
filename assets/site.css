@@ -194,6 +194,27 @@
   .tl-trial { --tl: #5b7c99; }
   .tl-scan { --tl: #b4413c; }
   .tl-milestone { --tl: #2e7d5b; }
+  /* Prezentul și ce urmează: marcajul „Aici sunt acum”, apoi linie punctată și carduri „deschise” */
+  .tl-now { position: relative; list-style: none; display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 0; }
+  .tl-now::before { content: ""; position: absolute; left: -20.5px; top: 0; height: 50%; border-left: 3px solid #7a1f1f; }
+  .tl-now::after { content: ""; position: absolute; left: -20.5px; top: 50%; bottom: -16px; border-left: 3px dotted #7a1f1f; }
+  .tl-now .now-dot { position: absolute; left: -30px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #b4413c; box-shadow: 0 0 0 4px var(--bg); z-index: 1; }
+  .tl-now .now-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #b4413c; animation: now-pulse 2.2s ease-out infinite; }
+  @keyframes now-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(2.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tl-now .now-dot::after { animation: none; } }
+  .tl-now .now-label { font: 700 15px/1.2 "Source Sans 3", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #7a1f1f; padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+  .tl-now .now-line { flex: 1; border-top: 3px dotted #c9a3a3; }
+  .tl-next { --tl: #2e7d5b; }
+  .tl-item.tl-next::before { left: -20.5px; border-left: 3px dotted #7a1f1f; }
+  .tl-now + .tl-item::before { top: 0; }
+  .tl-item.tl-next:last-child::before { height: auto; bottom: -56px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .timeline:has(.tl-next:last-child) { margin-bottom: 64px; }
+  .tl-next .tl-card { background: transparent; border: 2px dashed #b9cdbf; border-left: 4px dashed var(--tl); }
+  .tl-item.tl-next > .dot { background: var(--bg); border: 3px solid var(--tl); box-sizing: border-box; }
+  /* Poze în textul poveștii */
+  .prose figure.photo { margin: 24px 0; }
+  .prose figure.photo img { display: block; width: 100%; max-height: 560px; object-fit: cover; border-radius: 12px; }
+  .prose figure.photo figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); text-align: center; }
   .tl-milestone .tl-card { background: #f1f8f4; }
   .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -29px; top: 20px; }
 

@@ -121,7 +121,7 @@ collections:
                     i18n: duplicate
                     label: Tip
                     widget: select
-                    options: [Istoric medical, Familie, Sport, Tratament, Consult, Studiu clinic, Investigație]
+                    options: [Istoric medical, Familie, Sport, Tratament, Consult, Studiu clinic, Investigație, Ce urmează]
                     default: Consult
                   - name: in_curs
                     i18n: duplicate

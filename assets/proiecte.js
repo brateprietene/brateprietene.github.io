@@ -123,7 +123,7 @@
 
   // Cronologie
   const TIPURI = {
-    'Istoric medical': 'history', 'Sport': 'sport', 'Familie': 'family', 'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'trial'
+    'Istoric medical': 'history', 'Sport': 'sport', 'Familie': 'family', 'Tratament': 'treat', 'Consult': 'consult', 'Studiu clinic': 'trial', 'Investigație': 'scan', 'Etapă importantă': 'trial', 'Ce urmează': 'next'
   };
   const numeTip = (tip) => (I.lang === 'ro' ? tip : (I.t('tip.' + tip) || tip));
 
@@ -141,12 +141,18 @@
     const list = (items || []).filter((x) => x && x.titlu);
     if (!list.length) return '';
     let dupa = false; // după un separator, linia cronologiei se schimbă
+    let viitor = false;
     return `<ol class="timeline">${list.map((x) => {
       const cls = TIPURI[x.tip] || 'consult';
       const det = (x.detalii || '').trim();
       const sep = (x.separator || '').trim();
       let inainte = '';
       if (sep) { inainte = `<li class="tl-divider" role="separator"><span>${esc(sep)}</span></li>`; dupa = true; }
+      // Înaintea primei etape viitoare: marcajul „Aici sunt acum”
+      if (x.tip === 'Ce urmează' && !viitor) {
+        viitor = true;
+        inainte += `<li class="tl-now" role="separator"><span class="now-dot" aria-hidden="true"></span><span class="now-label">${esc(I.t('js.now'))}</span><span class="now-line" aria-hidden="true"></span></li>`;
+      }
       return `${inainte}<li class="tl-item tl-${cls}${dupa ? ' tl-after' : ''}">
         <span class="dot" title="${esc(numeTip(x.tip))}" aria-hidden="true"></span>
         <div class="tl-card">
@@ -247,7 +253,8 @@
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
         <div class="prose">${window.marked.parse(p.text || '')
           .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))
-          .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())}</div>
+          .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())
+          .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${src.replace(/^\//, '')}" alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
         ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}" alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         </div>
         <div class="support-cta">
