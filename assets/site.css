@@ -105,7 +105,7 @@
   .step.assoc h4 { margin-top: 2px; }
   .warn { color: var(--ink) !important; font-weight: 600; }
   .sponsor.is-177 .only-177 { display: block; }
-  footer { padding: 36px 0 48px; color: var(--muted); font-size: 15px; }
+  footer { padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
   footer p { margin: 4px 0; }
 
   /* marcaj pentru datele care trebuie completate — se șterge la final */
@@ -435,7 +435,9 @@
   .zelle-number[hidden], .zelle-box [hidden] { display: none; }
 
   /* Ne sprijină: firmele sponsoare */
-  section.sponsors { padding: 56px 0 64px; }
+  section.sponsors { padding: 0 0 16px; }
+  section.support:has(~ section.sponsors:not([hidden])) { padding-bottom: 36px; }
+  .sponsors h2 { margin: 0 0 16px; }
   .sponsor-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
   .sponsor-list li { flex: 0 1 auto; min-width: 200px; max-width: 100%; }
   .sponsor-list li > a, .sponsor-list li > div { display: flex; align-items: center; justify-content: center; height: 72px; padding: 12px 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: border-color .15s, box-shadow .15s; box-sizing: border-box; }
