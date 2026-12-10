@@ -107,6 +107,8 @@
       'co.s4tax': 'If you redirect the amount from corporate income tax, also file Form 177 in SPV (the ANAF online portal) with the contract details, by the deadline of the annual corporate income tax return.',
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
+      'sponsors.title': 'Our supporters',
+      'sponsors.lead': 'Companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
       'contact.phone': 'Phone',
       'footer.org': '<strong>Brațe Prietene Association</strong> · Tax ID (CIF) 54572354 · Cluj-Napoca, Romania',
@@ -231,6 +233,8 @@
       'co.s4tax': 'Wenn Sie den Betrag aus der Körperschaftsteuer umwidmen, reichen Sie zusätzlich das Formular 177 im SPV (Online-Portal der ANAF) mit den Vertragsdaten ein, bis zur Frist der jährlichen Körperschaftsteuererklärung.',
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
+      'sponsors.title': 'Unsere Unterstützer',
+      'sponsors.lead': 'Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
       'contact.phone': 'Telefon',
       'footer.org': '<strong>Verein Brațe Prietene</strong> · Steuernummer (CIF) 54572354 · Cluj-Napoca, Rumänien',

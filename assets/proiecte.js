@@ -279,7 +279,29 @@
     }
   }
 
+  // Firmele care ne sprijină prin contracte de sponsorizare (content/sponsori.json)
+  async function sponsori() {
+    const section = document.getElementById('sponsori');
+    const ul = document.getElementById('sponsori-lista');
+    if (!section || !ul) return;
+    try {
+      const r = await fetch('content/sponsori.json', { cache: 'no-cache' });
+      if (!r.ok) return;
+      const lista = ((await r.json()).sponsori || []).filter((x) => x && plin(x.nume));
+      if (!lista.length) return;
+      ul.innerHTML = lista.map((x) => {
+        const continut = x.logo
+          ? `<img src="${img(x.logo)}" alt="${esc(x.nume)}" loading="lazy">`
+          : `<span class="sp-name">${esc(x.nume)}</span>`;
+        const link = /^https?:\/\//.test(x.link || '') ? x.link : '';
+        return `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored" title="${esc(x.nume)}">${continut}</a>` : `<div title="${esc(x.nume)}">${continut}</div>`}</li>`;
+      }).join('');
+      section.hidden = false;
+    } catch (e) { console.error(e); }
+  }
+
   lista();
   pagina();
+  sponsori();
   I.onChange(() => { lista(); pagina(); });
 })();
