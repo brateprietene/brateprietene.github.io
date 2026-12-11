@@ -13,7 +13,16 @@
   const img = (src) => (src ? esc(src.replace(/^\//, '')) : '');
 
   let date = null;
+  // Dimensiunile pozelor (assets/dimensiuni.json, generat de tools/dimensiuni.py): width/height pe <img>,
+  // ca pagina să nu sară când se încarcă pozele. Lipsa fișierului nu strică nimic.
+  let DIM = {};
+  const dimP = fetch('assets/dimensiuni.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((d) => { DIM = d || {}; }).catch(() => {});
+  // coperta: lățime explicită din proporții (max 640px înălțime), ca spațiul să fie rezervat înainte să se încarce
+  const coperta = (src) => { const d = DIM[String(src || '').replace(/^\//, '')]; return d ? ` style="width:min(100%,${Math.round(640 * d[0] / d[1])}px)"` : ''; };
+  const wh = (src) => { const d = DIM[String(src || '').replace(/^\//, '')]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
+
   async function incarca() {
+    await dimP;
     if (!date) {
       const r = await fetch('content/proiecte.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error('content/proiecte.json: ' + r.status);
@@ -85,7 +94,7 @@
       if (feat && plin(a.apel)) {
         const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
         feat.innerHTML = `
-          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}" alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
+          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}"${wh(cur.imagine)} alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
           <div class="feat-body">
             ${a.eticheta ? `<p class="eyebrow">${esc(a.eticheta)}</p>` : ''}
             <h2>${esc(a.titlu || cur.titlu)}</h2>
@@ -96,18 +105,20 @@
             </div>
           </div>`;
         document.getElementById('acum').hidden = false;
+        document.getElementById('acum').classList.remove('pending');
         if (window.UI) window.UI.reveal(document);
         const mis = document.getElementById('misiune-continut');
         if (mis && plin(a.misiune_text)) {
           mis.innerHTML = `<h2>${esc(a.misiune_titlu || '')}</h2>${md(a.misiune_text)}`;
           document.getElementById('misiune').hidden = false;
+          document.getElementById('misiune').classList.remove('pending');
         }
       }
       const lst = feat && plin(a.apel) ? toate.slice(1) : toate;
       if (!lst.length) { section.hidden = true; return; }
       grid.innerHTML = lst.map((p) => `
         <a class="project-card" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
-          ${p.imagine ? `<img src="${img(p.imagine)}" alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
+          ${p.imagine ? `<img src="${img(p.imagine)}"${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
           <div class="pc-body">
             <h3>${esc(p.titlu)}</h3>
             <p>${esc(p.rezumat)}</p>
@@ -118,6 +129,12 @@
       if (window.UI) window.UI.reveal(document);
     } catch (e) {
       console.error(e);
+    } finally {
+      // spațiul rezervat la încărcare: secțiunile rămase goale se ascund
+      for (const id of ['acum', 'misiune']) {
+        const s = document.getElementById(id);
+        if (s && s.classList.contains('pending')) { s.classList.remove('pending'); s.hidden = true; }
+      }
     }
   }
 
@@ -132,7 +149,7 @@
     const ok = (lista || []).filter((g) => g && g.imagine);
     if (!ok.length) return '';
     return `<div class="tl-photos n${Math.min(ok.length, 3)}">${ok.map((g) => `<figure>
-        <a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}" alt="${esc(g.descriere || '')}" loading="lazy"></a>
+        <a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${wh(g.imagine)} alt="${esc(g.descriere || '')}" loading="lazy"></a>
         ${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}
       </figure>`).join('')}</div>`;
   }
@@ -147,11 +164,11 @@
       const det = (x.detalii || '').trim();
       const sep = (x.separator || '').trim();
       let inainte = '';
-      if (sep) { inainte = `<li class="tl-divider" role="separator"><span>${esc(sep)}</span></li>`; dupa = true; }
+      if (sep) { inainte = `<li class="tl-divider"><span>${esc(sep)}</span></li>`; dupa = true; }
       // Înaintea primei etape viitoare: marcajul „Aici sunt acum”
       if (x.tip === 'Ce urmează' && !viitor) {
         viitor = true;
-        inainte += `<li class="tl-now" role="separator"><span class="now-dot" aria-hidden="true"></span><span class="now-label">${esc(I.t('js.now'))}</span><span class="now-line" aria-hidden="true"></span></li>`;
+        inainte += `<li class="tl-now"><span class="now-dot" aria-hidden="true"></span><span class="now-label">${esc(I.t('js.now'))}</span><span class="now-line" aria-hidden="true"></span></li>`;
       }
       return `${inainte}<li class="tl-item tl-${cls}${dupa ? ' tl-after' : ''}">
         <span class="dot" title="${esc(numeTip(x.tip))}" aria-hidden="true"></span>
@@ -250,13 +267,13 @@
         <div${p._tradus ? '' : ' lang="ro"'}>
         <h1>${esc(p.titlu)}</h1>
         ${p.rezumat ? `<p class="lead">${esc(p.rezumat)}</p>` : ''}
-        ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
+        ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
         <div class="prose">${window.marked.parse(p.text || '')
           .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))
           .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())
           .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')
-          .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${src.replace(/^\//, '')}" alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
-        ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}" alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+          .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${src.replace(/^\//, '')}"${wh(src)} alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
+        ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${wh(g.imagine)} alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         </div>
         <div class="support-cta">
           <p>${esc(I.t('js.ctaText'))}</p>
@@ -292,7 +309,7 @@
       if (!lista.length) return;
       ul.innerHTML = lista.map((x) => {
         const continut = x.logo
-          ? `<img src="${img(x.logo)}" alt="${esc(x.nume)}" loading="lazy">`
+          ? `<img src="${img(x.logo)}" alt="${esc(x.nume)}" height="28" loading="lazy">`
           : `<span class="sp-name">${esc(x.nume)}</span>`;
         const link = /^https?:\/\//.test(x.link || '') ? x.link : '';
         return `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored" title="${esc(x.nume)}">${continut}</a>` : `<div title="${esc(x.nume)}">${continut}</div>`}</li>`;

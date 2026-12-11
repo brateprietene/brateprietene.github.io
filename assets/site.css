@@ -105,7 +105,7 @@
   .step.assoc h4 { margin-top: 2px; }
   .warn { color: var(--ink) !important; font-weight: 600; }
   .sponsor.is-177 .only-177 { display: block; }
-  footer { padding: 22px 0 28px; color: #7a828b; font-size: 14px; background: #eeebe5; border-top: 1px solid #ddd8cf; margin-top: 8px; }
+  footer { padding: 22px 0 28px; color: #5b6168; font-size: 14px; background: #eeebe5; border-top: 1px solid #ddd8cf; margin-top: 8px; }
   footer p { margin: 4px 0; }
 
   /* marcaj pentru datele care trebuie completate — se șterge la final */
@@ -149,7 +149,7 @@
   .prose img { max-width: 100%; border-radius: 10px; }
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
   .gallery figure { margin: 0; }
-  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+  .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
   .support-cta { margin-top: 48px; padding: 24px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
   .support-cta p { margin: 0; color: var(--ink); }
   @media (max-width: 700px) {
@@ -213,7 +213,7 @@
   .tl-item.tl-next > .dot { background: var(--bg); border: 3px solid var(--tl); box-sizing: border-box; }
   /* Poze în textul poveștii */
   .prose figure.photo { margin: 24px 0; }
-  .prose figure.photo img { display: block; width: 100%; max-height: 560px; object-fit: cover; border-radius: 12px; }
+  .prose figure.photo img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 12px; }
   .prose figure.photo figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); text-align: center; }
   .tl-milestone .tl-card { background: #f1f8f4; }
   .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -29px; top: 20px; }
@@ -474,3 +474,12 @@
   .prose tbody tr:last-child td:first-child { background: #faf6ef; }
   @media (max-width: 560px) { .prose table { font-size: 14px; } .prose th, .prose td { padding: 7px 9px; } }
   .prose th:first-child { text-align: left; }
+
+/* Spațiu rezervat cât se încarcă conținutul (evită „săritura” paginii) */
+section.featured.pending { min-height: 525px; }
+section.mission.pending { min-height: 360px; }
+@media (max-width: 760px) {
+  section.featured.pending { min-height: 923px; }
+  section.mission.pending { min-height: 566px; }
+}
+#proiect:has(> [data-i18n="js.loading"]) { min-height: 100vh; }

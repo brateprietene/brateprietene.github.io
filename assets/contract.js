@@ -97,7 +97,23 @@
     ];
   }
 
+  // pdf-lib și fontkit (~1,3 MB) se încarcă doar când cineva chiar generează contractul
+  const VER = ((document.currentScript && document.currentScript.src) || '').split('?')[1] || '';
+  const incarcat = {};
+  function incarca(src) {
+    if (!incarcat[src]) {
+      incarcat[src] = new Promise((ok, err) => {
+        const s = document.createElement('script');
+        s.src = src + (VER ? '?' + VER : '');
+        s.onload = ok; s.onerror = () => { delete incarcat[src]; err(new Error('Nu s-a putut încărca ' + src)); };
+        document.head.appendChild(s);
+      });
+    }
+    return incarcat[src];
+  }
+
   async function genereaza(f) {
+    await Promise.all([incarca('assets/pdf-lib.min.js'), incarca('assets/fontkit.umd.min.js')]);
     const { PDFDocument, rgb } = window.PDFLib;
     const pdf = await PDFDocument.create();
     pdf.registerFontkit(window.fontkit);
