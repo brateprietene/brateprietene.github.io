@@ -14,6 +14,8 @@
 
   const DICT = {
     en: {
+      'footer.privacy': 'Privacy policy',
+      'privacy.note': 'This privacy policy is available in Romanian. For questions in English, write to brateprietene@gmail.com.',
       'tr.title': 'What we have raised and where the money went',
       'tr.sub': 'Since the association was founded (May 2026), net amounts after fees.',
       'tr.usesTitle': 'Where the money went',
@@ -157,6 +159,8 @@
     },
 
     de: {
+      'footer.privacy': 'Datenschutzerklärung',
+      'privacy.note': 'Diese Datenschutzerklärung ist auf Rumänisch verfügbar. Für Fragen auf Deutsch oder Englisch schreiben Sie an brateprietene@gmail.com.',
       'tr.title': 'Was wir gesammelt haben und wohin das Geld ging',
       'tr.sub': 'Seit der Gründung des Vereins (Mai 2026), Nettobeträge nach Gebühren.',
       'tr.usesTitle': 'Wohin das Geld ging',
@@ -301,6 +305,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'privacy.note': '',
       'tr.updated': 'Transparență · actualizat la',
       'tr.lei': 'lei',
       'tr.s.firme': 'Firme și organizații',

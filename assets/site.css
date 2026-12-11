@@ -520,3 +520,7 @@ section.transparency { padding: 8px 0 48px; }
 .tr-uses em { display: block; font-style: normal; color: var(--muted); font-size: 15px; margin-top: 2px; }
 .tr-card .fine { color: var(--muted); }
 @media (max-width: 560px) { .tr-card { padding: 18px 16px; } .tr-big { font-size: 32px; } .tr-legend { grid-template-columns: 1fr; } .tr-legend b { text-align: right; } .tr-legend small { display: block; margin-left: 0; } }
+
+/* Politica de confidențialitate */
+.privacy .untranslated:empty { display: none; }
+footer a { color: inherit; }
