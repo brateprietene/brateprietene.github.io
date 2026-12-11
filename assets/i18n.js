@@ -14,6 +14,9 @@
 
   const DICT = {
     en: {
+      'co.copyMail': 'Copy address',
+      'tax.whenClosed': 'For tax on {an} income, the form can be submitted from January until May 25, {urm}.',
+      'tax.whenOpen': 'Deadline: May 25, {an}, for tax on {prec} income.',
       'zelle.title': 'Zelle (from the US)',
       'zelle.text': 'If you have an account with a US bank, you can send dollars with Zelle, straight from your banking app, with no fees.',
       'zelle.warn': '<strong>Please note:</strong> with Zelle, the money goes to Alex’s personal US account, in dollars, not to the association’s account. We include these donations in our public reporting too.',
@@ -68,14 +71,14 @@
       'card.eur': 'Euro',
       'card.usd': 'Dollars',
       'tax.title': 'Redirect 3.5% of your income tax',
-      'tax.text': 'For people who pay income tax in Romania: you can direct 3.5% of it to the association at no cost by filling in Form 230 online, from the start of the year until May 25. The form is in Romanian.',
+      'tax.text': 'For employees in Romania: you can redirect 3.5% of your income tax to the association at no cost by filling in Form 230 online. You can tick the 2-year option so you don’t need to fill it in again next year. The form is in Romanian.',
       'tax.button': 'Redirect',
       'firms.cta': '<strong>Do you represent a company?</strong> Companies registered in Romania can support the association through a sponsorship contract, including by redirecting up to 20% of their corporate income tax.',
       'firms.show': 'Sponsorship for companies',
       'firms.hide': 'Hide company sponsorship',
 
       'co.title': 'Sponsorship for companies',
-      'co.lead': 'Companies can support the association through a sponsorship contract. If the company pays corporate income tax in Romania, the amount can be redirected from that tax: up to 20% of the corporate income tax, capped at 0.75% of turnover. The association is listed in the Romanian register of entities eligible for tax deductions (Registrul entităților).',
+      'co.lead': 'Companies can support the association through a sponsorship contract. If the company pays corporate income tax in Romania, the sponsorship is deducted from that tax: up to 20% of the corporate income tax, capped at 0.75% of turnover. The association is listed in the Romanian register of entities eligible for tax deductions (Registrul entităților).',
       'co.s1': 'Fill in the company details and download the contract',
       'f.firma': 'Company name',
       'f.sediu': 'Registered office',
@@ -103,8 +106,8 @@
       'co.s3text': 'The association signs the contract and sends it back to the email address in the form.',
       'co.s3warn': 'Transfer the amount only after you receive the contract signed by both parties.',
       'co.s4': 'Transfer the amount',
-      'co.s4text': 'Transfer the amount to the account in the contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.',
-      'co.s4tax': 'If you redirect the amount from corporate income tax, also file Form 177 in SPV (the ANAF online portal) with the contract details, by the deadline of the annual corporate income tax return.',
+      'co.s4text': 'Transfer the amount to the account in the contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania. The amount is deducted from corporate income tax, within the legal limits, through the annual corporate income tax return (form 101).',
+      'co.s4tax': '<strong>Another option, with no payment from the company’s account:</strong> after the end of the fiscal year, the company can redirect the amount from the corporate income tax it owes by filing Form 177 in SPV (the ANAF online portal) by the deadline of the annual return (usually June 25). In this case ANAF transfers the money, not the company, and the contract must state that payment is made through Form 177: write to us and we will send you the right contract. This option is not available to companies that owe the minimum turnover tax. For the same amount, choose only one option.',
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
       'sponsors.title': 'Our supporters',
@@ -141,6 +144,9 @@
     },
 
     de: {
+      'co.copyMail': 'Adresse kopieren',
+      'tax.whenClosed': 'Für die Steuer auf Einkünfte aus {an} wird das Formular von Januar bis zum 25. Mai {urm} eingereicht.',
+      'tax.whenOpen': 'Frist: 25. Mai {an}, für die Steuer auf Einkünfte aus {prec}.',
       'zelle.title': 'Zelle (aus den USA)',
       'zelle.text': 'Wenn Sie ein Konto bei einer US-Bank haben, können Sie mit Zelle Dollar senden, direkt aus Ihrer Banking-App und ohne Gebühren.',
       'zelle.warn': '<strong>Hinweis:</strong> Bei Zelle geht das Geld auf Alex’ privates Konto in den USA, in Dollar, nicht auf das Konto des Vereins. Auch diese Spenden legen wir öffentlich offen.',
@@ -195,14 +201,14 @@
       'card.eur': 'Euro',
       'card.usd': 'Dollar',
       'tax.title': '3,5 % der Einkommensteuer zuweisen',
-      'tax.text': 'Für alle, die in Rumänien Einkommensteuer zahlen: Mit dem Formular 230 können Sie dem Verein kostenlos 3,5 % Ihrer Einkommensteuer zuweisen, online von Jahresbeginn bis zum 25. Mai. Das Formular ist auf Rumänisch.',
+      'tax.text': 'Für Angestellte in Rumänien: Mit dem Formular 230 können Sie dem Verein kostenlos 3,5 % Ihrer Einkommensteuer zuweisen, online. Mit der Option für 2 Jahre müssen Sie das Formular im nächsten Jahr nicht erneut ausfüllen. Das Formular ist auf Rumänisch.',
       'tax.button': 'Zuweisen',
       'firms.cta': '<strong>Vertreten Sie ein Unternehmen?</strong> In Rumänien registrierte Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen und dafür bis zu 20 % ihrer Körperschaftsteuer umwidmen.',
       'firms.show': 'Sponsoring für Unternehmen',
       'firms.hide': 'Unternehmenssponsoring ausblenden',
 
       'co.title': 'Sponsoring für Unternehmen',
-      'co.lead': 'Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen. Zahlt das Unternehmen in Rumänien Körperschaftsteuer, kann der Betrag aus dieser Steuer umgewidmet werden: bis zu 20 % der Körperschaftsteuer, höchstens 0,75 % des Umsatzes. Der Verein ist im rumänischen Register der steuerbegünstigten Einrichtungen (Registrul entităților) eingetragen.',
+      'co.lead': 'Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen. Zahlt das Unternehmen in Rumänien Körperschaftsteuer, wird das Sponsoring von dieser Steuer abgezogen: bis zu 20 % der Körperschaftsteuer, höchstens 0,75 % des Umsatzes. Der Verein ist im rumänischen Register der steuerbegünstigten Einrichtungen (Registrul entităților) eingetragen.',
       'co.s1': 'Firmendaten eingeben und Vertrag herunterladen',
       'f.firma': 'Firmenname',
       'f.sediu': 'Firmensitz',
@@ -230,8 +236,8 @@
       'co.s3text': 'Der Verein unterschreibt den Vertrag und schickt ihn an die E-Mail-Adresse aus dem Formular zurück.',
       'co.s3warn': 'Überweisen Sie den Betrag erst, wenn Sie den von beiden Seiten unterschriebenen Vertrag erhalten haben.',
       'co.s4': 'Betrag überweisen',
-      'co.s4text': 'Überweisen Sie den Betrag auf das Konto aus dem Vertrag: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania.',
-      'co.s4tax': 'Wenn Sie den Betrag aus der Körperschaftsteuer umwidmen, reichen Sie zusätzlich das Formular 177 im SPV (Online-Portal der ANAF) mit den Vertragsdaten ein, bis zur Frist der jährlichen Körperschaftsteuererklärung.',
+      'co.s4text': 'Überweisen Sie den Betrag auf das Konto aus dem Vertrag: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania. Der Betrag wird im gesetzlichen Rahmen über die jährliche Körperschaftsteuererklärung (Formular 101) von der Körperschaftsteuer abgezogen.',
+      'co.s4tax': '<strong>Andere Möglichkeit, ohne Zahlung vom Firmenkonto:</strong> Nach Ende des Geschäftsjahres kann das Unternehmen den Betrag aus der geschuldeten Körperschaftsteuer umwidmen, mit dem Formular 177 im SPV (Online-Portal der ANAF) bis zur Frist der Jahreserklärung (in der Regel 25. Juni). Dann überweist die ANAF das Geld, nicht das Unternehmen, und der Vertrag muss die Zahlung über das Formular 177 vorsehen: Schreiben Sie uns, wir senden Ihnen den passenden Vertrag. Nicht möglich für Unternehmen, die die Mindestumsatzsteuer schulden. Für denselben Betrag gilt nur eine der beiden Möglichkeiten.',
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
       'sponsors.title': 'Unsere Unterstützer',
@@ -269,6 +275,9 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'co.copyMail': 'Copiază adresa',
+      'tax.whenClosed': 'Pentru impozitul pe veniturile din {an}, formularul se depune din ianuarie până pe 25 mai {urm}.',
+      'tax.whenOpen': 'Termen: 25 mai {an}, pentru impozitul pe veniturile din {prec}.',
       'js.toc': 'Pe această pagină',
       'js.donate': 'Donează',
       'js.share': 'Distribuie povestea',

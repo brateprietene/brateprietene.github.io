@@ -18,7 +18,7 @@
     b.textContent = I.t('bank.copied');
     b.classList.add('done');
     clearTimeout(b._t);
-    b._t = setTimeout(() => { b.textContent = I.t('bank.copy'); b.classList.remove('done'); }, 1800);
+    b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); b.classList.remove('done'); }, 1800);
   });
 
   // Zelle: numărul de telefon apare doar după clic
@@ -44,4 +44,17 @@
   }
   evidentiaza();
   if (window.I18N) window.I18N.onChange(evidentiaza);
+
+  // Formularul 230: termenul potrivit pentru data de azi (1 ianuarie – 25 mai: anul trecut; altfel: anul în curs, depus anul viitor)
+  function termen230() {
+    const el = document.getElementById('tax-when');
+    if (!el || !window.I18N) return;
+    const azi = new Date();
+    const an = azi.getFullYear();
+    const deschis = azi.getMonth() < 4 || (azi.getMonth() === 4 && azi.getDate() <= 25);
+    const t = window.I18N.t(deschis ? 'tax.whenOpen' : 'tax.whenClosed');
+    el.textContent = t.replace('{an}', an).replace('{prec}', an - 1).replace('{urm}', an + 1);
+  }
+  termen230();
+  if (window.I18N) window.I18N.onChange(termen230);
 })();
