@@ -351,6 +351,33 @@
   // Transparență (content/transparenta.json): totalul strâns, pe surse, și unde au mers banii
   let trDate = null;
   const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4' };
+  // Tooltip pe bara cu surse: mouse, tastatură (Tab) și atingere pe telefon
+  function tooltipBara(bar, tip) {
+    if (!bar || !tip || bar._tip) return;
+    bar._tip = true;
+    let activ = null;
+    const arata = (seg) => {
+      activ = seg;
+      tip.textContent = seg.dataset.tip;
+      tip.hidden = false;
+      const wb = bar.getBoundingClientRect(), ws = seg.getBoundingClientRect();
+      const lt = tip.offsetWidth;
+      let x = ws.left - wb.left + ws.width / 2 - lt / 2;
+      x = Math.max(0, Math.min(x, wb.width - lt));
+      tip.style.left = `${x}px`;
+      bar.querySelectorAll('span').forEach((s) => s.classList.toggle('on', s === seg));
+    };
+    const ascunde = () => { activ = null; tip.hidden = true; bar.querySelectorAll('span').forEach((s) => s.classList.remove('on')); };
+    bar.addEventListener('mouseover', (e) => { const s = e.target.closest('span[data-tip]'); if (s) arata(s); });
+    let atingere = false; // pe telefon, tooltipul rămâne până la o atingere în altă parte
+    bar.addEventListener('pointerdown', (e) => { atingere = e.pointerType !== 'mouse'; });
+    bar.addEventListener('mouseleave', () => { if (!atingere) ascunde(); });
+    bar.addEventListener('focusin', (e) => { const s = e.target.closest('span[data-tip]'); if (s) arata(s); });
+    bar.addEventListener('focusout', () => { if (!atingere) ascunde(); });
+    bar.addEventListener('click', (e) => { const s = e.target.closest('span[data-tip]'); if (s) arata(s); });
+    document.addEventListener('click', (e) => { if (activ && !bar.contains(e.target)) { atingere = false; ascunde(); } });
+  }
+
   async function transparenta() {
     const section = document.getElementById('transparenta');
     if (!section) return;
@@ -370,7 +397,10 @@
       document.getElementById('tr-usd').textContent = trDate.curs_usd ? `≈ ${nr(total / trDate.curs_usd)} $` : '';
       const d = new Date(trDate.actualizat + 'T12:00:00');
       document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
-      document.getElementById('tr-bar').innerHTML = surse.map(([k, v]) => `<span style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}" title="${esc(I.t('tr.s.' + k))}"></span>`).join('');
+      const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${nr(v)} ${I.t('tr.lei')}${trDate.curs_usd ? ` (≈ ${nr(v / trDate.curs_usd)} $)` : ''} · ${Math.round(v / total * 100)}%`;
+      const bar = document.getElementById('tr-bar');
+      bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
+      tooltipBara(bar, document.getElementById('tr-tip'));
       document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${nr(v)} ${esc(I.t('tr.lei'))}<small>${usd(v)}${Math.round(v / total * 100)}%</small></b></li>`).join('');
       document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
         .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${nr(v)} ${esc(I.t('tr.lei'))}</b><em>${trDate.curs_usd ? `≈ ${nr(v / trDate.curs_usd)} $` : ''}</em></li>`).join('');
