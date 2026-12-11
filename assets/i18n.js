@@ -14,6 +14,7 @@
 
   const DICT = {
     en: {
+      'tr.rates': 'National Bank of Romania exchange rates of',
       'tr.s.zelle': 'Zelle (directly to Alex’s account)',
       'footer.privacy': 'Privacy policy',
       'privacy.note': 'This privacy policy is available in Romanian. For questions in English, write to brateprietene@gmail.com.',
@@ -127,7 +128,7 @@
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
       'sponsors.title': 'Our supporters',
-      'links.title': 'Useful links',
+      'links.title': 'Useful resources',
       'sponsors.lead': 'Organizations and companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
       'contact.phone': 'Phone',
@@ -160,6 +161,7 @@
     },
 
     de: {
+      'tr.rates': 'Wechselkurse der Rumänischen Nationalbank vom',
       'tr.s.zelle': 'Zelle (direkt auf Alex’ Konto)',
       'footer.privacy': 'Datenschutzerklärung',
       'privacy.note': 'Diese Datenschutzerklärung ist auf Rumänisch verfügbar. Für Fragen auf Deutsch oder Englisch schreiben Sie an brateprietene@gmail.com.',
@@ -273,7 +275,7 @@
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
       'sponsors.title': 'Unsere Unterstützer',
-      'links.title': 'Nützliche Links',
+      'links.title': 'Hilfreiche Ressourcen',
       'sponsors.lead': 'Organisationen und Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
       'contact.phone': 'Telefon',
@@ -307,6 +309,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'tr.rates': 'Cursuri BNR din',
       'tr.s.zelle': 'Zelle (direct în contul lui Alex)',
       'privacy.note': '',
       'tr.updated': 'Transparență · actualizat la',

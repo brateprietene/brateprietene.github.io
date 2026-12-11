@@ -407,6 +407,15 @@
       const pr = (v) => `${Math.round(v / total * 100)}%`;
       document.getElementById('tr-total').textContent = suma(total);
       document.getElementById('tr-usd').textContent = echiv(total);
+      const rates = document.getElementById('tr-rates');
+      if (rates) {
+        const zi = trDate.curs_data ? new Date(trDate.curs_data + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        const f4 = (x) => Number(x).toLocaleString(loc, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        const parti = [];
+        if (cursUsd) parti.push(`1 $ = ${f4(cursUsd)} ${I.t('tr.lei')}`);
+        if (cursEur) parti.push(`1 € = ${f4(cursEur)} ${I.t('tr.lei')}`);
+        rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
+      }
       const d = new Date(trDate.actualizat + 'T12:00:00');
       document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
       const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;

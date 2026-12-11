@@ -525,6 +525,7 @@ section.transparency { padding: 8px 0 48px; }
 .tr-uses b { display: block; font: 600 22px/1.3 "Lora", Georgia, serif; margin-top: 4px; }
 .tr-uses em { display: block; font-style: normal; color: var(--muted); font-size: 15px; margin-top: 2px; }
 .tr-card .fine { color: var(--muted); }
+.tr-card .tr-rates { margin: 18px 0 4px; font-weight: 600; }
 @media (max-width: 560px) { .tr-card { padding: 18px 16px; } .tr-big { font-size: 32px; } .tr-legend { grid-template-columns: 1fr; } .tr-legend b { text-align: right; } .tr-legend small { display: block; margin-left: 0; } }
 
 /* Politica de confidențialitate */
