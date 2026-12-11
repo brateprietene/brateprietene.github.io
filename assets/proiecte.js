@@ -362,6 +362,7 @@
       }
       const loc = { ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang] || 'ro-RO';
       const nr = (v) => Math.round(v).toLocaleString(loc);
+      const usd = (v) => (trDate.curs_usd ? `≈ ${nr(v / trDate.curs_usd)} $ · ` : '');
       const surse = Object.entries(trDate.surse || {}).filter(([, v]) => v > 0);
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
@@ -370,9 +371,9 @@
       const d = new Date(trDate.actualizat + 'T12:00:00');
       document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
       document.getElementById('tr-bar').innerHTML = surse.map(([k, v]) => `<span style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}" title="${esc(I.t('tr.s.' + k))}"></span>`).join('');
-      document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${nr(v)} ${esc(I.t('tr.lei'))}<small>${Math.round(v / total * 100)}%</small></b></li>`).join('');
+      document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${nr(v)} ${esc(I.t('tr.lei'))}<small>${usd(v)}${Math.round(v / total * 100)}%</small></b></li>`).join('');
       document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
-        .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${nr(v)} ${esc(I.t('tr.lei'))}</b></li>`).join('');
+        .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${nr(v)} ${esc(I.t('tr.lei'))}</b><em>${trDate.curs_usd ? `≈ ${nr(v / trDate.curs_usd)} $` : ''}</em></li>`).join('');
       section.hidden = false;
     } catch (e) { console.error(e); }
   }
