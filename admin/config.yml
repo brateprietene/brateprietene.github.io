@@ -51,6 +51,7 @@ collections:
           - { name: buton_poveste, label: "Textul butonului spre poveste", widget: string, i18n: true, required: [ro] }
           - { name: misiune_titlu, label: "Titlu: misiunea", widget: string, i18n: true, required: [ro] }
           - { name: misiune_text, label: "Text: misiunea asociației", widget: markdown, i18n: true, required: [ro] }
+          - { name: buton_acc, label: "Textul butonului spre pagina despre ACC", widget: string, i18n: true, required: false, hint: "Apare sub textul misiunii." }
       - name: sponsori
         label: Sponsori (organizații și firme)
         file: content/sponsori.json
@@ -93,6 +94,16 @@ collections:
             fields:
               - { name: alex, label: "Pentru tratamentul lui Alex (inclusiv Zelle)", widget: number, value_type: int }
               - { name: disponibil, label: "Disponibil acum (conturi + Stripe)", widget: number, value_type: int }
+      - name: acc
+        label: Pagina despre ACC
+        file: content/acc.json
+        format: json
+        i18n: true
+        fields:
+          - { name: titlu, label: "Titlu", widget: string, i18n: true, required: [ro] }
+          - { name: rezumat, label: "Rezumat (pentru Google și distribuire)", widget: text, i18n: true, required: [ro] }
+          - { name: text, label: "Text", widget: markdown, i18n: true, required: [ro] }
+          - { name: actualizat, label: "Actualizat la", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
       - name: linkuri
         label: Resurse utile
         file: content/linkuri.json

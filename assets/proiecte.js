@@ -109,7 +109,7 @@
         if (window.UI) window.UI.reveal(document);
         const mis = document.getElementById('misiune-continut');
         if (mis && plin(a.misiune_text)) {
-          mis.innerHTML = `<h2>${esc(a.misiune_titlu || '')}</h2>${md(a.misiune_text)}`;
+          mis.innerHTML = `<h2>${esc(a.misiune_titlu || '')}</h2>${md(a.misiune_text)}${plin(a.buton_acc) ? `<p class="cta-actions"><a class="btn outline" href="${esc(I.link('acc.html'))}">${esc(a.buton_acc)}</a></p>` : ''}`;
           document.getElementById('misiune').hidden = false;
           document.getElementById('misiune').classList.remove('pending');
         }
