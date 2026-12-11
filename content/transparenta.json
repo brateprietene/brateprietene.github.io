@@ -1,0 +1,14 @@
+{
+  "actualizat": "2026-12-11",
+  "curs_usd": 4.9235,
+  "surse": {
+    "firme": 167363,
+    "persoane": 89342,
+    "impozit": 51056,
+    "card": 47343
+  },
+  "utilizari": {
+    "alex": 226700,
+    "disponibil": 129063
+  }
+}

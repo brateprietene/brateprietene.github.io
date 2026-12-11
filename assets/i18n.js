@@ -14,6 +14,19 @@
 
   const DICT = {
     en: {
+      'tr.title': 'What we have raised and where the money went',
+      'tr.sub': 'Since the association was founded (May 2026), net amounts after fees.',
+      'tr.usesTitle': 'Where the money went',
+      'tr.note': 'Source: the association’s bank statements and the Stripe report. Amounts in euros and dollars are converted to lei at the National Bank of Romania rate. “Available now” also includes bank interest, minus fees. Donors’ names are not published.',
+      'tr.updated': 'Transparency · updated',
+      'tr.lei': 'lei',
+      'tr.s.firme': 'Companies and organizations',
+      'tr.s.persoane': 'Bank transfers',
+      'tr.s.impozit': '3.5% of income tax',
+      'tr.s.card': 'Card (Stripe)',
+      'tr.u.alex': 'For Alex’s treatment',
+      'tr.u.alti_pacienti': 'For other patients',
+      'tr.u.disponibil': 'Available now',
       'co.copyMail': 'Copy address',
       'tax.whenClosed': 'For tax on {an} income, the form can be submitted from January until May 25, {urm}.',
       'tax.whenOpen': 'Deadline: May 25, {an}, for tax on {prec} income.',
@@ -144,6 +157,19 @@
     },
 
     de: {
+      'tr.title': 'Was wir gesammelt haben und wohin das Geld ging',
+      'tr.sub': 'Seit der Gründung des Vereins (Mai 2026), Nettobeträge nach Gebühren.',
+      'tr.usesTitle': 'Wohin das Geld ging',
+      'tr.note': 'Quelle: Kontoauszüge des Vereins und Stripe-Bericht. Beträge in Euro und Dollar sind zum Kurs der Rumänischen Nationalbank in Lei umgerechnet. „Derzeit verfügbar“ enthält auch Bankzinsen, abzüglich Gebühren. Namen von Spendern werden nicht veröffentlicht.',
+      'tr.updated': 'Transparenz · aktualisiert am',
+      'tr.lei': 'Lei',
+      'tr.s.firme': 'Unternehmen und Organisationen',
+      'tr.s.persoane': 'Banküberweisungen',
+      'tr.s.impozit': '3,5 % der Einkommensteuer',
+      'tr.s.card': 'Karte (Stripe)',
+      'tr.u.alex': 'Für Alex’ Behandlung',
+      'tr.u.alti_pacienti': 'Für andere Patienten',
+      'tr.u.disponibil': 'Derzeit verfügbar',
       'co.copyMail': 'Adresse kopieren',
       'tax.whenClosed': 'Für die Steuer auf Einkünfte aus {an} wird das Formular von Januar bis zum 25. Mai {urm} eingereicht.',
       'tax.whenOpen': 'Frist: 25. Mai {an}, für die Steuer auf Einkünfte aus {prec}.',
@@ -275,6 +301,15 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'tr.updated': 'Transparență · actualizat la',
+      'tr.lei': 'lei',
+      'tr.s.firme': 'Firme și organizații',
+      'tr.s.persoane': 'Transferuri bancare',
+      'tr.s.impozit': '3,5% din impozit',
+      'tr.s.card': 'Card (Stripe)',
+      'tr.u.alex': 'Pentru tratamentul lui Alex',
+      'tr.u.alti_pacienti': 'Pentru alți pacienți',
+      'tr.u.disponibil': 'Disponibil acum',
       'co.copyMail': 'Copiază adresa',
       'tax.whenClosed': 'Pentru impozitul pe veniturile din {an}, formularul se depune din ianuarie până pe 25 mai {urm}.',
       'tax.whenOpen': 'Termen: 25 mai {an}, pentru impozitul pe veniturile din {prec}.',

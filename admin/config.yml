@@ -68,6 +68,28 @@ collections:
               - { name: nume, label: "Numele (firmă sau organizație)", widget: string }
               - { name: logo, label: "Logo (opțional)", widget: image, required: false, media_folder: /assets/sponsori, public_folder: /assets/sponsori, hint: "De preferat PNG cu fundal transparent sau SVG. Fără logo, apare numele." }
               - { name: link, label: "Site-ul (opțional)", widget: string, required: false, hint: "Adresa completă, cu https://. Doar numele și linkul, fără sloganuri sau oferte." }
+      - name: transparenta
+        label: Transparență (sume strânse)
+        file: content/transparenta.json
+        format: json
+        i18n: false
+        fields:
+          - { name: actualizat, label: "Actualizat la", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+          - { name: curs_usd, label: "Curs BNR leu/dolar (pentru echivalentul în dolari)", widget: number, value_type: float }
+          - name: surse
+            label: "Surse (lei, net)"
+            widget: object
+            fields:
+              - { name: firme, label: "Firme și organizații (sponsorizări directe + Formular 177)", widget: number, value_type: int }
+              - { name: persoane, label: "Transferuri bancare de la persoane (lei + euro + dolari, în lei)", widget: number, value_type: int }
+              - { name: impozit, label: "3,5% din impozit (Formular 230)", widget: number, value_type: int }
+              - { name: card, label: "Card (Stripe), în lei", widget: number, value_type: int }
+          - name: utilizari
+            label: "Unde au mers banii (lei)"
+            widget: object
+            fields:
+              - { name: alex, label: "Pentru tratamentul lui Alex", widget: number, value_type: int }
+              - { name: disponibil, label: "Disponibil acum (conturi + Stripe)", widget: number, value_type: int }
       - name: linkuri
         label: Linkuri utile
         file: content/linkuri.json

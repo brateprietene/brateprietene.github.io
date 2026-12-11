@@ -348,9 +348,39 @@
     } catch (e) { console.error(e); }
   }
 
+  // Transparență (content/transparenta.json): totalul strâns, pe surse, și unde au mers banii
+  let trDate = null;
+  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4' };
+  async function transparenta() {
+    const section = document.getElementById('transparenta');
+    if (!section) return;
+    try {
+      if (!trDate) {
+        const r = await fetch('content/transparenta.json', { cache: 'no-cache' });
+        if (!r.ok) return;
+        trDate = await r.json();
+      }
+      const loc = { ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang] || 'ro-RO';
+      const nr = (v) => Math.round(v).toLocaleString(loc);
+      const surse = Object.entries(trDate.surse || {}).filter(([, v]) => v > 0);
+      const total = surse.reduce((s, [, v]) => s + v, 0);
+      if (!total) return;
+      document.getElementById('tr-total').textContent = `${nr(total)} ${I.t('tr.lei')}`;
+      document.getElementById('tr-usd').textContent = trDate.curs_usd ? `≈ ${nr(total / trDate.curs_usd)} $` : '';
+      const d = new Date(trDate.actualizat + 'T12:00:00');
+      document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      document.getElementById('tr-bar').innerHTML = surse.map(([k, v]) => `<span style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}" title="${esc(I.t('tr.s.' + k))}"></span>`).join('');
+      document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${nr(v)} ${esc(I.t('tr.lei'))}<small>${Math.round(v / total * 100)}%</small></b></li>`).join('');
+      document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
+        .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${nr(v)} ${esc(I.t('tr.lei'))}</b></li>`).join('');
+      section.hidden = false;
+    } catch (e) { console.error(e); }
+  }
+
   lista();
   pagina();
   sponsori();
   linkuri();
-  I.onChange(() => { lista(); pagina(); linkuri(); });
+  transparenta();
+  I.onChange(() => { lista(); pagina(); linkuri(); transparenta(); });
 })();
