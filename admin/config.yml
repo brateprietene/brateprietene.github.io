@@ -68,6 +68,24 @@ collections:
               - { name: nume, label: "Numele (firmă sau organizație)", widget: string }
               - { name: logo, label: "Logo (opțional)", widget: image, required: false, media_folder: /assets/sponsori, public_folder: /assets/sponsori, hint: "De preferat PNG cu fundal transparent sau SVG. Fără logo, apare numele." }
               - { name: link, label: "Site-ul (opțional)", widget: string, required: false, hint: "Adresa completă, cu https://. Doar numele și linkul, fără sloganuri sau oferte." }
+      - name: linkuri
+        label: Linkuri utile
+        file: content/linkuri.json
+        format: json
+        i18n: true
+        fields:
+          - name: linkuri
+            label: Linkuri utile
+            label_singular: Link
+            hint: "Apar pe pagina principală, în secțiunea „Linkuri utile”, în ordinea de aici. Fără niciun link, secțiunea nu apare."
+            widget: list
+            required: false
+            i18n: true
+            summary: "{{fields.titlu}}"
+            fields:
+              - { name: titlu, label: "Titlu", widget: string, i18n: true }
+              - { name: url, label: "Adresa", widget: string, i18n: duplicate, hint: "Adresa completă, cu https://" }
+              - { name: descriere, label: "Descriere scurtă (opțional)", widget: text, required: false, i18n: true, hint: "Una-două fraze: ce găsește cititorul acolo." }
       - name: proiecte
         label: Proiecte
         file: content/proiecte.json

@@ -108,6 +108,7 @@
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
       'sponsors.title': 'Our supporters',
+      'links.title': 'Useful links',
       'sponsors.lead': 'Organizations and companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
       'contact.phone': 'Phone',
@@ -234,6 +235,7 @@
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
       'sponsors.title': 'Unsere Unterstützer',
+      'links.title': 'Nützliche Links',
       'sponsors.lead': 'Organisationen und Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
       'contact.phone': 'Telefon',

@@ -318,8 +318,39 @@
     } catch (e) { console.error(e); }
   }
 
+  // Linkuri utile (content/linkuri.json), în limba aleasă, cu româna ca rezervă
+  let linkuriDate = null;
+  async function linkuri() {
+    const section = document.getElementById('linkuri');
+    const ul = document.getElementById('linkuri-lista');
+    if (!section || !ul) return;
+    try {
+      if (!linkuriDate) {
+        const r = await fetch('content/linkuri.json', { cache: 'no-cache' });
+        if (!r.ok) return;
+        linkuriDate = await r.json();
+      }
+      const baza = (linkuriDate.ro && linkuriDate.ro.linkuri) || [];
+      const tr = (linkuriDate[I.lang] && linkuriDate[I.lang].linkuri) || [];
+      const lst = baza.map((x, i) => {
+        const t = tr[i] || {};
+        const url = (x && x.url) || t.url || '';
+        if (!/^https?:\/\//.test(url) || !plin(x.titlu)) return null;
+        return { titlu: plin(t.titlu) ? t.titlu : x.titlu, descriere: plin(t.descriere) ? t.descriere : (x.descriere || ''), url };
+      }).filter(Boolean);
+      if (!lst.length) { section.hidden = true; return; }
+      ul.innerHTML = lst.map((x) => {
+        let gazda = '';
+        try { gazda = new URL(x.url).hostname.replace(/^www\./, ''); } catch (e) { /* adresă invalidă */ }
+        return `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="lk-title">${esc(x.titlu)}</span>${plin(x.descriere) ? `<span class="lk-desc">${esc(x.descriere)}</span>` : ''}<span class="lk-host">${esc(gazda)} ↗</span></a></li>`;
+      }).join('');
+      section.hidden = false;
+    } catch (e) { console.error(e); }
+  }
+
   lista();
   pagina();
   sponsori();
-  I.onChange(() => { lista(); pagina(); });
+  linkuri();
+  I.onChange(() => { lista(); pagina(); linkuri(); });
 })();

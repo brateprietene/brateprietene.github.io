@@ -483,3 +483,16 @@ section.mission.pending { min-height: 360px; }
   section.mission.pending { min-height: 566px; }
 }
 #proiect:has(> [data-i18n="js.loading"]) { min-height: 100vh; }
+
+/* Linkuri utile */
+section.links { padding: 0 0 48px; }
+section.sponsors:not([hidden]) ~ section.links { padding-top: 8px; }
+.links h2 { margin: 0 0 16px; }
+.link-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.link-list a { display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+.link-list a:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(28, 34, 40, .08); }
+.link-list a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.link-list .lk-title { font: 600 18px/1.3 "Lora", Georgia, serif; color: var(--accent); }
+.link-list .lk-desc { font-size: 16px; line-height: 1.5; color: var(--muted); }
+.link-list .lk-host { margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+@media (max-width: 500px) { .link-list { grid-template-columns: 1fr; } }

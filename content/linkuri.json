@@ -1,0 +1,29 @@
+{
+  "ro": {
+    "linkuri": [
+      {
+        "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
+        "url": "https://accrf.org/",
+        "descriere": "Fundația din SUA dedicată cercetării carcinomului adenoid chistic (ACC): finanțează cercetare, are informații pentru pacienți, o listă a studiilor clinice pentru ACC și ajută la găsirea medicilor cu experiență în această boală. Site în engleză."
+      }
+    ]
+  },
+  "en": {
+    "linkuri": [
+      {
+        "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
+        "url": "https://accrf.org/",
+        "descriere": "US foundation dedicated to adenoid cystic carcinoma (ACC) research: it funds research, offers patient information, lists ACC clinical trials and helps patients find doctors experienced with the disease."
+      }
+    ]
+  },
+  "de": {
+    "linkuri": [
+      {
+        "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
+        "url": "https://accrf.org/",
+        "descriere": "US-Stiftung für die Erforschung des adenoid-zystischen Karzinoms (ACC): Sie finanziert Forschung, bietet Informationen für Patienten, listet klinische Studien zu ACC und hilft, erfahrene Ärzte zu finden. Website auf Englisch."
+      }
+    ]
+  }
+}
