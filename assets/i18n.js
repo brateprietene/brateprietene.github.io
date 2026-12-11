@@ -14,12 +14,13 @@
 
   const DICT = {
     en: {
+      'tr.s.zelle': 'Zelle (directly to Alex’s account)',
       'footer.privacy': 'Privacy policy',
       'privacy.note': 'This privacy policy is available in Romanian. For questions in English, write to brateprietene@gmail.com.',
       'tr.title': 'What we have raised and where the money went',
       'tr.sub': 'Since the association was founded (May 2026), net amounts after fees.',
       'tr.usesTitle': 'Where the money went',
-      'tr.note': 'Source: the association’s bank statements and the Stripe report. Amounts in euros and dollars are converted to lei at the National Bank of Romania rate. “Available now” also includes bank interest, minus fees. Donors’ names are not published.',
+      'tr.note': 'Source: the association’s bank statements, the Stripe report and the amounts Alex received through Zelle in the US. Amounts in euros and dollars are converted to lei at the National Bank of Romania rate. “Available now” also includes bank interest, minus fees. Donors’ names are not published.',
       'tr.updated': 'Transparency · updated',
       'tr.lei': 'lei',
       'tr.s.firme': 'Companies and organizations',
@@ -159,12 +160,13 @@
     },
 
     de: {
+      'tr.s.zelle': 'Zelle (direkt auf Alex’ Konto)',
       'footer.privacy': 'Datenschutzerklärung',
       'privacy.note': 'Diese Datenschutzerklärung ist auf Rumänisch verfügbar. Für Fragen auf Deutsch oder Englisch schreiben Sie an brateprietene@gmail.com.',
       'tr.title': 'Was wir gesammelt haben und wohin das Geld ging',
       'tr.sub': 'Seit der Gründung des Vereins (Mai 2026), Nettobeträge nach Gebühren.',
       'tr.usesTitle': 'Wohin das Geld ging',
-      'tr.note': 'Quelle: Kontoauszüge des Vereins und Stripe-Bericht. Beträge in Euro und Dollar sind zum Kurs der Rumänischen Nationalbank in Lei umgerechnet. „Derzeit verfügbar“ enthält auch Bankzinsen, abzüglich Gebühren. Namen von Spendern werden nicht veröffentlicht.',
+      'tr.note': 'Quelle: Kontoauszüge des Vereins, Stripe-Bericht und die Beträge, die Alex in den USA über Zelle erhalten hat. Beträge in Euro und Dollar sind zum Kurs der Rumänischen Nationalbank in Lei umgerechnet. „Derzeit verfügbar“ enthält auch Bankzinsen, abzüglich Gebühren. Namen von Spendern werden nicht veröffentlicht.',
       'tr.updated': 'Transparenz · aktualisiert am',
       'tr.lei': 'Lei',
       'tr.s.firme': 'Unternehmen und Organisationen',
@@ -305,6 +307,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'tr.s.zelle': 'Zelle (direct în contul lui Alex)',
       'privacy.note': '',
       'tr.updated': 'Transparență · actualizat la',
       'tr.lei': 'lei',

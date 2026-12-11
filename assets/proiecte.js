@@ -350,7 +350,7 @@
 
   // Transparență (content/transparenta.json): totalul strâns, pe surse, și unde au mers banii
   let trDate = null;
-  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4' };
+  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4', zelle: '#c9a227' };
   // Tooltip pe bara cu surse: mouse, tastatură (Tab) și atingere pe telefon
   function tooltipBara(bar, tip) {
     if (!bar || !tip || bar._tip) return;

@@ -84,11 +84,12 @@ collections:
               - { name: persoane, label: "Transferuri bancare de la persoane (lei + euro + dolari, în lei)", widget: number, value_type: int }
               - { name: impozit, label: "3,5% din impozit (Formular 230)", widget: number, value_type: int }
               - { name: card, label: "Card (Stripe), în lei", widget: number, value_type: int }
+              - { name: zelle, label: "Zelle (direct în contul lui Alex), în lei", widget: number, value_type: int, required: false }
           - name: utilizari
             label: "Unde au mers banii (lei)"
             widget: object
             fields:
-              - { name: alex, label: "Pentru tratamentul lui Alex", widget: number, value_type: int }
+              - { name: alex, label: "Pentru tratamentul lui Alex (inclusiv Zelle)", widget: number, value_type: int }
               - { name: disponibil, label: "Disponibil acum (conturi + Stripe)", widget: number, value_type: int }
       - name: linkuri
         label: Linkuri utile
