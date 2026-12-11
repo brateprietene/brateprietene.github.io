@@ -7,8 +7,8 @@ backend:
     uploadMedia: "Încarcă „{{path}}” (din administrare)"
     deleteMedia: "Șterge „{{path}}” (din administrare)"
 
-site_url: https://brateprietene.github.io
-display_url: https://brateprietene.github.io
+site_url: https://brateprietene.ro
+display_url: https://brateprietene.ro
 logo:
   src: /logo.png
 

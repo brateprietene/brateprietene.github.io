@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://brateprietene.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://brateprietene.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://brateprietene.github.io/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://brateprietene.github.io/?lang=de"/>
+    <loc>https://brateprietene.ro/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://brateprietene.ro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brateprietene.ro/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brateprietene.ro/?lang=de"/>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://brateprietene.github.io/proiect.html?p=povestea-lui-alex</loc>
+    <loc>https://brateprietene.ro/proiect.html?p=povestea-lui-alex</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://brateprietene.github.io/confidentialitate.html</loc>
+    <loc>https://brateprietene.ro/confidentialitate.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://brateprietene.github.io/disclaimer.html</loc>
+    <loc>https://brateprietene.ro/disclaimer.html</loc>
   </url>
   <url>
-    <loc>https://brateprietene.github.io/feedback.html</loc>
+    <loc>https://brateprietene.ro/feedback.html</loc>
   </url>
   <url>
-    <loc>https://brateprietene.github.io/acc.html</loc>
+    <loc>https://brateprietene.ro/acc.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
