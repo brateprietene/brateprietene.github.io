@@ -100,8 +100,8 @@
             <h2>${esc(a.titlu || cur.titlu)}</h2>
             <div class="feat-text">${md(a.apel)}</div>
             <div class="cta-actions">
-              <a class="btn donate" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
               <a class="btn outline" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
+              <a class="btn donate" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
             </div>
           </div>`;
         document.getElementById('acum').hidden = false;
