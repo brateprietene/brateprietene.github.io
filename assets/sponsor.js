@@ -26,6 +26,15 @@
   if (location.hash === '#companii') arata(true);
   window.addEventListener('hashchange', () => { if (location.hash === '#companii') arata(true); });
 
+  // Varianta de sponsorizare: formularul de contract apare doar la transfer direct; Formularul 177 are pașii lui
+  const bloc177 = document.getElementById('co-177');
+  document.querySelectorAll('input[name="co-varianta"]').forEach((r) => r.addEventListener('change', () => {
+    const v = (document.querySelector('input[name="co-varianta"]:checked') || {}).value;
+    const f = document.getElementById('sponsor-form');
+    if (f) f.hidden = v !== 'transfer';
+    if (bloc177) bloc177.hidden = v !== 'f177';
+  }));
+
   const form = document.getElementById('sponsor-form');
   if (!form) return;
   const genBtn = document.getElementById('gen-contract');

@@ -18,8 +18,8 @@
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=202612111503">
-<link rel="stylesheet" href="assets/site.css?v=202612111503">
+<link rel="stylesheet" href="assets/fonts.css?v=202612111653">
+<link rel="stylesheet" href="assets/site.css?v=202612111653">
 <link rel="alternate" hreflang="ro" href="https://brateprietene.github.io/">
 <link rel="alternate" hreflang="en" href="https://brateprietene.github.io/?lang=en">
 <link rel="alternate" hreflang="de" href="https://brateprietene.github.io/?lang=de">
@@ -156,7 +156,26 @@
       <h3 class="group" data-i18n="co.title">Sponsorizare pentru firme</h3>
       <p class="lead" data-i18n="co.lead">Firmele pot susține asociația printr-un contract de sponsorizare. Dacă firma plătește impozit pe profit, sponsorizarea se scade din impozit: până la 20% din impozitul pe profit, în limita a 0,75% din cifra de afaceri. Asociația este înscrisă în Registrul entităților pentru care se acordă deduceri fiscale.</p>
 
-      <form class="sponsor" id="sponsor-form">
+      <fieldset class="co-choice" id="co-choice">
+        <legend data-i18n="co.choose">Alegeți cum vreți să sponsorizați</legend>
+        <label class="co-opt">
+          <input type="radio" name="co-varianta" value="transfer">
+          <span class="co-opt-body">
+            <span class="co-opt-title" data-i18n="co.optA">Transfer bancar direct</span>
+            <span class="co-opt-desc" data-i18n="co.optAdesc">Firma virează suma în contul asociației, oricând în cursul anului. Suma se scade din impozitul pe profit, prin declarația anuală (formularul 101).</span>
+          </span>
+        </label>
+        <label class="co-opt">
+          <input type="radio" name="co-varianta" value="f177">
+          <span class="co-opt-body">
+            <span class="co-opt-title" data-i18n="co.optB">Redirecționare prin Formularul 177</span>
+            <span class="co-opt-desc" data-i18n="co.optBdesc">Fără plată din contul firmei: după încheierea anului fiscal, ANAF virează asociației o parte din impozitul pe profit datorat.</span>
+          </span>
+        </label>
+      </fieldset>
+      <p class="fine co-one" data-i18n="co.oneOption">Pentru aceeași sumă se alege o singură variantă.</p>
+
+      <form class="sponsor" id="sponsor-form" hidden>
         <ol class="steps">
           <li class="step">
             <span class="num">1</span>
@@ -208,12 +227,38 @@
             <div class="body">
               <h4 data-i18n="co.s4">Virează suma</h4>
               <p data-i18n="co.s4text">Virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania. Suma se scade din impozitul pe profit, în limitele legale, prin declarația anuală de impozit pe profit (formularul 101).</p>
-              <p data-i18n="co.s4tax"><strong>Altă variantă, fără plată din contul firmei:</strong> după încheierea anului fiscal, firma poate redirecționa suma din impozitul pe profit datorat, prin Formularul 177 depus în SPV până la termenul declarației anuale (de regulă 25 iunie). În acest caz banii îi virează ANAF, nu firma, iar contractul se încheie în anul următor celui pentru care se redirecționează impozitul și trebuie să prevadă plata prin Formularul 177: scrieți-ne și vă trimitem contractul potrivit. Varianta nu se aplică firmelor care datorează impozitul minim pe cifra de afaceri. Pentru aceeași sumă se alege o singură variantă.</p>
             </div>
           </li>
         </ol>
         <p class="fine" data-i18n="co.privacy">Datele introduse rămân pe dispozitivul dumneavoastră: contractul se generează în browser, iar emailul îl trimiteți chiar dumneavoastră.</p>
       </form>
+      <div class="sponsor" id="co-177" hidden>
+        <ol class="steps">
+          <li class="step">
+            <span class="num">1</span>
+            <div class="body">
+              <h4 data-i18n="co.b1">Cereți contractul pentru redirecționare</h4>
+              <p data-i18n="co.b1text">Scrieți-ne și vă trimitem contractul, care prevede plata prin Formularul 177. Contractul se încheie în anul următor celui pentru care se redirecționează impozitul: de exemplu, pentru impozitul pe 2026, în 2027.</p>
+              <p class="fine"><a href="mailto:brateprietene@gmail.com?subject=Contract%20sponsorizare%20prin%20Formularul%20177">brateprietene@gmail.com</a> <button type="button" class="copy" data-copy="brateprietene@gmail.com" data-i18n="co.copyMail">Copiază adresa</button></p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="num">2</span>
+            <div class="body">
+              <h4 data-i18n="co.b2">Depuneți Formularul 177 în SPV</h4>
+              <p data-i18n="co.b2text">După ce contractul e semnat de ambele părți, depuneți Formularul 177 în Spațiul Privat Virtual, până la termenul declarației anuale de impozit pe profit (de regulă 25 iunie).</p>
+            </div>
+          </li>
+          <li class="step assoc">
+            <span class="num">3</span>
+            <div class="body">
+              <span class="badge" data-i18n="co.b3badge">Pasul ANAF</span>
+              <h4 data-i18n="co.b3">ANAF virează suma asociației</h4>
+              <p data-i18n="co.b3text">ANAF virează suma în contul asociației dacă impozitul pe profit al firmei este plătit. Varianta nu se aplică firmelor care datorează impozitul minim pe cifra de afaceri.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -263,14 +308,14 @@
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=202612111503"></script>
-<script src="assets/ui.js?v=202612111503"></script>
+<script src="assets/i18n.js?v=202612111653"></script>
+<script src="assets/ui.js?v=202612111653"></script>
 <script src="https://formular230.ro/share/9e07e2f402d" defer></script>
-<script src="assets/contract.js?v=202612111503" defer></script>
-<script src="assets/sponsor.js?v=202612111503" defer></script>
-<script src="assets/transfer.js?v=202612111503"></script>
-<script src="assets/marked.umd.js?v=202612111503"></script>
-<script src="assets/proiecte.js?v=202612111503" defer></script>
+<script src="assets/contract.js?v=202612111653" defer></script>
+<script src="assets/sponsor.js?v=202612111653" defer></script>
+<script src="assets/transfer.js?v=202612111653"></script>
+<script src="assets/marked.umd.js?v=202612111653"></script>
+<script src="assets/proiecte.js?v=202612111653" defer></script>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
