@@ -192,9 +192,9 @@
           },
           {
             "data": "Aprilie – septembrie 2026",
-            "detalii": "[Abemaciclib](https://verzenio.lilly.com/), la recomandarea Dr. Hanna de la Dana-Farber, unde exista un studiu clinic cu Abemaciclib pentru ACC, deși medicamentul e deja aprobat și se găsește pe piață pentru cancerul de sân. L-am primit gratuit în România după ce am câștigat un proces cu CNAS.",
+            "detalii": "**Ce este.** [Abemaciclib](https://www.ema.europa.eu/ro/medicines/human/EPAR/verzenios) (Verzenios) este un medicament oral, sub formă de tablete, din clasa inhibitorilor CDK4/6. Blochează două enzime, CDK4 și CDK6, care au un rol cheie în felul în care celulele cresc și se divid. Astfel, încetinește înmulțirea celulelor tumorale.\n\n**Pentru ce e aprobat.** Deocamdată, doar pentru cancerul de sân cu receptori hormonali pozitivi și HER2 negativ, de obicei împreună cu un tratament hormonal: în forma avansată sau metastatică și, după operație, în forma incipientă cu risc mare de recidivă. Pentru ACC nu e aprobat.\n\n**De ce l-am luat.** Dr. Hanna de la Dana-Farber mi l-a recomandat ca terapie punte: un tratament care să țină boala sub control până devin eligibil pentru studiul cu Emi-Le. La Dana-Farber exista și un studiu clinic cu abemaciclib pentru ACC. L-am primit gratuit în România după ce am câștigat un proces cu CNAS.",
             "in_curs": false,
-            "rezumat": "La recomandarea Dr. Hanna de la Dana-Farber. L-am primit gratuit după un proces câștigat cu CNAS.",
+            "rezumat": "Terapie punte recomandată de Dr. Hanna, până să devin eligibil pentru Emi-Le. L-am primit gratuit după un proces câștigat cu CNAS.",
             "tip": "Tratament",
             "titlu": "Abemaciclib",
             "imagini": [
@@ -459,8 +459,8 @@
             "tip": "Tratament",
             "in_curs": false,
             "titlu": "Abemaciclib",
-            "rezumat": "Recommended by Dr. Hanna at Dana-Farber. I got it free of charge after winning a lawsuit against Romania's national health insurance fund.",
-            "detalii": "[Abemaciclib](https://verzenio.lilly.com/), on the recommendation of Dr. Hanna at Dana-Farber, where there was a clinical trial of Abemaciclib for ACC, even though the drug is already approved and on the market for breast cancer. I received it free of charge in Romania after winning a lawsuit against CNAS, the national health insurance fund.",
+            "rezumat": "A bridging therapy recommended by Dr. Hanna until I became eligible for Emi-Le. I got it free of charge after winning a lawsuit against Romania's national health insurance fund.",
+            "detalii": "**What it is.** [Abemaciclib](https://www.ema.europa.eu/en/medicines/human/EPAR/verzenios) (Verzenio) is an oral drug, taken as tablets, from the class of CDK4/6 inhibitors. It blocks two enzymes, CDK4 and CDK6, that play a key role in how cells grow and divide, and so slows the multiplication of tumor cells.\n\n**What it's approved for.** So far, only for breast cancer that is hormone receptor-positive and HER2-negative, usually together with hormone therapy: in its advanced or metastatic form and, after surgery, in early-stage disease at high risk of coming back. It is not approved for ACC.\n\n**Why I took it.** Dr. Hanna at Dana-Farber recommended it to me as a bridging therapy: a treatment to keep the disease under control until I became eligible for the Emi-Le trial. Dana-Farber also had a clinical trial of abemaciclib for ACC. I received it free of charge in Romania after winning a lawsuit against CNAS, the national health insurance fund.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/abemaciclib.webp",
@@ -723,8 +723,8 @@
             "tip": "Tratament",
             "in_curs": false,
             "titlu": "Abemaciclib",
-            "rezumat": "Auf Empfehlung von Dr. Hanna am Dana-Farber. Ich bekam es kostenlos, nachdem ich einen Prozess gegen die rumänische Krankenkasse gewonnen hatte.",
-            "detalii": "[Abemaciclib](https://verzenio.lilly.com/), auf Empfehlung von Dr. Hanna am Dana-Farber, wo es eine klinische Studie mit Abemaciclib bei ACC gab, obwohl das Medikament für Brustkrebs bereits zugelassen und auf dem Markt ist. Ich bekam es in Rumänien kostenlos, nachdem ich einen Prozess gegen die CNAS, die staatliche Krankenkasse, gewonnen hatte.",
+            "rezumat": "Eine Überbrückungstherapie, die mir Dr. Hanna empfahl, bis ich für Emi-Le infrage kam. Ich bekam es kostenlos, nachdem ich einen Prozess gegen die rumänische Krankenkasse gewonnen hatte.",
+            "detalii": "**Was es ist.** [Abemaciclib](https://www.ema.europa.eu/de/medicines/human/EPAR/verzenios) (Verzenios) ist ein Medikament zum Einnehmen, in Tablettenform, aus der Klasse der CDK4/6-Hemmer. Es blockiert zwei Enzyme, CDK4 und CDK6, die eine Schlüsselrolle dabei spielen, wie Zellen wachsen und sich teilen, und bremst so die Vermehrung der Tumorzellen.\n\n**Wofür es zugelassen ist.** Bisher nur für Brustkrebs, der hormonrezeptor-positiv und HER2-negativ ist, meist zusammen mit einer Hormontherapie: im fortgeschrittenen oder metastasierten Stadium und, nach der Operation, im frühen Stadium mit hohem Rückfallrisiko. Für ACC ist es nicht zugelassen.\n\n**Warum ich es nahm.** Dr. Hanna am Dana-Farber empfahl es mir als Überbrückungstherapie: eine Behandlung, die die Krankheit unter Kontrolle halten sollte, bis ich für die Emi-Le-Studie infrage kam. Am Dana-Farber gab es auch eine klinische Studie mit Abemaciclib bei ACC. Ich bekam es in Rumänien kostenlos, nachdem ich einen Prozess gegen die CNAS, die staatliche Krankenkasse, gewonnen hatte.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/abemaciclib.webp",
