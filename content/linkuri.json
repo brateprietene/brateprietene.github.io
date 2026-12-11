@@ -5,6 +5,16 @@
         "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
         "url": "https://accrf.org/",
         "descriere": "Fundația din SUA dedicată cercetării carcinomului adenoid chistic (ACC): finanțează cercetare, are informații pentru pacienți, o listă a studiilor clinice pentru ACC și ajută la găsirea medicilor cu experiență în această boală. Site în engleză."
+      },
+      {
+        "titlu": "ClinicalTrials.gov – studii clinice pentru ACC",
+        "url": "https://clinicaltrials.gov/search?cond=Adenoid%20Cystic%20Carcinoma",
+        "descriere": "Registrul american al studiilor clinice, cu studii din toată lumea. Linkul deschide direct studiile pentru carcinomul adenoid chistic; alegeți „Recruiting” ca să vedeți doar studiile care încă înscriu pacienți. Site în engleză."
+      },
+      {
+        "titlu": "Portalul european al studiilor clinice (CTIS)",
+        "url": "https://euclinicaltrials.eu/",
+        "descriere": "Baza de date a Agenției Europene a Medicamentului cu studiile clinice aprobate în Uniunea Europeană, cu hartă și căutare în limba română. Căutați „adenoid cystic carcinoma” sau „carcinom adenoid chistic”."
       }
     ]
   },
@@ -14,6 +24,16 @@
         "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
         "url": "https://accrf.org/",
         "descriere": "US foundation dedicated to adenoid cystic carcinoma (ACC) research: it funds research, offers patient information, lists ACC clinical trials and helps patients find doctors experienced with the disease."
+      },
+      {
+        "titlu": "ClinicalTrials.gov – ACC clinical trials",
+        "url": "https://clinicaltrials.gov/search?cond=Adenoid%20Cystic%20Carcinoma",
+        "descriere": "The US registry of clinical trials, with studies from around the world. The link opens the trials for adenoid cystic carcinoma directly; choose “Recruiting” to see only trials still enrolling patients."
+      },
+      {
+        "titlu": "EU Clinical Trials portal (CTIS)",
+        "url": "https://euclinicaltrials.eu/",
+        "descriere": "The European Medicines Agency database of clinical trials authorised in the European Union, with a map and search in all EU languages. Search for “adenoid cystic carcinoma”."
       }
     ]
   },
@@ -23,6 +43,16 @@
         "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
         "url": "https://accrf.org/",
         "descriere": "US-Stiftung für die Erforschung des adenoid-zystischen Karzinoms (ACC): Sie finanziert Forschung, bietet Informationen für Patienten, listet klinische Studien zu ACC und hilft, erfahrene Ärzte zu finden. Website auf Englisch."
+      },
+      {
+        "titlu": "ClinicalTrials.gov – klinische Studien zu ACC",
+        "url": "https://clinicaltrials.gov/search?cond=Adenoid%20Cystic%20Carcinoma",
+        "descriere": "Das US-Register klinischer Studien, mit Studien aus aller Welt. Der Link öffnet direkt die Studien zum adenoid-zystischen Karzinom; wählen Sie „Recruiting“, um nur Studien zu sehen, die noch Patienten aufnehmen. Website auf Englisch."
+      },
+      {
+        "titlu": "EU-Portal für klinische Studien (CTIS)",
+        "url": "https://euclinicaltrials.eu/",
+        "descriere": "Die Datenbank der Europäischen Arzneimittel-Agentur mit den in der EU genehmigten klinischen Studien, mit Karte und Suche auf Deutsch. Suchen Sie nach „adenoid cystic carcinoma“ oder „adenoid-zystisches Karzinom“."
       }
     ]
   }

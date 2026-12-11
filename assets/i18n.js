@@ -14,6 +14,17 @@
 
   const DICT = {
     en: {
+      'footer.disclaimer': 'Disclaimer',
+      'footer.feedback': 'Feedback',
+      'disclaimer.note': 'This disclaimer is available in Romanian. In short: the medical information on this site is not medical advice, the tax information is not tax advice, and we are not responsible for external websites. Questions: brateprietene@gmail.com.',
+      'fb.title': 'Feedback',
+      'fb.lead': 'Every opinion helps: something that doesn’t work on the site, missing information, a mistake you found or an idea. Your message goes straight to the association’s email.',
+      'fb.sent': 'Thank you! Your message has been sent.',
+      'fb.name': 'Name (optional)',
+      'fb.email': 'Email (optional, if you would like a reply)',
+      'fb.message': 'Message',
+      'fb.send': 'Send',
+      'fb.privacy': 'Your message is sent to the association through the FormSubmit service. Details in the <a href="confidentialitate.html">privacy policy</a>.',
       'co.choose': 'Choose how you would like to sponsor',
       'co.optA': 'Direct bank transfer',
       'co.optAdesc': 'The company transfers the amount to the association’s account, at any time during the year. The amount is deducted from corporate income tax through the annual return (form 101).',
@@ -174,6 +185,17 @@
     },
 
     de: {
+      'footer.disclaimer': 'Haftungsausschluss',
+      'footer.feedback': 'Feedback',
+      'disclaimer.note': 'Dieser Haftungsausschluss ist auf Rumänisch verfügbar. Kurz gesagt: Die medizinischen Informationen auf dieser Website sind keine ärztliche Beratung, die steuerlichen Informationen keine Steuerberatung, und für externe Websites übernehmen wir keine Verantwortung. Fragen: brateprietene@gmail.com.',
+      'fb.title': 'Feedback',
+      'fb.lead': 'Jede Meinung hilft: etwas, das auf der Website nicht funktioniert, fehlende Informationen, ein gefundener Fehler oder eine Idee. Ihre Nachricht geht direkt an die E-Mail-Adresse des Vereins.',
+      'fb.sent': 'Vielen Dank! Ihre Nachricht wurde gesendet.',
+      'fb.name': 'Name (optional)',
+      'fb.email': 'E-Mail (optional, falls Sie eine Antwort wünschen)',
+      'fb.message': 'Nachricht',
+      'fb.send': 'Senden',
+      'fb.privacy': 'Ihre Nachricht wird über den Dienst FormSubmit an den Verein gesendet. Details in der <a href="confidentialitate.html">Datenschutzerklärung</a>.',
       'co.choose': 'Wählen Sie, wie Sie sponsern möchten',
       'co.optA': 'Direkte Banküberweisung',
       'co.optAdesc': 'Das Unternehmen überweist den Betrag jederzeit im Laufe des Jahres auf das Konto des Vereins. Der Betrag wird über die jährliche Erklärung (Formular 101) von der Körperschaftsteuer abgezogen.',
@@ -335,6 +357,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'disclaimer.note': '',
       'tr.rates': 'Cursuri BNR din',
       'tr.s.zelle': 'Zelle (direct în contul lui Alex)',
       'privacy.note': '',
