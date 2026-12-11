@@ -387,23 +387,35 @@
         if (!r.ok) return;
         trDate = await r.json();
       }
-      const loc = { ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang] || 'ro-RO';
+      // Moneda după limbă: română → lei, engleză → dolari, germană → euro; la lei și euro, și echivalentul în dolari
+      // (moneda în care se plătește tratamentul). Sumele sunt păstrate în lei; cursurile sunt cele BNR din fișier.
+      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE' }[I.lang] || 'ro-RO';
+      const cursUsd = Number(trDate.curs_usd) || 0;
+      const cursEur = Number(trDate.curs_eur) || 0;
+      const moneda = I.lang === 'en' && cursUsd ? 'USD' : (I.lang === 'de' && cursEur ? 'EUR' : 'RON');
       const nr = (v) => Math.round(v).toLocaleString(loc);
-      const usd = (v) => (trDate.curs_usd ? `≈ ${nr(v / trDate.curs_usd)} $ · ` : '');
+      const inUsd = (lei) => Math.round(lei / cursUsd).toLocaleString(loc, { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+      const suma = (lei) => {
+        if (moneda === 'USD') return inUsd(lei);
+        if (moneda === 'EUR') return Math.round(lei / cursEur).toLocaleString(loc, { style: 'currency', currency: 'EUR', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+        return `${nr(lei)} ${I.t('tr.lei')}`;
+      };
+      const echiv = (lei) => (moneda !== 'USD' && cursUsd ? `≈ ${inUsd(lei)}` : '');
       const surse = Object.entries(trDate.surse || {}).filter(([, v]) => v > 0);
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
-      document.getElementById('tr-total').textContent = `${nr(total)} ${I.t('tr.lei')}`;
-      document.getElementById('tr-usd').textContent = trDate.curs_usd ? `≈ ${nr(total / trDate.curs_usd)} $` : '';
+      const pr = (v) => `${Math.round(v / total * 100)}%`;
+      document.getElementById('tr-total').textContent = suma(total);
+      document.getElementById('tr-usd').textContent = echiv(total);
       const d = new Date(trDate.actualizat + 'T12:00:00');
       document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
-      const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${nr(v)} ${I.t('tr.lei')}${trDate.curs_usd ? ` (≈ ${nr(v / trDate.curs_usd)} $)` : ''} · ${Math.round(v / total * 100)}%`;
+      const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
       const bar = document.getElementById('tr-bar');
       bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
       tooltipBara(bar, document.getElementById('tr-tip'));
-      document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${nr(v)} ${esc(I.t('tr.lei'))}<small>${usd(v)}${Math.round(v / total * 100)}%</small></b></li>`).join('');
+      document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
       document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
-        .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${nr(v)} ${esc(I.t('tr.lei'))}</b><em>${trDate.curs_usd ? `≈ ${nr(v / trDate.curs_usd)} $` : ''}</em></li>`).join('');
+        .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
       section.hidden = false;
     } catch (e) { console.error(e); }
   }

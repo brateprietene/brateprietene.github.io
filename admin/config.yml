@@ -75,7 +75,8 @@ collections:
         i18n: false
         fields:
           - { name: actualizat, label: "Actualizat la", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-          - { name: curs_usd, label: "Curs BNR leu/dolar (pentru echivalentul în dolari)", widget: number, value_type: float }
+          - { name: curs_usd, label: "Curs BNR: lei pentru 1 dolar (sumele în dolari, pe site în engleză și ca echivalent)", widget: number, value_type: float }
+          - { name: curs_eur, label: "Curs BNR: lei pentru 1 euro (sumele în euro, pe site în germană)", widget: number, value_type: float }
           - name: surse
             label: "Surse (lei, net)"
             widget: object
