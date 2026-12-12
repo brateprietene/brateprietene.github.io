@@ -355,8 +355,10 @@
   .main-nav a.nav-donate { background: var(--accent); color: #fff; padding: 8px 16px; margin-left: 6px; }
   .main-nav a.nav-donate:hover { filter: brightness(1.1); }
   section[id], .prose h2 { scroll-margin-top: 84px; }
+  /* Pe ecrane înguste, din meniu rămâne doar butonul „Donează” */
   @media (max-width: 900px) {
-    .main-nav { display: none; }
+    .main-nav a:not(.nav-donate) { display: none; }
+    .main-nav a.nav-donate { margin-left: 0; }
   }
 
   /* Butoane: un mic răspuns la atingere */
@@ -567,3 +569,16 @@ footer a { color: inherit; }
 .prose details.cost-more summary::after { content: "▾"; transition: transform .15s; }
 .prose details.cost-more[open] summary::after { transform: rotate(180deg); }
 .prose details.cost-more ul { margin-top: 4px; }
+
+/* Telefon: loc pentru „Donează” în antet (limbile rămân doar cu steagul) */
+@media (max-width: 560px) {
+  header .wrap { gap: 8px; }
+  .main-nav { margin-left: auto; }
+  .main-nav a.nav-donate { padding: 7px 12px; font-size: 14px; }
+  .lang-switch button span { display: none; }
+  .lang-switch button { padding: 6px 7px; }
+}
+@media (max-width: 400px) {
+  .brand span { font-size: 16px; }
+  .brand img { height: 44px; width: auto; }
+}
