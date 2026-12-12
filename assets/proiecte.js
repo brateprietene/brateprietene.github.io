@@ -275,13 +275,13 @@
           .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${src.replace(/^\//, '')}"${wh(src)} alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
         ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${wh(g.imagine)} alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         </div>
-        <div class="support-cta">
+        ${/\[donatie\]/i.test(p.text || '') ? '' : `<div class="support-cta">
           <p>${esc(I.t('js.ctaText'))}</p>
           <div class="cta-actions">
             <a class="btn donate" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.ctaButton'))}</a>
             <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
           </div>
-        </div>`;
+        </div>`}`;
       // La schimbarea limbii, etapele deschise rămân deschise
       etape().forEach((li, i) => {
         if (deschise.has(i)) { const d = li.querySelector('details'); if (d) d.open = true; }
