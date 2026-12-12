@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const ASOC_EMAIL = 'brateprietene@gmail.com';
+  const ASOC_EMAIL = 'contact@brateprietene.ro';
   const I = window.I18N || { t: (k) => k, onChange() {} };
 
   // Afișarea secțiunii pentru firme
