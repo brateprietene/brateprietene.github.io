@@ -98,7 +98,7 @@
       'lang.label': 'Language',
 
       'hero.title': 'No one should fight illness <em>alone</em>.',
-      'hero.text': 'The Brațe Prietene Association helps cancer patients, especially people with adenoid cystic carcinoma (ACC), a rare cancer of the salivary glands, access modern, personalized treatments, from diagnosis and throughout treatment.',
+      'hero.text': 'The Brațe Prietene Association helps cancer patients, especially people with adenoid cystic carcinoma (ACC), a rare cancer that most often starts in the salivary glands, access modern, personalized treatments, from diagnosis and throughout treatment.',
       'hero.support': 'Support us',
       'hero.contact': 'Contact us',
 
@@ -270,7 +270,7 @@
       'lang.label': 'Sprache',
 
       'hero.title': 'Den Kampf gegen die Krankheit führt niemand <em>allein</em>.',
-      'hero.text': 'Der Verein Brațe Prietene unterstützt Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC), einem seltenen Krebs der Speicheldrüsen, beim Zugang zu modernen, personalisierten Therapien – von der Diagnose an und während der gesamten Behandlung.',
+      'hero.text': 'Der Verein Brațe Prietene unterstützt Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC), einem seltenen Krebs, der meist in den Speicheldrüsen entsteht, beim Zugang zu modernen, personalisierten Therapien – von der Diagnose an und während der gesamten Behandlung.',
       'hero.support': 'Unterstützen Sie uns',
       'hero.contact': 'Kontakt',
 
