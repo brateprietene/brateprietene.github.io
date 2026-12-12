@@ -1,0 +1,49 @@
+"""Scrie direct în HTML textul în română al paginilor care se încarcă din JSON.
+
+Rulează după orice modificare a poveștii (content/proiecte.json) sau a paginii
+despre ACC (content/acc.json), cu site-ul servit local:
+    python3 tools/server.py 8767 &   # server care știe și adresele fără .html
+    python3 tools/prerender.py
+Așa, motoarele de căutare și vizitatorii fără JavaScript văd textul întreg.
+"""
+import asyncio, re, sys
+from playwright.async_api import async_playwright
+
+BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
+PAGINI = [
+    # (fișierul de actualizat, adresa de randat, selectorul conținutului)
+    ('povestea-lui-alex.html', '/povestea-lui-alex.html?lang=ro', '#proiect'),
+    ('acc.html', '/acc.html?lang=ro', '#acc-text'),
+]
+
+def curata(html):
+    # fără clasele de animație (altfel conținutul ar rămâne invizibil fără JavaScript)
+    def cls(m):
+        rest = [c for c in m.group(1).split() if c not in ('reveal', 'in')]
+        return f' class="{" ".join(rest)}"' if rest else ''
+    return re.sub(r' class="([^"]*)"', cls, html)
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for fis, url, sel in PAGINI:
+            pg = await b.new_page()
+            await pg.add_init_script("try{localStorage.setItem('lang','ro')}catch(e){}")
+            await pg.goto(BAZA + url, wait_until='networkidle')
+            await pg.wait_for_timeout(800)
+            html = curata(await pg.locator(sel).inner_html())
+            s = open(fis, encoding='utf-8').read()
+            if '<!-- prerender:start -->' in s:
+                a = s.index('<!-- prerender:start -->') + len('<!-- prerender:start -->')
+                z = s.index('<!-- prerender:end -->')
+            else:
+                tag = re.search(r'<[^>]+id="%s"[^>]*>' % sel[1:], s)
+                a = tag.end(); z = s.index('      </div>\n    </article>', a)
+                html += '\n'
+            s = s[:a] + html + s[z:]
+            open(fis, 'w', encoding='utf-8').write(s)
+            print(fis, len(html), 'caractere')
+            await pg.close()
+        await b.close()
+
+asyncio.run(main())

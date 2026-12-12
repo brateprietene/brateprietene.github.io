@@ -94,13 +94,13 @@
       if (feat && plin(a.apel)) {
         const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
         feat.innerHTML = `
-          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}"${wh(cur.imagine)} alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
+          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link(urlProiect(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}"${wh(cur.imagine)} alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
           <div class="feat-body">
             ${a.eticheta ? `<p class="eyebrow">${esc(a.eticheta)}</p>` : ''}
             <h2>${esc(a.titlu || cur.titlu)}</h2>
             <div class="feat-text">${md(a.apel)}</div>
             <div class="cta-actions">
-              <a class="btn outline" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
+              <a class="btn outline" href="${esc(I.link(urlProiect(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
               <a class="btn donate" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
             </div>
           </div>`;
@@ -117,7 +117,7 @@
       const lst = feat && plin(a.apel) ? toate.slice(1) : toate;
       if (!lst.length) { section.hidden = true; return; }
       grid.innerHTML = lst.map((p) => `
-        <a class="project-card" href="${esc(I.link('proiect.html?p=' + encodeURIComponent(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
+        <a class="project-card" href="${esc(I.link(urlProiect(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
           ${p.imagine ? `<img src="${img(p.imagine)}"${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
           <div class="pc-body">
             <h3>${esc(p.titlu)}</h3>
@@ -250,11 +250,15 @@
     plutitor._act();
   }
 
+  // Proiectele cu pagină proprie, cu textul scris direct în HTML (vezi tools/prerender.py)
+  const PAGINI = { 'povestea-lui-alex': 'povestea-lui-alex' };
+  const urlProiect = (slug) => PAGINI[slug] || ('proiect.html?p=' + encodeURIComponent(slug));
+
   // Pagina unui proiect
   async function pagina() {
     const el = document.getElementById('proiect');
     if (!el) return;
-    const slug = new URLSearchParams(location.search).get('p');
+    const slug = new URLSearchParams(location.search).get('p') || el.dataset.slug;
     try {
       const p = proiecte(await incarca()).find((x) => x.slug === slug);
       if (!p) { el.innerHTML = `<p class="lead">${I.t('js.notFound')}</p>`; return; }
