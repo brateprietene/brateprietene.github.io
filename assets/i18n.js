@@ -14,10 +14,11 @@
 
   const DICT = {
     en: {
+      'co.registry': 'You can check the association’s listing (tax ID 54572354) in the public register on <a href="https://www.anaf.ro" target="_blank" rel="noopener">anaf.ro</a> by searching for the tax ID.',
       'tr.docs': 'On request, we can send the supporting documents (invoices, receipts, bank statements), with confidential details blacked out. Write to us at <a href="mailto:contact@brateprietene.ro">contact@brateprietene.ro</a>.',
-      'footer.disclaimer': 'Disclaimer',
+      'footer.disclaimer': 'Terms and conditions',
       'footer.feedback': 'Feedback',
-      'disclaimer.note': 'This disclaimer is available in Romanian. In short: the medical information on this site is not medical advice, the tax information is not tax advice, and we are not responsible for external websites. Questions: contact@brateprietene.ro.',
+      'disclaimer.note': 'These terms are available in Romanian. In short: donations are voluntary; the sponsorship contract generator works only in your browser and sends us nothing; the medical information on this site is not medical advice and the tax information is not tax advice; we are not responsible for external websites. Questions: contact@brateprietene.ro.',
       'fb.title': 'Feedback',
       'fb.lead': 'Every opinion helps: something that doesn’t work on the site, missing information, a mistake you found or an idea. Your message goes straight to the association’s email.',
       'fb.sent': 'Thank you! Your message has been sent.',
@@ -186,10 +187,11 @@
     },
 
     de: {
+      'co.registry': 'Sie können die Eintragung des Vereins (Steuernummer 54572354) im öffentlichen Register auf <a href="https://www.anaf.ro" target="_blank" rel="noopener">anaf.ro</a> über die Steuernummer prüfen.',
       'tr.docs': 'Auf Anfrage senden wir die Belege (Rechnungen, Quittungen, Kontoauszüge), vertrauliche Angaben geschwärzt. Schreiben Sie uns an <a href="mailto:contact@brateprietene.ro">contact@brateprietene.ro</a>.',
-      'footer.disclaimer': 'Haftungsausschluss',
+      'footer.disclaimer': 'Nutzungsbedingungen',
       'footer.feedback': 'Feedback',
-      'disclaimer.note': 'Dieser Haftungsausschluss ist auf Rumänisch verfügbar. Kurz gesagt: Die medizinischen Informationen auf dieser Website sind keine ärztliche Beratung, die steuerlichen Informationen keine Steuerberatung, und für externe Websites übernehmen wir keine Verantwortung. Fragen: contact@brateprietene.ro.',
+      'disclaimer.note': 'Diese Nutzungsbedingungen sind auf Rumänisch verfügbar. Kurz gesagt: Spenden sind freiwillig; der Generator für Sponsoringverträge arbeitet nur in Ihrem Browser und sendet uns keine Daten; die medizinischen Informationen auf dieser Website sind keine ärztliche Beratung und die steuerlichen Informationen keine Steuerberatung; für externe Websites übernehmen wir keine Verantwortung. Fragen: contact@brateprietene.ro.',
       'fb.title': 'Feedback',
       'fb.lead': 'Jede Meinung hilft: etwas, das auf der Website nicht funktioniert, fehlende Informationen, ein gefundener Fehler oder eine Idee. Ihre Nachricht geht direkt an die E-Mail-Adresse des Vereins.',
       'fb.sent': 'Vielen Dank! Ihre Nachricht wurde gesendet.',
