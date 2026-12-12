@@ -121,7 +121,7 @@
           ${p.imagine ? `<img src="${img(p.imagine)}"${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
           <div class="pc-body">
             <h3>${esc(p.titlu)}</h3>
-            <p>${esc(p.rezumat)}</p>
+            <p>${esc(faraLinkuri(p.rezumat))}</p>
             <span class="more" lang="${esc(I.lang)}">${esc(I.t('js.readStory'))}</span>
           </div>
         </a>`).join('');
@@ -250,6 +250,10 @@
     plutitor._act();
   }
 
+  // Rezumatul poate avea linkuri markdown: în paginile proiectelor le afișăm, în carduri (care sunt deja linkuri) nu
+  const faraLinkuri = (t) => String(t || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  const inline = (t) => (window.marked && window.marked.parseInline ? window.marked.parseInline(String(t || '')) : esc(faraLinkuri(t)));
+
   // Proiectele cu pagină proprie, cu textul scris direct în HTML (vezi tools/prerender.py)
   const PAGINI = { 'povestea-lui-alex': 'povestea-lui-alex' };
   const urlProiect = (slug) => PAGINI[slug] || ('proiect.html?p=' + encodeURIComponent(slug));
@@ -270,7 +274,7 @@
         ${p._tradus ? '' : `<p class="untranslated">${esc(I.t('js.untranslated'))}</p>`}
         <div${p._tradus ? '' : ' lang="ro"'}>
         <h1>${esc(p.titlu)}</h1>
-        ${p.rezumat ? `<p class="lead">${esc(p.rezumat)}</p>` : ''}
+        ${p.rezumat ? `<p class="lead">${inline(p.rezumat)}</p>` : ''}
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
         <div class="prose">${window.marked.parse(p.text || '')
           .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))

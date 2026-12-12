@@ -582,3 +582,13 @@ footer a { color: inherit; }
   .brand span { font-size: 16px; }
   .brand img { height: 44px; width: auto; }
 }
+
+/* Tabelele cu 3 coloane din poveste (ex. costurile inițiale): coloana de detalii se rupe pe rânduri */
+.prose tr > td:nth-child(3):last-child, .prose tr > th:nth-child(3):last-child { white-space: normal; min-width: 14em; vertical-align: top; }
+.prose tr > td:nth-child(3):last-child ~ *, .prose table td { vertical-align: top; }
+.prose td details.cost-more, .prose td details.cost-more summary { font-size: 14px; }
+.prose td details.cost-more ul { font-size: 14px; margin: 4px 0 0; padding-left: 18px; }
+.prose td details.cost-more li { margin: 2px 0; white-space: normal; }
+@media (max-width: 560px) { .prose tr > td:first-child { white-space: normal; min-width: 8em; } }
+.prose td li, .prose td ul { font-size: 14px !important; line-height: 1.4; }
+.prose tr > th:nth-child(3):last-child { text-align: left; }
