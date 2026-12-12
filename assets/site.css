@@ -602,3 +602,6 @@ footer a { color: inherit; }
 .acc-page .table-wrap table td:first-child { width: 22%; }
 /* Pagina ACC: ultimul rând din tabelele comparative nu e un „total” (doar primul tabel îl evidențiază) */
 .acc-page .table-wrap:not(:first-of-type) tbody tr:last-child td { border-top: 0; background: var(--card); }
+.prose td .cost-detail ul { margin: 0; padding-left: 18px; }
+.prose td .cost-detail ul ul { margin-top: 2px; }
+.prose td .cost-detail li { margin: 2px 0; white-space: normal; }
