@@ -592,3 +592,13 @@ footer a { color: inherit; }
 @media (max-width: 560px) { .prose tr > td:first-child { white-space: normal; min-width: 8em; } }
 .prose td li, .prose td ul { font-size: 14px !important; line-height: 1.4; }
 .prose tr > th:nth-child(3):last-child { text-align: left; }
+
+/* Pagina ACC: ilustrații */
+.acc-page .acc-fig { margin: 18px auto 22px; max-width: 520px; text-align: center; }
+.acc-page .acc-fig img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #faf7f2; }
+.acc-page .acc-fig figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.acc-page .acc-histo { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 8px; margin: 2px 0 6px; border: 1px solid var(--line); }
+.acc-page td .acc-histo + br + * , .acc-page td { font-size: .95rem; }
+.acc-page .table-wrap table td:first-child { width: 22%; }
+/* Pagina ACC: ultimul rând din tabelele comparative nu e un „total” (doar primul tabel îl evidențiază) */
+.acc-page .table-wrap:not(:first-of-type) tbody tr:last-child td { border-top: 0; background: var(--card); }
