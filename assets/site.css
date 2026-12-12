@@ -559,3 +559,11 @@ footer a { color: inherit; }
 .acc-page .table-wrap th, .acc-page .table-wrap td { white-space: normal; vertical-align: top; font-size: .95rem; }
 .acc-page .table-wrap td:first-child { font-weight: 600; width: 26%; }
 #misiune .cta-actions { margin-top: 1.4rem; }
+
+/* Detalii pliabile în texte (de ex. RMN-ul inițial, la costuri) */
+.prose details.cost-more { margin: 4px 0 2px; }
+.prose details.cost-more summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: .95em; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.prose details.cost-more summary::-webkit-details-marker { display: none; }
+.prose details.cost-more summary::after { content: "▾"; transition: transform .15s; }
+.prose details.cost-more[open] summary::after { transform: rotate(180deg); }
+.prose details.cost-more ul { margin-top: 4px; }

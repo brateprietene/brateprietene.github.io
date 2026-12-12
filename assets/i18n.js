@@ -14,6 +14,7 @@
 
   const DICT = {
     en: {
+      'tr.docs': 'On request, we can send the supporting documents (invoices, receipts, bank statements), with confidential details blacked out. Write to us at <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.',
       'footer.disclaimer': 'Disclaimer',
       'footer.feedback': 'Feedback',
       'disclaimer.note': 'This disclaimer is available in Romanian. In short: the medical information on this site is not medical advice, the tax information is not tax advice, and we are not responsible for external websites. Questions: brateprietene@gmail.com.',
@@ -185,6 +186,7 @@
     },
 
     de: {
+      'tr.docs': 'Auf Anfrage senden wir die Belege (Rechnungen, Quittungen, Kontoauszüge), vertrauliche Angaben geschwärzt. Schreiben Sie uns an <a href="mailto:brateprietene@gmail.com">brateprietene@gmail.com</a>.',
       'footer.disclaimer': 'Haftungsausschluss',
       'footer.feedback': 'Feedback',
       'disclaimer.note': 'Dieser Haftungsausschluss ist auf Rumänisch verfügbar. Kurz gesagt: Die medizinischen Informationen auf dieser Website sind keine ärztliche Beratung, die steuerlichen Informationen keine Steuerberatung, und für externe Websites übernehmen wir keine Verantwortung. Fragen: brateprietene@gmail.com.',
