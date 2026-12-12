@@ -84,7 +84,7 @@
       'bank.holder': 'Account holder',
       'bank.bank': 'Bank',
       'bank.ref': 'Payment reference',
-      'bank.refValue': 'Donation',
+      'bank.refValue': 'Donation for Alex',
       'bank.copy': 'Copy',
       'bank.copied': 'Copied',
       'thanks.title': 'Thank you for your donation!',
@@ -104,8 +104,8 @@
 
       'projects.title': 'Other projects of the association',
 
-      'support.title': 'Support us',
-      'support.lead': 'Donations go directly to the association’s account. Right now, all of them go to Alex’s treatment.',
+      'support.title': 'Donate for Alex',
+      'support.lead': '<strong>Right now, every donation to the association goes entirely to Alex’s treatment, whichever way you give.</strong> There is no separate “general” donation: any of the options below helps Alex.',
       'card.title': 'Donate by card',
       'card.text': 'Choose the currency and the amount, and donate securely through Stripe, directly to the association’s account.',
       'card.in': 'Donate in:',
@@ -256,7 +256,7 @@
       'bank.holder': 'Kontoinhaber',
       'bank.bank': 'Bank',
       'bank.ref': 'Verwendungszweck',
-      'bank.refValue': 'Spende',
+      'bank.refValue': 'Spende für Alex',
       'bank.copy': 'Kopieren',
       'bank.copied': 'Kopiert',
       'thanks.title': 'Vielen Dank für Ihre Spende!',
@@ -276,8 +276,8 @@
 
       'projects.title': 'Weitere Projekte des Vereins',
 
-      'support.title': 'Unterstützen Sie uns',
-      'support.lead': 'Spenden gehen direkt auf das Konto des Vereins. Derzeit fließen alle in Alex’ Behandlung.',
+      'support.title': 'Spenden für Alex',
+      'support.lead': '<strong>Derzeit fließt jede Spende an den Verein vollständig in Alex’ Behandlung, egal auf welchem Weg Sie spenden.</strong> Eine separate „allgemeine“ Spende gibt es nicht: Jede der folgenden Möglichkeiten hilft Alex.',
       'card.title': 'Mit Karte spenden',
       'card.text': 'Wählen Sie Währung und Betrag und spenden Sie sicher über Stripe, direkt auf das Konto des Vereins.',
       'card.in': 'Spenden in:',
