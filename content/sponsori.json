@@ -3,6 +3,12 @@
     {
       "nume": "Asociația Suedia",
       "logo": "/assets/sponsori/asociatia-suedia.webp"
+    },
+    {
+      "nume": "ROADSTED",
+      "logo": "/assets/sponsori/roadsted.svg",
+      "link": "https://roadsted.ro/",
+      "cu_nume": true
     }
   ]
 }

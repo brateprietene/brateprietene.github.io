@@ -69,6 +69,7 @@ collections:
               - { name: nume, label: "Numele (firmă sau organizație)", widget: string }
               - { name: logo, label: "Logo (opțional)", widget: image, required: false, media_folder: /assets/sponsori, public_folder: /assets/sponsori, hint: "De preferat PNG cu fundal transparent sau SVG. Fără logo, apare numele." }
               - { name: link, label: "Site-ul (opțional)", widget: string, required: false, hint: "Adresa completă, cu https://. Doar numele și linkul, fără sloganuri sau oferte." }
+              - { name: cu_nume, label: "Afișează și numele lângă logo", widget: boolean, required: false, default: false, hint: "Bifează dacă logo-ul e doar un simbol, fără numele firmei scris pe el." }
       - name: transparenta
         label: Transparență (sume strânse)
         file: content/transparenta.json

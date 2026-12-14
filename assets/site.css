@@ -446,6 +446,7 @@
   .sponsor-list li > a:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(28, 34, 40, .08); }
   .sponsor-list img { height: 28px; width: auto; max-width: 100%; object-fit: contain; }
   .sponsor-list .sp-name { font: 600 17px/1.3 "Lora", Georgia, serif; color: var(--ink); text-align: center; }
+  .sponsor-list img + .sp-name { margin-left: 12px; letter-spacing: .06em; }
   @media (max-width: 500px) { .sponsor-list li { flex: 1 1 100%; min-width: 0; } .sponsor-list li > a, .sponsor-list li > div { height: 64px; padding: 10px 16px; } .sponsor-list img { height: auto; max-height: 24px; } }
 
   /* Iconițe: email, Facebook, Instagram (în antet, lângă logo, și în subsol) */
