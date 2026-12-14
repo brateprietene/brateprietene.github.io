@@ -604,3 +604,6 @@ footer a { color: inherit; }
 .prose td .cost-detail ul { margin: 0; padding-left: 18px; }
 .prose td .cost-detail ul ul { margin-top: 2px; }
 .prose td .cost-detail li { margin: 2px 0; white-space: normal; }
+.tr-how { margin: 0 0 18px; padding-left: 20px; color: var(--ink); }
+.tr-how li { margin: 0 0 8px; line-height: 1.55; }
+#cum-folosim { scroll-margin-top: 90px; }

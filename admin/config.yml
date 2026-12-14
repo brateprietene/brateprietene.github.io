@@ -95,6 +95,7 @@ collections:
             widget: object
             fields:
               - { name: alex, label: "Pentru tratamentul lui Alex (inclusiv Zelle)", widget: number, value_type: int }
+              - { name: administrativ, label: "Funcționarea asociației (comisioane, contabilitate, site)", widget: number, value_type: int, required: false, hint: "Apare pe site doar dacă e mai mare decât 0." }
               - { name: disponibil, label: "Disponibil acum (conturi + Stripe)", widget: number, value_type: int }
       - name: acc
         label: Pagina despre ACC
