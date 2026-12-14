@@ -433,7 +433,7 @@
     const salvata = stocare('lang');
     if (LIMBI.includes(salvata)) return salvata;
     // roboții de căutare (Googlebot randează cu browser în engleză) primesc versiunea implicită, română,
-    // ca adresa canonică să fie indexată în română; EN/DE sunt indexate prin ?lang= (hreflang)
+    // ca adresa canonică să fie indexată în română; ?lang=en/de au canonical spre pagina în română (fără hreflang)
     if (/bot|crawl|spider|slurp|facebookexternalhit|bingpreview/i.test(navigator.userAgent || '')) return 'ro';
     const pref = (navigator.languages || [navigator.language || 'ro']).map((l) => String(l).slice(0, 2).toLowerCase());
     if (pref.includes('ro')) return 'ro'; // românii din diaspora au adesea browserul în altă limbă
