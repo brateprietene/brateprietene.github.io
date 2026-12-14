@@ -607,3 +607,11 @@ footer a { color: inherit; }
 .tr-how { margin: 0 0 18px; padding-left: 20px; color: var(--ink); }
 .tr-how li { margin: 0 0 8px; line-height: 1.55; }
 #cum-folosim { scroll-margin-top: 90px; }
+
+/* Cere sprijin */
+section.help-cta { padding: 48px 0 0; }
+.help-card { display: flex; align-items: center; gap: 28px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--hope, #3f7a4a); border-radius: 18px; padding: 28px 32px; }
+.help-card h2 { margin: 0 0 8px; }
+.help-card p { margin: 0; color: var(--muted); }
+.help-card .btn { flex: none; }
+@media (max-width: 720px) { .help-card { flex-direction: column; align-items: flex-start; padding: 22px; } }
