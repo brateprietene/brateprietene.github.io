@@ -313,7 +313,9 @@
     try {
       const r = await fetch('content/sponsori.json', { cache: 'no-cache' });
       if (!r.ok) return;
-      const lista = ((await r.json()).sponsori || []).filter((x) => x && plin(x.nume));
+      // în ordine alfabetică, indiferent de ordinea din fișier sau din panoul de administrare
+      const lista = ((await r.json()).sponsori || []).filter((x) => x && plin(x.nume))
+        .sort((x, y) => x.nume.localeCompare(y.nume, 'ro', { sensitivity: 'base' }));
       if (!lista.length) return;
       ul.innerHTML = lista.map((x) => {
         // cu_nume: logo-ul e doar un simbol, fără nume, așa că afișăm și numele lângă el

@@ -5,6 +5,12 @@
       "logo": "/assets/sponsori/asociatia-suedia.webp"
     },
     {
+      "nume": "msg Romania",
+      "logo": "/assets/sponsori/msg-romania.svg",
+      "link": "https://www.msg-systems.ro/ro/",
+      "inaltime": 40
+    },
+    {
       "nume": "ROADSTED",
       "logo": "/assets/sponsori/roadsted.svg",
       "link": "https://roadsted.ro/",
@@ -15,12 +21,6 @@
       "logo": "/assets/sponsori/runners-club.svg",
       "link": "https://www.runnersclub.ro/",
       "inaltime": 84
-    },
-    {
-      "nume": "msg Romania",
-      "logo": "/assets/sponsori/msg-romania.webp",
-      "link": "https://www.msg-systems.ro/ro/",
-      "inaltime": 40
     }
   ]
 }
