@@ -161,7 +161,7 @@
       'sponsors.lead': 'Organizations and companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
       'contact.phone': 'Phone',
-      'footer.org': '<strong>Brațe Prietene Association</strong> · Tax ID (CIF) 54572354 · Cluj-Napoca, Romania',
+      'footer.org': '<strong>Brațe Prietene Association</strong> · Tax ID (CIF) 54572354 · Legal personality: Civil Decision no. 4948/CC/2026, Cluj-Napoca District Court · Cluj-Napoca, Romania',
 
       'js.readStory': 'Read the story →',
       'js.loading': 'Loading…',
@@ -337,7 +337,7 @@
       'sponsors.lead': 'Organisationen und Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
       'contact.phone': 'Telefon',
-      'footer.org': '<strong>Verein Brațe Prietene</strong> · Steuernummer (CIF) 54572354 · Cluj-Napoca, Rumänien',
+      'footer.org': '<strong>Verein Brațe Prietene</strong> · Steuernummer (CIF) 54572354 · Rechtspersönlichkeit: Beschluss Nr. 4948/CC/2026, Amtsgericht Cluj-Napoca · Cluj-Napoca, Rumänien',
 
       'js.readStory': 'Zur Geschichte →',
       'js.loading': 'Wird geladen …',
