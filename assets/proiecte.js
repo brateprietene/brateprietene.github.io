@@ -317,7 +317,7 @@
       if (!lista.length) return;
       ul.innerHTML = lista.map((x) => {
         // cu_nume: logo-ul e doar un simbol, fără nume, așa că afișăm și numele lângă el
-        const h = Math.min(48, Math.max(20, Number(x.inaltime) || 28));
+        const h = Math.min(84, Math.max(20, Number(x.inaltime) || 28));
         const continut = x.logo
           ? (x.cu_nume
             ? `<img src="${img(x.logo)}" alt="" height="40" style="height:40px" loading="lazy"><span class="sp-name">${esc(x.nume)}</span>`
