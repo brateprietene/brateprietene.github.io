@@ -317,10 +317,11 @@
       if (!lista.length) return;
       ul.innerHTML = lista.map((x) => {
         // cu_nume: logo-ul e doar un simbol, fără nume, așa că afișăm și numele lângă el
+        const h = Math.min(48, Math.max(20, Number(x.inaltime) || 28));
         const continut = x.logo
           ? (x.cu_nume
-            ? `<img src="${img(x.logo)}" alt="" height="40" loading="lazy"><span class="sp-name">${esc(x.nume)}</span>`
-            : `<img src="${img(x.logo)}" alt="${esc(x.nume)}" height="28" loading="lazy">`)
+            ? `<img src="${img(x.logo)}" alt="" height="40" style="height:40px" loading="lazy"><span class="sp-name">${esc(x.nume)}</span>`
+            : `<img src="${img(x.logo)}" alt="${esc(x.nume)}" height="${h}" style="height:${h}px" loading="lazy">`)
           : `<span class="sp-name">${esc(x.nume)}</span>`;
         const link = /^https?:\/\//.test(x.link || '') ? x.link : '';
         return `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored" title="${esc(x.nume)}">${continut}</a>` : `<div title="${esc(x.nume)}">${continut}</div>`}</li>`;

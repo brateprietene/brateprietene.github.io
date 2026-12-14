@@ -9,6 +9,12 @@
       "logo": "/assets/sponsori/roadsted.svg",
       "link": "https://roadsted.ro/",
       "cu_nume": true
+    },
+    {
+      "nume": "Runners Club",
+      "logo": "/assets/sponsori/runners-club.svg",
+      "link": "https://www.runnersclub.ro/",
+      "inaltime": 46
     }
   ]
 }
