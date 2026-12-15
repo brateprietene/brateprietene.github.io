@@ -5,6 +5,12 @@
       "logo": "/assets/sponsori/asociatia-suedia.webp"
     },
     {
+      "nume": "E.ON Business Services Cluj",
+      "logo": "/assets/sponsori/eon-business-services-cluj.svg",
+      "link": "https://www.eon-romania.ro/ro/cariera/eon-business-services-cluj.html",
+      "inaltime": 56
+    },
+    {
       "nume": "msg Romania",
       "logo": "/assets/sponsori/msg-romania.svg",
       "link": "https://www.msg-systems.ro/ro/",
