@@ -163,7 +163,7 @@
       'co.s4tax': '<strong>Another option, with no payment from the company’s account:</strong> after the end of the fiscal year, the company can redirect the amount from the corporate income tax it owes by filing Form 177 in SPV (the ANAF online portal) by the deadline of the annual return (usually June 25). In this case ANAF transfers the money, not the company; the contract is signed in the year after the one whose tax is redirected and must state that payment is made through Form 177: write to us and we will send you the right contract. This option is not available to companies that owe the minimum turnover tax. For the same amount, choose only one option.',
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
-      'sponsors.title': 'Those who stand with us',
+      'sponsors.title': 'Standing with us',
       'links.title': 'Useful resources',
       'sponsors.lead': 'Organizations and companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
@@ -346,7 +346,7 @@
       'co.s4tax': '<strong>Andere Möglichkeit, ohne Zahlung vom Firmenkonto:</strong> Nach Ende des Geschäftsjahres kann das Unternehmen den Betrag aus der geschuldeten Körperschaftsteuer umwidmen, mit dem Formular 177 im SPV (Online-Portal der ANAF) bis zur Frist der Jahreserklärung (in der Regel 25. Juni). Dann überweist die ANAF das Geld, nicht das Unternehmen; der Vertrag wird im Jahr nach dem Steuerjahr geschlossen, dessen Steuer umgewidmet wird, und muss die Zahlung über das Formular 177 vorsehen: Schreiben Sie uns, wir senden Ihnen den passenden Vertrag. Nicht möglich für Unternehmen, die die Mindestumsatzsteuer schulden. Für denselben Betrag gilt nur eine der beiden Möglichkeiten.',
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
-      'sponsors.title': 'Die an unserer Seite stehen',
+      'sponsors.title': 'An unserer Seite',
       'links.title': 'Hilfreiche Ressourcen',
       'sponsors.lead': 'Organisationen und Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
