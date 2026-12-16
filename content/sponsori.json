@@ -33,6 +33,12 @@
       "logo": "/assets/sponsori/runners-club.svg",
       "link": "https://www.runnersclub.ro/",
       "inaltime": 84
+    },
+    {
+      "nume": "YLI Control Acces",
+      "logo": "/assets/sponsori/yli-control-acces.webp",
+      "link": "https://yli.ro/",
+      "inaltime": 36
     }
   ]
 }
