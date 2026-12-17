@@ -813,3 +813,8 @@ section.tr-summary { padding: 8px 0 64px; }
 @media (max-width: 560px) { .trs-card { padding: 22px 20px; } .trs-legend { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
 .mission .help-btn { margin-top: 12px; }
+/* antet pe desktop: limbile doar cu steaguri, ca să încapă și linkul FAQ */
+@media (min-width: 1121px) {
+  .lang-slot .lang-switch button span { display: none; }
+  .lang-slot .lang-switch button { padding: 6px 7px; }
+}
