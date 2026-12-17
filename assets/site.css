@@ -842,3 +842,8 @@ section.help-cta { padding: 0 0 56px; }
 .tr-table tr.total th, .tr-table tr.total td { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 18px; color: var(--accent); }
 .tr-table tr.use.avail th, .tr-table tr.use.avail td { color: var(--hope); }
 @media (max-width: 560px) { .tr-table { font-size: 15px; } .tr-table tr.sub th { padding-left: 12px; } }
+
+/* Lot 3: înălțimea antetului ca variabilă (setată de ui.js), titlu h2 în cardul de transparență */
+body { padding-top: var(--header-h, 120px); }
+@media (max-width: 560px) { body { padding-top: var(--header-h, 100px); } }
+.tr-card h2 { font: 600 20px/1.3 "Lora", Georgia, serif; margin: 26px 0 12px; padding-top: 22px; border-top: 1px solid var(--line); }

@@ -18,7 +18,7 @@
     header.classList.toggle('scrolled', compact);
     void header.offsetHeight;
     header.classList.remove('no-anim');
-    document.body.style.paddingTop = h + 'px';
+    document.documentElement.style.setProperty('--header-h', h + 'px');
   }
   function antet() {
     if (!header) return;

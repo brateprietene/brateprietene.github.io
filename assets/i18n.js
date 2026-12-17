@@ -14,6 +14,13 @@
 
   const DICT = {
     en: {
+      'copy.ibanRon': 'Copy the IBAN in lei',
+      'copy.ibanEur': 'Copy the IBAN in euros',
+      'copy.ibanUsd': 'Copy the IBAN in dollars',
+      'copy.swift': 'Copy the SWIFT/BIC code',
+      'copy.zelleName': 'Copy the Zelle recipient name',
+      'copy.zelleTel': 'Copy the Zelle phone number',
+      'copy.mail': 'Copy the email address',
       'trt.caption': 'Amounts raised and used',
       'trt.asoc': 'Received in the association’s accounts',
       'trt.zelle': 'Received directly by Alex through Zelle',
@@ -264,6 +271,13 @@
     },
 
     de: {
+      'copy.ibanRon': 'IBAN in Lei kopieren',
+      'copy.ibanEur': 'IBAN in Euro kopieren',
+      'copy.ibanUsd': 'IBAN in Dollar kopieren',
+      'copy.swift': 'SWIFT/BIC-Code kopieren',
+      'copy.zelleName': 'Name des Zelle-Empfängers kopieren',
+      'copy.zelleTel': 'Zelle-Telefonnummer kopieren',
+      'copy.mail': 'E-Mail-Adresse kopieren',
       'trt.caption': 'Gesammelte und verwendete Beträge',
       'trt.asoc': 'Auf den Konten des Vereins eingegangen',
       'trt.zelle': 'Direkt von Alex über Zelle erhalten',
@@ -515,6 +529,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'copy.zelleTel': 'Copiază numărul de telefon Zelle',
       'trt.caption': 'Sumele strânse și folosite',
       'trt.asoc': 'Intrat în conturile asociației',
       'trt.zelle': 'Primit direct de Alex prin Zelle',
@@ -688,7 +703,7 @@
     if (!loc || loc.querySelector('.lang-switch')) return;
     const nav = document.createElement('nav');
     nav.className = 'lang-switch';
-    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${l.toUpperCase()}</span></button>`).join('');
+    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-label="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${l.toUpperCase()}</span></button>`).join('');
     nav.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-lang]');
       if (b) seteaza(b.dataset.lang);

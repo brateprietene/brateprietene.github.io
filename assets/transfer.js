@@ -46,6 +46,7 @@
         row.innerHTML = '<span class="cp-label"></span><code id="zelle-tel"></code><button type="button" class="copy" id="zelle-copy" data-i18n="bank.copy"></button>';
         row.querySelector('.cp-label').textContent = I.t('zelle.label') || 'Telefon:';
         row.querySelector('button').textContent = I.t('bank.copy') || 'Copiază';
+        row.querySelector('button').setAttribute('aria-label', I.t('copy.zelleTel') || 'Copiază numărul de telefon Zelle');
         box.appendChild(row);
       }
       const tel = document.getElementById('zelle-tel');
