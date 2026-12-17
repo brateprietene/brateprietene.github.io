@@ -21,6 +21,18 @@
     b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); b.classList.remove('done'); }, 1800);
   });
 
+  // Zelle (pe pagina principală): butonul deschide chenarul cu explicația și datele
+  const zTog = document.getElementById('zelle-toggle');
+  const zPanel = document.getElementById('zelle-panel');
+  if (zTog && zPanel) {
+    zTog.addEventListener('click', () => {
+      const deschis = zPanel.hidden;
+      zPanel.hidden = !deschis;
+      zTog.setAttribute('aria-expanded', String(deschis));
+      if (deschis) zPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
   // Zelle: numărul de telefon apare doar după clic
   const zBtn = document.getElementById('zelle-show');
   if (zBtn) {

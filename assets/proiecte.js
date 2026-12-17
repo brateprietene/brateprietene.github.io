@@ -101,20 +101,14 @@
             <div class="feat-text">${md(a.apel)}</div>
             <div class="cta-actions">
               <a class="btn outline" href="${esc(I.link(urlProiect(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
-              <a class="btn donate" href="#sustine">${esc(a.buton_donatie || I.t('js.donate'))}</a>
             </div>
           </div>`;
         document.getElementById('acum').hidden = false;
         document.getElementById('acum').classList.remove('pending');
         if (window.UI) window.UI.reveal(document);
-        const mis = document.getElementById('misiune-continut');
-        if (mis && plin(a.misiune_text)) {
-          mis.innerHTML = `<h2>${esc(a.misiune_titlu || '')}</h2>${md(a.misiune_text)}${plin(a.buton_acc) ? `<p class="cta-actions"><a class="btn outline" href="${esc(I.link('acc.html'))}">${esc(a.buton_acc)}</a></p>` : ''}`;
-          document.getElementById('misiune').hidden = false;
-          document.getElementById('misiune').classList.remove('pending');
-        }
       }
-      const lst = feat && plin(a.apel) ? toate.slice(1) : toate;
+      // pe pagina principală, cel mult trei proiecte (fără proiectul curent)
+      const lst = (feat && plin(a.apel) ? toate.slice(1) : toate).slice(0, 3);
       if (!lst.length) { section.hidden = true; return; }
       grid.innerHTML = lst.map((p) => `
         <a class="project-card" href="${esc(I.link(urlProiect(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
@@ -131,11 +125,49 @@
       console.error(e);
     } finally {
       // spațiul rezervat la încărcare: secțiunile rămase goale se ascund
-      for (const id of ['acum', 'misiune']) {
+      for (const id of ['acum']) {
         const s = document.getElementById(id);
         if (s && s.classList.contains('pending')) { s.classList.remove('pending'); s.hidden = true; }
       }
     }
+  }
+
+
+  // Misiunea (content/acasa.json): pe pagina principală și pe „Despre noi”
+  async function misiune() {
+    const mis = document.getElementById('misiune-continut');
+    if (!mis) return;
+    const sec = document.getElementById('misiune');
+    try {
+      const a = await acasa();
+      if (!plin(a.misiune_text)) throw new Error('fără misiune');
+      const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
+      const cuAcc = mis.dataset.faraAcc === undefined && plin(a.buton_acc);
+      const titlu = mis.dataset.faraTitlu === undefined ? `<h2>${esc(a.misiune_titlu || '')}</h2>` : '';
+      mis.innerHTML = `${titlu}${md(a.misiune_text)}${cuAcc ? `<p class="cta-actions"><a class="btn outline" href="${esc(I.link('acc.html'))}">${esc(a.buton_acc)}</a></p>` : ''}`;
+      if (sec) { sec.hidden = false; sec.classList.remove('pending'); }
+      if (window.UI) window.UI.reveal(document);
+    } catch (e) {
+      if (sec && sec.classList.contains('pending')) { sec.classList.remove('pending'); sec.hidden = true; }
+    }
+  }
+
+  // „Despre noi”: toate proiectele publicate
+  async function toateProiectele() {
+    const grid = document.getElementById('proiecte-toate');
+    if (!grid) return;
+    try {
+      const toate = proiecte(await incarca());
+      grid.innerHTML = toate.map((p) => `
+        <a class="project-card" href="${esc(I.link(urlProiect(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
+          ${p.imagine ? `<img src="${img(p.imagine)}"${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
+          <div class="pc-body">
+            <h3>${esc(p.titlu)}</h3>
+            <p>${esc(faraLinkuri(p.rezumat))}</p>
+            <span class="more" lang="${esc(I.lang)}">${esc(I.t('js.readStory'))}</span>
+          </div>
+        </a>`).join('');
+    } catch (e) { console.error(e); }
   }
 
   // Cronologie
@@ -190,7 +222,7 @@
       <h3>${esc(I.t('js.boxTitle'))}</h3>
       <p>${esc(I.t('js.boxText'))}</p>
       <div class="cta-actions">
-        <a class="btn donate" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.donate'))}</a>
+        <a class="btn donate" href="${esc(I.link('./#sustine'))}" data-track="click_donate">${esc(I.t('js.donate'))}</a>
         <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
       </div>
     </aside>`;
@@ -230,6 +262,7 @@
     if (!plutitor) {
       plutitor = document.createElement('a');
       plutitor.className = 'float-donate';
+      plutitor.dataset.track = 'click_donate';
       document.body.appendChild(plutitor);
       const vizibile = new Set();
       const actualizeaza = () => {
@@ -286,7 +319,7 @@
         ${/\[donatie\]/i.test(p.text || '') ? '' : `<div class="support-cta">
           <p>${esc(I.t('js.ctaText'))}</p>
           <div class="cta-actions">
-            <a class="btn donate" href="${esc(I.link('./#sustine'))}">${esc(I.t('js.ctaButton'))}</a>
+            <a class="btn donate" href="${esc(I.link('./#sustine'))}" data-track="click_donate">${esc(I.t('js.ctaButton'))}</a>
             <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
           </div>
         </div>`}`;
@@ -395,6 +428,8 @@
   async function transparenta() {
     const section = document.getElementById('transparenta');
     if (!section) return;
+    const complet = !!document.getElementById('tr-total');
+    const rezumat = !!document.getElementById('trs-total');
     try {
       if (!trDate) {
         const r = await fetch('content/transparenta.json', { cache: 'no-cache' });
@@ -419,34 +454,54 @@
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
       const pr = (v) => `${Math.round(v / total * 100)}%`;
-      document.getElementById('tr-total').textContent = suma(total);
-      document.getElementById('tr-usd').textContent = echiv(total);
-      const rates = document.getElementById('tr-rates');
-      if (rates) {
-        const zi = trDate.curs_data ? new Date(trDate.curs_data + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-        const f4 = (x) => Number(x).toLocaleString(loc, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-        const parti = [];
-        if (cursUsd) parti.push(`1 $ = ${f4(cursUsd)} ${I.t('tr.lei')}`);
-        if (cursEur) parti.push(`1 € = ${f4(cursEur)} ${I.t('tr.lei')}`);
-        rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
+      const zi = (x) => new Date(x + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+      if (complet) {
+        document.getElementById('tr-total').textContent = suma(total);
+        document.getElementById('tr-usd').textContent = echiv(total);
+        const rates = document.getElementById('tr-rates');
+        if (rates) {
+          const zi = trDate.curs_data ? new Date(trDate.curs_data + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+          const f4 = (x) => Number(x).toLocaleString(loc, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+          const parti = [];
+          if (cursUsd) parti.push(`1 $ = ${f4(cursUsd)} ${I.t('tr.lei')}`);
+          if (cursEur) parti.push(`1 € = ${f4(cursEur)} ${I.t('tr.lei')}`);
+          rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
+        }
+        document.getElementById('tr-updated').textContent = `${I.t('trs.updated')} ${zi(trDate.actualizat)}`;
+        const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
+        const bar = document.getElementById('tr-bar');
+        bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
+        tooltipBara(bar, document.getElementById('tr-tip'));
+        document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
+        document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
+          .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
+
       }
-      const d = new Date(trDate.actualizat + 'T12:00:00');
-      document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
-      const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
-      const bar = document.getElementById('tr-bar');
-      bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
-      tooltipBara(bar, document.getElementById('tr-tip'));
-      document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
-      document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
-        .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
+      if (rezumat) {
+        const util = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0);
+        const chelt = util.filter(([k]) => k !== 'disponibil');
+        const totalChelt = chelt.reduce((s, [, v]) => s + v, 0);
+        const disp = (trDate.utilizari || {}).disponibil || 0;
+        const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        set('trs-total', suma(total));
+        set('trs-spent', suma(totalChelt)); set('trs-spent-usd', echiv(totalChelt));
+        set('trs-spent-label', chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent'));
+        set('trs-avail', suma(disp)); set('trs-avail-usd', echiv(disp));
+        const baza = totalChelt + disp;
+        const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = baza ? `${(v / baza * 100).toFixed(2)}%` : '0'; };
+        seg('trs-seg-spent', totalChelt); seg('trs-seg-avail', disp);
+        set('trs-updated', `${I.t('trs.updated')} ${zi(trDate.actualizat)}`);
+      }
       section.hidden = false;
     } catch (e) { console.error(e); }
   }
 
   lista();
+  misiune();
+  toateProiectele();
   pagina();
   sponsori();
   linkuri();
   transparenta();
-  I.onChange(() => { lista(); pagina(); linkuri(); transparenta(); });
+  I.onChange(() => { lista(); misiune(); toateProiectele(); pagina(); linkuri(); transparenta(); });
 })();
