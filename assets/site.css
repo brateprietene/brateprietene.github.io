@@ -908,3 +908,6 @@ section.home-art { padding: 64px 0 8px; }
 @media (max-width: 600px) { .art-track { grid-auto-columns: 84%; } .home-art-lead { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .art-pause { display: none; } }
 .art-controls[hidden] { display: none; }
+section.home-links { padding: 56px 0 8px; }
+.home-links .home-art-head { margin-bottom: 20px; }
+.home-links .home-art-head h2 { font: 600 clamp(28px, 3.6vw, 36px)/1.2 "Lora", Georgia, serif; color: var(--accent); margin: 0; }

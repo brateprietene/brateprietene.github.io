@@ -14,6 +14,7 @@
 
   const DICT = {
     en: {
+      'links.page': 'Resources page',
       'art.homeTitle': 'Recent articles',
       'art.all': 'All articles',
       'art.carousel': 'carousel',
@@ -287,6 +288,7 @@
     },
 
     de: {
+      'links.page': 'Seite mit Ressourcen',
       'art.homeTitle': 'Neueste Artikel',
       'art.all': 'Alle Artikel',
       'art.carousel': 'Karussell',
@@ -561,6 +563,7 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'links.page': 'Pagina de resurse',
       'art.homeTitle': 'Articole recente',
       'art.all': 'Toate articolele',
       'art.carousel': 'carusel',
