@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://brateprietene.ro/</loc>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://brateprietene.ro/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://brateprietene.ro/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://brateprietene.ro/?lang=de"/>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
@@ -27,7 +24,6 @@
   </url>
   <url><loc>https://brateprietene.ro/cere-sprijin</loc></url>
   <url><loc>https://brateprietene.ro/despre-noi</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://brateprietene.ro/donatii</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://brateprietene.ro/redirectioneaza-3-5</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://brateprietene.ro/sponsorizare-firme</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://brateprietene.ro/transparenta</loc><lastmod>2026-12-16</lastmod></url>
