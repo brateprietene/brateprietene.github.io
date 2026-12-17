@@ -847,3 +847,15 @@ section.help-cta { padding: 0 0 56px; }
 body { padding-top: var(--header-h, 120px); }
 @media (max-width: 560px) { body { padding-top: var(--header-h, 100px); } }
 .tr-card h2 { font: 600 20px/1.3 "Lora", Georgia, serif; margin: 26px 0 12px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+/* Caseta 3,5%: termenul în stânga, butonul în dreapta, aliniate pe centru */
+.box-230.way { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 22px 26px; }
+.box-230.way p { flex: 0 1 auto; margin: 0 !important; }
+.box-230 #tax-when { flex: 1 1 320px; display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.box-230 #tax-when::before { content: ""; flex: none; width: 40px; height: 40px; border-radius: 10px; background: #fbeee8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4502f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.box-230 #tax-when:empty { display: none; }
+.box-230.way .btn { align-self: center; white-space: nowrap; }
+@media (max-width: 560px) {
+  .box-230.way { padding: 18px; }
+  .box-230.way p:last-child, .box-230.way .btn { width: 100%; text-align: center; }
+}
