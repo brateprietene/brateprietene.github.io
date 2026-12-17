@@ -95,12 +95,50 @@ def main():
     # Pagina de listă
     desc = ('Articole despre cancer scrise pe înțelesul tuturor: prevenție, depistare, '
             'date și statistici, nutriție. Cu surse verificate.')
+    categorii = []
+    for a in articole:
+        if a['categorie'] not in categorii:
+            categorii.append(a['categorie'])
+    index_json = json.dumps([{
+        'slug': a['slug'], 'titlu': a['titlu'], 'rezumat': a['rezumat'], 'categorie': a['categorie'],
+        'text': re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', a['corp']))).strip(),
+    } for a in articole], ensure_ascii=False).replace('</', '<\\/')
+
+    def element_timeline(a):
+        return (f'<li class="at-item" data-slug="{a["slug"]}" data-cat="{esc(a["categorie"])}">'
+                f'<div class="at-date"><time datetime="{a["data"]}">{data_ro(a["data"])}</time></div>'
+                f'<div class="at-dot" aria-hidden="true"></div>'
+                f'<div class="at-card"><a href="{a["slug"]}">'
+                f'<span class="art-cat">{esc(a["categorie"])}</span>'
+                f'<h2 class="at-title">{esc(a["titlu"])}</h2>'
+                f'<p class="at-sum">{esc(a["rezumat"])}</p>'
+                f'<p class="at-snippet" hidden></p>'
+                f'<span class="art-meta"><span class="at-date-inline">{data_ro(a["data"])} · </span>{minute(a["corp"])} min de citit</span>'
+                f'</a></div></li>')
+
+    subiecte = ''.join(
+        f'<button type="button" class="at-topic" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}</button>'
+        for c in categorii)
     corp_idx = (f'<main class="article articles">\n  <div class="wrap">\n'
                 f'    <h1 data-i18n="art.title">Articole</h1>\n'
                 f'    <p class="lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
                 f'prevenție, depistare, tratamente și nutriție, cu surse verificate.</p>\n    {nota_lb}\n'
-                f'    <ul class="art-list">\n      ' + '\n      '.join(card(a, '') for a in articole) +
-                '\n    </ul>\n  </div>\n</main>')
+                f'    <div class="at-tools" hidden>\n'
+                f'      <div class="at-search"><label for="at-q" class="sr-only" data-i18n="art.searchLabel">Caută în articole</label>'
+                f'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+                f'<input type="search" id="at-q" autocomplete="off" spellcheck="false" '
+                f'placeholder="Caută: screening, fibre, HPV, fumat…" data-i18n-attr="placeholder:art.searchPh">'
+                f'<button type="button" class="at-clear" hidden aria-label="Șterge căutarea" data-i18n-attr="aria-label:art.clear">×</button></div>\n'
+                f'      <div class="at-topics" role="group" aria-label="Subiecte" data-i18n-attr="aria-label:art.topics">'
+                f'<button type="button" class="at-topic" data-cat="" aria-pressed="true" data-i18n="art.allTopics">Toate</button>{subiecte}</div>\n'
+                f'      <p class="at-status" id="at-status" aria-live="polite"></p>\n'
+                f'    </div>\n'
+                f'    <ol class="at-timeline" id="at-timeline">\n      ' + '\n      '.join(element_timeline(a) for a in articole) +
+                '\n    </ol>\n'
+                '    <button type="button" class="btn outline at-more" id="at-more" hidden data-i18n="art.older">Arată articole mai vechi</button>\n'
+                f'    <script type="application/json" id="art-index">{index_json}</script>\n'
+                '    <script src="../assets/articole-cautare.js?v=1" defer></script>\n'
+                '  </div>\n</main>')
     pag = (construieste_head(head, 'Articole', desc, f'{SITE}/articole/', 'website') +
            '<body data-titlu-cheie="page.articles">\n' + nav_curent(header_rel, '../articole/') +
            corp_idx + footer_rel)

@@ -14,6 +14,16 @@
 
   const DICT = {
     en: {
+      'art.searchLabel': 'Search the articles',
+      'art.searchPh': 'Search (in Romanian): screening, fibre, HPV…',
+      'art.clear': 'Clear search',
+      'art.topics': 'Topics',
+      'art.allTopics': 'All',
+      'art.older': 'Show older articles',
+      'art.none': 'No article matches. Try another word or choose “All”.',
+      'art.partial': 'No article contains all the terms. Closest results:',
+      'art.one': 'article found',
+      'art.many': 'articles found',
       'links.page': 'Resources page',
       'art.homeTitle': 'Recent articles',
       'art.all': 'All articles',
@@ -288,6 +298,16 @@
     },
 
     de: {
+      'art.searchLabel': 'Artikel durchsuchen',
+      'art.searchPh': 'Suche (auf Rumänisch): screening, fibre, HPV…',
+      'art.clear': 'Suche löschen',
+      'art.topics': 'Themen',
+      'art.allTopics': 'Alle',
+      'art.older': 'Ältere Artikel anzeigen',
+      'art.none': 'Kein Artikel passt. Versuchen Sie ein anderes Wort oder wählen Sie „Alle“.',
+      'art.partial': 'Kein Artikel enthält alle Begriffe. Nächstliegende Ergebnisse:',
+      'art.one': 'Artikel gefunden',
+      'art.many': 'Artikel gefunden',
       'links.page': 'Seite mit Ressourcen',
       'art.homeTitle': 'Neueste Artikel',
       'art.all': 'Alle Artikel',
@@ -563,6 +583,16 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'art.searchLabel': 'Caută în articole',
+      'art.searchPh': 'Caută: screening, fibre, HPV, fumat…',
+      'art.clear': 'Șterge căutarea',
+      'art.topics': 'Subiecte',
+      'art.allTopics': 'Toate',
+      'art.older': 'Arată articole mai vechi',
+      'art.none': 'Niciun articol nu se potrivește. Încercați alt cuvânt sau alegeți „Toate”.',
+      'art.partial': 'Niciun articol nu conține toți termenii. Cele mai apropiate rezultate:',
+      'art.one': 'articol găsit',
+      'art.many': 'articole găsite',
       'links.page': 'Pagina de resurse',
       'art.homeTitle': 'Articole recente',
       'art.all': 'Toate articolele',

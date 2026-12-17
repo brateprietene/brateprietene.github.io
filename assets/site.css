@@ -911,3 +911,56 @@ section.home-art { padding: 64px 0 8px; }
 section.home-links { padding: 56px 0 8px; }
 .home-links .home-art-head { margin-bottom: 20px; }
 .home-links .home-art-head h2 { font: 600 clamp(28px, 3.6vw, 36px)/1.2 "Lora", Georgia, serif; color: var(--accent); margin: 0; }
+
+/* /articole: căutare, subiecte și linia timpului */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.articles .wrap { max-width: 980px; }
+.at-tools { margin: 6px 0 28px; }
+.at-search { position: relative; max-width: 640px; }
+.at-search svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.at-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 14px 46px 14px 46px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); -webkit-appearance: none; appearance: none; }
+.at-search input::-webkit-search-cancel-button { display: none; }
+.at-search input:focus { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.at-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.at-clear:hover { background: var(--line); }
+.at-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.at-topic { font: inherit; font-size: 15px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; min-height: 40px; }
+.at-topic:hover { border-color: var(--accent); }
+.at-topic[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.at-topic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.at-status { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.at-timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.at-timeline::before { content: ""; position: absolute; left: 150px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.at-item { display: grid; grid-template-columns: 128px 44px 1fr; align-items: start; padding-bottom: 26px; }
+.at-item[hidden] { display: none; }
+.at-date { text-align: right; padding-top: 22px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.at-dot { justify-self: center; margin-top: 25px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 3px solid var(--accent); position: relative; z-index: 1; }
+.at-item:first-child .at-dot { background: var(--accent); }
+.at-card a { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: box-shadow .2s ease, border-color .2s ease; }
+.at-card a:hover { box-shadow: 0 8px 26px rgba(21, 69, 111, .10); border-color: #c9d6e2; }
+.at-card a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.at-title { font: 600 22px/1.3 "Lora", Georgia, serif; color: var(--accent); margin: 0; }
+.at-sum, .at-snippet { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.at-snippet { font-style: italic; }
+.at-snippet::before { content: "„"; } .at-snippet::after { content: "”"; }
+.at-card mark { background: #fbe7a6; color: inherit; border-radius: 3px; padding: 0 2px; }
+.at-date-inline { display: none; }
+.at-timeline.is-search .at-item:first-child .at-dot { background: var(--card); }
+.at-more { display: block; margin: 4px auto 0; }
+.at-more[hidden] { display: none; }
+@keyframes at-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.at-in { animation: at-in .45s ease both; }
+@media (prefers-reduced-motion: reduce) { .at-in { animation: none; } }
+@media (max-width: 700px) {
+  .at-timeline::before { left: 7px; }
+  .at-item { grid-template-columns: 16px 1fr; column-gap: 14px; }
+  .at-date { display: none; }
+  .at-dot { margin-top: 24px; width: 12px; height: 12px; }
+  .at-date-inline { display: inline; }
+  .at-card a { padding: 18px; }
+  .at-title { font-size: 20px; }
+}
+.articles .at-title { margin: 0; font-size: 22px; }
+.articles .at-timeline { padding-left: 0; }
+@media (max-width: 700px) { .articles .at-title { font-size: 20px; } }
+.at-card .art-meta { margin: 0; }
