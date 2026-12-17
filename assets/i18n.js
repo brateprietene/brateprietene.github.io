@@ -14,6 +14,13 @@
 
   const DICT = {
     en: {
+      'trt.caption': 'Amounts raised and used',
+      'trt.asoc': 'Received in the association’s accounts',
+      'trt.zelle': 'Received directly by Alex through Zelle',
+      'trt.zelleNote': 'does not go through the association’s accounts',
+      'trt.total': 'Total raised',
+      'trt.alexNote': 'includes the amounts received directly through Zelle',
+      'trt.disp': 'Available now (association accounts and Stripe)',
       'nav.faq': 'FAQ',
       'page.faq.title': 'FAQ | Brațe Prietene Association',
       'page.faq.desc': 'Answers to frequently asked questions about the Brațe Prietene Association: how to donate, where the money goes, Zelle, redirecting 3.5% of income tax, company sponsorship and support for patients.',
@@ -257,6 +264,13 @@
     },
 
     de: {
+      'trt.caption': 'Gesammelte und verwendete Beträge',
+      'trt.asoc': 'Auf den Konten des Vereins eingegangen',
+      'trt.zelle': 'Direkt von Alex über Zelle erhalten',
+      'trt.zelleNote': 'läuft nicht über die Konten des Vereins',
+      'trt.total': 'Insgesamt gesammelt',
+      'trt.alexNote': 'einschließlich der direkt über Zelle erhaltenen Beträge',
+      'trt.disp': 'Derzeit verfügbar (Vereinskonten und Stripe)',
       'nav.faq': 'FAQ',
       'page.faq.title': 'FAQ | Verein Brațe Prietene',
       'page.faq.desc': 'Antworten auf häufige Fragen zum Verein Brațe Prietene: wie man spendet, wohin das Geld geht, Zelle, Zuweisung von 3,5 % der Einkommensteuer, Unternehmenssponsoring und Unterstützung für Patienten.',
@@ -501,6 +515,13 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'trt.caption': 'Sumele strânse și folosite',
+      'trt.asoc': 'Intrat în conturile asociației',
+      'trt.zelle': 'Primit direct de Alex prin Zelle',
+      'trt.zelleNote': 'nu trece prin conturile asociației',
+      'trt.total': 'Total strâns',
+      'trt.alexNote': 'include și sumele primite direct prin Zelle',
+      'trt.disp': 'Disponibil acum (conturile asociației și Stripe)',
       'trs.updated': 'Actualizat la',
       'trs.spent': 'Cheltuieli',
       'disclaimer.note': '',

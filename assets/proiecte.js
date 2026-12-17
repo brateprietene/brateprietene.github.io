@@ -167,6 +167,8 @@
             <span class="more" lang="${esc(I.lang)}">${esc(I.t('js.readStory'))}</span>
           </div>
         </a>`).join('');
+      const sec = document.getElementById('proiecte-sectiune');
+      if (sec) sec.hidden = !toate.length;
     } catch (e) { console.error(e); }
   }
 
@@ -472,9 +474,29 @@
         const bar = document.getElementById('tr-bar');
         bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
         tooltipBara(bar, document.getElementById('tr-tip'));
-        document.getElementById('tr-legend').innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
-        document.getElementById('tr-uses').innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
+        const leg = document.getElementById('tr-legend');
+        if (leg) leg.innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
+        const uses = document.getElementById('tr-uses');
+        if (uses) uses.innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
           .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
+        // Tabelul: separă sumele intrate în conturile asociației de cele primite direct de Alex prin Zelle
+        const tab = document.getElementById('tr-table');
+        if (tab) {
+          const asoc = surse.filter(([k]) => k !== 'zelle');
+          const zelle = (trDate.surse || {}).zelle || 0;
+          const totAsoc = asoc.reduce((x, [, v]) => x + v, 0);
+          const util = trDate.utilizari || {};
+          const rand = (cls, eticheta, v, nota, culoare) => `<tr class="${cls}"><th scope="row">${culoare ? `<i style="background:${culoare}"></i>` : ''}${esc(eticheta)}${nota ? `<small>${esc(nota)}</small>` : ''}</th><td>${esc(suma(v))}${echiv(v) ? `<small>${esc(echiv(v))}</small>` : ''}</td></tr>`;
+          let h = rand('grp', I.t('trt.asoc'), totAsoc, '', '');
+          h += asoc.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
+          if (zelle > 0) h += rand('grp', I.t('trt.zelle'), zelle, I.t('trt.zelleNote'), CULORI_TR.zelle);
+          h += rand('total', I.t('trt.total'), total, '', '');
+          Object.entries(util).filter(([k, v]) => k !== 'disponibil' && v > 0).forEach(([k, v]) => {
+            h += rand('use', I.t('tr.u.' + k), v, k === 'alex' && zelle > 0 ? I.t('trt.alexNote') : '', '');
+          });
+          if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, '', '');
+          tab.innerHTML = h;
+        }
 
       }
       if (rezumat) {

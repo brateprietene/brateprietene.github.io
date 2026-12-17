@@ -1,0 +1,52 @@
+"""Scrie direct în HTML (în română) cifrele de transparență și lista de resurse, care altfel apar doar
+după ce rulează JavaScript. Așa le văd și motoarele de căutare, instrumentele de analiză și vizitatorii
+fără JavaScript; în browser, JavaScript le înlocuiește cu varianta în limba aleasă.
+
+Rulează după orice modificare a content/transparenta.json sau content/linkuri.json, cu site-ul servit local:
+    python3 tools/server.py 8767 &
+    python3 tools/date_statice.py
+"""
+import asyncio, re, sys
+from playwright.async_api import async_playwright
+
+BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
+PAGINI = [
+    ('index.html', '/', ['trs-total', 'trs-updated', 'trs-spent-label', 'trs-spent', 'trs-spent-usd', 'trs-avail', 'trs-avail-usd', 'trs-seg-spent', 'trs-seg-avail'], ['transparenta']),
+    ('transparenta.html', '/transparenta', ['tr-updated', 'tr-total', 'tr-usd', 'tr-bar', 'tr-table', 'tr-rates'], ['transparenta']),
+    ('resurse.html', '/resurse', ['linkuri-lista'], ['linkuri']),
+]
+
+def inlocuieste(s, id_, inner, stil):
+    m = re.search(r'<([a-z0-9]+)([^>]*\sid="%s"[^>]*)>' % re.escape(id_), s)
+    if not m:
+        raise SystemExit(f'lipsește id="{id_}"')
+    tag, attrs = m.group(1), m.group(2)
+    attrs = re.sub(r'\sstyle="[^"]*"', '', attrs)
+    if stil:
+        attrs += f' style="{stil}"'
+    inchidere = f'</{tag}>'
+    z = s.index(inchidere, m.end())
+    return s[:m.start()] + f'<{tag}{attrs}>' + inner + s[z:]
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for fis, url, ids, sectiuni in PAGINI:
+            pg = await b.new_page()
+            await pg.add_init_script("try{localStorage.setItem('lang','ro')}catch(e){}")
+            await pg.goto(BAZA + url + '?lang=ro', wait_until='networkidle')
+            await pg.wait_for_timeout(800)
+            s = open(fis, encoding='utf-8').read()
+            for id_ in ids:
+                el = pg.locator(f'#{id_}')
+                inner = await el.inner_html()
+                stil = await el.get_attribute('style') or ''
+                s = inlocuieste(s, id_, inner, stil)
+            for sec in sectiuni:  # cu date scrise în HTML, secțiunea nu mai trebuie ascunsă
+                s = re.sub(r'(<section[^>]*\sid="%s"[^>]*?)\s+hidden' % sec, r'\1', s, count=1)
+            open(fis, 'w', encoding='utf-8').write(s)
+            print(fis, 'ok')
+            await pg.close()
+        await b.close()
+
+asyncio.run(main())

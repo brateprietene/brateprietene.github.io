@@ -818,3 +818,27 @@ section.tr-summary { padding: 8px 0 64px; }
   .lang-slot .lang-switch button span { display: none; }
   .lang-slot .lang-switch button { padding: 6px 7px; }
 }
+
+/* Etapa 2: grupuri de butoane, bloc „Ai nevoie de sprijin?”, tabel transparență */
+.more-ways { align-items: center; gap: 12px 24px; }
+.more-ways .mw-direct, .more-ways .mw-other { display: flex; flex-wrap: wrap; gap: 12px; }
+.more-ways .mw-other { padding-left: 24px; border-left: 1px solid var(--line); }
+@media (max-width: 560px) {
+  .more-ways .mw-direct, .more-ways .mw-other { flex: 1 1 100%; }
+  .more-ways .mw-other { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+  .more-ways .mw-direct .btn, .more-ways .mw-other .btn { flex: 1 1 100%; text-align: center; }
+}
+section.help-cta { padding: 0 0 56px; }
+.help-card h2 { font-size: 26px; }
+.help-card p { max-width: 46em; }
+.tr-table { width: 100%; border-collapse: collapse; margin: 22px 0 6px; font-size: 16px; }
+.tr-table th, .tr-table td { padding: 10px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tr-table th { text-align: left; font-weight: 600; color: var(--ink); }
+.tr-table td { text-align: right; font-weight: 600; white-space: nowrap; color: var(--ink); }
+.tr-table small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.tr-table th i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
+.tr-table tr.sub th { font-weight: 400; padding-left: 22px; color: var(--muted); }
+.tr-table tr.sub td { font-weight: 400; color: var(--muted); }
+.tr-table tr.total th, .tr-table tr.total td { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 18px; color: var(--accent); }
+.tr-table tr.use.avail th, .tr-table tr.use.avail td { color: var(--hope); }
+@media (max-width: 560px) { .tr-table { font-size: 15px; } .tr-table tr.sub th { padding-left: 12px; } }

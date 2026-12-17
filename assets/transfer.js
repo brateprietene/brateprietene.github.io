@@ -38,6 +38,16 @@
   if (zBtn) {
     zBtn.addEventListener('click', () => {
       const p = ['943', '238', '3530'];
+      // rândul cu telefonul se creează abia acum, ca în pagină să nu existe un câmp gol
+      const box = document.getElementById('zelle-number');
+      if (!document.getElementById('zelle-tel')) {
+        const row = document.createElement('div');
+        row.className = 'zrow';
+        row.innerHTML = '<span class="cp-label"></span><code id="zelle-tel"></code><button type="button" class="copy" id="zelle-copy" data-i18n="bank.copy"></button>';
+        row.querySelector('.cp-label').textContent = I.t('zelle.label') || 'Telefon:';
+        row.querySelector('button').textContent = I.t('bank.copy') || 'Copiază';
+        box.appendChild(row);
+      }
       const tel = document.getElementById('zelle-tel');
       tel.textContent = '+1 (' + p[0] + ') ' + p[1] + '-' + p[2];
       document.getElementById('zelle-copy').setAttribute('data-copy', '+1' + p.join(''));
