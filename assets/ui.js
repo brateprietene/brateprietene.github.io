@@ -63,3 +63,73 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => reveal(document));
   else reveal(document);
 })();
+
+/*
+ * Meniul de pe telefon, butonul „Donează” fix de jos, anul din subsol și măsurarea clicurilor importante.
+ */
+(function () {
+  'use strict';
+
+  // Meniul: pe ecrane înguste, butonul ☰ deschide lista de linkuri și comutatorul de limbă
+  const btn = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  if (btn && nav) {
+    const inchide = (focus) => {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (focus) btn.focus();
+    };
+    btn.addEventListener('click', () => {
+      const deschis = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(deschis));
+      if (deschis) { const prim = nav.querySelector('a'); if (prim) prim.focus(); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) inchide(true); });
+    document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) inchide(false); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) inchide(false); });
+    // pe ecran lat, meniul e mereu vizibil: starea „deschis” nu mai contează
+    window.addEventListener('resize', () => { if (window.innerWidth > 1120) inchide(false); });
+  }
+
+  // Anul din subsol
+  const an = document.getElementById('y');
+  if (an) an.textContent = new Date().getFullYear();
+
+  // Butonul „Donează” fix, jos, pe telefon: apare după ce derulezi și dispare când se văd
+  // opțiunile de donație sau subsolul, ca să nu acopere conținutul.
+  const fix = document.querySelector('.mobile-donate');
+  if (fix && 'IntersectionObserver' in window) {
+    document.body.classList.add('has-mobile-donate');
+    const vizibile = new Set();
+    const act = () => fix.classList.toggle('show', window.scrollY > 520 && vizibile.size === 0);
+    const obs = new IntersectionObserver((ent) => {
+      ent.forEach((e) => { if (e.isIntersecting) vizibile.add(e.target); else vizibile.delete(e.target); });
+      act();
+    });
+    document.querySelectorAll('#sustine, footer, .hero').forEach((x) => obs.observe(x));
+    window.addEventListener('scroll', act, { passive: true });
+    act();
+  }
+
+  // Măsurarea clicurilor (fără date personale): trimite doar numele evenimentului, și numai dacă pe site
+  // este activ un instrument de analiză (Plausible, Google Analytics sau Google Tag Manager).
+  function trimite(nume) {
+    try {
+      if (typeof window.plausible === 'function') window.plausible(nume);
+      if (typeof window.gtag === 'function') window.gtag('event', nume);
+      else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: nume });
+    } catch (e) { /* analiza nu trebuie să strice nimic */ }
+  }
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-track]');
+    if (el) trimite(el.dataset.track);
+  });
+  const vazute = document.querySelectorAll('[data-track-view]');
+  if (vazute.length && 'IntersectionObserver' in window) {
+    const o = new IntersectionObserver((ent) => {
+      ent.forEach((e) => { if (e.isIntersecting && e.target.offsetHeight) { trimite(e.target.dataset.trackView); o.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    vazute.forEach((x) => o.observe(x));
+  }
+  window.UI = Object.assign(window.UI || {}, { track: trimite });
+})();
