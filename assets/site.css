@@ -615,3 +615,17 @@ section.help-cta { padding: 48px 0 0; }
 .help-card p { margin: 0; color: var(--muted); }
 .help-card .btn { flex: none; }
 @media (max-width: 720px) { .help-card { flex-direction: column; align-items: flex-start; padding: 22px; } }
+
+/* Întrebări frecvente */
+section.faq { padding: 8px 0 56px; }
+.faq h2 { margin: 0 0 20px; }
+.faq-list { display: grid; gap: 10px; max-width: 860px; }
+.faq-list details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 22px; transition: border-color .15s; }
+.faq-list details[open] { border-color: var(--accent); }
+.faq-list summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; font: 600 18px/1.35 "Lora", Georgia, serif; color: var(--accent); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; flex: none; font: 400 24px/1 system-ui, sans-serif; color: var(--copper); transition: transform .15s; }
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.faq-list details p { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+@media (max-width: 600px) { .faq-list details { padding: 0 16px; } .faq-list summary { font-size: 17px; } }
