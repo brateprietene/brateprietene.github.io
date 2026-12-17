@@ -101,7 +101,6 @@
             <div class="feat-text">${md(a.apel)}</div>
             <div class="cta-actions">
               <a class="btn outline" href="${esc(I.link(urlProiect(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
-              <a class="btn donate" href="#sustine" data-track="click_donate">${esc(a.buton_donatie || I.t('js.donate'))}</a>
             </div>
           </div>`;
         document.getElementById('acum').hidden = false;

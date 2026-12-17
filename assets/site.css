@@ -812,3 +812,4 @@ section.tr-summary { padding: 8px 0 64px; }
 .trs-link:focus-visible { outline: 3px solid #e0a76f; outline-offset: 3px; }
 @media (max-width: 560px) { .trs-card { padding: 22px 20px; } .trs-legend { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
+.mission .help-btn { margin-top: 12px; }
