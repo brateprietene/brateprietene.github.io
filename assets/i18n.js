@@ -14,6 +14,14 @@
 
   const DICT = {
     en: {
+      'nav.articles': 'Articles',
+      'art.title': 'Articles',
+      'art.lead': 'Information about cancer that everyone can understand: prevention, screening, treatments and nutrition, with verified sources.',
+      'art.onlyRo': 'The articles are available in Romanian only.',
+      'art.back': 'All articles',
+      'art.more': 'More articles',
+      'page.articles.title': 'Articles | Brațe Prietene Association',
+      'page.articles.desc': 'Articles about cancer that everyone can understand: prevention, screening, data and nutrition. With verified sources.',
       'r230.easy': '<strong>All you do is fill in and sign the form online.</strong> The association does the rest: we file it with ANAF on your behalf. There is nothing to print, send or submit.',
       'copy.ibanRon': 'Copy the IBAN in lei',
       'copy.ibanEur': 'Copy the IBAN in euros',
@@ -272,6 +280,14 @@
     },
 
     de: {
+      'nav.articles': 'Artikel',
+      'art.title': 'Artikel',
+      'art.lead': 'Verständliche Informationen über Krebs: Vorbeugung, Früherkennung, Behandlungen und Ernährung, mit geprüften Quellen.',
+      'art.onlyRo': 'Die Artikel sind nur auf Rumänisch verfügbar.',
+      'art.back': 'Alle Artikel',
+      'art.more': 'Weitere Artikel',
+      'page.articles.title': 'Artikel | Verein Brațe Prietene',
+      'page.articles.desc': 'Verständliche Artikel über Krebs: Vorbeugung, Früherkennung, Daten und Ernährung. Mit geprüften Quellen.',
       'r230.easy': '<strong>Sie füllen das Formular nur online aus und unterschreiben es.</strong> Den Rest erledigt der Verein: Wir reichen es in Ihrem Namen bei der Steuerbehörde ANAF ein. Sie müssen nichts ausdrucken, verschicken oder einreichen.',
       'copy.ibanRon': 'IBAN in Lei kopieren',
       'copy.ibanEur': 'IBAN in Euro kopieren',
@@ -531,6 +547,12 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'nav.articles': 'Articole',
+      'art.title': 'Articole',
+      'art.lead': 'Informații despre cancer pe înțelesul tuturor: prevenție, depistare, tratamente și nutriție, cu surse verificate.',
+      'art.onlyRo': '',
+      'art.back': 'Toate articolele',
+      'art.more': 'Alte articole',
       'r230.easy': '<strong>Tu doar completezi și semnezi formularul online.</strong> Restul îl face asociația: îl depunem noi la ANAF, în numele tău. Nu mai trebuie să tipărești, să trimiți sau să depui nimic.',
       'copy.zelleTel': 'Copiază numărul de telefon Zelle',
       'trt.caption': 'Sumele strânse și folosite',
@@ -687,7 +709,8 @@
   function link(href) {
     const u = new URL(href, location.href);
     if (limba === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', limba);
-    return (u.pathname.split('/').pop() || './') + u.search + u.hash;
+    // cale absolută, ca linkurile să funcționeze și din subfoldere (de ex. /articole/)
+    return (u.origin === location.origin ? u.pathname : u.href.split(/[?#]/)[0]) + u.search + u.hash;
   }
 
   function seteaza(noua) {

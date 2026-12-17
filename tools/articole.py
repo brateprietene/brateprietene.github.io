@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Generează secțiunea de articole din content/articole.json.
+
+Rulare (din rădăcina site-ului):  python3 tools/articole.py
+Creează articole/index.html și articole/<slug>.html, folosind antetul și subsolul din faq.html,
+și actualizează sitemap.xml. Pentru un articol nou: adaugă-l la începutul listei din JSON și rulează din nou.
+"""
+import html, json, re, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = 'https://brateprietene.ro'
+LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august',
+        'septembrie', 'octombrie', 'noiembrie', 'decembrie']
+
+
+def data_ro(iso):
+    a, l, z = iso.split('-')
+    return f'{int(z)} {LUNI[int(l) - 1]} {a}'
+
+
+def minute(corp):
+    cuvinte = len(re.sub(r'<[^>]+>', ' ', corp).split())
+    return max(1, round(cuvinte / 200))
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def sablon():
+    s = (ROOT / 'faq.html').read_text(encoding='utf-8')
+    head_end = s.index('</head>')
+    body_start = s.index('<body')
+    main_start = s.index('<main')
+    main_end = s.index('</main>') + len('</main>')
+    head = s[:head_end]
+    header = s[s.index('>', body_start) + 1:main_start]
+    footer = s[main_end:]
+    return head, header, footer
+
+
+def relativ(fragment):
+    """Prefixează cu ../ linkurile relative, pentru paginile din /articole/."""
+    def rep(m):
+        attr, url = m.group(1), m.group(2)
+        if re.match(r'^(https?:|mailto:|tel:|#|/|\.\./|data:)', url):
+            return m.group(0)
+        if url.startswith('./'):
+            url = url[2:]
+        return f'{attr}="../{url}"'
+    return re.sub(r'\b(href|src|data-i18n-link)="([^"]*)"', rep, fragment)
+
+
+def construieste_head(head, titlu, desc, url, og_type, extra=''):
+    head = re.sub(r'<title>.*?</title>', f'<title>{esc(titlu)} | Asociația Brațe Prietene</title>', head)
+    head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', head)
+    head = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(titlu)}">', head)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', head)
+    head = re.sub(r'<meta property="og:type" content="[^"]*">', f'<meta property="og:type" content="{og_type}">', head)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', head)
+    head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', head)
+    head = relativ(head)
+    return head + extra + '</head>\n'
+
+
+def nav_curent(header, cale):
+    header = header.replace(' aria-current="page"', '')
+    return header.replace(f'href="{cale}" data-i18n-link="{cale}" data-i18n="nav.articles"',
+                          f'href="{cale}" data-i18n-link="{cale}" data-i18n="nav.articles" aria-current="page"')
+
+
+def card(a, prefix):
+    return (f'<li class="art-card"><a href="{prefix}{a["slug"]}">'
+            f'<span class="art-cat">{esc(a["categorie"])}</span>'
+            f'<span class="art-card-title">{esc(a["titlu"])}</span>'
+            f'<span class="art-card-sum">{esc(a["rezumat"])}</span>'
+            f'<span class="art-meta"><time datetime="{a["data"]}">{data_ro(a["data"])}</time> · {minute(a["corp"])} min de citit</span>'
+            f'</a></li>')
+
+
+def main():
+    articole = json.loads((ROOT / 'content/articole.json').read_text(encoding='utf-8'))
+    articole.sort(key=lambda a: a['data'], reverse=True)
+    head, header, footer = sablon()
+    header_rel, footer_rel = relativ(header), relativ(footer)
+    out = ROOT / 'articole'
+    out.mkdir(exist_ok=True)
+    for f in out.glob('*.html'):
+        f.unlink()
+
+    nota_lb = '<p class="art-lang" data-i18n="art.onlyRo"></p>'
+    disclaimer = ('<p class="fine art-disclaimer">Articol cu rol informativ și educativ. '
+                  'Nu înlocuiește consultul și sfatul medicului.</p>')
+
+    # Pagina de listă
+    desc = ('Articole despre cancer scrise pe înțelesul tuturor: prevenție, depistare, '
+            'date și statistici, nutriție. Cu surse verificate.')
+    corp_idx = (f'<main class="article articles">\n  <div class="wrap">\n'
+                f'    <h1 data-i18n="art.title">Articole</h1>\n'
+                f'    <p class="lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
+                f'prevenție, depistare, tratamente și nutriție, cu surse verificate.</p>\n    {nota_lb}\n'
+                f'    <ul class="art-list">\n      ' + '\n      '.join(card(a, '') for a in articole) +
+                '\n    </ul>\n  </div>\n</main>')
+    pag = (construieste_head(head, 'Articole', desc, f'{SITE}/articole/', 'website') +
+           '<body data-titlu-cheie="page.articles">\n' + nav_curent(header_rel, '../articole/') +
+           corp_idx + footer_rel)
+    (out / 'index.html').write_text(pag, encoding='utf-8')
+
+    # Paginile de articol
+    for i, a in enumerate(articole):
+        url = f'{SITE}/articole/{a["slug"]}'
+        ld = {
+            '@context': 'https://schema.org', '@type': 'Article', 'headline': a['titlu'],
+            'description': a['rezumat'], 'datePublished': a['data'], 'dateModified': a.get('actualizat', a['data']),
+            'inLanguage': 'ro', 'mainEntityOfPage': url, 'image': f'{SITE}/cover.jpg',
+            'author': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene', 'url': SITE + '/'},
+            'publisher': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene',
+                          'logo': {'@type': 'ImageObject', 'url': f'{SITE}/logo.png'}},
+        }
+        extra = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
+                 f'<meta property="article:published_time" content="{a["data"]}">\n')
+        surse = ''.join(f'<li>{esc(s)}</li>' for s in a['surse'])
+        altele = [x for x in articole if x is not a][:3]
+        corp = (f'<main class="article">\n  <div class="wrap">\n    <article class="art">\n'
+                f'      <p class="art-back"><a href="./" data-i18n="art.back">Toate articolele</a></p>\n'
+                f'      <p class="art-cat">{esc(a["categorie"])}</p>\n'
+                f'      <h1>{esc(a["titlu"])}</h1>\n'
+                f'      <p class="art-meta"><time datetime="{a["data"]}">{data_ro(a["data"])}</time> · '
+                f'Asociația Brațe Prietene · {minute(a["corp"])} min de citit</p>\n      {nota_lb}\n'
+                f'      <p class="lead">{esc(a["rezumat"])}</p>\n'
+                f'      <div class="prose">{a["corp"]}</div>\n'
+                f'      <section class="art-sources" aria-labelledby="surse-{i}"><h2 id="surse-{i}">Surse</h2><ul>{surse}</ul></section>\n'
+                f'      {disclaimer}\n    </article>\n'
+                f'    <section class="art-more" aria-labelledby="altele"><h2 id="altele" data-i18n="art.more">Alte articole</h2>\n'
+                f'      <ul class="art-list">' + ''.join(card(x, '') for x in altele) + '</ul>\n    </section>\n'
+                '  </div>\n</main>')
+        pag = (construieste_head(head, a['titlu'], a['rezumat'], url, 'article', extra) +
+               '<body data-titlu="dinamic">\n' + nav_curent(header_rel, '../articole/') + corp + footer_rel)
+        (out / f'{a["slug"]}.html').write_text(pag, encoding='utf-8')
+
+    # Sitemap
+    sm = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+    sm = re.sub(r'\s*<url><loc>https://brateprietene\.ro/articole/[^<]*</loc>(?:<lastmod>[^<]*</lastmod>)?</url>', '', sm)
+    noi = [f'  <url><loc>{SITE}/articole/</loc><lastmod>{articole[0]["data"]}</lastmod></url>'] + [
+        f'  <url><loc>{SITE}/articole/{a["slug"]}</loc><lastmod>{a.get("actualizat", a["data"])}</lastmod></url>'
+        for a in articole]
+    sm = sm.replace('</urlset>', '\n'.join(noi) + '\n</urlset>')
+    (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
+    print(f'{len(articole)} articole generate')
+
+
+if __name__ == '__main__':
+    main()
