@@ -776,3 +776,39 @@ footer { padding: 40px 0 20px; font-size: 15px; }
 .ways-don .way.bank, .ways-don .way.zelle { grid-column: 1 / -1; }
 .ways-don .way.zelle .zelle-box { max-width: 460px; }
 @media (max-width: 760px) { .ways.ways-don { grid-template-columns: 1fr; } }
+
+/* Revizia 2: pagina principală mai sobră */
+section.support { padding: 56px 0 40px; }
+.ways-4 .way h3 { margin-bottom: 14px; }
+.ways-4 .way.primary .currency-pick { margin-top: auto; }
+.ways-4 .bank-details { margin-top: auto; border-top: 0; padding-top: 0; }
+.more-ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.more-ways .btn[aria-expanded="true"] { background: var(--accent); color: #fff; }
+.zelle-panel { margin-top: 16px; max-width: 620px; }
+.zelle-panel[hidden] { display: none; }
+@media (max-width: 560px) { .more-ways .btn { flex: 1 1 100%; text-align: center; } }
+
+/* Transparență: un singur card vizual */
+section.tr-summary { padding: 8px 0 64px; }
+.trs-card { background: linear-gradient(135deg, #15456f 0%, #1d5687 100%); color: #fff; border-radius: 18px; padding: 30px 32px; box-shadow: 0 14px 36px rgba(21, 69, 111, .18); }
+.trs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
+.trs-big { font: 600 clamp(38px, 6vw, 56px)/1.05 "Lora", Georgia, serif; color: #fff; }
+.trs-label { font-size: 18px; color: rgba(255,255,255,.8); margin-left: 6px; }
+.trs-date { font-size: 14px; color: rgba(255,255,255,.7); }
+.trs-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.15); }
+.trs-bar .seg { display: block; height: 100%; transition: width .6s ease; }
+.trs-bar .seg.spent { background: #e0a76f; }
+.trs-bar .seg.avail { background: #7fd1b5; }
+.trs-legend { list-style: none; margin: 18px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.trs-legend li { display: grid; grid-template-columns: 14px 1fr; column-gap: 10px; align-items: baseline; }
+.trs-legend i { width: 12px; height: 12px; border-radius: 3px; align-self: center; }
+.trs-legend li.spent i { background: #e0a76f; }
+.trs-legend li.avail i { background: #7fd1b5; }
+.trs-legend .k { font-size: 15px; color: rgba(255,255,255,.85); }
+.trs-legend b { grid-column: 2; font: 600 26px/1.2 "Lora", Georgia, serif; color: #fff; }
+.trs-legend small { grid-column: 2; font-size: 14px; color: rgba(255,255,255,.65); }
+.trs-link { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
+.trs-link:hover { border-bottom-color: #fff; }
+.trs-link:focus-visible { outline: 3px solid #e0a76f; outline-offset: 3px; }
+@media (max-width: 560px) { .trs-card { padding: 22px 20px; } .trs-legend { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }

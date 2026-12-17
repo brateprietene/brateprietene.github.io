@@ -468,7 +468,7 @@
           if (cursEur) parti.push(`1 € = ${f4(cursEur)} ${I.t('tr.lei')}`);
           rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
         }
-        document.getElementById('tr-updated').textContent = `${I.t('tr.updated')} ${zi(trDate.actualizat)}`;
+        document.getElementById('tr-updated').textContent = `${I.t('trs.updated')} ${zi(trDate.actualizat)}`;
         const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
         const bar = document.getElementById('tr-bar');
         bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
@@ -484,10 +484,14 @@
         const totalChelt = chelt.reduce((s, [, v]) => s + v, 0);
         const disp = (trDate.utilizari || {}).disponibil || 0;
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        set('trs-total', suma(total)); set('trs-total-usd', echiv(total));
-        set('trs-spent', suma(totalChelt)); set('trs-spent-usd', [echiv(totalChelt), chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ')].filter(Boolean).join(' · '));
+        set('trs-total', suma(total));
+        set('trs-spent', suma(totalChelt)); set('trs-spent-usd', echiv(totalChelt));
+        set('trs-spent-label', chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent'));
         set('trs-avail', suma(disp)); set('trs-avail-usd', echiv(disp));
-        set('trs-updated', `${I.t('tr.updated')} ${zi(trDate.actualizat)}`);
+        const baza = totalChelt + disp;
+        const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = baza ? `${(v / baza * 100).toFixed(2)}%` : '0'; };
+        seg('trs-seg-spent', totalChelt); seg('trs-seg-avail', disp);
+        set('trs-updated', `${I.t('trs.updated')} ${zi(trDate.actualizat)}`);
       }
       section.hidden = false;
     } catch (e) { console.error(e); }
