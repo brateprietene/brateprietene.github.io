@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 
 BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
 PAGINI = [
-    ('index.html', '/', ['trs-total', 'trs-updated', 'trs-spent-label', 'trs-spent', 'trs-spent-usd', 'trs-avail', 'trs-avail-usd', 'trs-seg-spent', 'trs-seg-avail'], ['transparenta']),
+    ('index.html', '/', ['proiect-curent', 'misiune-continut', 'trs-total', 'trs-updated', 'trs-spent-label', 'trs-spent', 'trs-spent-usd', 'trs-avail', 'trs-avail-usd', 'trs-seg-spent', 'trs-seg-avail'], ['transparenta', 'acum', 'misiune']),
     ('transparenta.html', '/transparenta', ['tr-updated', 'tr-total', 'tr-usd', 'tr-bar', 'tr-table', 'tr-rates'], ['transparenta']),
     ('resurse.html', '/resurse', ['linkuri-lista'], ['linkuri']),
 ]
@@ -24,8 +24,16 @@ def inlocuieste(s, id_, inner, stil):
     attrs = re.sub(r'\sstyle="[^"]*"', '', attrs)
     if stil:
         attrs += f' style="{stil}"'
-    inchidere = f'</{tag}>'
-    z = s.index(inchidere, m.end())
+    # închiderea potrivită, ținând cont de etichetele de același tip aflate înăuntru
+    adanc, i = 1, m.end()
+    deschidere = re.compile(r'<%s[\s>]|</%s>' % (tag, tag))
+    while adanc:
+        n = deschidere.search(s, i)
+        if not n:
+            raise SystemExit(f'id="{id_}": lipsește </{tag}>')
+        adanc += -1 if n.group(0).startswith('</') else 1
+        i = n.end()
+    z = n.start()
     return s[:m.start()] + f'<{tag}{attrs}>' + inner + s[z:]
 
 async def main():
@@ -42,8 +50,9 @@ async def main():
                 inner = await el.inner_html()
                 stil = await el.get_attribute('style') or ''
                 s = inlocuieste(s, id_, inner, stil)
-            for sec in sectiuni:  # cu date scrise în HTML, secțiunea nu mai trebuie ascunsă
+            for sec in sectiuni:  # cu date scrise în HTML, secțiunea nu mai trebuie ascunsă sau „în așteptare”
                 s = re.sub(r'(<section[^>]*\sid="%s"[^>]*?)\s+hidden' % sec, r'\1', s, count=1)
+                s = re.sub(r'(<section class="[^"]*?)\s+pending("[^>]*\sid="%s")' % sec, r'\1\2', s, count=1)
             open(fis, 'w', encoding='utf-8').write(s)
             print(fis, 'ok')
             await pg.close()

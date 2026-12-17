@@ -133,3 +133,21 @@
   }
   window.UI = Object.assign(window.UI || {}, { track: trimite });
 })();
+
+/*
+ * Ancora din adresă (de exemplu ./#sustine din butonul „Donează”): după ce se încarcă tot,
+ * pagina revine la ea, în caz că între timp conținutul s-a mișcat. Nu intervine dacă vizitatorul a derulat deja.
+ */
+(function () {
+  'use strict';
+  if (location.hash.length < 2) return;
+  let atins = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, () => { atins = true; }, { once: true, passive: true }));
+  const reia = () => {
+    if (atins) return;
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  window.addEventListener('load', () => { reia(); setTimeout(reia, 500); });
+})();
