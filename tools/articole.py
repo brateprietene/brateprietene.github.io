@@ -138,6 +138,32 @@ def main():
                '<body data-titlu="dinamic">\n' + nav_curent(header_rel, '../articole/') + corp + footer_rel)
         (out / f'{a["slug"]}.html').write_text(pag, encoding='utf-8')
 
+    # Secțiunea de pe prima pagină (cele mai recente 8 articole, în HTML static)
+    idx = (ROOT / 'index.html').read_text(encoding='utf-8')
+    carduri = '\n        '.join(card(a, 'articole/') for a in articole[:8])
+    sectiune = (
+        '  <!--ARTICOLE-START-->\n'
+        '  <section class="home-art" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
+        '      <div class="home-art-head">\n'
+        '        <h2 id="home-art-title" data-i18n="art.homeTitle">Articole recente</h2>\n'
+        '        <a class="home-art-all" href="articole/" data-i18n-link="articole/" data-i18n="art.all">Toate articolele</a>\n'
+        '      </div>\n'
+        '      <p class="home-art-lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
+        'prevenție, depistare, tratamente și nutriție, cu surse verificate.</p>\n'
+        '      <div class="art-carousel" aria-roledescription="carusel" data-i18n-attr="aria-roledescription:art.carousel">\n'
+        '        <ul class="art-list art-track" id="art-track">\n        ' + carduri + '\n        </ul>\n'
+        '        <div class="art-controls" hidden>\n'
+        '          <button type="button" class="art-btn" data-dir="-1" aria-controls="art-track" aria-label="Articolul anterior" data-i18n-attr="aria-label:art.prev">'
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>\n'
+        '          <button type="button" class="art-btn art-pause" aria-controls="art-track" aria-pressed="false" aria-label="Oprește derularea automată">'
+        '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+        '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>\n'
+        '          <button type="button" class="art-btn" data-dir="1" aria-controls="art-track" aria-label="Articolul următor" data-i18n-attr="aria-label:art.next">'
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>\n'
+        '        </div>\n      </div>\n    </div>\n  </section>\n  <!--ARTICOLE-END-->')
+    idx = re.sub(r'  <!--ARTICOLE-START-->.*?<!--ARTICOLE-END-->', lambda m: sectiune, idx, flags=re.S)
+    (ROOT / 'index.html').write_text(idx, encoding='utf-8')
+
     # Sitemap
     sm = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
     sm = re.sub(r'\s*<url><loc>https://brateprietene\.ro/articole/[^<]*</loc>(?:<lastmod>[^<]*</lastmod>)?</url>', '', sm)

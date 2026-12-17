@@ -14,6 +14,13 @@
 
   const DICT = {
     en: {
+      'art.homeTitle': 'Recent articles',
+      'art.all': 'All articles',
+      'art.carousel': 'carousel',
+      'art.prev': 'Previous article',
+      'art.next': 'Next article',
+      'art.pause': 'Stop automatic scrolling',
+      'art.play': 'Start automatic scrolling',
       'nav.articles': 'Articles',
       'art.title': 'Articles',
       'art.lead': 'Information about cancer that everyone can understand: prevention, screening, treatments and nutrition, with verified sources.',
@@ -280,6 +287,13 @@
     },
 
     de: {
+      'art.homeTitle': 'Neueste Artikel',
+      'art.all': 'Alle Artikel',
+      'art.carousel': 'Karussell',
+      'art.prev': 'Vorheriger Artikel',
+      'art.next': 'Nächster Artikel',
+      'art.pause': 'Automatisches Blättern anhalten',
+      'art.play': 'Automatisches Blättern starten',
       'nav.articles': 'Artikel',
       'art.title': 'Artikel',
       'art.lead': 'Verständliche Informationen über Krebs: Vorbeugung, Früherkennung, Behandlungen und Ernährung, mit geprüften Quellen.',
@@ -547,6 +561,13 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      'art.homeTitle': 'Articole recente',
+      'art.all': 'Toate articolele',
+      'art.carousel': 'carusel',
+      'art.prev': 'Articolul anterior',
+      'art.next': 'Articolul următor',
+      'art.pause': 'Oprește derularea automată',
+      'art.play': 'Pornește derularea automată',
       'nav.articles': 'Articole',
       'art.title': 'Articole',
       'art.lead': 'Informații despre cancer pe înțelesul tuturor: prevenție, depistare, tratamente și nutriție, cu surse verificate.',

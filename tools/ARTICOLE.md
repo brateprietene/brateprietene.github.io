@@ -10,7 +10,7 @@ Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene d
    - `data`: data publicării postării (AAAA-LL-ZZ, ora României);
    - `categorie`: una dintre `Date și statistici`, `Prevenție`, `Depistare`, `Tratamente`, `Istoria tratamentelor`, `Nutriție`, `Viața cu cancerul`, `Noutăți` (anunțurile asociației);
    - `titlu`, `rezumat` (1–2 propoziții), `corp` (HTML: `<p>`, `<h2>`, `<ul><li>`, `<strong>`), `surse` (listă de texte), `postari_buffer` (ID-urile Facebook și Instagram).
-4. `python3 tools/articole.py`, apoi cache-bust: `NV=$(date +%Y%m%d%H%M); sed -i -E "s#\?v=[0-9]+#?v=$NV#g" *.html articole/*.html`.
+4. `python3 tools/articole.py` (refăce și secțiunea „Articole recente” de pe prima pagină, cu cele mai noi 8 articole), apoi cache-bust: `NV=$(date +%Y%m%d%H%M); sed -i -E "s#\?v=[0-9]+#?v=$NV#g" *.html articole/*.html`.
 5. Verifică local (`python3 tools/server.py 8767`): pagina se deschide, fără erori, fără depășire orizontală la 390 px.
 6. Commit și push pe `main`.
 
