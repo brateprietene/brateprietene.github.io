@@ -14,6 +14,25 @@
 
   const DICT = {
     en: {
+      "bank.copyManual": "Selected: Ctrl+C",
+      "copy.cif": "Copy the association’s tax ID",
+      "trust.cif": "Tax ID",
+      "trust.rest": "Civil ruling no. 4948/CC/2026, Cluj-Napoca Court · Listed in the Romanian register of entities eligible for tax deductions (<a href=\"https://www.anaf.ro\" target=\"_blank\" rel=\"noopener\">check on anaf.ro</a>)",
+      "how.asoc": "Card and bank transfer: <strong>into the association’s accounts</strong>, reported publicly under <a href=\"transparenta\" data-i18n-link=\"transparenta\">Transparency</a>.",
+      "tr.recon": "Reconciliation",
+      "tr.reconUses": "spent + available",
+      "page.home.title": "Brațe Prietene Association | Support for cancer patients",
+      "page.home.desc": "No one should fight illness alone. The Brațe Prietene Association helps cancer patients, especially people with adenoid cystic carcinoma (ACC), access modern, personalized treatments.",
+      "page.acc.title": "What is adenoid cystic carcinoma (ACC) | Brațe Prietene Association",
+      "page.acc.desc": "A rare cancer that most often starts in the salivary glands: what it is, its two subtypes and the treatment options available today.",
+      "page.help.title": "Ask for support | Brațe Prietene Association",
+      "page.help.desc": "How a patient with adenoid cystic carcinoma (ACC), or their family, can ask the Brațe Prietene Association for support.",
+      "page.privacy.title": "Privacy policy | Brațe Prietene Association",
+      "page.privacy.desc": "What personal data the Brațe Prietene Association processes, why, and what your rights are.",
+      "page.terms.title": "Terms and conditions | Brațe Prietene Association",
+      "page.terms.desc": "The terms of use of the Brațe Prietene Association website.",
+      "page.feedback.title": "Feedback | Brațe Prietene Association",
+      "page.feedback.desc": "Send us an opinion, an idea or a mistake you found on the site.",
       'art.searchLabel': 'Search the articles',
       'art.searchPh': 'Search (in Romanian): screening, fibre, HPV…',
       'art.clear': 'Clear search',
@@ -58,7 +77,7 @@
       'nav.faq': 'FAQ',
       'page.faq.title': 'FAQ | Brațe Prietene Association',
       'page.faq.desc': 'Answers to frequently asked questions about the Brațe Prietene Association: how to donate, where the money goes, Zelle, redirecting 3.5% of income tax, company sponsorship and support for patients.',
-      'zelle.open': 'Zelle (from the US)',
+      'zelle.open': 'Zelle (from the US), directly to Alex',
       'how.faq': 'Frequently asked questions about donations →',
       'trs.updated': 'Updated on',
       'nav.home': 'Home',
@@ -298,6 +317,25 @@
     },
 
     de: {
+      "bank.copyManual": "Markiert: Strg+C",
+      "copy.cif": "Steuernummer des Vereins kopieren",
+      "trust.cif": "Steuernummer",
+      "trust.rest": "Beschluss Nr. 4948/CC/2026, Amtsgericht Cluj-Napoca · Eingetragen im rumänischen Register der Organisationen, für die Steuerabzüge gewährt werden (<a href=\"https://www.anaf.ro\" target=\"_blank\" rel=\"noopener\">Prüfung auf anaf.ro</a>)",
+      "how.asoc": "Karte und Überweisung: <strong>auf die Konten des Vereins</strong>, öffentlich ausgewiesen unter <a href=\"transparenta\" data-i18n-link=\"transparenta\">Transparenz</a>.",
+      "tr.recon": "Abstimmung",
+      "tr.reconUses": "ausgegeben + verfügbar",
+      "page.home.title": "Verein Brațe Prietene | Unterstützung für Krebspatienten",
+      "page.home.desc": "Den Kampf gegen die Krankheit führt niemand allein. Der Verein Brațe Prietene unterstützt Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC), beim Zugang zu modernen, personalisierten Therapien.",
+      "page.acc.title": "Was ist das adenoid-zystische Karzinom (ACC) | Verein Brațe Prietene",
+      "page.acc.desc": "Ein seltener Krebs, der meist in den Speicheldrüsen entsteht: was er ist, seine zwei Subtypen und die heute verfügbaren Behandlungsmöglichkeiten.",
+      "page.help.title": "Unterstützung anfragen | Verein Brațe Prietene",
+      "page.help.desc": "Wie Patienten mit adenoid-zystischem Karzinom (ACC) oder ihre Familien den Verein Brațe Prietene um Unterstützung bitten können.",
+      "page.privacy.title": "Datenschutzerklärung | Verein Brațe Prietene",
+      "page.privacy.desc": "Welche personenbezogenen Daten der Verein Brațe Prietene verarbeitet, wozu und welche Rechte Sie haben.",
+      "page.terms.title": "Nutzungsbedingungen | Verein Brațe Prietene",
+      "page.terms.desc": "Die Nutzungsbedingungen der Website des Vereins Brațe Prietene.",
+      "page.feedback.title": "Feedback | Verein Brațe Prietene",
+      "page.feedback.desc": "Schicken Sie uns eine Meinung, eine Idee oder einen Fehler, den Sie auf der Website gefunden haben.",
       'art.searchLabel': 'Artikel durchsuchen',
       'art.searchPh': 'Suche (auf Rumänisch): screening, fibre, HPV…',
       'art.clear': 'Suche löschen',
@@ -342,7 +380,7 @@
       'nav.faq': 'FAQ',
       'page.faq.title': 'FAQ | Verein Brațe Prietene',
       'page.faq.desc': 'Antworten auf häufige Fragen zum Verein Brațe Prietene: wie man spendet, wohin das Geld geht, Zelle, Zuweisung von 3,5 % der Einkommensteuer, Unternehmenssponsoring und Unterstützung für Patienten.',
-      'zelle.open': 'Zelle (aus den USA)',
+      'zelle.open': 'Zelle (aus den USA), direkt an Alex',
       'how.faq': 'Häufige Fragen zu Spenden →',
       'trs.updated': 'Aktualisiert am',
       'nav.home': 'Startseite',
@@ -583,6 +621,11 @@
 
     // Textele românești din JavaScript (cele din HTML se iau direct din pagină)
     ro: {
+      "bank.copyManual": "Selectat: Ctrl+C",
+      "copy.cif": "Copiază CIF-ul asociației",
+      "trust.cif": "CIF",
+      "tr.recon": "Reconciliere",
+      "tr.reconUses": "cheltuit + disponibil",
       'art.searchLabel': 'Caută în articole',
       'art.searchPh': 'Caută: screening, fibre, HPV, fumat…',
       'art.clear': 'Șterge căutarea',
@@ -743,7 +786,8 @@
       if (cheiePag) {
         if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
         document.title = limba === 'ro' ? document.body.dataset.titluRo : (t(cheiePag + '.title') || document.body.dataset.titluRo);
-      } else if (document.body && document.body.dataset.titlu !== 'dinamic') document.title = t('meta.title');
+      }
+      // Fără cheie: titlul static din HTML rămâne (paginile de articol sunt doar în română)
       const desc = document.querySelector('meta[name="description"]');
       if (desc) {
         if (!desc.dataset.ro) desc.dataset.ro = desc.content;

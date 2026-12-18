@@ -20,7 +20,10 @@
       t.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
       t.querySelectorAll('a[href^="./"]').forEach((a) => { if (I.link) a.href = I.link(a.getAttribute('href')); });
       wrapTabele(t);
-      document.title = (v.titlu || '') + ' | Asociația Brațe Prietene';
+      if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
+      document.title = I.lang === 'ro' ? document.body.dataset.titluRo : (v.titlu || '') + ' | ' + (I.t ? I.t('meta.title') : 'Asociația Brațe Prietene');
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc && I.lang !== 'ro' && v.rezumat) desc.content = v.rezumat;
     } catch (e) { console.error(e); }
   }
   wrapTabele(document.getElementById('acc-text'));

@@ -301,7 +301,8 @@
     try {
       const p = proiecte(await incarca()).find((x) => x.slug === slug);
       if (!p) { el.innerHTML = `<p class="lead">${I.t('js.notFound')}</p>`; return; }
-      document.title = `${p.titlu} – ${I.t('meta.title')}`;
+      if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
+      document.title = I.lang === 'ro' ? document.body.dataset.titluRo : `${p.titlu} – ${I.t('meta.title')}`;
       const galerie = (p.galerie || []).filter((g) => g && g.imagine);
       const etape = () => [...el.querySelectorAll('.timeline > .tl-item')];
       const deschise = new Set(etape().map((li, i) => (li.querySelector('details[open]') ? i : -1)).filter((i) => i >= 0));
@@ -456,7 +457,13 @@
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
       const pr = (v) => `${Math.round(v / total * 100)}%`;
-      const zi = (x) => new Date(x + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+      // „actualizat” poate fi o dată (AAAA-LL-ZZ) sau dată și oră (AAAA-LL-ZZTHH:MM, ora României)
+      const zi = (x) => {
+        const s = String(x || '');
+        const d = new Date(s.includes('T') ? s : s + 'T12:00:00');
+        const data = d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+        return s.includes('T') ? `${data}, ${d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}` : data;
+      };
       if (complet) {
         document.getElementById('tr-total').textContent = suma(total);
         document.getElementById('tr-usd').textContent = echiv(total);
@@ -470,9 +477,22 @@
           rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
         }
         document.getElementById('tr-updated').textContent = `${I.t('trs.updated')} ${zi(trDate.actualizat)}`;
+        // Reconciliere: intrări (+ dobândă și ajustări nete) = cheltuieli + disponibil
+        const recon = document.getElementById('tr-recon');
+        if (recon) {
+          const util = Object.values(trDate.utilizari || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+          const dif = Math.round(util - total);
+          const semn = (v) => (v >= 0 ? '+' : '−') + suma(Math.abs(v));
+          // Diferența se afișează public doar cu explicația completată de asociație în transparenta.json (nota_reconciliere)
+          const nota = trDate.nota_reconciliere && (trDate.nota_reconciliere[I.lang] || trDate.nota_reconciliere.ro);
+          recon.hidden = Math.abs(dif) >= 1 && !nota;
+          recon.textContent = Math.abs(dif) < 1
+            ? `${I.t('tr.recon')}: ${suma(total)} = ${suma(util)} (${I.t('tr.reconUses')})`
+            : nota ? `${I.t('tr.recon')}: ${suma(total)} ${semn(dif)} (${nota}) = ${suma(util)} (${I.t('tr.reconUses')})` : '';
+        }
         const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
         const bar = document.getElementById('tr-bar');
-        bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
+        bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" role="img" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
         tooltipBara(bar, document.getElementById('tr-tip'));
         const leg = document.getElementById('tr-legend');
         if (leg) leg.innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
