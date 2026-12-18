@@ -14,7 +14,19 @@
       try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
       ta.remove();
     }
-    if (!ok) return;
+    if (!ok) {
+      // Copierea a fost blocată de browser: selectăm textul, ca vizitatorul să-l poată copia manual
+      const code = b.parentElement && b.parentElement.querySelector('code');
+      if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      b.textContent = I.t('bank.copyManual') || 'Selectat: Ctrl+C';
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); }, 3000);
+      return;
+    }
+    // Numele evenimentului vine din cheia etichetei (copy.ibanRon → copy_iban_ron); se trimite doar dacă există un instrument de analiză
+    const k = ((b.getAttribute('data-i18n-attr') || '').match(/aria-label:copy\.(\w+)/) || [])[1];
+    const ev = b.dataset.trackCopy || (k ? 'copy_' + k.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase()) : 'copy');
+    if (window.UI && window.UI.track) window.UI.track(ev);
     b.textContent = I.t('bank.copied');
     b.classList.add('done');
     clearTimeout(b._t);

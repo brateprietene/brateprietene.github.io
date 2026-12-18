@@ -151,3 +151,41 @@
   };
   window.addEventListener('load', () => { reia(); setTimeout(reia, 500); });
 })();
+
+/* Tabelele care derulează orizontal: focus cu tastatura și nume accesibil; celulele goale din antet devin celule simple */
+(function () {
+  const nume = (w) => {
+    const cap = w.querySelector('caption');
+    if (cap && cap.textContent.trim()) return cap.textContent.trim();
+    let el = w.previousElementSibling;
+    while (el && !/^H[2-4]$/.test(el.tagName)) el = el.previousElementSibling;
+    return el ? el.textContent.trim() : 'Tabel';
+  };
+  function pregateste(root) {
+    const folosite = {};
+    (root.querySelectorAll ? root : document).querySelectorAll('.table-wrap').forEach((w) => {
+      if (!w.hasAttribute('tabindex')) w.setAttribute('tabindex', '0');
+      w.setAttribute('role', 'region');
+      const n = nume(w);
+      folosite[n] = (folosite[n] || 0) + 1;
+      w.setAttribute('aria-label', folosite[n] > 1 ? `${n} (${folosite[n]})` : n);
+      w.querySelectorAll('thead th').forEach((th) => {
+        if (th.textContent.trim()) return;
+        const td = document.createElement('td'); td.className = 'th-empty'; th.replaceWith(td);
+      });
+    });
+    // Butonul fix „Donează” stă într-un <aside>, ca tot conținutul paginii să fie într-o zonă (landmark)
+    document.querySelectorAll('.mobile-donate, .float-donate').forEach((el) => {
+      if (el.parentElement.tagName === 'ASIDE') return;
+      const a = document.createElement('aside');
+      a.setAttribute('aria-label', (window.I18N && window.I18N.t('nav.donate')) || 'Donează');
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+  const start = () => {
+    pregateste(document);
+    new MutationObserver((m) => { if (m.some((x) => x.addedNodes.length)) pregateste(document); })
+      .observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
