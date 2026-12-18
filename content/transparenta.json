@@ -4,14 +4,14 @@
   "curs_usd": 4.9913,
   "curs_eur": 5.3459,
   "surse": {
-    "firme": 247363,
+    "firme": 237363,
     "persoane": 104894,
     "impozit": 51056,
     "card": 54767,
     "zelle": 12977
   },
   "utilizari": {
-    "alex": 236700,
+    "alex": 226700,
     "disponibil": 222160
   },
   "zelle": {
@@ -73,16 +73,16 @@
         "intrari": {
           "persoane": 82723.54,
           "impozit": 21681.96,
-          "firme_contracte": 122782.0,
+          "firme_contracte": 112782.0,
           "firme_177": 0.0,
           "card": 54767.16,
           "dobanda": 0.0,
-          "destinatie_speciala": 31971.0
+          "destinatie_speciala": 41971.0
         },
         "comisioane": 15.94,
         "cheltuieli": {
-          "alex": 60000.0,
-          "destinatie_speciala": 31971.0
+          "alex": 50000.0,
+          "destinatie_speciala": 41971.0
         },
         "diferente_curs": 131.63,
         "sold_inchidere": 222160.0
@@ -99,9 +99,9 @@
   "changelog": [
     {
       "data": "2026-12-18",
-      "ro": "Corectare: sponsorizarea de 10.000 lei din 26 noiembrie, trecută inițial la destinație specială pentru alt beneficiar (după detaliile plății), a fost pentru tratamentul lui Alex. Totalul strâns devine 471.057 lei, iar suma folosită pentru tratament 236.700 lei din conturile asociației; disponibilul nu se schimbă.",
-      "en": "Correction: the 10,000 lei sponsorship of 26 November, first recorded as earmarked for another beneficiary (based on the payment details), was for Alex’s treatment. The total raised becomes 471,057 lei and the amount used for treatment 236,700 lei from the association’s accounts; the available balance does not change.",
-      "de": "Korrektur: Das Sponsoring von 10.000 Lei vom 26. November, zunächst (nach den Zahlungsangaben) als zweckgebunden für einen anderen Begünstigten erfasst, war für Alex’ Behandlung. Der Gesamtbetrag beträgt nun 471.057 Lei, die für die Behandlung verwendete Summe 236.700 Lei von den Vereinskonten; der verfügbare Bestand ändert sich nicht."
+      "ro": "Verificare: ambele sponsorizări cu destinație specială (31.971 lei în octombrie și 10.000 lei în noiembrie) au fost pentru alte cauze, nu pentru tratamentul lui Alex. O corectare publicată pentru scurt timp în aceeași zi, care trecea suma de 10.000 lei la tratamentul lui Alex, a fost retrasă. Totalul strâns rămâne 461.057 lei.",
+      "en": "Check: both earmarked sponsorships (31,971 lei in October and 10,000 lei in November) were for other causes, not for Alex’s treatment. A correction published briefly the same day, which moved the 10,000 lei to Alex’s treatment, was withdrawn. The total raised remains 461,057 lei.",
+      "de": "Prüfung: Beide zweckgebundenen Sponsorings (31.971 Lei im Oktober und 10.000 Lei im November) waren für andere Zwecke, nicht für Alex’ Behandlung. Eine am selben Tag kurz veröffentlichte Korrektur, die die 10.000 Lei Alex’ Behandlung zuordnete, wurde zurückgenommen. Der Gesamtbetrag bleibt 461.057 Lei."
     },
     {
       "data": "2026-12-18",
