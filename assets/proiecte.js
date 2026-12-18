@@ -428,6 +428,69 @@
     document.addEventListener('click', (e) => { if (activ && !bar.contains(e.target)) { atingere = false; ascunde(); } });
   }
 
+  // Reconcilierea pe trimestre, soldurile pe conturi și istoricul modificărilor (în lei, moneda contabilă)
+  function reconciliere(loc) {
+    const rc = trDate && trDate.reconciliere;
+    const tab = document.getElementById('rc-table');
+    if (!rc || !tab) return;
+    const per = rc.perioade || [];
+    const lei = (v) => {
+      const r = Math.round(Number(v) || 0);
+      if (!r) return '–';
+      return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString(loc);
+    };
+    const data = (x, o) => new Date(x + 'T12:00:00').toLocaleDateString(loc, o);
+    const sumaObj = (o) => Object.values(o || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+    const cheiIn = ['persoane', 'impozit', 'firme_contracte', 'firme_177', 'card', 'dobanda', 'destinatie_speciala'];
+    const cheiOut = ['alex', 'destinatie_speciala'];
+    const tot = (f) => per.reduce((s, p) => s + f(p), 0);
+    const cap = per.map((p) => {
+      const t = Math.floor((Number(p.de_la.slice(5, 7)) - 1) / 3) + 1;
+      const ultim = p.pana_la.slice(5) !== ['03-31', '06-30', '09-30', '12-31'][t - 1];
+      const prima = p.de_la.slice(5) !== ['01-01', '04-01', '07-01', '10-01'][t - 1];
+      const sub = ultim ? `${I.t('rc.toDate')} ${data(p.pana_la, { day: 'numeric', month: 'short' })}` : (prima ? `${I.t('rc.from')} ${data(p.de_la, { day: 'numeric', month: 'short' })}` : '');
+      return `<th scope="col">${esc(I.t('rc.q'))}${t} ${p.de_la.slice(0, 4)}${sub ? `<small>${esc(sub)}</small>` : ''}</th>`;
+    }).join('');
+    const rand = (cls, eticheta, vals, total) => `<tr class="${cls}"><th scope="row">${esc(eticheta)}</th>${vals.map((v) => `<td>${lei(v)}</td>`).join('')}<td>${total === null ? '' : lei(total)}</td></tr>`;
+    let h = `<caption class="sr-only">${esc(I.t('rc.title'))}</caption><thead><tr><td></td>${cap}<th scope="col">${esc(I.t('rc.total'))}</th></tr></thead><tbody>`;
+    h += rand('bal', I.t('rc.open'), per.map((p) => p.sold_deschidere), per.length ? per[0].sold_deschidere : 0);
+    h += rand('grp', I.t('rc.in'), per.map((p) => sumaObj(p.intrari)), tot((p) => sumaObj(p.intrari)));
+    cheiIn.forEach((k) => {
+      if (!per.some((p) => Number((p.intrari || {})[k]))) return;
+      h += rand('sub', I.t('rc.i.' + k), per.map((p) => (p.intrari || {})[k] || 0), tot((p) => (p.intrari || {})[k] || 0));
+    });
+    h += rand('grp neg', I.t('rc.fees'), per.map((p) => -p.comisioane), -tot((p) => p.comisioane));
+    h += rand('grp neg', I.t('rc.out'), per.map((p) => -sumaObj(p.cheltuieli)), -tot((p) => sumaObj(p.cheltuieli)));
+    cheiOut.forEach((k) => {
+      if (!per.some((p) => Number((p.cheltuieli || {})[k]))) return;
+      h += rand('sub neg', I.t('rc.o.' + k), per.map((p) => -((p.cheltuieli || {})[k] || 0)), -tot((p) => (p.cheltuieli || {})[k] || 0));
+    });
+    h += rand('grp', I.t('rc.fx'), per.map((p) => p.diferente_curs), tot((p) => p.diferente_curs));
+    h += rand('bal close', I.t('rc.close'), per.map((p) => p.sold_inchidere), per.length ? per[per.length - 1].sold_inchidere : 0);
+    tab.innerHTML = h + '</tbody>';
+
+    const sf = rc.sold_final;
+    const bal = document.getElementById('rc-bal');
+    const balT = document.getElementById('rc-bal-title');
+    if (sf && bal) {
+      const ce = Number(trDate.curs_eur), cu = Number(trDate.curs_usd);
+      const f2 = (v) => Number(v).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const r = [
+        [I.t('rc.b.bt_lei'), '', sf.bt_lei],
+        [I.t('rc.b.bt_eur'), `${f2(sf.bt_eur)} € × ${ce.toLocaleString(loc, { minimumFractionDigits: 4 })}`, sf.bt_eur * ce],
+        [I.t('rc.b.bt_usd'), `${f2(sf.bt_usd)} $ × ${cu.toLocaleString(loc, { minimumFractionDigits: 4 })}`, sf.bt_usd * cu],
+        [I.t('rc.b.stripe'), '', sf.stripe_lei],
+      ];
+      const totB = r.reduce((s, x) => s + x[2], 0);
+      bal.innerHTML = `<caption class="sr-only">${esc(I.t('rc.balTitle'))}</caption><tbody>${r.map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal close"><th scope="row">${esc(I.t('rc.b.total'))}</th><td>${lei(totB)} ${esc(I.t('tr.lei'))}</td></tr></tbody>`;
+      if (balT) balT.textContent = `${I.t('rc.balTitle')} ${data(sf.data, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    }
+    const log = document.getElementById('rc-log');
+    if (log && Array.isArray(trDate.changelog)) {
+      log.innerHTML = trDate.changelog.map((c) => `<li><time datetime="${esc(c.data)}">${esc(data(c.data, { day: 'numeric', month: 'long', year: 'numeric' }))}</time> ${esc(c[I.lang] || c.ro || '')}</li>`).join('');
+    }
+  }
+
   async function transparenta() {
     const section = document.getElementById('transparenta');
     if (!section) return;
@@ -477,18 +540,6 @@
           rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
         }
         document.getElementById('tr-updated').textContent = `${I.t('trs.updated')} ${zi(trDate.actualizat)}`;
-        // Reconciliere: intrări (+ dobândă și ajustări nete) = cheltuieli + disponibil
-        const recon = document.getElementById('tr-recon');
-        if (recon) {
-          const util = Object.values(trDate.utilizari || {}).reduce((s, v) => s + (Number(v) || 0), 0);
-          const dif = Math.round(util - total);
-          const semn = (v) => (v >= 0 ? '+' : '−') + suma(Math.abs(v));
-          // Diferența se afișează public doar cu explicația completată de asociație în transparenta.json (nota_reconciliere)
-          const nota = trDate.nota_reconciliere && (trDate.nota_reconciliere[I.lang] || trDate.nota_reconciliere.ro);
-          // Când sumele se închid (disponibil = strâns − cheltuit), rândul nu mai e necesar
-          recon.hidden = Math.abs(dif) < 1 || !nota;
-          recon.textContent = recon.hidden ? '' : `${I.t('tr.recon')}: ${suma(total)} ${semn(dif)} (${nota}) = ${suma(util)} (${I.t('tr.reconUses')})`;
-        }
         const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
         const bar = document.getElementById('tr-bar');
         bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" role="img" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
@@ -498,7 +549,7 @@
         const uses = document.getElementById('tr-uses');
         if (uses) uses.innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
           .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
-        // Tabelul: separă sumele intrate în conturile asociației de cele primite direct de Alex prin Zelle
+        // Tabelul: fondurile gestionate de asociație, separat de transferurile directe către beneficiar (Zelle)
         const tab = document.getElementById('tr-table');
         if (tab) {
           const asoc = surse.filter(([k]) => k !== 'zelle');
@@ -506,22 +557,21 @@
           const totAsoc = asoc.reduce((x, [, v]) => x + v, 0);
           const util = trDate.utilizari || {};
           const rand = (cls, eticheta, v, nota, culoare) => `<tr class="${cls}"><th scope="row">${culoare ? `<i style="background:${culoare}"></i>` : ''}${esc(eticheta)}${nota ? `<small>${esc(nota)}</small>` : ''}</th><td>${esc(suma(v))}${echiv(v) ? `<small>${esc(echiv(v))}</small>` : ''}</td></tr>`;
-          let h = rand('grp', I.t('trt.asoc'), totAsoc, '', '');
+          let h = rand('grp', I.t('trt.asoc'), totAsoc, I.t('trt.asocNote'), '');
           h += asoc.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
-          if (zelle > 0) h += rand('grp', I.t('trt.zelle'), zelle, I.t('trt.zelleNote'), CULORI_TR.zelle);
+          if (util.alex > 0) h += rand('use', I.t('trt.useAsoc'), util.alex, '', '');
+          if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, I.t('trt.dispNote'), '');
+          if (zelle > 0) h += rand('grp zelle', I.t('trt.zelle'), zelle, I.t('trt.zelleNote'), CULORI_TR.zelle);
           h += rand('total', I.t('trt.total'), total, '', '');
-          Object.entries(util).filter(([k, v]) => k !== 'disponibil' && v > 0).forEach(([k, v]) => {
-            h += rand('use', I.t('tr.u.' + k), v, k === 'alex' && zelle > 0 ? I.t('trt.alexNote') : '', '');
-          });
-          if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, '', '');
           tab.innerHTML = h;
         }
+        reconciliere(loc);
 
       }
       if (rezumat) {
         const util = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0);
         const chelt = util.filter(([k]) => k !== 'disponibil');
-        const totalChelt = chelt.reduce((s, [, v]) => s + v, 0);
+        const totalChelt = chelt.reduce((s, [, v]) => s + v, 0) + ((trDate.surse || {}).zelle || 0);
         const disp = (trDate.utilizari || {}).disponibil || 0;
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
         set('trs-total', suma(total));

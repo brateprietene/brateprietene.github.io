@@ -7,11 +7,119 @@
     "firme": 237363,
     "persoane": 104894,
     "impozit": 51056,
-    "card": 54891,
+    "card": 54767,
     "zelle": 12977
   },
   "utilizari": {
-    "alex": 239677,
-    "disponibil": 221504
-  }
+    "alex": 226700,
+    "disponibil": 222160
+  },
+  "zelle": {
+    "usd": 2600,
+    "lei": 12977,
+    "nota": "Primite în contul personal al lui Alex din SUA și folosite pentru tratament; nu trec prin conturile asociației și nu apar în bilanțul ei."
+  },
+  "reconciliere": {
+    "perioade": [
+      {
+        "id": "2026-T2",
+        "de_la": "2026-05-01",
+        "pana_la": "2026-06-30",
+        "sold_deschidere": 0.0,
+        "intrari": {
+          "persoane": 19370.0,
+          "impozit": 517.98,
+          "firme_contracte": 4800.0,
+          "firme_177": 0.0,
+          "card": 0.0,
+          "dobanda": 0.0,
+          "destinatie_speciala": 0.0
+        },
+        "comisioane": -0.0,
+        "cheltuieli": {
+          "alex": -0.0,
+          "destinatie_speciala": -0.0
+        },
+        "diferente_curs": 0.0,
+        "sold_inchidere": 24687.98
+      },
+      {
+        "id": "2026-T3",
+        "de_la": "2026-07-01",
+        "pana_la": "2026-09-30",
+        "sold_deschidere": 24687.98,
+        "intrari": {
+          "persoane": 2800.0,
+          "impozit": 28856.39,
+          "firme_contracte": 5000.0,
+          "firme_177": 114781.0,
+          "card": 0.0,
+          "dobanda": 676.28,
+          "destinatie_speciala": 0.0
+        },
+        "comisioane": 12.0,
+        "cheltuieli": {
+          "alex": 176700.0,
+          "destinatie_speciala": -0.0
+        },
+        "diferente_curs": 0.0,
+        "sold_inchidere": 89.65
+      },
+      {
+        "id": "2026-T4",
+        "de_la": "2026-10-01",
+        "pana_la": "2026-12-16",
+        "sold_deschidere": 89.65,
+        "intrari": {
+          "persoane": 82723.54,
+          "impozit": 21681.96,
+          "firme_contracte": 112782.0,
+          "firme_177": 0.0,
+          "card": 54767.16,
+          "dobanda": 0.0,
+          "destinatie_speciala": 41971.0
+        },
+        "comisioane": 15.94,
+        "cheltuieli": {
+          "alex": 50000.0,
+          "destinatie_speciala": 41971.0
+        },
+        "diferente_curs": 131.63,
+        "sold_inchidere": 222160.0
+      }
+    ],
+    "sold_final": {
+      "data": "2026-12-16",
+      "bt_lei": 182462.72,
+      "bt_eur": 4080.19,
+      "bt_usd": 1728.2,
+      "stripe_lei": 9259.03
+    }
+  },
+  "changelog": [
+    {
+      "data": "2026-12-18",
+      "ro": "Reconciliere pe trimestre, refăcută din extrasele de cont. „Disponibil acum” este din nou soldul real al conturilor (222.160 lei). Diferența de 656 lei față de calculul simplu vine din dobânda la depozit (+676 lei), comisioanele bancare (−28 lei) și diferențele de curs. Încasările în valută sunt convertite acum la cursul BNR din ziua fiecărei încasări, așa că totalul strâns devine 461.057 lei.",
+      "en": "Quarterly reconciliation, rebuilt from the bank statements. “Available now” is again the actual account balance (222,160 lei). The 656 lei difference from the simple calculation comes from deposit interest (+676 lei), bank fees (−28 lei) and exchange-rate differences. Foreign-currency receipts are now converted at the BNR rate of the day of each receipt, so the total raised becomes 461,057 lei.",
+      "de": "Quartalsabstimmung, neu aus den Kontoauszügen erstellt. „Derzeit verfügbar“ ist wieder der tatsächliche Kontostand (222.160 Lei). Die Differenz von 656 Lei zur einfachen Rechnung ergibt sich aus Einlagenzinsen (+676 Lei), Bankgebühren (−28 Lei) und Kursdifferenzen. Fremdwährungseingänge werden jetzt zum BNR-Kurs des jeweiligen Eingangstags umgerechnet; der Gesamtbetrag beträgt damit 461.057 Lei."
+    },
+    {
+      "data": "2026-12-18",
+      "ro": "Temporar, „Disponibil acum” calculat prudent ca total strâns minus suma folosită (221.504 lei), până la reconciliere.",
+      "en": "Temporarily, “Available now” calculated prudently as total raised minus amount used (221,504 lei), pending reconciliation.",
+      "de": "Vorübergehend „Derzeit verfügbar“ vorsichtig als Gesamtbetrag minus verwendete Summe berechnet (221.504 Lei), bis zur Abstimmung."
+    },
+    {
+      "data": "2026-12-16",
+      "ro": "Actualizare la 16 decembrie: o sponsorizare de 70.000 lei, donații noi, plățile cu cardul (încasate și în așteptare), Zelle 2.600 $. Curs BNR din 16 decembrie.",
+      "en": "Update to 16 December: a 70,000 lei sponsorship, new donations, card payments (paid out and pending), Zelle $2,600. BNR rate of 16 December.",
+      "de": "Aktualisierung zum 16. Dezember: ein Sponsoring von 70.000 Lei, neue Spenden, Kartenzahlungen (ausgezahlt und ausstehend), Zelle 2.600 $. BNR-Kurs vom 16. Dezember."
+    },
+    {
+      "data": "2026-12-11",
+      "ro": "Prima publicare: totalul strâns de la înființare, pe surse, și unde au mers banii. Zelle apare separat, ca sumă primită direct de Alex.",
+      "en": "First publication: total raised since founding, by source, and where the money went. Zelle is shown separately, as money received directly by Alex.",
+      "de": "Erste Veröffentlichung: Gesamtbetrag seit der Gründung, nach Quellen, und wohin das Geld ging. Zelle wird getrennt gezeigt, als direkt von Alex erhaltenes Geld."
+    }
+  ]
 }

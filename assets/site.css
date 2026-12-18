@@ -981,3 +981,28 @@ section.home-links { padding: 56px 0 8px; }
 .help-short li { margin: 4px 0; }
 .help-faq-title { margin-top: 36px; }
 .help-faq { margin-top: 12px; }
+
+/* Reconcilierea pe trimestre */
+.rc-table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+.rc-table th, .rc-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rc-table thead th { text-align: right; font-weight: 600; white-space: nowrap; }
+.rc-table thead th small { display: block; font-weight: 400; color: var(--muted, #5c6670); font-size: 12px; }
+.rc-table tbody th { text-align: left; font-weight: 400; min-width: 220px; }
+.rc-table td { text-align: right; white-space: nowrap; }
+.rc-table tr.sub th { padding-left: 24px; color: var(--muted, #5c6670); }
+.rc-table tr.grp th, .rc-table tr.grp td { font-weight: 600; }
+.rc-table tr.bal th, .rc-table tr.bal td { font-weight: 600; background: rgba(21, 69, 111, .05); }
+.rc-table tr.close th, .rc-table tr.close td { border-top: 2px solid var(--ink, #1c2228); }
+.rc-table td:last-child, .rc-table thead th:last-child { border-left: 1px solid var(--line); }
+.rc-bal { max-width: 560px; }
+.rc-bal th small { display: block; color: var(--muted, #5c6670); font-size: 12.5px; }
+.rc-bal td:last-child { border-left: 0; }
+.rc-bal-title { font-size: 17px; margin: 22px 0 6px; }
+.rc-method { padding-left: 1.2em; }
+.rc-method li { margin: 4px 0; }
+.rc-log { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
+.rc-log li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rc-log time { display: block; font-weight: 600; font-size: 13.5px; color: var(--muted, #5c6670); }
+.tr-table tr.zelle th, .tr-table tr.zelle td { border-top: 2px solid var(--line); }
+.transparency .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+@media (max-width: 600px) { .rc-table { font-size: 13.5px; } .rc-table tbody th { min-width: 170px; } .rc-table th, .rc-table td { padding: 6px 7px; } }

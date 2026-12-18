@@ -6,7 +6,8 @@ Iese cu cod 1 dacă găsește ERORI; AVERTISMENTELE nu opresc publicarea.
 
 Ce verifică:
   - content/transparenta.json: câmpuri obligatorii, sume pozitive, date valide și nu din viitor,
-    cursuri BNR plauzibile, reconcilierea intrări = cheltuit + disponibil (sau nota_reconciliere completată);
+    cursuri BNR plauzibile, reconcilierea pe trimestre (fiecare perioadă se închide, soldul final = disponibil = soldurile pe conturi),
+    sursele = totalurile din reconciliere, istoricul modificărilor în ro/en/de;
   - copiile statice din index.html și transparenta.html au aceleași cifre ca JSON-ul
     (după o editare în /admin trebuie rulat tools/date_statice.py);
   - content/articole.json: câmpuri obligatorii, slug-uri unice, fiecare articol are pagina generată;
@@ -59,15 +60,52 @@ for grup in ('surse', 'utilizari'):
         if not isinstance(v, (int, float)) or v < 0:
             e(f'transparenta.json: {grup}.{k} = {v!r} (trebuie număr ≥ 0, în lei)')
 intrari = sum((tr.get('surse') or {}).values())
-iesiri = sum((tr.get('utilizari') or {}).values())
-dif = iesiri - intrari
-if abs(dif) >= 1:
-    msg = (f'transparenta.json: intrări {mii(intrari)} lei ≠ cheltuit + disponibil {mii(iesiri)} lei '
-           f'(diferență {dif:+,.0f} lei).')
-    if tr.get('nota_reconciliere'):
-        w(msg + ' Explicată în nota_reconciliere.')
-    else:
-        w(msg + ' Pe site nu apare nicio explicație: completați nota_reconciliere {"ro": "...", "en": "...", "de": "..."}.')
+
+# reconcilierea pe trimestre: fiecare perioadă se închide, perioadele se leagă, soldul final = disponibil
+rc = tr.get('reconciliere') or {}
+per = rc.get('perioade') or []
+if not per:
+    e('transparenta.json: lipsește reconciliere.perioade')
+sold = 0.0
+tot = {}
+for p in per:
+    pid = p.get('id', '?')
+    if abs(p.get('sold_deschidere', 0) - sold) > 0.01:
+        e(f'reconciliere {pid}: soldul de deschidere {p.get("sold_deschidere")} ≠ soldul de închidere anterior {round(sold, 2)}')
+    calc = (p.get('sold_deschidere', 0) + sum((p.get('intrari') or {}).values()) - p.get('comisioane', 0)
+            - sum((p.get('cheltuieli') or {}).values()) + p.get('diferente_curs', 0))
+    if abs(calc - p.get('sold_inchidere', 0)) > 0.01:
+        e(f'reconciliere {pid}: deschidere + intrări − comisioane − cheltuieli ± curs = {calc:.2f}, dar soldul de închidere e {p.get("sold_inchidere")}')
+    for grup in ('intrari', 'cheltuieli'):
+        for k, v in (p.get(grup) or {}).items():
+            tot[(grup, k)] = tot.get((grup, k), 0) + v
+    sold = p.get('sold_inchidere', 0)
+util = tr.get('utilizari') or {}
+if per and abs(sold - util.get('disponibil', 0)) > 1:
+    e(f'reconciliere: soldul final {sold:.2f} ≠ utilizari.disponibil {util.get("disponibil")}')
+sf = rc.get('sold_final') or {}
+if sf:
+    b_ = sf.get('bt_lei', 0) + sf.get('bt_eur', 0) * tr.get('curs_eur', 0) + sf.get('bt_usd', 0) * tr.get('curs_usd', 0) + sf.get('stripe_lei', 0)
+    if abs(b_ - sold) > 1:
+        e(f'reconciliere: soldurile pe conturi ({b_:.2f}) ≠ soldul final ({sold:.2f})')
+    if sf.get('data') != str(tr.get('curs_data')):
+        w(f'reconciliere: soldul pe conturi e la {sf.get("data")}, cursul BNR la {tr.get("curs_data")}')
+su = tr.get('surse') or {}
+for cheie, cheiRc in (('firme', ('firme_contracte', 'firme_177')), ('persoane', ('persoane',)), ('impozit', ('impozit',)), ('card', ('card',))):
+    v = sum(tot.get(('intrari', k), 0) for k in cheiRc)
+    if per and abs(v - su.get(cheie, 0)) > 1:
+        e(f'surse.{cheie} = {su.get(cheie)} ≠ reconcilierea {v:.2f}')
+if per and abs(tot.get(('cheltuieli', 'alex'), 0) - util.get('alex', 0)) > 1:
+    e(f'utilizari.alex = {util.get("alex")} ≠ reconcilierea {tot.get(("cheltuieli", "alex"), 0):.2f}')
+log = tr.get('changelog') or []
+if not log:
+    w('transparenta.json: istoricul modificărilor (changelog) e gol')
+elif max(str(x.get('data')) for x in log) < str(tr.get('actualizat'))[:10]:
+    w('transparenta.json: ultima actualizare nu are încă o intrare în changelog')
+for x in log:
+    for l in ('ro', 'en', 'de'):
+        if not x.get(l):
+            e(f'changelog {x.get("data")}: lipsește textul {l}')
 
 # copiile statice (prerender) trebuie să conțină totalul curent
 total_txt = mii(intrari)
