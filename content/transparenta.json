@@ -4,14 +4,14 @@
   "curs_usd": 4.9913,
   "curs_eur": 5.3459,
   "surse": {
-    "firme": 237363,
+    "firme": 247363,
     "persoane": 104894,
     "impozit": 51056,
     "card": 54767,
     "zelle": 12977
   },
   "utilizari": {
-    "alex": 226700,
+    "alex": 236700,
     "disponibil": 222160
   },
   "zelle": {
@@ -73,16 +73,16 @@
         "intrari": {
           "persoane": 82723.54,
           "impozit": 21681.96,
-          "firme_contracte": 112782.0,
+          "firme_contracte": 122782.0,
           "firme_177": 0.0,
           "card": 54767.16,
           "dobanda": 0.0,
-          "destinatie_speciala": 41971.0
+          "destinatie_speciala": 31971.0
         },
         "comisioane": 15.94,
         "cheltuieli": {
-          "alex": 50000.0,
-          "destinatie_speciala": 41971.0
+          "alex": 60000.0,
+          "destinatie_speciala": 31971.0
         },
         "diferente_curs": 131.63,
         "sold_inchidere": 222160.0
@@ -97,6 +97,12 @@
     }
   },
   "changelog": [
+    {
+      "data": "2026-12-18",
+      "ro": "Corectare: sponsorizarea de 10.000 lei din 26 noiembrie, trecută inițial la destinație specială pentru alt beneficiar (după detaliile plății), a fost pentru tratamentul lui Alex. Totalul strâns devine 471.057 lei, iar suma folosită pentru tratament 236.700 lei din conturile asociației; disponibilul nu se schimbă.",
+      "en": "Correction: the 10,000 lei sponsorship of 26 November, first recorded as earmarked for another beneficiary (based on the payment details), was for Alex’s treatment. The total raised becomes 471,057 lei and the amount used for treatment 236,700 lei from the association’s accounts; the available balance does not change.",
+      "de": "Korrektur: Das Sponsoring von 10.000 Lei vom 26. November, zunächst (nach den Zahlungsangaben) als zweckgebunden für einen anderen Begünstigten erfasst, war für Alex’ Behandlung. Der Gesamtbetrag beträgt nun 471.057 Lei, die für die Behandlung verwendete Summe 236.700 Lei von den Vereinskonten; der verfügbare Bestand ändert sich nicht."
+    },
     {
       "data": "2026-12-18",
       "ro": "Reconciliere pe trimestre, refăcută din extrasele de cont. „Disponibil acum” este din nou soldul real al conturilor (222.160 lei). Diferența de 656 lei față de calculul simplu vine din dobânda la depozit (+676 lei), comisioanele bancare (−28 lei) și diferențele de curs. Încasările în valută sunt convertite acum la cursul BNR din ziua fiecărei încasări, așa că totalul strâns devine 461.057 lei.",
