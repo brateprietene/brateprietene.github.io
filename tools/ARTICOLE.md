@@ -2,6 +2,8 @@
 
 Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene devine și articol pe site (decizia lui Alex, 17 dec 2026).
 
+Înainte de publicare, fiecare articol trece prin filtrul din tools/AUDIT-ECHIPA.md (contabil, jurist, medic).
+
 ## Pași
 1. `git pull --rebase`.
 2. Găsește în Buffer postările trimise (status `sent`) care nu apar încă în `content/articole.json` (câmpul `postari_buffer` conține ID-urile postărilor Buffer, Facebook și Instagram, deja transformate).

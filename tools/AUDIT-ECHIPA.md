@@ -1,0 +1,41 @@
+# Filtrul de audit: contabil, jurist, medic
+
+Regula lui Alex (18 decembrie 2026): **orice decizie și orice acțiune** pentru Asociația Brațe Prietene
+(site, postări, articole, transparență, contracte, newsletter, răspunsuri publice) trece înainte de publicare
+prin trei verificări, ca la auditul din decembrie 2026 (tools/AUDIT-2026-12.md). Scopul: să nu mai publicăm
+cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le corectăm.
+
+## Cum se aplică
+
+1. Înainte de orice publicare, push, programare în Buffer sau trimitere: treci conținutul prin cele trei liste de mai jos.
+2. Ce nu trece și se poate corecta: corectezi, cu sursa exactă.
+3. Ce nu trece și nu se poate verifica sau ține de o decizie a asociației: **nu publici**; îi spui lui Alex ce lipsește.
+4. În mesajul final către Alex pui o linie: `Audit: contabil ✔ · jurist ✔ · medic ✔`, cu ⚠ și o explicație scurtă unde a fost o problemă.
+
+## Medic
+
+- Fiecare cifră are link la pagina exactă din care vine (articol, DOI, raport), nu doar la site-ul instituției. Cifra din imagine se verifică la fel ca cea din text.
+- Comparațiile folosesc același indicator, același an, aceeași populație și aceeași sursă (greșeala din decembrie: România 2023, sursă OCDE, comparată cu media UE 2024, alt raport).
+- Un rezultat valabil pentru un subgrup nu se generalizează (greșeala din decembrie: „jumătate din risc” era valabil doar la bărbați; la femei era o treime).
+- Se spune tipul de studiu, faza, mărimea și populația. Risc relativ vs. absolut. Celule sau animale ≠ oameni. Studiu clinic ≠ tratament aprobat.
+- Titlurile nu exagerează („dovedește” → „arată”, când e un singur studiu).
+- Nicio promisiune de acces la studii clinice sau de eficacitate; formulări de informare și sprijin.
+- Fiecare material are „Rol informativ. Nu înlocuiește sfatul medicului.” și, unde e cazul, „⚖️ Spus corect”.
+- Nu se menționează medicamentul sau detaliile studiului clinic al lui Alex.
+
+## Jurist
+
+- Nicio afirmație de fapt neverificabilă (greșeala din decembrie: „Ne-ați întrebat…” fără dovadă că cineva a întrebat). Citatele și atribuirile au sursă.
+- Statutul juridic și fiscal (Registrul entităților, deductibilitate, 501(c)(3), Formular 230/177) se afirmă doar dacă e verificat; donațiile din străinătate nu sunt deductibile.
+- GDPR: nu se publică date de sănătate ale altor persoane; beneficiarii sponsorizărilor cu destinație specială nu se numesc; sponsorii se publică doar cu acordul lor; politica de confidențialitate rămâne valabilă pentru orice flux nou de date.
+- Textul contractelor, datele legale, IBAN-urile, linkurile Stripe și textul de avertizare Zelle se schimbă doar cu acordul explicit al lui Alex sau al Georgianei; la contract se crește versiunea modelului (assets/contract.js, `MODEL`).
+- Conflict de interese: orice decizie care îi privește pe Alex sau pe Georgiana (plăți, sponsorizări, comunicare) e semnalată, iar regula de abținere se aplică după ce asociația adoptă politica.
+- Imagini: doar proprii sau cu drept de folosire; nicio fotografie a unei persoane publice.
+
+## Contabil
+
+- Orice sumă publicată se reconciliază cu extrasele de cont și cu raportul Stripe (sold de deschidere + intrări − comisioane − cheltuieli ± diferențe de curs = sold de închidere).
+- Se spune data situației, cursul BNR folosit și data lui, dacă suma e netă sau brută.
+- Banii gestionați de asociație rămân separați de cei primiți direct de Alex (Zelle).
+- Afișare conservatoare: nicio reclasificare fără confirmare scrisă de la Alex sau Georgiana; fiecare schimbare are o intrare în changelog (RO/EN/DE).
+- `python3 tools/validate.py` trebuie să dea 0 erori înainte de push.
