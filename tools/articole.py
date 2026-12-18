@@ -150,7 +150,7 @@ def main():
         url = f'{SITE}/articole/{a["slug"]}'
         ld = {
             '@context': 'https://schema.org', '@type': 'Article', 'headline': a['titlu'],
-            'description': a['rezumat'], 'datePublished': a['data'], 'dateModified': a.get('actualizat', a['data']),
+            'description': a['rezumat'], 'datePublished': a['data'], 'dateModified': max(a['data'], a.get('actualizat') or '', a.get('verificat') or ''),
             'inLanguage': 'ro', 'mainEntityOfPage': url, 'image': f'{SITE}/cover.jpg',
             'author': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene', 'url': SITE + '/'},
             'publisher': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene',
@@ -164,6 +164,13 @@ def main():
                 return f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x.get("text") or x["url"])}</a></li>'
             return f'<li>{esc(x if isinstance(x, str) else x.get("text", ""))}</li>'
         surse = ''.join(sursa(x) for x in a['surse'])
+        # data la care cifrele și sursele au fost verificate (câmpul „verificat”), plus ultima actualizare a textului
+        verif = ''
+        if a.get('verificat'):
+            verif = f'<p class="fine art-verif">Surse și cifre verificate la <time datetime="{a["verificat"]}">{data_ro(a["verificat"])}</time>.'
+            if a.get('actualizat'):
+                verif += f' Text actualizat la <time datetime="{a["actualizat"]}">{data_ro(a["actualizat"])}</time>.'
+            verif += '</p>'
         altele = [x for x in articole if x is not a][:3]
         corp = (f'<main class="article">\n  <div class="wrap">\n    <article class="art">\n'
                 f'      <p class="art-back"><a href="./" data-i18n="art.back">Toate articolele</a></p>\n'
@@ -173,7 +180,7 @@ def main():
                 f'Asociația Brațe Prietene · {minute(a["corp"])} min de citit</p>\n      {nota_lb}\n'
                 f'      <p class="lead">{esc(a["rezumat"])}</p>\n'
                 f'      <div class="prose">{a["corp"]}</div>\n'
-                f'      <section class="art-sources" aria-labelledby="surse-{i}"><h2 id="surse-{i}">Surse</h2><ul>{surse}</ul></section>\n'
+                f'      <section class="art-sources" aria-labelledby="surse-{i}"><h2 id="surse-{i}">Surse</h2><ul>{surse}</ul>{verif}</section>\n'
                 f'      {disclaimer}\n    </article>\n'
                 f'    <section class="art-more" aria-labelledby="altele"><h2 id="altele" data-i18n="art.more">Alte articole</h2>\n'
                 f'      <ul class="art-list">' + ''.join(card(x, '') for x in altele) + '</ul>\n    </section>\n'

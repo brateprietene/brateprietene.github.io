@@ -882,6 +882,7 @@ body { padding-top: var(--header-h, 120px); }
 .art-sources ul { padding-left: 20px; margin: 0; }
 .art-sources li { font-size: 16px; line-height: 1.6; color: var(--muted); }
 .art-disclaimer { margin-top: 16px !important; color: var(--muted); }
+.art-verif { margin: 12px 0 0 !important; color: var(--muted); }
 .art-more { margin-top: 56px; }
 .art-more h2 { font: 600 24px/1.25 "Lora", Georgia, serif; margin: 0 0 14px; }
 .articles .wrap { max-width: 1100px; }

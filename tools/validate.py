@@ -107,6 +107,24 @@ for x in log:
         if not x.get(l):
             e(f'changelog {x.get("data")}: lipsește textul {l}')
 
+# data situației din metodologie (RO/EN/DE) trebuie să fie data actualizării
+_LUNI_RO = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie']
+_LUNI_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+_LUNI_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+try:
+    _y, _m, _d = (int(x) for x in str(tr.get('actualizat'))[:10].split('-'))
+    _tr_html = (R / 'transparenta.html').read_text(encoding='utf-8')
+    _i18n = (R / 'assets/i18n.js').read_text(encoding='utf-8')
+    for _unde, _txt, _nevoie in (
+        ('transparenta.html (metodologie RO)', _tr_html, f'Situația este la {_d} {_LUNI_RO[_m - 1]} {_y}'),
+        ('i18n.js (rc.method EN)', _i18n, f'Figures are as of {_d} {_LUNI_EN[_m - 1]} {_y}'),
+        ('i18n.js (rc.method DE)', _i18n, f'Stand: {_d}. {_LUNI_DE[_m - 1]} {_y}'),
+    ):
+        if _nevoie not in _txt:
+            e(f'{_unde}: data situației nu e cea din transparenta.json; caut „{_nevoie}”')
+except ValueError:
+    pass
+
 # copiile statice (prerender) trebuie să conțină totalul curent
 total_txt = mii(intrari)
 for f in ('index.html', 'transparenta.html'):

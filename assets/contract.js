@@ -12,6 +12,8 @@
     sediu: 'Cluj-Napoca, Str. Plopilor, nr. 26, bl. N1, etaj II, ap. 5, jud. Cluj'
   };
   const GOL = '__________';
+  // Versiunea modelului de contract. Schimb-o la orice modificare a clauzelor de mai jos.
+  const MODEL = 'v2026.12-1';
 
   const val = (x) => {
     const s = (x || '').trim();
@@ -185,7 +187,23 @@
       y -= need;
     }
 
-    continut(f).forEach((blk) => (blk.semnaturi ? semnaturi(blk.semnaturi) : paragraf(blk)));
+    const blocuri = continut(f);
+    blocuri.forEach((blk) => (blk.semnaturi ? semnaturi(blk.semnaturi) : paragraf(blk)));
+
+    // Amprenta textului (SHA-256): orice modificare ulterioară a textului contractului o schimbă.
+    const text = blocuri.map((blk) => (blk.semnaturi ? blk.semnaturi.flat().join('\n') : blk.runs.map((r) => r[0]).join(''))).join('\n');
+    let amprenta = '';
+    try {
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(MODEL + '\n' + text));
+      amprenta = Array.from(new Uint8Array(h)).map((x) => x.toString(16).padStart(2, '0')).join('');
+    } catch (e) { /* fără crypto.subtle (context nesigur): contractul se generează fără amprentă */ }
+    pdf.setSubject('Model ' + MODEL + (amprenta ? ' | SHA-256 text: ' + amprenta : ''));
+    pdf.setCreationDate(new Date());
+    const pagini = pdf.getPages();
+    pagini.forEach((pg, i) => {
+      const subsol = `Model contract ${MODEL}` + (amprenta ? ` · Amprenta text SHA-256: ${amprenta.slice(0, 16)}` : '') + ` · Pagina ${i + 1} din ${pagini.length}`;
+      pg.drawText(subsol, { x: M, y: 28, size: 7.5, font: REG, color: rgb(0.45, 0.45, 0.45) });
+    });
     return pdf.save();
   }
 
