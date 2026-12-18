@@ -21,6 +21,6 @@ Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene d
 - Aceleași fapte și cifre ca în postare. Nu adăuga cifre noi. Verifică fiecare cifră pe sursă; dacă una nu se confirmă, corecteaz-o cu valoarea confirmată și sursa ei sau elimin-o, și spune-i lui Alex (postarea publicată rămâne cum e).
 - Cifrele trebuie să fie consecvente cu articolele deja publicate (același indicator, același an, aceeași sursă).
 - Subtitlurile din postare devin `<h2>`; „Ce merită să rețineți” devine „De reținut”; „Vestea bună” devine o încheiere sobră.
-- Sursele din postare se trec în `surse`, cu numele complet al instituției sau publicației și anul.
+- Sursele din postare se trec în `surse`, fiecare ca `{"text": "Autor/instituție, titlu, publicație, an", "url": "https://…"}`, cu link la articolul, ghidul, raportul sau pagina exactă din care vine cifra (DOI, PubMed, PDF-ul raportului), nu doar la site-ul instituției. O cifră fără sursă verificabilă nu intră în articol.
 - Postări fără conținut de articol (doar un îndemn, de exemplu „invită-ți prietenii”, sau doar o imagine): nu se transformă; spune-i lui Alex care au fost sărite.
 - Nu menționa medicamentul sau detaliile studiului clinic al lui Alex.

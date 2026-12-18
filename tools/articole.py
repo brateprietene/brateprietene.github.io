@@ -158,7 +158,12 @@ def main():
         }
         extra = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
                  f'<meta property="article:published_time" content="{a["data"]}">\n')
-        surse = ''.join(f'<li>{esc(s)}</li>' for s in a['surse'])
+        # o sursă poate fi text sau {"text": ..., "url": ...} (link la articolul, ghidul sau pagina exactă)
+        def sursa(x):
+            if isinstance(x, dict) and x.get('url'):
+                return f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x.get("text") or x["url"])}</a></li>'
+            return f'<li>{esc(x if isinstance(x, str) else x.get("text", ""))}</li>'
+        surse = ''.join(sursa(x) for x in a['surse'])
         altele = [x for x in articole if x is not a][:3]
         corp = (f'<main class="article">\n  <div class="wrap">\n    <article class="art">\n'
                 f'      <p class="art-back"><a href="./" data-i18n="art.back">Toate articolele</a></p>\n'
