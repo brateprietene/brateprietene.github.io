@@ -59,6 +59,7 @@ def construieste_head(head, titlu, desc, url, og_type, extra=''):
     head = re.sub(r'<meta property="og:type" content="[^"]*">', f'<meta property="og:type" content="{og_type}">', head)
     head = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', head)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', head)
+    head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', head)  # articolele sunt doar în română
     head = relativ(head)
     return head + extra + '</head>\n'
 

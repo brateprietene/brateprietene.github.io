@@ -144,7 +144,7 @@
       const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
       const cuAcc = mis.dataset.faraAcc === undefined && plin(a.buton_acc);
       const titlu = mis.dataset.faraTitlu === undefined ? `<h2>${esc(a.misiune_titlu || '')}</h2>` : '';
-      mis.innerHTML = `${titlu}${md(a.misiune_text)}${cuAcc ? `<p class="cta-actions"><a class="btn outline" href="${esc(I.link('acc.html'))}">${esc(a.buton_acc)}</a></p>` : ''}`;
+      mis.innerHTML = `${titlu}${md(a.misiune_text)}${cuAcc ? `<p class="cta-actions"><a class="btn outline" href="${esc(I.link('acc'))}">${esc(a.buton_acc)}</a></p>` : ''}`;
       if (sec) { sec.hidden = false; sec.classList.remove('pending'); }
       if (window.UI) window.UI.reveal(document);
     } catch (e) {

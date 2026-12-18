@@ -39,6 +39,7 @@ def pagina_noua(browser, **kw):
     p = ctx.new_page()
     erori = []
     p.on('pageerror', lambda ex: erori.append(str(ex)))
+    p.on('console', lambda m: erori.append('CSP: ' + m.text) if 'Content Security Policy' in m.text else None)
     return ctx, p, erori, externe
 
 
@@ -118,6 +119,36 @@ with sync_playwright() as pw:
             ok('360 px /confidentialitate: tabelele încap rezonabil (< 900px)', maxw < 900, f'{maxw}px')
         ok(f'fără erori JS (/{pag})', not erori, '; '.join(erori))
         ctx.close()
+    # 6. Toate paginile (RO și EN): fără erori JS și fără resurse blocate de CSP; analiza nu se încarcă implicit
+    import pathlib
+    rad = pathlib.Path(__file__).resolve().parent.parent
+    pag = [f.stem for f in sorted(rad.glob('*.html')) if f.stem not in ('google40f2770ab8196059', 'donatii')]
+    pag += ['articole/' + f.stem for f in sorted((rad / 'articole').glob('*.html')) if f.stem != 'index'] + ['articole/']
+    ctx, p, erori, externe = pagina_noua(b)
+    for x in pag:
+        for limba in ('ro', 'en'):
+            p.goto(f'{BAZA}/{"" if x == "index" else x}?lang={limba}'); p.wait_for_load_state('networkidle')
+    ok(f'{len(pag)} pagini × 2 limbi: fără erori JS și fără blocări CSP', not erori, '; '.join(erori[:5]))
+    externe = [u for u in externe if not u.startswith('https://formular230.ro/')]  # widgetul 230, încărcat intenționat pe pagina lui
+    ok('nicio cerere externă la încărcarea paginilor (analiza e inactivă)', not externe, '; '.join(externe[:3]))
+
+    # 7. hreflang și canonical per limbă
+    p.goto(BAZA + '/acc?lang=en'); p.wait_for_load_state('networkidle')
+    can = p.evaluate("document.querySelector('link[rel=canonical]').href")
+    ok('EN /acc: canonical spre versiunea engleză', can.endswith('/acc?lang=en'), can)
+    p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
+    can = p.evaluate("document.querySelector('link[rel=canonical]').href")
+    ok('RO /acc: canonical fără parametru', can == 'https://brateprietene.ro/acc', can)
+    hl = p.evaluate("[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang).join(',')")
+    ok('RO /acc: hreflang ro,en,de,x-default', hl == 'ro,en,de,x-default', hl)
+
+    # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
+    for limba, cuvant in (('ro', 'link privat'), ('en', 'private link'), ('de', 'privaten Link')):
+        p.goto(f'{BAZA}/cere-sprijin?lang={limba}'); p.wait_for_load_state('networkidle')
+        txt = p.inner_text('main')
+        ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + link privat',
+           p.locator('.help-short li').count() == 4 and p.locator('.help-faq details').count() == 5 and cuvant in txt)
+    ctx.close()
     b.close()
 
 esec = [r for r in rezultate if not r[1]]

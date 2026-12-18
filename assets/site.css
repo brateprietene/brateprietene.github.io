@@ -975,3 +975,9 @@ section.home-links { padding: 56px 0 8px; }
 .trust-strip code { font-size: 14px; }
 .trust-strip .copy { margin-left: 4px; }
 .tr-recon { font-variant-numeric: tabular-nums; }
+.help-short { margin: 8px 0 28px; padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; }
+.help-short h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.help-short ul { margin: 0; padding-left: 1.2em; }
+.help-short li { margin: 4px 0; }
+.help-faq-title { margin-top: 36px; }
+.help-faq { margin-top: 12px; }

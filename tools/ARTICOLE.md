@@ -11,8 +11,9 @@ Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene d
    - `categorie`: una dintre `Date și statistici`, `Prevenție`, `Depistare`, `Tratamente`, `Istoria tratamentelor`, `Nutriție`, `Viața cu cancerul`, `Noutăți` (anunțurile asociației);
    - `titlu`, `rezumat` (1–2 propoziții), `corp` (HTML: `<p>`, `<h2>`, `<ul><li>`, `<strong>`), `surse` (listă de texte), `postari_buffer` (ID-urile Facebook și Instagram).
 4. `python3 tools/articole.py` (refăce și secțiunea „Articole recente” de pe prima pagină, cu cele mai noi 8 articole), apoi cache-bust: `NV=$(date +%Y%m%d%H%M); sed -i -E "s#\?v=[0-9]+#?v=$NV#g" *.html articole/*.html`.
-5. Verifică local (`python3 tools/server.py 8767`): pagina se deschide, fără erori, fără depășire orizontală la 390 px.
-6. Commit și push pe `main`.
+5. `python3 tools/csp.py` (actualizează politica de securitate a paginilor noi), apoi `python3 tools/validate.py` (trebuie 0 erori).
+6. Verifică local (`python3 tools/server.py 8767`): pagina se deschide, fără erori, fără depășire orizontală la 390 px.
+7. Commit și push pe `main`.
 
 ## Cum se rescrie o postare
 - Ton profesional, de articol, nu de social media: fără emoticoane, fără titluri cu litere Unicode bold, fără hashtaguri, fără „dă share”, „urmărește-ne”, „link în bio”.

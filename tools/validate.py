@@ -118,6 +118,12 @@ for f in sorted(R.glob('*.html')):
             if m.group(1) + suf not in en:
                 e(f'{f.name}: data-titlu-cheie="{m.group(1)}" dar lipsește {m.group(1)}{suf} în en/de')
 
+# ---------- CSP: fiecare script inline are hash-ul în politica paginii ----------
+import subprocess
+r = subprocess.run([sys.executable, str(R / 'tools/csp.py'), '--check'], capture_output=True, text=True)
+if r.returncode:
+    e(r.stdout.strip())
+
 for a in avert:
     print('AVERTISMENT:', a)
 for x in erori:
