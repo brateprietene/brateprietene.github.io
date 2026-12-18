@@ -5,12 +5,32 @@
     "categorie": "Prevenție",
     "titlu": "Zero cazuri: ce a aflat Scoția despre vaccinul HPV",
     "rezumat": "Un studiu publicat în 2024 nu a găsit niciun caz de cancer de col uterin la femeile din Scoția vaccinate împotriva HPV la 12–13 ani. În România, vaccinul este gratuit pentru fete și băieți de 11–26 de ani.",
-    "corp": "<p>Scoția vaccinează fetele de 12–13 ani împotriva HPV din 2008. Un studiu publicat în 2024 a analizat datele de screening ale tuturor femeilor născute între 1988 și 1996.</p><h2>Ce au constatat cercetătorii</h2><ul><li>Printre femeile vaccinate la 12–13 ani nu a fost înregistrat niciun caz de cancer de col uterin.</li><li>La femeile nevaccinate, incidența a fost de 8,4 cazuri la 100.000.</li><li>Vaccinarea la vârste mai mari, cu trei doze, a oferit de asemenea protecție, dar mai redusă.</li></ul><p>Femeile urmărite sunt încă tinere, astfel încât studiul continuă. Rezultatul este însă în concordanță cu datele din Anglia.</p><h2>De ce contează</h2><p>HPV este un virus foarte frecvent, transmis prin contact intim. De cele mai multe ori dispare de la sine, dar uneori persistă și poate duce, în decurs de ani, la cancer de col uterin, precum și la cancere ale gâtului, anusului sau organelor genitale, atât la femei, cât și la bărbați.</p><h2>Situația din România</h2><ul><li>România are cea mai mare incidență și cea mai mare mortalitate prin cancer de col uterin din Uniunea Europeană.</li><li>Programul românesc de vaccinare anti-HPV este unul dintre cele mai generoase, dar rata de vaccinare este una dintre cele mai scăzute din Uniunea Europeană.</li></ul><h2>Cum se poate face vaccinarea în România</h2><ul><li>Vaccinul este gratuit pentru fete și băieți cu vârste între 11 și 26 de ani.</li><li>Femeile cu vârste între 27 și 45 de ani beneficiază de o compensare de 50%.</li><li>Vaccinarea se face prin medicul de familie, pe bază de rețetă, fără analize prealabile.</li></ul><h2>De reținut</h2><ul><li>Vaccinul protejează cel mai bine atunci când este administrat devreme, ideal la 9–14 ani, când sunt suficiente două doze.</li><li>Vaccinul nu înlocuiește screeningul: testul HPV sau testul Babeș-Papanicolau rămân necesare.</li><li>Vaccinarea băieților îi protejează atât pe ei, cât și pe partenerele lor.</li></ul><p>Cancerul de col uterin este unul dintre puținele cancere care pot fi aproape eliminate, iar datele din Scoția arată că acest obiectiv este realist. Părinții copiilor de peste 11 ani pot discuta despre vaccinare cu medicul de familie.</p>",
+    "corp": "<p>Scoția vaccinează fetele de 12–13 ani împotriva HPV din 2008. Un studiu publicat în 2024 a analizat datele de screening ale tuturor femeilor născute între 1988 și 1996.</p><h2>Ce au constatat cercetătorii</h2><ul><li>Printre femeile vaccinate la 12–13 ani nu a fost înregistrat niciun caz de cancer de col uterin.</li><li>La femeile nevaccinate, incidența a fost de 8,4 cazuri la 100.000 pe an.</li><li>Vaccinarea la 14–22 de ani, cu trei doze, a oferit de asemenea protecție, dar mai redusă: 3,2 cazuri la 100.000 pe an.</li></ul><p>Femeile urmărite sunt încă tinere, astfel încât studiul continuă. Rezultatul este însă în concordanță cu datele din Anglia.</p><h2>De ce contează</h2><p>HPV este un virus foarte frecvent, transmis prin contact intim. De cele mai multe ori dispare de la sine, dar uneori persistă și poate duce, în decurs de ani, la cancer de col uterin, precum și la cancere ale gâtului, anusului sau organelor genitale, atât la femei, cât și la bărbați.</p><h2>Situația din România</h2><ul><li>În România, incidența și mortalitatea prin cancer de col uterin sunt de aproape trei ori mai mari decât media Uniunii Europene.</li><li>Acoperirea vaccinală este foarte mică: în 2022, doar 5–6% dintre fete primiseră schema completă, iar datele preliminare pentru 2024 arată în jur de 10%.</li></ul><h2>Cum se poate face vaccinarea în România</h2><ul><li>Vaccinul este gratuit pentru fete și băieți cu vârste între 11 și 26 de ani.</li><li>Femeile cu vârste între 27 și 45 de ani beneficiază de o compensare de 50%.</li><li>Vaccinarea se face prin medicul de familie, pe bază de rețetă.</li></ul><h2>De reținut</h2><ul><li>Vaccinul protejează cel mai bine atunci când este administrat devreme, ideal la 9–14 ani, când sunt suficiente două doze.</li><li>Vaccinul nu înlocuiește screeningul: testul HPV sau testul Babeș-Papanicolau rămân necesare.</li><li>Vaccinarea băieților îi protejează atât pe ei, cât și pe partenerele lor.</li></ul><p>Cancerul de col uterin este unul dintre puținele cancere care pot fi aproape eliminate, iar datele din Scoția arată că acest obiectiv este realist. Părinții copiilor de peste 11 ani pot discuta despre vaccinare cu medicul de familie.</p>",
     "surse": [
-      "Palmer T. și colab., Journal of the National Cancer Institute (JNCI), 2024",
-      "Falcaro M. și colab., The Lancet, 2021",
-      "Journal of Medicine and Life, 2025",
-      "Ministerul Sănătății, 2025–2026"
+      {
+        "text": "Palmer TJ și colab. Invasive cervical cancer incidence following bivalent HPV vaccination. Journal of the National Cancer Institute, 2024;116(6):857–865",
+        "url": "https://doi.org/10.1093/jnci/djad263"
+      },
+      {
+        "text": "Falcaro M și colab. The effects of the national HPV vaccination programme in England on cervical cancer and grade 3 CIN incidence. The Lancet, 2021",
+        "url": "https://doi.org/10.1016/S0140-6736(21)02178-4"
+      },
+      {
+        "text": "OCDE și Comisia Europeană. Profil de țară privind cancerul – România, 2025 (incidență, mortalitate și acoperire vaccinală HPV)",
+        "url": "https://cancer-inequalities.jrc.ec.europa.eu/sites/default/files/docs/ccp2025/ec-oecd-2024-1682-ro.pdf"
+      },
+      {
+        "text": "Ministerul Sănătății. Criteriile de eligibilitate pentru vaccinarea anti-HPV compensată (11–26 de ani: 100%; femei 27–45 de ani: 50%)",
+        "url": "https://ms.ro/media/documents/Anexa.pdf"
+      },
+      {
+        "text": "Digi24. Vaccinarea gratuită anti-HPV extinsă la 11–26 de ani de la 1 octombrie 2025",
+        "url": "https://www.digi24.ro/stiri/actualitate/social/ministerul-sanatatii-a-extins-vaccinara-gratuita-anti-hpv-pentru-fetele-si-baietii-cu-varsta-intre-11-si-26-de-ani-3363745"
+      },
+      {
+        "text": "Codul european împotriva cancerului, ediția a 5-a: infecțiile care cauzează cancer (vaccinarea fetelor și băieților)",
+        "url": "https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/06/12-european-code-against-cancer-infections-factsheet-RO.pdf"
+      }
     ],
     "postari_buffer": [
       "6b21d1cd71a67a0ed8d79480",
@@ -23,9 +43,12 @@
     "categorie": "Noutăți",
     "titlu": "500 de oameni, 1.000 de brațe prietene. Mulțumim!",
     "rezumat": "Pagina de Facebook a Asociației Brațe Prietene a depășit 500 de urmăritori. Un bilanț al celor realizate împreună și al planurilor pentru perioada următoare.",
-    "corp": "<p>În urmă cu câteva luni, Brațe Prietene era un grup de prieteni care voiau să-l ajute pe Alex. Astăzi, pagina asociației de pe Facebook are peste 500 de oameni care citesc, distribuie și susțin această cauză. Pentru un subiect atât de greu, este un sprijin important.</p><h2>Ce am realizat împreună</h2><ul><li>De la înființare până pe 16 decembrie 2026 au fost strânși 461.181 de lei, din sponsorizări ale firmelor, donații ale persoanelor fizice, redirecționarea a 3,5% din impozitul pe venit și donații cu cardul.</li><li>Fiecare sumă este publicată pe site, în secțiunea Transparență, cu proveniența și destinația ei.</li><li>Asociația publică informații despre cancer pe înțelesul tuturor, despre prevenție, tratamente și mituri, cu surse verificate.</li></ul><h2>Ce urmează</h2><ul><li>Explicații accesibile despre terapiile noi și despre modul în care funcționează fiecare tratament.</li><li>Sprijin și pentru alți pacienți cu carcinom adenoid chistic: opțiuni de tratament, studii clinice, a doua opinie.</li><li>În 2027, asociația își propune să primească cât mai multe redirecționări de 3,5% din impozit. Pentru contribuabil, redirecționarea nu presupune niciun cost suplimentar.</li></ul><h2>Teme propuse de cititori</h2><p>Asociația este interesată de subiectele despre care cititorii ar dori să afle mai multe. Întrebările și temele propuse în comentariile postărilor sau prin formularul de feedback de pe site vor fi incluse în materialele următoare.</p><p>Mulțumim tuturor celor care fac parte din comunitatea Brațe Prietene.</p>",
+    "corp": "<p>În urmă cu câteva luni, Brațe Prietene era un grup de prieteni care voiau să-l ajute pe Alex. Astăzi, pagina asociației de pe Facebook are peste 500 de oameni care citesc, distribuie și susțin această cauză. Pentru un subiect atât de greu, este un sprijin important.</p><h2>Ce am realizat împreună</h2><ul><li>De la înființare până pe 16 decembrie 2026 au fost strânși 461.057 de lei (cifră recalculată pe 18 decembrie 2026, la reconcilierea cu extrasele de cont; inițial publicată ca 461.181 de lei), din sponsorizări ale firmelor, donații ale persoanelor fizice, redirecționarea a 3,5% din impozitul pe venit și donații cu cardul.</li><li>Fiecare sumă este publicată pe site, în secțiunea Transparență, cu proveniența și destinația ei.</li><li>Asociația publică informații despre cancer pe înțelesul tuturor, despre prevenție, tratamente și mituri, cu surse verificate.</li></ul><h2>Ce urmează</h2><ul><li>Explicații accesibile despre terapiile noi și despre modul în care funcționează fiecare tratament.</li><li>Sprijin și pentru alți pacienți cu carcinom adenoid chistic: opțiuni de tratament, studii clinice, a doua opinie.</li><li>În 2027, asociația își propune să primească cât mai multe redirecționări de 3,5% din impozit. Pentru contribuabil, redirecționarea nu presupune niciun cost suplimentar.</li></ul><h2>Teme propuse de cititori</h2><p>Asociația este interesată de subiectele despre care cititorii ar dori să afle mai multe. Întrebările și temele propuse în comentariile postărilor sau prin formularul de feedback de pe site vor fi incluse în materialele următoare.</p><p>Mulțumim tuturor celor care fac parte din comunitatea Brațe Prietene.</p>",
     "surse": [
-      "Asociația Brațe Prietene, pagina Transparență, date actualizate la 16 decembrie 2026"
+      {
+        "text": "Asociația Brațe Prietene, pagina Transparență: reconcilierea pe trimestre și istoricul modificărilor",
+        "url": "https://brateprietene.ro/transparenta"
+      }
     ],
     "postari_buffer": [
       "6b2295228a97d892a87ab8b0",
@@ -40,8 +63,18 @@
     "rezumat": "Site-ul Asociației Brațe Prietene se află acum la adresa brateprietene.ro. Obiectivul pentru 2027 este creșterea sprijinului din redirecționarea a 3,5% din impozit și din sponsorizări.",
     "corp": "<p>Începând cu 12 decembrie 2026, site-ul Asociației Brațe Prietene are o adresă nouă, mai ușor de reținut și de transmis mai departe: brateprietene.ro.</p><h2>Ce conține site-ul</h2><ul><li>Povestea lui Alex, de la diagnostic până la tratament, cu toate costurile explicate.</li><li>O pagină despre boala lui Alex: ce este și ce opțiuni de tratament există în prezent la nivel mondial.</li><li>Resurse utile pentru pacienți.</li><li>Secțiunea Transparență: câți bani au intrat în asociație și cum au fost folosiți.</li><li>Un formular de feedback, prin care vizitatorii pot semnala ce lipsește sau ce poate fi îmbunătățit.</li></ul><h2>Obiectivul pentru 2027</h2><p>Asociația își propune să crească partea din fonduri care provine din redirecționarea a 3,5% din impozitul pe venit și din sponsorizările firmelor. Sunt sume care oricum ajung la stat. Prin Formularul 230 sau printr-un contract de sponsorizare, contribuabilii aleg cauza căreia îi sunt direcționate, fără niciun cost suplimentar (pentru firme, în limitele prevăzute de lege).</p><h2>De reținut</h2><ul><li>Adresa nouă a site-ului este brateprietene.ro.</li><li>Sumele strânse sunt publice pe site, defalcate pe fiecare sursă.</li><li>Formularul 230 poate fi completat online, direct pe site, în câteva minute. Pentru redirecționarea impozitului pe veniturile din 2026, declarația se depune în perioada 1 ianuarie – 25 mai 2027.</li><li>Firmele găsesc pe site pașii pentru sponsorizare.</li></ul><p>Fiecare formular completat și fiecare firmă care susține asociația înseamnă mai mult ajutor: acum pentru tratamentul lui Alex, iar în viitor și pentru alți pacienți.</p><p>Informațiile au caracter general și nu înlocuiesc sfatul unui contabil sau al unui consultant fiscal.</p>",
     "surse": [
-      "Codul fiscal, art. 123 (termenul de depunere a Declarației 230)",
-      "Asociația Brațe Prietene, pagina Transparență"
+      {
+        "text": "ANAF. Procedura formularului 230 pentru redirecționarea a până la 3,5% din impozitul pe venit (OPANAF nr. 103/2025), în temeiul Codului fiscal, art. 123 alin. (3)",
+        "url": "https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_103_2025.pdf"
+      },
+      {
+        "text": "Asociația Brațe Prietene, pagina Redirecționează 3,5%",
+        "url": "https://brateprietene.ro/redirectioneaza-3-5"
+      },
+      {
+        "text": "Asociația Brațe Prietene, pagina Transparență",
+        "url": "https://brateprietene.ro/transparenta"
+      }
     ],
     "postari_buffer": [
       "6b21cecbd4b42fced33fa8d6",
@@ -54,10 +87,28 @@
     "categorie": "Nutriție",
     "titlu": "Fibrele alimentare, hrana uitată a microbiomului",
     "rezumat": "Fibrele sunt asociate în studiile mari cu un risc mai mic de boli cardiovasculare, diabet de tip 2 și cancer colorectal. Majoritatea europenilor nu consumă însă cantitatea recomandată.",
-    "corp": "<p>Puțini nutrienți au în spate o asociere atât de constantă cu sănătatea pe termen lung precum fibrele alimentare. Studiile mari le leagă de mai puține boli cardiovasculare, mai puține cazuri de diabet de tip 2 și mai puține cazuri de cancer colorectal. Cu toate acestea, majoritatea oamenilor consumă mult mai puțin decât ar fi necesar.</p><h2>Ce fac fibrele în organism</h2><p>Organismul uman nu poate digera fibrele, dar bacteriile din intestin pot. Prin fermentarea lor, bacteriile produc butirat, principala sursă de energie pentru celulele colonului. Butiratul contribuie la menținerea barierei intestinale și are un efect antiinflamator.</p><p>Fibrele solubile, prezente în ovăz, orz, mere sau leguminoase, încetinesc creșterea glicemiei după masă și contribuie la scăderea colesterolului LDL.</p><h2>Ce arată studiile</h2><ul><li>O analiză amplă publicată în The Lancet în 2019 a arătat că persoanele cu cel mai mare consum de fibre au cu 15–30% mai puține decese, boli cardiovasculare, cazuri de diabet de tip 2 și de cancer colorectal decât cele cu cel mai mic consum.</li><li>Fiecare 10 g de fibre în plus pe zi se asociază cu un risc de cancer colorectal cu aproximativ 10% mai mic.</li><li>Persoanele care consumă peste 30 de plante diferite pe săptămână au un microbiom intestinal mai divers.</li></ul><h2>Situația din România</h2><p>Autoritatea Europeană pentru Siguranța Alimentară (EFSA) recomandă adulților cel puțin 25 g de fibre pe zi, iar majoritatea europenilor nu ating această valoare. Un studiu realizat în România a estimat un aport de aproximativ 10 g pe zi din legume, fructe și cereale integrale, adică sub jumătate din necesar.</p><h2>Recomandări practice</h2><ul><li>Leguminoasele (linte, năut, fasole, mazăre) pot fi consumate cât mai des.</li><li>Cerealele integrale sunt preferabile celor rafinate: ovăz, orz, hrișcă, pâine de secară.</li><li>Fructele întregi, consumate cu coajă, sunt preferabile sucurilor.</li><li>O țintă utilă este de 30 de plante diferite pe săptămână, inclusiv condimente, semințe și nuci.</li><li>Cartofii, orezul și pastele gătite și apoi răcite conțin mai mult amidon rezistent.</li><li>Aportul de fibre trebuie crescut treptat, împreună cu un consum mai mare de apă, pentru a evita balonarea.</li></ul><h2>Concluzie</h2><p>Rolul fibrelor nu se limitează la o digestie bună. Ele sunt hrana bacteriilor intestinale care contribuie, la rândul lor, la menținerea sănătății.</p>",
+    "corp": "<p>Puțini nutrienți au în spate o asociere atât de constantă cu sănătatea pe termen lung precum fibrele alimentare. Studiile mari le leagă de mai puține boli cardiovasculare, mai puține cazuri de diabet de tip 2 și mai puține cazuri de cancer colorectal. Cu toate acestea, majoritatea oamenilor consumă mult mai puțin decât ar fi necesar.</p><h2>Ce fac fibrele în organism</h2><p>Organismul uman nu poate digera fibrele, dar bacteriile din intestin pot. Prin fermentarea lor, bacteriile produc butirat, principala sursă de energie pentru celulele colonului. Butiratul contribuie la menținerea barierei intestinale și are un efect antiinflamator.</p><p>Fibrele solubile, prezente în ovăz, orz, mere sau leguminoase, încetinesc creșterea glicemiei după masă și contribuie la scăderea colesterolului LDL.</p><h2>Ce arată studiile</h2><ul><li>O analiză amplă publicată în The Lancet în 2019 a arătat că persoanele cu cel mai mare consum de fibre au cu 15–30% mai puține decese, boli cardiovasculare, cazuri de diabet de tip 2 și de cancer colorectal decât cele cu cel mai mic consum.</li><li>Fiecare 10 g de fibre în plus pe zi se asociază cu un risc de cancer colorectal cu aproximativ 10% mai mic.</li><li>Persoanele care consumă peste 30 de plante diferite pe săptămână au un microbiom intestinal mai divers.</li></ul><h2>Situația din România</h2><p>Autoritatea Europeană pentru Siguranța Alimentară (EFSA) consideră adecvat pentru adulți un aport de 25 g de fibre pe zi. Un studiu realizat în România a arătat că aportul mediu de fibre al populației este sub valoarea recomandată.</p><h2>Recomandări practice</h2><ul><li>Leguminoasele (linte, năut, fasole, mazăre) pot fi consumate cât mai des.</li><li>Cerealele integrale sunt preferabile celor rafinate: ovăz, orz, hrișcă, pâine de secară.</li><li>Fructele întregi, consumate cu coajă, sunt preferabile sucurilor.</li><li>O țintă utilă este de 30 de plante diferite pe săptămână, inclusiv condimente, semințe și nuci.</li><li>Cartofii, orezul și pastele gătite și apoi răcite conțin mai mult amidon rezistent.</li><li>Aportul de fibre trebuie crescut treptat, împreună cu un consum mai mare de apă, pentru a evita balonarea.</li></ul><h2>Concluzie</h2><p>Rolul fibrelor nu se limitează la o digestie bună. Ele sunt hrana bacteriilor intestinale care contribuie, la rândul lor, la menținerea sănătății.</p>",
     "surse": [
-      "Reynolds A. și colab., The Lancet, 2019",
-      "EFSA, valori de referință pentru fibrele alimentare"
+      {
+        "text": "Reynolds A și colab. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. The Lancet, 2019;393:434–445",
+        "url": "https://doi.org/10.1016/S0140-6736(18)31809-9"
+      },
+      {
+        "text": "Aune D și colab. Dietary fibre, whole grains, and risk of colorectal cancer: systematic review and dose-response meta-analysis. BMJ, 2011;343:d6617",
+        "url": "https://doi.org/10.1136/bmj.d6617"
+      },
+      {
+        "text": "McDonald D și colab. American Gut: an open platform for citizen science microbiome research. mSystems, 2018;3:e00031-18",
+        "url": "https://doi.org/10.1128/mSystems.00031-18"
+      },
+      {
+        "text": "EFSA. Scientific opinion on dietary reference values for carbohydrates and dietary fibre. EFSA Journal, 2010;8(3):1462",
+        "url": "https://doi.org/10.2903/j.efsa.2010.1462"
+      },
+      {
+        "text": "Tarcea M și colab. Romanian knowledge and attitudes regarding dietary fibers. Bulletin UASVM Food Science and Technology, 2016;73(1)",
+        "url": "https://core.ac.uk/download/80518316.pdf"
+      }
     ],
     "postari_buffer": [
       "6b21cecbd4b42fced33fa8da",
@@ -72,11 +123,30 @@
     "rezumat": "Depistarea precoce salvează vieți, dar nu în cazul oricărui test, la orice vârstă și pentru oricine. Despre supradiagnostic, statistici înșelătoare și testele cu beneficii dovedite.",
     "corp": "<p>Afirmația că depistarea precoce salvează vieți este corectă, dar nu se aplică oricărui test, la orice vârstă și oricărei persoane. Pentru o decizie informată, este util să fie cunoscute și limitele screeningului.</p><h2>Supradiagnosticul</h2><p>Uneori, screeningul identifică un cancer real care nu ar fi produs niciodată simptome pe parcursul vieții persoanei respective. Medicina nu poate deosebi încă, cu certitudine, aceste forme de cele agresive, astfel încât multe dintre ele sunt tratate, cu efecte adverse reale.</p><h2>Cum pot induce în eroare statisticile</h2><ul><li>Un diagnostic pus mai devreme produce automat o „supraviețuire” mai lungă, măsurată de la diagnostic, chiar dacă persoana nu trăiește nicio zi în plus.</li><li>O formulare precum „reduce riscul cu 20%” pare impresionantă. Relevant este însă câte persoane din 1.000 beneficiază efectiv.</li></ul><h2>Ce arată studiile</h2><ul><li>Mamografia (analiza independentă din Regatul Unit, 2012): un deces evitat la 235 de femei invitate la screening timp de 20 de ani, cu aproximativ trei cazuri supradiagnosticate pentru fiecare deces evitat.</li><li>Testul PSA pentru cancerul de prostată (studiul ERSPC): un deces evitat la 781 de bărbați invitați la screening, cu 27 de cazuri suplimentare depistate.</li><li>Cancerul tiroidian în Coreea de Sud: după extinderea screeningului, numărul cazurilor a crescut de 15 ori, iar mortalitatea a rămas aceeași.</li></ul><h2>Unde dovezile sunt solide</h2><ul><li>Cancerul de col uterin: testul Babeș-Papanicolau și testul HPV.</li><li>Cancerul colorectal: testul imunochimic fecal (FIT) și colonoscopia, care permit îndepărtarea polipilor înainte ca aceștia să devină cancer.</li><li>Cancerul pulmonar: tomografia computerizată cu doză mică, la fumătorii cu risc mare, cu 20–24% mai puține decese.</li></ul><h2>Situația din România (2019)</h2><ul><li>9% dintre femeile de 50–69 de ani au efectuat o mamografie, cel mai mic procent din Uniunea Europeană.</li><li>39% dintre femeile de 25–69 de ani au efectuat un test pentru cancerul de col uterin.</li><li>3% dintre persoanele de 50–74 de ani au efectuat un test pentru cancerul colorectal.</li></ul><p>Mortalitatea prin cancer de col uterin în România este de aproximativ trei ori mai mare decât media europeană.</p><h2>De reținut</h2><ul><li>Contează ce test se face, la ce vârstă și dacă se potrivește persoanei respective.</li><li>Cifrele absolute sunt mai informative decât procentele relative.</li><li>Riscul personal, de exemplu antecedentele familiale sau mutațiile BRCA, poate schimba recomandarea.</li></ul><p>Decizia de a face un test de screening ar trebui luată informat, nu din teamă și nici din comoditate. Medicul de familie poate recomanda testele potrivite fiecărei persoane.</p>",
     "surse": [
-      "Independent UK Panel on Breast Cancer Screening, The Lancet, 2012",
-      "European Randomized Study of Screening for Prostate Cancer (ERSPC)",
-      "Studiile NLST și NELSON privind screeningul pulmonar",
-      "Eurostat, European Health Interview Survey, 2019",
-      "OCDE și Comisia Europeană, profilul de țară privind cancerul"
+      {
+        "text": "Independent UK Panel on Breast Cancer Screening. The benefits and harms of breast cancer screening: an independent review. The Lancet, 2012;380:1778–1786",
+        "url": "https://doi.org/10.1016/S0140-6736(12)61611-0"
+      },
+      {
+        "text": "Schröder FH și colab. Screening and prostate cancer mortality: ERSPC at 13 years of follow-up. The Lancet, 2014;384:2027–2035",
+        "url": "https://doi.org/10.1016/S0140-6736(14)60525-0"
+      },
+      {
+        "text": "Ahn HS, Kim HJ, Welch HG. Korea’s thyroid-cancer “epidemic” – screening and overdiagnosis. New England Journal of Medicine, 2014;371:1765–1767",
+        "url": "https://doi.org/10.1056/NEJMp1409841"
+      },
+      {
+        "text": "National Lung Screening Trial Research Team. Reduced lung-cancer mortality with low-dose CT screening. New England Journal of Medicine, 2011;365:395–409",
+        "url": "https://doi.org/10.1056/NEJMoa1102873"
+      },
+      {
+        "text": "de Koning HJ și colab. Reduced lung-cancer mortality with volume CT screening in a randomized trial (NELSON). New England Journal of Medicine, 2020;382:503–513",
+        "url": "https://doi.org/10.1056/NEJMoa1911793"
+      },
+      {
+        "text": "OCDE și Comisia Europeană. Profil de țară privind cancerul – România, 2025 (screening în 2019, mortalitatea prin cancer de col uterin)",
+        "url": "https://cancer-inequalities.jrc.ec.europa.eu/sites/default/files/docs/ccp2025/ec-oecd-2024-1682-ro.pdf"
+      }
     ],
     "postari_buffer": [
       "6b21cecbd4b42fced33fa8d5",
@@ -89,14 +159,32 @@
     "categorie": "Depistare",
     "titlu": "Screeningul: analizele care pot depista cancerul la timp",
     "rezumat": "După prevenție, al doilea mijloc de protecție este depistarea la timp. Ce teste recomandă Uniunea Europeană, cum se situează România și ce simptome nu trebuie ignorate.",
-    "corp": "<p>Prevenția reduce riscul de cancer. Al doilea mijloc de protecție este depistarea la timp, prin screening.</p><p>Screeningul înseamnă testarea persoanelor care se simt bine și nu au simptome. Scopul este depistarea cancerului într-un stadiu incipient, când tratamentul este mai simplu și mai eficient, sau chiar a leziunilor precanceroase, care pot fi îndepărtate.</p><h2>Ce recomandă Uniunea Europeană</h2><ul><li>Cancerul de col uterin: test HPV la fiecare 5 ani, între 30 și 65 de ani.</li><li>Cancerul de sân: mamografie la fiecare 2 ani, între 50 și 69 de ani.</li><li>Cancerul colorectal: test pentru sânge ascuns în scaun la fiecare 2 ani, între 50 și 74 de ani, sau colonoscopie.</li><li>Cancerul pulmonar: tomografie computerizată cu doză mică, pentru fumătorii și foștii fumători cu risc mare, acolo unde există un program.</li></ul><h2>Situația din România</h2><ul><li>În 2019, doar 9% dintre femeile de 50–69 de ani făcuseră o mamografie în ultimii doi ani, cel mai mic procent din Uniunea Europeană. În medie, în Uniunea Europeană, participă la screeningul mamar aproximativ 54% dintre femeile eligibile.</li><li>Doar 3% dintre români declarau, în 2019, că au făcut un test pentru depistarea cancerului colorectal.</li></ul><h2>Când nu trebuie așteptat screeningul</h2><p>Orice semn nou și neobișnuit justifică un consult medical: un nodul, sânge în scaun, în urină sau la tuse, tuse sau răgușeală care durează de peste trei săptămâni, scădere în greutate fără o cauză cunoscută, o aluniță care își schimbă aspectul sau o rană care nu se vindecă. De cele mai multe ori, aceste semne au alte cauze, dar trebuie verificate.</p><h2>De reținut</h2><ul><li>Screeningul se adresează persoanelor fără simptome. În prezența simptomelor, consultul medical este primul pas.</li><li>Un rezultat normal nu este valabil pe termen nelimitat. Testul se repetă la intervalul recomandat.</li><li>În România, testele pentru cancerul de col uterin, de sân și colorectal sunt gratuite prin programele aflate în derulare. Medicul de familie poate indica unde pot fi efectuate.</li></ul><h2>Perspective</h2><p>Prin vaccinare și screening, cancerul de col uterin poate fi eliminat ca problemă de sănătate publică, iar polipii din colon pot fi îndepărtați înainte să devină cancer. România trece la programe organizate de screening, în cadrul cărora persoanele eligibile vor primi invitații la domiciliu. Este important ca aceste invitații să nu fie ignorate.</p>",
+    "corp": "<p>Prevenția reduce riscul de cancer. Al doilea mijloc de protecție este depistarea la timp, prin screening.</p><p>Screeningul înseamnă testarea persoanelor care se simt bine și nu au simptome. Scopul este depistarea cancerului într-un stadiu incipient, când tratamentul este mai simplu și mai eficient, sau chiar a leziunilor precanceroase, care pot fi îndepărtate.</p><h2>Ce recomandă Uniunea Europeană</h2><ul><li>Cancerul de col uterin: test HPV la fiecare 5 ani, între 30 și 65 de ani.</li><li>Cancerul de sân: mamografie la fiecare 2 ani, între 50 și 69 de ani.</li><li>Cancerul colorectal: test pentru sânge ascuns în scaun la fiecare 2 ani, între 50 și 74 de ani, sau colonoscopie.</li><li>Cancerul pulmonar: tomografie computerizată cu doză mică, pentru fumătorii și foștii fumători cu risc mare, acolo unde există un program.</li></ul><h2>Situația din România</h2><ul><li>În 2019, doar 9% dintre femeile de 50–69 de ani făcuseră o mamografie în ultimii doi ani, cel mai mic procent din Uniunea Europeană. În medie, în Uniunea Europeană, participă la screeningul mamar aproximativ 54% dintre femeile eligibile.</li><li>Doar 3% dintre români declarau, în 2019, că au făcut un test pentru depistarea cancerului colorectal.</li></ul><h2>Când nu trebuie așteptat screeningul</h2><p>Orice semn nou și neobișnuit justifică un consult medical: un nodul, sânge în scaun, în urină sau la tuse, tuse sau răgușeală care durează de peste trei săptămâni, scădere în greutate fără o cauză cunoscută, o aluniță care își schimbă aspectul sau o rană care nu se vindecă. De cele mai multe ori, aceste semne au alte cauze, dar trebuie verificate.</p><h2>De reținut</h2><ul><li>Screeningul se adresează persoanelor fără simptome. În prezența simptomelor, consultul medical este primul pas.</li><li>Un rezultat normal nu este valabil pe termen nelimitat. Testul se repetă la intervalul recomandat.</li><li>În România există programe gratuite de screening pentru cancerul de col uterin, de sân și colorectal, pentru persoanele eligibile. Medicul de familie poate indica unde pot fi efectuate testele.</li></ul><h2>Perspective</h2><p>Prin vaccinare și screening, cancerul de col uterin poate fi eliminat ca problemă de sănătate publică, iar polipii din colon pot fi îndepărtați înainte să devină cancer. Ministerul Sănătății pregătește registre naționale de screening pentru cancerele de col uterin, de sân și colorectal și o strategie națională de screening și prevenție. Când primiți o recomandare sau o invitație la screening, merită să nu o ignorați.</p>",
     "surse": [
-      "Recomandarea Consiliului UE privind screeningul pentru cancer, 2022",
-      "Codul european împotriva cancerului, IARC, 2025",
-      "OCDE și Comisia Europeană, profilul de țară privind cancerul – România, 2025",
-      "OCDE, Health at a Glance: Europe 2026",
-      "Organizația Mondială a Sănătății",
-      "Ministerul Sănătății, 2026"
+      {
+        "text": "Recomandarea Consiliului UE din 9 decembrie 2022 privind screeningul pentru cancer (2022/C 473/01)",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/58fa4c44-7a89-11ed-9887-01aa75ed71a1/language-en"
+      },
+      {
+        "text": "Codul european împotriva cancerului, ediția a 5-a, IARC, 2025",
+        "url": "https://cancer-code-europe.iarc.who.int/"
+      },
+      {
+        "text": "OCDE și Comisia Europeană. Profil de țară privind cancerul – România, 2025",
+        "url": "https://cancer-inequalities.jrc.ec.europa.eu/sites/default/files/docs/ccp2025/ec-oecd-2024-1682-ro.pdf"
+      },
+      {
+        "text": "OCDE. Health at a Glance: Europe 2026, calitatea îngrijirii în cancer (participarea medie la screeningul mamar în UE)",
+        "url": "https://www.oecd.org/en/publications/health-at-a-glance-europe-2026_64707ff8-en/full-report/cancer-care-quality_fd185340.html"
+      },
+      {
+        "text": "Agerpres. Ministerul Sănătății anunță registre naționale de screening (28 noiembrie 2025)",
+        "url": "https://agerpres.ro/2025/11/28/ministerul-sanatatii-anunta-trei-registre-nationale-de-screening---cancer-de-col-uterin-colorectal-s--1507242"
+      },
+      {
+        "text": "Agerpres. Rogobete: în 2026, România nu are încă o strategie națională de screening și prevenție (27 februarie 2026)",
+        "url": "https://agerpres.ro/sanatate/2026/02/27/rogobete-screeningul-nu-se-face-doar-pe-hartie-sau-doar-in-programe-ambalate-frumos--1532582"
+      }
     ],
     "actualizat": "2026-12-17",
     "postari_buffer": [
@@ -110,12 +198,32 @@
     "categorie": "Prevenție",
     "titlu": "Cât din cancer putem preveni",
     "rezumat": "Aproape 42% dintre decesele prin cancer din lume sunt legate de factori de risc modificabili. Ce recomandă ediția a 5-a a Codului european împotriva cancerului.",
-    "corp": "<p>Prevenția nu oferă o garanție. Ea înseamnă reducerea șanselor ca boala să apară, prin evitarea factorilor care o favorizează și prin păstrarea celor care protejează.</p><h2>Datele relevante</h2><ul><li>În lume, 41,7% dintre decesele prin cancer din 2023 sunt legate de factori de risc modificabili.</li><li>În Uniunea Europeană, fumatul provoacă peste 256.000 de decese prin cancer pe an.</li><li>În România, 31% dintre bărbați fumează zilnic, față de 23% în Uniunea Europeană.</li><li>Consumul de alcool în România a fost de 12 litri de alcool pur pe adult în 2022, față de 10 litri în Uniunea Europeană, și a ajuns la 12,3 litri în 2023.</li><li>Infecțiile cu HPV, virusurile hepatitice B și C, Helicobacter pylori și HIV stau la originea a aproximativ 5% dintre cancerele din Uniunea Europeană.</li></ul><h2>Recomandările Codului european împotriva cancerului (ediția a 5-a)</h2><ul><li>Renunțarea la fumat și evitarea țigărilor electronice și a altor produse cu nicotină. Locuința și mașina trebuie păstrate fără fum.</li><li>Activitate fizică zilnică și cât mai puțin timp petrecut pe scaun.</li><li>O alimentație bazată pe legume, fructe, leguminoase și cereale integrale, cu limitarea cărnii roșii și evitarea mezelurilor.</li><li>Evitarea alcoolului și limitarea alimentelor ultraprocesate și a băuturilor îndulcite.</li><li>Protecția față de soare și evitarea solarului.</li><li>Vaccinarea copiilor împotriva HPV și a hepatitei B.</li></ul><h2>De reținut</h2><ul><li>Prevenția reduce riscul, dar nu îl elimină. Persoanele care se îmbolnăvesc nu poartă vina bolii.</li><li>Renunțarea la fumat aduce beneficii la orice vârstă.</li><li>În ceea ce privește cancerul, nu există o cantitate de alcool lipsită de risc.</li></ul><p>Fiecare schimbare contează, iar majoritatea acestor obiceiuri au efecte benefice și asupra sănătății cardiovasculare și psihice.</p>",
+    "corp": "<p>Prevenția nu oferă o garanție. Ea înseamnă reducerea șanselor ca boala să apară, prin evitarea factorilor care o favorizează și prin păstrarea celor care protejează.</p><h2>Datele relevante</h2><ul><li>În lume, 41,7% dintre decesele prin cancer din 2023 sunt legate de factori de risc modificabili.</li><li>În Uniunea Europeană, aproximativ unul din patru decese prin cancer este legat de fumat.</li><li>În România, 31% dintre bărbați fumează zilnic, față de 23% în Uniunea Europeană.</li><li>Consumul de alcool în România a fost de 12 litri de alcool pur pe adult în 2022, față de 10 litri în Uniunea Europeană, iar în 2023 a depășit 11,5 litri, printre cele mai mari valori din OCDE.</li><li>Infecțiile cu HPV, virusurile hepatitice B și C, Helicobacter pylori și HIV stau la originea a cel puțin 5% dintre cancerele din Uniunea Europeană.</li></ul><h2>Recomandările Codului european împotriva cancerului (ediția a 5-a)</h2><ul><li>Renunțarea la fumat și evitarea țigărilor electronice și a altor produse cu nicotină. Locuința și mașina trebuie păstrate fără fum.</li><li>Activitate fizică zilnică și cât mai puțin timp petrecut pe scaun.</li><li>O alimentație bazată pe legume, fructe, leguminoase și cereale integrale, cu limitarea cărnii roșii și evitarea mezelurilor.</li><li>Evitarea alcoolului și limitarea alimentelor ultraprocesate și a băuturilor îndulcite.</li><li>Protecția față de soare și evitarea solarului.</li><li>Vaccinarea copiilor împotriva HPV și a hepatitei B.</li></ul><h2>De reținut</h2><ul><li>Prevenția reduce riscul, dar nu îl elimină. Persoanele care se îmbolnăvesc nu poartă vina bolii.</li><li>Renunțarea la fumat aduce beneficii la orice vârstă.</li><li>În ceea ce privește cancerul, nu există o cantitate de alcool lipsită de risc.</li></ul><p>Fiecare schimbare contează, iar majoritatea acestor obiceiuri au efecte benefice și asupra sănătății cardiovasculare și psihice.</p>",
     "surse": [
-      "Global Burden of Disease 2023, The Lancet, 2025",
-      "Codul european împotriva cancerului, ediția a 5-a, IARC, 2026",
-      "OCDE și Comisia Europeană, 2025",
-      "OMS Europa"
+      {
+        "text": "GBD 2023 Cancer Collaborators. The global, regional, and national burden of cancer, 1990–2023, with forecasts to 2050. The Lancet, 2025;406:1565–1586",
+        "url": "https://doi.org/10.1016/S0140-6736(25)01635-6"
+      },
+      {
+        "text": "Consiliul UE. Medii fără fum: unul din patru decese prin cancer din UE este legat de fumat",
+        "url": "https://www.consilium.europa.eu/en/policies/smoke-free-environments/"
+      },
+      {
+        "text": "OCDE și Comisia Europeană. Profil de țară privind cancerul – România, 2025 (fumat și alcool)",
+        "url": "https://cancer-inequalities.jrc.ec.europa.eu/sites/default/files/docs/ccp2025/ec-oecd-2024-1682-ro.pdf"
+      },
+      {
+        "text": "OCDE. Health at a Glance 2025, consumul de alcool",
+        "url": "https://www.oecd.org/en/publications/health-at-a-glance-2025_8f9e3f98-en/full-report/alcohol-consumption_f009f222.html"
+      },
+      {
+        "text": "Codul european împotriva cancerului, ediția a 5-a: infecțiile care cauzează cancer (fișă în limba română)",
+        "url": "https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/06/12-european-code-against-cancer-infections-factsheet-RO.pdf"
+      },
+      {
+        "text": "Codul european împotriva cancerului, ediția a 5-a: cele 14 recomandări, IARC, 2025",
+        "url": "https://cancer-code-europe.iarc.who.int/"
+      }
     ],
     "postari_buffer": [
       "6b21cecbd4b42fced33fa8df",
@@ -127,14 +235,21 @@
     "data": "2026-12-10",
     "categorie": "Date și statistici",
     "titlu": "Cancerul în România: ce arată datele și ce se poate schimba",
-    "rezumat": "Aproape 99.000 de diagnostice noi pe an, mortalitate în scădere, dar mai lentă decât în Uniunea Europeană. Unde se află România și ce instrumente pot schimba situația.",
-    "corp": "<p>După tabloul global, datele pentru România arată atât progrese, cât și diferențe importante față de restul Uniunii Europene.</p><h2>Situația actuală</h2><ul><li>Se estimează aproape 99.000 de diagnostice noi de cancer pe an, adică aproximativ 270 în fiecare zi.</li><li>Oficial, peste 45.000 de persoane mor anual de cancer. Este a doua cauză de deces, după bolile cardiovasculare.</li><li>Mai mult de unul din patru români ar putea dezvolta un cancer înainte de vârsta de 75 de ani.</li><li>Cele mai frecvente localizări sunt colorectală, pulmonară, mamară, de prostată și de vezică urinară.</li></ul><h2>Evoluția recentă</h2><p>Între 2011 și 2021, mortalitatea prin cancer a scăzut și în România: cu 8% la bărbați și cu 7% la femei. La bărbați, scăderea din Uniunea Europeană a fost însă de două ori mai rapidă. În prezent, bărbații din România mor de cancer cu 10% mai des decât media europeană, iar cancerul de col uterin, în mare parte prevenibil, este de aproape trei ori mai frecvent decât în Uniunea Europeană.</p><h2>Perspective</h2><ul><li>Din cauza îmbătrânirii populației, până în 2040 sunt așteptate cu 8% mai multe cazuri noi.</li><li>Din octombrie 2025, vaccinul HPV este gratuit pentru fete și băieți cu vârste între 11 și 26 de ani. Până atunci, doar una din opt fete eligibile fusese vaccinată.</li><li>Sunt în pregătire primele registre naționale de screening pentru cancerele de sân, de col uterin și colorectal.</li></ul><h2>De reținut</h2><ul><li>Cancerul nu este o vină. Multe cazuri apar fără o cauză care să poată fi controlată.</li><li>Pentru cancerele de sân, de col uterin și colorectal, controalele regulate salvează vieți. Medicul de familie poate recomanda analizele potrivite.</li><li>Diferența față de restul Europei ține în principal de prevenție, depistare și accesul la tratament.</li></ul><p>Mortalitatea scade și în România, iar instrumentele care pot accelera această tendință există deja: vaccinul HPV gratuit, screeningul și tratamente tot mai eficiente.</p>",
+    "rezumat": "Aproximativ 100.000 de diagnostice noi pe an, mortalitate în scădere, dar mai lentă decât în Uniunea Europeană. Unde se află România și ce instrumente pot schimba situația.",
+    "corp": "<p>După tabloul global, datele pentru România arată atât progrese, cât și diferențe importante față de restul Uniunii Europene.</p><h2>Situația actuală</h2><ul><li>Se estimează aproximativ 100.000 de diagnostice noi de cancer pe an, adică în jur de 275 în fiecare zi.</li><li>Oficial, peste 45.000 de persoane mor anual de cancer. Este a doua cauză de deces, după bolile cardiovasculare.</li><li>Cele mai frecvente localizări sunt colorectală, pulmonară, mamară, de prostată și de vezică urinară.</li></ul><h2>Evoluția recentă</h2><p>Între 2011 și 2021, mortalitatea prin cancer a scăzut și în România: cu 8% la bărbați și cu 7% la femei. La bărbați, scăderea din Uniunea Europeană a fost însă de două ori mai rapidă. În prezent, bărbații din România mor de cancer cu 10% mai des decât media europeană, iar cancerul de col uterin, în mare parte prevenibil, este de aproape trei ori mai frecvent decât în Uniunea Europeană.</p><h2>Perspective</h2><ul><li>Din cauza îmbătrânirii populației, până în 2040 sunt așteptate cu 8% mai multe cazuri noi.</li><li>Din octombrie 2025, vaccinul HPV este gratuit pentru fete și băieți cu vârste între 11 și 26 de ani. Până atunci, acoperirea vaccinală era foarte mică: în jur de 10% dintre fete, după datele preliminare pentru 2024.</li><li>Sunt în pregătire primele registre naționale de screening pentru cancerele de sân, de col uterin și colorectal.</li></ul><h2>De reținut</h2><ul><li>Cancerul nu este o vină. Multe cazuri apar fără o cauză care să poată fi controlată.</li><li>Pentru cancerele de sân, de col uterin și colorectal, controalele regulate salvează vieți. Medicul de familie poate recomanda analizele potrivite.</li><li>Diferența față de restul Europei ține în principal de prevenție, depistare și accesul la tratament.</li></ul><p>Mortalitatea scade și în România, iar instrumentele care pot accelera această tendință există deja: vaccinul HPV gratuit, screeningul și tratamente tot mai eficiente.</p>",
     "surse": [
-      "IARC, GLOBOCAN 2024",
-      "OCDE și Comisia Europeană, profilul de țară privind cancerul, 2025",
-      "Institutul Național de Statistică",
-      "Institutul Național de Sănătate Publică",
-      "Ministerul Sănătății"
+      {
+        "text": "OCDE și Comisia Europeană. Profil de țară privind cancerul – România, 2025 (cazuri noi, decese, evoluția mortalității, proiecția pentru 2040, vaccinarea HPV)",
+        "url": "https://cancer-inequalities.jrc.ec.europa.eu/sites/default/files/docs/ccp2025/ec-oecd-2024-1682-ro.pdf"
+      },
+      {
+        "text": "Digi24. Vaccinarea gratuită anti-HPV extinsă la 11–26 de ani de la 1 octombrie 2025",
+        "url": "https://www.digi24.ro/stiri/actualitate/social/ministerul-sanatatii-a-extins-vaccinara-gratuita-anti-hpv-pentru-fetele-si-baietii-cu-varsta-intre-11-si-26-de-ani-3363745"
+      },
+      {
+        "text": "Agerpres. Ministerul Sănătății anunță registre naționale de screening (28 noiembrie 2025)",
+        "url": "https://agerpres.ro/2025/11/28/ministerul-sanatatii-anunta-trei-registre-nationale-de-screening---cancer-de-col-uterin-colorectal-s--1507242"
+      }
     ],
     "postari_buffer": [
       "6b21cecbd4b42fced33fa8dd",
@@ -147,11 +262,20 @@
     "categorie": "Date și statistici",
     "titlu": "Cancerul în lume: ce s-a schimbat și ce urmează",
     "rezumat": "20,6 milioane de diagnostice noi și 9,8 milioane de decese într-un an. De ce cresc cifrele absolute, deși riscul de deces la aceeași vârstă a scăzut cu 24% din 1990.",
-    "corp": "<p>Aproape fiecare persoană are pe cineva apropiat care a trecut prin cancer. Cu toate acestea, puțini știu ce este, de fapt, această boală și de ce pare tot mai prezentă.</p><p>Cancerul nu este o singură boală, ci un grup numeros de boli. Procesul pornește de la o celulă în care se acumulează, în timp, modificări ale ADN-ului. Celula începe să se înmulțească necontrolat, poate invada țesuturile din jur și se poate răspândi în alte organe.</p><h2>Cancerul în lume în 2024</h2><ul><li>20,6 milioane de diagnostice noi și 9,8 milioane de decese.</li><li>Una din cinci persoane va dezvolta un cancer pe parcursul vieții.</li><li>Cele mai frecvente localizări: plămân, sân, colorectal, prostată, stomac.</li><li>Cele mai multe decese: cancerul pulmonar (aproape unul din cinci decese prin cancer), urmat de cel colorectal, hepatic, mamar și gastric.</li></ul><h2>Ce s-a schimbat din 1990</h2><p>Numărul cazurilor noi s-a dublat, iar cel al deceselor a crescut cu trei sferturi. Principala explicație nu este o boală mai agresivă, ci creșterea și îmbătrânirea populației, deoarece riscul de cancer crește cu vârsta. Contribuie, de asemenea, fumatul, obezitatea, consumul de alcool, sedentarismul și faptul că sunt depistate mai multe cancere.</p><h2>Perspective</h2><ul><li>Dacă factorii de risc rămân la nivelul actual, în 2050 vor exista 34 de milioane de cazuri noi pe an, cu 67% mai multe decât în 2024.</li><li>Până la patru din zece cazuri ar putea fi prevenite, mai ales prin renunțarea la fumat și prin vaccinare (HPV, hepatita B).</li></ul><h2>De reținut</h2><ul><li>Un număr mai mare de cazuri nu înseamnă neapărat un risc mai mare la aceeași vârstă.</li><li>Cancerul nu este o vină. Multe cazuri apar fără o cauză care să poată fi controlată.</li><li>Prevenția și depistarea la timp rămân cele mai eficiente instrumente.</li></ul><h2>Un semn încurajator</h2><p>La nivel mondial, riscul de a muri de cancer la aceeași vârstă a scăzut cu 24% din 1990. Cancerul de col uterin ar putea deveni primul cancer eliminat ca problemă de sănătate publică, prin vaccinarea HPV și screening.</p>",
+    "corp": "<p>Aproape fiecare persoană are pe cineva apropiat care a trecut prin cancer. Cu toate acestea, puțini știu ce este, de fapt, această boală și de ce pare tot mai prezentă.</p><p>Cancerul nu este o singură boală, ci un grup numeros de boli. Procesul pornește de la o celulă în care se acumulează, în timp, modificări ale ADN-ului. Celula începe să se înmulțească necontrolat, poate invada țesuturile din jur și se poate răspândi în alte organe.</p><h2>Cancerul în lume în 2024</h2><ul><li>20,6 milioane de diagnostice noi și 9,8 milioane de decese.</li><li>Una din cinci persoane va dezvolta un cancer pe parcursul vieții.</li><li>Cele mai frecvente localizări: plămân, sân, colorectal, prostată, stomac.</li><li>Cele mai multe decese: cancerul pulmonar (aproape unul din cinci decese prin cancer), urmat de cel colorectal, hepatic, mamar și gastric.</li></ul><h2>Ce s-a schimbat din 1990</h2><p>Numărul cazurilor noi s-a dublat, iar cel al deceselor a crescut cu trei sferturi. Principala explicație nu este o boală mai agresivă, ci creșterea și îmbătrânirea populației, deoarece riscul de cancer crește cu vârsta. Contribuie, de asemenea, fumatul, obezitatea, consumul de alcool, sedentarismul și faptul că sunt depistate mai multe cancere.</p><h2>Perspective</h2><ul><li>Dacă factorii de risc rămân la nivelul actual, în 2050 vor exista 34 de milioane de cazuri noi pe an, cu 67% mai multe decât în 2024.</li><li>Aproximativ patru din zece decese prin cancer sunt legate de factori de risc care pot fi modificați, mai ales fumatul; vaccinarea (HPV, hepatita B) previne o parte dintre cancerele cauzate de infecții.</li></ul><h2>De reținut</h2><ul><li>Un număr mai mare de cazuri nu înseamnă neapărat un risc mai mare la aceeași vârstă.</li><li>Cancerul nu este o vină. Multe cazuri apar fără o cauză care să poată fi controlată.</li><li>Prevenția și depistarea la timp rămân cele mai eficiente instrumente.</li></ul><h2>Un semn încurajator</h2><p>La nivel mondial, riscul de a muri de cancer la aceeași vârstă a scăzut cu 24% din 1990. Cancerul de col uterin ar putea deveni primul cancer eliminat ca problemă de sănătate publică, prin vaccinarea HPV și screening.</p>",
     "surse": [
-      "IARC, GLOBOCAN 2024",
-      "Global Burden of Disease 2023, The Lancet, 2025",
-      "Organizația Mondială a Sănătății și IARC, 2026"
+      {
+        "text": "Sung H și colab. Global cancer statistics 2024: GLOBOCAN estimates of incidence and mortality worldwide for 34 cancers in 186 countries. CA: A Cancer Journal for Clinicians, 2026",
+        "url": "https://doi.org/10.3322/caac.70090"
+      },
+      {
+        "text": "GBD 2023 Cancer Collaborators. The global, regional, and national burden of cancer, 1990–2023, with forecasts to 2050. The Lancet, 2025;406:1565–1586",
+        "url": "https://doi.org/10.1016/S0140-6736(25)01635-6"
+      },
+      {
+        "text": "Organizația Mondială a Sănătății. Strategia globală pentru eliminarea cancerului de col uterin ca problemă de sănătate publică",
+        "url": "https://www.who.int/initiatives/cervical-cancer-elimination-initiative"
+      }
     ],
     "postari_buffer": [
       "6b21cecbd4b42fced33fa8e0",
