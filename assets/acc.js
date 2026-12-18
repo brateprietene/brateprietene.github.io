@@ -20,6 +20,11 @@
       t.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
       t.querySelectorAll('a[href^="./"]').forEach((a) => { if (I.link) a.href = I.link(a.getAttribute('href')); });
       wrapTabele(t);
+      // ancora pentru „Surse” din blocul de informații de sus
+      const hs = [...t.querySelectorAll('h2')].find((h) => /^(Surse|Sources|Quellen)$/i.test(h.textContent.trim()));
+      if (hs) hs.id = 'surse';
+      const act = document.getElementById('acc-actualizat');
+      if (act && v.actualizat) { act.setAttribute('datetime', v.actualizat); act.textContent = new Date(v.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang] || 'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }); }
       if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
       document.title = I.lang === 'ro' ? document.body.dataset.titluRo : (v.titlu || '') + ' | ' + (I.t ? I.t('meta.title') : 'Asociația Brațe Prietene');
       const desc = document.querySelector('meta[name="description"]');

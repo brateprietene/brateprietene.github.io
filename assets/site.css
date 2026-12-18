@@ -1006,3 +1006,12 @@ section.home-links { padding: 56px 0 8px; }
 .tr-table tr.zelle th, .tr-table tr.zelle td { border-top: 2px solid var(--line); }
 .transparency .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 @media (max-width: 600px) { .rc-table { font-size: 13.5px; } .rc-table tbody th { min-width: 170px; } .rc-table th, .rc-table td { padding: 6px 7px; } }
+
+/* Blocul „Despre această pagină” (ACC, Resurse) */
+.page-meta { margin: 18px 0 26px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; font-size: 14.5px; line-height: 1.5; }
+.page-meta dl { margin: 0 0 8px; display: grid; gap: 6px; }
+.page-meta dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; }
+.page-meta dt { font-weight: 600; color: var(--ink); }
+.page-meta dd { margin: 0; }
+.page-meta p { margin: 0; color: var(--muted, #5c6670); }
+@media (max-width: 560px) { .page-meta dl > div { grid-template-columns: 1fr; gap: 0; } }

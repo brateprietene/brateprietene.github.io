@@ -208,3 +208,14 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Datele din blocurile „Despre această pagină”, în limba aleasă */
+(function () {
+  const loc = () => ({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[(window.I18N && window.I18N.lang) || 'ro'] || 'ro-RO');
+  const aplica = () => document.querySelectorAll('time[data-loc-date]').forEach((t) => {
+    const d = t.getAttribute('datetime');
+    if (d) t.textContent = new Date(d + 'T12:00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+  });
+  const start = () => { aplica(); if (window.I18N && window.I18N.onChange) window.I18N.onChange(aplica); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
