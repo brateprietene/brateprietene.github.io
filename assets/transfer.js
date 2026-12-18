@@ -69,10 +69,10 @@
     });
   }
 
-  // Donația cu cardul: moneda evidențiată după limba paginii (română → lei, engleză/germană → euro)
+  // Donația cu cardul: moneda evidențiată după limba paginii (română → lei, engleză → dolari, germană → euro)
   function evidentiaza() {
     const lang = (window.I18N && window.I18N.lang) || 'ro';
-    const cur = lang === 'ro' ? 'ron' : 'eur';
+    const cur = { ro: 'ron', en: 'usd', de: 'eur' }[lang] || 'ron';
     document.querySelectorAll('.currency-pick a[data-cur]').forEach((a) => {
       a.classList.toggle('outline', a.dataset.cur !== cur);
     });
