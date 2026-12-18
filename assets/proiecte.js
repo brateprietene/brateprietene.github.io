@@ -485,10 +485,9 @@
           const semn = (v) => (v >= 0 ? '+' : '−') + suma(Math.abs(v));
           // Diferența se afișează public doar cu explicația completată de asociație în transparenta.json (nota_reconciliere)
           const nota = trDate.nota_reconciliere && (trDate.nota_reconciliere[I.lang] || trDate.nota_reconciliere.ro);
-          recon.hidden = Math.abs(dif) >= 1 && !nota;
-          recon.textContent = Math.abs(dif) < 1
-            ? `${I.t('tr.recon')}: ${suma(total)} = ${suma(util)} (${I.t('tr.reconUses')})`
-            : nota ? `${I.t('tr.recon')}: ${suma(total)} ${semn(dif)} (${nota}) = ${suma(util)} (${I.t('tr.reconUses')})` : '';
+          // Când sumele se închid (disponibil = strâns − cheltuit), rândul nu mai e necesar
+          recon.hidden = Math.abs(dif) < 1 || !nota;
+          recon.textContent = recon.hidden ? '' : `${I.t('tr.recon')}: ${suma(total)} ${semn(dif)} (${nota}) = ${suma(util)} (${I.t('tr.reconUses')})`;
         }
         const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
         const bar = document.getElementById('tr-bar');
