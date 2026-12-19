@@ -129,7 +129,7 @@ with sync_playwright() as pw:
         for limba in ('ro', 'en'):
             p.goto(f'{BAZA}/{"" if x == "index" else x}?lang={limba}'); p.wait_for_load_state('networkidle')
     ok(f'{len(pag)} pagini × 2 limbi: fără erori JS și fără blocări CSP', not erori, '; '.join(erori[:5]))
-    externe = [u for u in externe if not u.startswith('https://formular230.ro/')]  # widgetul 230, încărcat intenționat pe pagina lui
+    externe = [u for u in externe if not u.startswith(('https://formular230.ro/', 'https://d568a95a.sibforms.com/'))]  # widgetul 230 și formularul de newsletter Brevo, încărcate intenționat
     ok('nicio cerere externă la încărcarea paginilor (analiza e inactivă)', not externe, '; '.join(externe[:3]))
 
     # 7. hreflang și canonical per limbă

@@ -1016,3 +1016,10 @@ section.home-links { padding: 56px 0 8px; }
 .page-meta dd { margin: 0; }
 .page-meta p { margin: 0; color: var(--muted, #5c6670); }
 @media (max-width: 560px) { .page-meta dl > div { grid-template-columns: 1fr; gap: 0; } }
+
+/* Newsletter (formular Brevo încorporat) */
+section.newsletter { padding: 48px 0 0; }
+.nl-frame { display: block; width: 100%; max-width: 560px; height: 640px; margin: 0 auto; border: 0; background: transparent; }
+.nl-note:empty { display: none; }
+.nl-note { text-align: center; }
+@media (max-width: 600px) { .nl-frame { height: 760px; } }
