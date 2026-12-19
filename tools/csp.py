@@ -34,12 +34,12 @@ def hashuri(html):
                    for m in INLINE.finditer(html)})
 
 
-# Formularul de abonare la newsletter (Brevo) se încarcă într-un iframe, doar pe paginile care îl conțin
+# Formularul de abonare la newsletter (Brevo) se încarcă într-un iframe, în fereastra deschisă de butoanele data-newsletter (assets/ui.js)
 BREVO_FORM = 'https://d568a95a.sibforms.com'
 
 
 def cadre(html):
-    return BREVO_FORM if BREVO_FORM + '/' in html else "'none'"
+    return BREVO_FORM if 'data-newsletter' in html else "'none'"
 
 
 def politica(html):

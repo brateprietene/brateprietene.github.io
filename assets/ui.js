@@ -88,7 +88,7 @@
     document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) inchide(false); });
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) inchide(false); });
     // pe ecran lat, meniul e mereu vizibil: starea „deschis” nu mai contează
-    window.addEventListener('resize', () => { if (window.innerWidth > 1120) inchide(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1220) inchide(false); });
   }
 
   // Anul din subsol
@@ -218,4 +218,48 @@
   });
   const start = () => { aplica(); if (window.I18N && window.I18N.onChange) window.I18N.onChange(aplica); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// Newsletter: formularul Brevo se încarcă într-o fereastră, doar când vizitatorul îl cere
+// (butonul „Newsletter” din antet, subsol sau prima pagină, ori adresa cu #newsletter).
+(function () {
+  'use strict';
+  const FORMULAR = 'https://d568a95a.sibforms.com/v2/serve/MUIFAGimLnDn4fGxoxTpA6mlrDDmlQ5eYfkFzp27iNqHcJbgMYN6ky1d6n6iGLlngCI4WFzBp80nbmdKXET29cu_u7YfesmiWnI-m-wwqWVw7eCeyywM6Z76k8HkcfRLMuuI4UYfg5B2LrOwq7K2BT4jEYZBG7vcxhkyggyhlj3LDUYfmJLDCdeelH9TQ7Syn_v1diKx33c2YvvNCw==';
+  const t = (k, implicit) => (window.I18N && window.I18N.t(k)) || implicit;
+  let dlg = null;
+  function fereastra() {
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog');
+    dlg.className = 'nl-dialog';
+    dlg.setAttribute('aria-labelledby', 'nl-dialog-title');
+    dlg.innerHTML = '<div class="nl-dialog-head"><h2 id="nl-dialog-title" class="sr-only"></h2><button type="button" class="nl-close" aria-label=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><p class="nl-note"></p><iframe class="nl-frame" title="" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    dlg.querySelector('.nl-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { if (location.hash === '#newsletter') history.replaceState(null, '', location.pathname + location.search); });
+    document.body.appendChild(dlg);
+    return dlg;
+  }
+  function texte(d) {
+    d.querySelector('#nl-dialog-title').textContent = t('nl.dialogTitle', 'Newsletter');
+    d.querySelector('.nl-close').setAttribute('aria-label', t('nl.close', 'Închide'));
+    d.querySelector('.nl-note').textContent = t('nl.note', '');
+    d.querySelector('.nl-frame').title = t('nl.frame', 'Formular de abonare la newsletter');
+  }
+  function deschide(e) {
+    if (e) e.preventDefault();
+    const d = fereastra();
+    texte(d);
+    const f = d.querySelector('.nl-frame');
+    if (!f.getAttribute('src')) f.src = FORMULAR;
+    if (!d.open) d.showModal();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-newsletter]');
+    if (!a) return;
+    const nav = document.getElementById('main-nav');
+    if (nav && nav.classList.contains('open')) { const b = document.querySelector('.menu-toggle'); if (b) b.click(); }
+    deschide(e);
+  });
+  if (location.hash === '#newsletter') deschide();
+  window.addEventListener('hashchange', () => { if (location.hash === '#newsletter') deschide(); });
 })();
