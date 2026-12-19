@@ -1,0 +1,43 @@
+# Newsletterul lunar Brațe Prietene
+
+Un email pe lună, la începutul lunii, despre luna care tocmai s-a încheiat (decizia lui Alex, 19 dec 2026).
+Conținut: articolele publicate, noutățile asociației și proiectele, campaniile în curs, situația din raportul de transparență și, în ianuarie–mai, redirecționarea a 3,5% din impozit.
+
+Totul trece prin filtrul din `tools/AUDIT-ECHIPA.md` (contabil, jurist, medic).
+
+## Calendar
+| Zi | Ce se întâmplă |
+|---|---|
+| tot timpul lunii | Alex trimite noutățile lunii: le scrie în conversație sau ca idee în Buffer, cu textul care începe cu „Newsletter:” |
+| 5 | Actualizarea lunară a raportului de transparență (`content/transparenta.json`, rândul cu data din metodologie) |
+| 6 | Sarcina programată pregătește ciorna în Brevo și îi trimite lui Alex linkul și rezumatul |
+| după aprobare | Alex trimite sau programează campania din Brevo (recomandat: în aceeași săptămână, seara, ora României) |
+
+## Brevo
+- Expeditor: „Asociația Brațe Prietene” <contact@brateprietene.ro> (ID 2), răspuns la contact@brateprietene.ro.
+- Lista abonaților: ID 2. Ciorna lunară merge doar la această listă.
+- Abonare cu dublă confirmare (formularul de pe site); șablonul de confirmare: ID 5; după confirmare: /newsletter-confirmat.
+- Planul gratuit: 300 de emailuri pe zi. Dacă lista trece de ~280 de abonați, campania trebuie împărțită sau planul schimbat: spune-i lui Alex.
+- Campaniile se creează doar ca ciornă, fără programare. Trimiterea o face Alex din Brevo.
+
+## Pași (ediția despre luna AAAA-LL)
+1. `git pull --rebase`. Citește `tools/AUDIT-ECHIPA.md`.
+2. **Noutăți.** În Buffer (`list_ideas`, organizația „My organization”), ideile cu textul care începe cu „Newsletter:” din luna respectivă. Scrie-le în `content/newsletter/AAAA-LL.json`:
+   `{"intro": "…" (opțional), "noutati": [{"titlu", "text", "link"}], "campanii": [{"titlu", "text", "link"}]}`.
+   Doar ce a spus Alex sau ce e publicat pe site; nu inventa noutăți, cifre sau planuri. Articolele din categoria „Noutăți” intră automat.
+3. **Transparență.** Verifică că `content/transparenta.json` → `actualizat` e din luna care urmează celei raportate (după actualizarea de pe 5). Dacă nu e, nu amâna emailul, dar spune-i lui Alex; emailul afișează oricum data situației.
+4. `python3 tools/newsletter.py AAAA-LL` → `tools/newsletter/out/newsletter-AAAA-LL.html` (nu se pune pe site). Citește avertizările afișate.
+5. **Audit**:
+   - contabil: cele patru cifre și data sunt identice cu pagina /transparenta (aceleași etichete); nicio altă sumă;
+   - jurist: dezabonarea, CIF-ul, linkul de confidențialitate există; nu apar date ale altor beneficiari; textul despre 3,5% e cel de pe pagina /redirectioneaza-3-5; nicio promisiune de folosire a banilor care nu e în contracte;
+   - medic: rezumatele de articole sunt cele verificate deja pe site; nicio afirmație medicală nouă.
+6. Verifică HTML-ul cu ghidul Brevo `email-template-check`, apoi creează ciorna (`email_campaign_management_create_email_campaign`): nume „Newsletter AAAA-LL”, subiect „Newsletter Brațe Prietene – <luna> <an>”, previewText afișat de script, sender `{"id": 2}`, replyTo contact@brateprietene.ro, recipients `{"listIds": [2]}`. Fără `scheduledAt`.
+7. Mesaj către Alex (în română): linkul ciornei (https://app.brevo.com/marketing-campaign/edit/<id>), ce conține, avertizările, rândul `Audit: contabil ✔ · jurist ✔ · medic ✔` (⚠ și motivul unde e cazul), și că o poate testa din Brevo (Previzualizare și test) și apoi trimite sau programa.
+8. Statistici: cu `email_campaign_management_get_email_campaigns` (status sent, statistics globalStats), adaugă în mesaj deschiderile, clicurile și dezabonările ediției trecute.
+
+## Test pentru dezabonare
+Un email trimis cu „Send test” nu e o campanie reală, deci nu dovedește că dezabonarea funcționează. Se verifică printr-o trimitere adevărată către o listă de test:
+1. În Brevo, Contacte → Liste → listă nouă „Test intern”, cu una sau două adrese proprii (de exemplu o adresă Gmail cu „+test” înainte de @). Nu adăuga adrese ale abonaților.
+2. Campania de test (ciorna „TEST – Newsletter …”) → destinatari: doar „Test intern” → Trimite acum.
+3. În email, „Dezabonare” → pagina Brevo de dezabonare → confirmă.
+4. În Brevo, contactul apare ca dezabonat (blocklist pentru emailuri de marketing). Pentru o nouă probă, deblochează contactul din fișa lui sau folosește altă adresă „+test”.
