@@ -22,8 +22,8 @@
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=20261219180335">
-<link rel="stylesheet" href="assets/site.css?v=20261219180335">
+<link rel="stylesheet" href="assets/fonts.css?v=202612200655">
+<link rel="stylesheet" href="assets/site.css?v=202612200655">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self' https://formsubmit.co; frame-src https://d568a95a.sibforms.com; worker-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
@@ -69,6 +69,9 @@
         <p class="fine tr-rates" id="tr-rates">Cursuri BNR din 16 decembrie 2026: 1 $ = 4,9913 lei · 1 € = 5,3459 lei</p>
         <p class="fine" data-i18n="tr.note">Sursa: extrasele conturilor asociației, raportul Stripe și sumele primite de Alex prin Zelle, din SUA. Lângă fiecare sumă apare echivalentul în dolari, moneda în care se plătește tratamentul; cum sunt calculate sumele scrie la Metodologie. Numele donatorilor nu se publică.</p>
         <p class="fine" data-i18n="tr.docs">Putem trimite la cerere documentele justificative (facturi, chitanțe, extrase de cont), cu datele confidențiale acoperite. Scrieți-ne la <a href="mailto:contact@brateprietene.ro">contact@brateprietene.ro</a>.</p>
+        <h2 id="date-asociatie" data-i18n="trust.title">Date despre asociație</h2>
+        <p class="ways-note" data-i18n="trust.asoc">Donațiile cu cardul și prin transfer bancar intră <strong>în conturile asociației</strong> și sunt raportate pe această pagină.</p>
+        <p class="trust-strip"><span class="ts-cif"><span data-i18n="trust.cif">CIF</span> <code>54572354</code> <button type="button" class="copy" data-copy="54572354" data-i18n="bank.copy" aria-label="Copiază CIF-ul asociației" data-i18n-attr="aria-label:copy.cif">Copiază</button></span> <span data-i18n="trust.rest">Încheierea civilă nr. 4948/CC/2026, Judecătoria Cluj-Napoca · Înscrisă în Registrul entităților pentru care se acordă deduceri fiscale (<a href="https://www.anaf.ro/portal/servicii-online/cele-mai-utilizate-servicii/informatii-despre-operatorii-economici" target="_blank" rel="noopener">verificare pe anaf.ro</a>)</span></p>
         <h2 id="reconciliere" data-i18n="rc.title">Reconciliere pe trimestre</h2>
         <p class="fine" data-i18n="rc.lead">Fondurile gestionate de asociație (conturile de la Banca Transilvania în lei, euro și dolari, depozitul bancar și Stripe), în lei, moneda contabilă a asociației. La sfârșitul fiecărui trimestru, cifrele sunt verificate cu soldurile din extrasele de cont.</p>
         <div class="table-wrap"><table class="rc-table" id="rc-table"><caption class="sr-only">Reconciliere pe trimestre</caption><thead><tr><td></td><th scope="col">T2 2026<small>de la 1 mai</small></th><th scope="col">T3 2026</th><th scope="col">T4 2026<small>până la 16 dec.</small></th><th scope="col">Total</th></tr></thead><tbody><tr class="bal"><th scope="row">Sold de deschidere</th><td>–</td><td>24.688</td><td>90</td><td>–</td></tr><tr class="grp"><th scope="row">Intrări</th><td>24.688</td><td>152.114</td><td>313.926</td><td>490.727</td></tr><tr class="sub"><th scope="row">Donații prin transfer bancar</th><td>19.370</td><td>2.800</td><td>82.724</td><td>104.894</td></tr><tr class="sub"><th scope="row">Redirecționare 3,5% (Formularul 230)</th><td>518</td><td>28.856</td><td>21.682</td><td>51.056</td></tr><tr class="sub"><th scope="row">Sponsorizări prin contract</th><td>4.800</td><td>5.000</td><td>112.782</td><td>122.582</td></tr><tr class="sub"><th scope="row">Sponsorizări din impozitul pe profit (Formularul 177)</th><td>–</td><td>114.781</td><td>–</td><td>114.781</td></tr><tr class="sub"><th scope="row">Plăți cu cardul (Stripe), după comisioanele Stripe</th><td>–</td><td>–</td><td>54.767</td><td>54.767</td></tr><tr class="sub"><th scope="row">Dobândă la depozitul bancar</th><td>–</td><td>676</td><td>–</td><td>676</td></tr><tr class="sub"><th scope="row">Sponsorizări cu destinație specială (pentru alți beneficiari)</th><td>–</td><td>–</td><td>41.971</td><td>41.971</td></tr><tr class="grp neg"><th scope="row">Comisioane bancare</th><td>–</td><td>−12</td><td>−16</td><td>−28</td></tr><tr class="grp neg"><th scope="row">Cheltuieli</th><td>–</td><td>−176.700</td><td>−91.971</td><td>−268.671</td></tr><tr class="sub neg"><th scope="row">Tratamentul lui Alex (transferuri în contul lui)</th><td>–</td><td>−176.700</td><td>−50.000</td><td>−226.700</td></tr><tr class="sub neg"><th scope="row">Plăți către alți beneficiari, conform contractelor de sponsorizare</th><td>–</td><td>–</td><td>−41.971</td><td>−41.971</td></tr><tr class="grp"><th scope="row">Diferențe de curs valutar</th><td>–</td><td>–</td><td>132</td><td>132</td></tr><tr class="bal close"><th scope="row">Sold de închidere</th><td>24.688</td><td>90</td><td>222.160</td><td>222.160</td></tr></tbody></table></div>
@@ -134,9 +137,10 @@
   <div class="wrap foot-bottom"><p>© <span id="y">2026</span> Asociația Brațe Prietene</p></div>
 </footer>
 
-<script src="assets/i18n.js?v=20261219180335"></script>
-<script src="assets/ui.js?v=20261219180335"></script>
-<script src="assets/marked.umd.js?v=20261219180335"></script>
-<script src="assets/proiecte.js?v=20261219180335" defer></script>
+<script src="assets/i18n.js?v=202612200655"></script>
+<script src="assets/ui.js?v=202612200655"></script>
+<script src="assets/transfer.js?v=202612200655"></script>
+<script src="assets/marked.umd.js?v=202612200655"></script>
+<script src="assets/proiecte.js?v=202612200655" defer></script>
 </body>
 </html>
