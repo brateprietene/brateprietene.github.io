@@ -4,7 +4,7 @@
     python3 tools/server.py 8767 &      # în alt terminal
     python3 tools/test_e2e.py [http://localhost:8767]
 
-Verifică: schimbarea limbii (titlu, <html lang>), copierea IBAN/CIF, linkurile Stripe,
+Verifică: schimbarea limbii (titlu, <html lang>), copierea IBAN, linkurile Stripe,
 generarea locală a contractului de sponsorizare (fără niciun request extern),
 tabelele la 360 px (fără depășire orizontală a paginii) și fără erori JS.
 Nu trimite nimic în afara calculatorului: requesturile către alte domenii sunt blocate.
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
     ok('fără erori JS (limbă)', not erori, '; '.join(erori))
     ctx.close()
 
-    # 2. Copiere IBAN și CIF
+    # 2. Copiere IBAN
     ctx, p, erori, _ = pagina_noua(b)
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
     p.evaluate("window._ev = []; if (window.UI) window.UI.track = (n) => { window._ev.push(n); }; 0")
@@ -72,17 +72,9 @@ with sync_playwright() as pw:
     btn.scroll_into_view_if_needed(); btn.click()
     ok('copiază IBAN în clipboard', p.evaluate('navigator.clipboard.readText()') == iban)
     ev = p.evaluate('window._ev')
-    # CIF-ul și datele despre asociație sunt pe pagina de transparență (decizia lui Alex, 20 dec 2026)
-    p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
-    p.evaluate("window._ev = []; if (window.UI) window.UI.track = (n) => { window._ev.push(n); }; 0")
-    cif = p.locator('button.copy[data-copy="54572354"]')
-    cif.scroll_into_view_if_needed(); cif.click()
-    ok('copiază CIF în clipboard (Transparență)', p.evaluate('navigator.clipboard.readText()') == '54572354')
-    ev = ev[:1] + p.evaluate('window._ev')
-    ok('evenimente de copiere (doar dacă există un instrument de analiză)', ev[:2] == ['copy_iban_ron', 'copy_cif'], str(ev))
+    ok('eveniment de copiere IBAN (doar dacă există un instrument de analiză)', ev[:1] == ['copy_iban_ron'], str(ev))
 
     # 3. Linkurile Stripe
-    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
     hrefs = p.eval_on_selector_all('a[data-track="click_stripe"]', 'a => a.map(x => x.href)')
     ok('3 linkuri Stripe (RON/EUR/USD) spre donate.stripe.com',
        len(hrefs) >= 3 and all(h.startswith('https://donate.stripe.com/') for h in hrefs), str(hrefs))

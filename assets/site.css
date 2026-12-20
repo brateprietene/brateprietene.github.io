@@ -1045,8 +1045,5 @@ section.help-cta { padding: 28px 0 8px; }
 .support .wrap > h2 { margin: 0 0 14px; }
 section.tr-summary { padding: 8px 0 56px; }
 .tr-card .tr-asoc { margin-top: -4px; }
-/* Subsol: CIF cu buton de copiere, registrul ANAF și verificarea automată */
-.foot-legal .ts-cif { white-space: nowrap; }
-.foot-legal code { font-size: inherit; }
-.foot-legal .copy { margin: 0 2px 0 4px; }
+/* Subsol: verificarea automată în registrul ANAF */
 .foot-anaf { font-size: 13px; opacity: .85; }
