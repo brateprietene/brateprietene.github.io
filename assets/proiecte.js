@@ -587,24 +587,6 @@
     } catch (e) { console.error(e); }
   }
 
-  // Înscrierea în Registrul entităților/unităților de cult, verificată automat (content/anaf.json, tools/anaf.py)
-  async function anaf() {
-    const el = document.getElementById('anaf-status');
-    if (!el) return;
-    try {
-      const r = await fetch('content/anaf.json', { cache: 'no-cache' });
-      if (!r.ok) return;
-      const a = await r.json();
-      if (!a || a.in_registru !== true || !a.verificat) { el.hidden = true; return; }
-      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE' }[I.lang] || 'ro-RO';
-      const zi = (x) => new Date(x + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
-      const din = a.inscris_din ? I.t('anaf.din').replace('{data}', zi(a.inscris_din)) : '';
-      const text = I.t('anaf.ok');
-      if (!text) return;
-      el.textContent = text.replace('{data}', zi(a.verificat)).replace('{din}', din);
-      el.hidden = false;
-    } catch (e) { console.error(e); }
-  }
 
   lista();
   misiune();
@@ -613,6 +595,5 @@
   sponsori();
   linkuri();
   transparenta();
-  anaf();
-  I.onChange(() => { lista(); misiune(); toateProiectele(); pagina(); linkuri(); transparenta(); anaf(); });
+  I.onChange(() => { lista(); misiune(); toateProiectele(); pagina(); linkuri(); transparenta(); });
 })();

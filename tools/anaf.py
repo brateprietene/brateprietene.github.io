@@ -6,8 +6,8 @@ Rulează din GitHub Actions (.github/workflows/anaf.yml), săptămânal și la c
     python3 tools/anaf.py                       # interoghează ANAF
     python3 tools/anaf.py --raspuns fisier.json # folosește un răspuns salvat (pentru teste)
 
-Scrie content/anaf.json și propoziția în română din transparenta.html (id="anaf-status");
-în celelalte limbi o scrie JavaScript (assets/proiecte.js), din același fișier.
+Scrie content/anaf.json și propoziția în română din subsolul paginilor (id="anaf-status");
+în celelalte limbi o scrie JavaScript (assets/ui.js), din același fișier.
 Dacă asociația nu apare în registru la data de azi sau ANAF nu răspunde corect, se oprește cu
 eroare: GitHub trimite email, iar propoziția de pe site rămâne cea de la ultima verificare reușită
 (sau dispare, dacă registrul spune că asociația nu mai e înscrisă).
@@ -50,14 +50,21 @@ def interogheaza(azi):
 
 
 def scrie_html(text):
-    f = os.path.join(RAD, 'transparenta.html')
-    s = open(f).read()
-    m = re.search(r'<p class="fine anaf-status" id="anaf-status"[^>]*>.*?</p>', s, re.S)
-    if not m:
-        sys.exit('transparenta.html: lipsește <p class="fine anaf-status" id="anaf-status">')
-    nou = (f'<p class="fine anaf-status" id="anaf-status">{text}</p>' if text
-           else '<p class="fine anaf-status" id="anaf-status" hidden></p>')
-    open(f, 'w').write(s[:m.start()] + nou + s[m.end():])
+    """Propoziția în română, în subsolul tuturor paginilor (id="anaf-status")."""
+    import glob
+    fisiere = glob.glob(os.path.join(RAD, '*.html')) + glob.glob(os.path.join(RAD, 'articole', '*.html'))
+    gasite = 0
+    for f in fisiere:
+        s = open(f).read()
+        m = re.search(r'<p class="foot-anaf anaf-status" id="anaf-status"[^>]*>.*?</p>', s, re.S)
+        if not m:
+            continue
+        gasite += 1
+        nou = (f'<p class="foot-anaf anaf-status" id="anaf-status">{text}</p>' if text
+               else '<p class="foot-anaf anaf-status" id="anaf-status" hidden></p>')
+        open(f, 'w').write(s[:m.start()] + nou + s[m.end():])
+    if not gasite:
+        sys.exit('Nicio pagină nu are <p class="foot-anaf anaf-status" id="anaf-status">')
 
 
 def main():

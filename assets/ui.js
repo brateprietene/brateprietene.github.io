@@ -263,3 +263,32 @@
   if (location.hash === '#newsletter') deschide();
   window.addEventListener('hashchange', () => { if (location.hash === '#newsletter') deschide(); });
 })();
+
+/* Subsol: înscrierea în Registrul entităților/unităților de cult, verificată automat (content/anaf.json, tools/anaf.py) */
+(function () {
+  'use strict';
+  const el = document.getElementById('anaf-status');
+  if (!el) return;
+  let date = null;
+  const aplica = async () => {
+    const I = window.I18N;
+    if (!I) return;
+    try {
+      if (!date) {
+        const r = await fetch('/content/anaf.json', { cache: 'no-cache' });
+        if (!r.ok) return;
+        date = await r.json();
+      }
+      if (!date || date.in_registru !== true || !date.verificat) { el.hidden = true; return; }
+      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE' }[I.lang] || 'ro-RO';
+      const zi = (x) => new Date(x + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+      const text = I.t('anaf.ok');
+      if (!text) return;
+      const din = date.inscris_din ? I.t('anaf.din').replace('{data}', zi(date.inscris_din)) : '';
+      el.textContent = text.replace('{data}', zi(date.verificat)).replace('{din}', din);
+      el.hidden = false;
+    } catch (e) { /* rămâne textul scris static */ }
+  };
+  aplica();
+  if (window.I18N && window.I18N.onChange) window.I18N.onChange(aplica);
+})();

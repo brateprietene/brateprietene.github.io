@@ -6,4 +6,4 @@ Orice modificare a site-ului, a articolelor sau a datelor de transparență trec
 
 Newsletterul lunar (Brevo): pașii sunt în [tools/NEWSLETTER.md](tools/NEWSLETTER.md), iar HTML-ul se construiește cu `python3 tools/newsletter.py AAAA-LL`.
 
-Înscrierea în Registrul entităților/unităților de cult (ANAF) se verifică automat în fiecare luni (`.github/workflows/anaf.yml`, `tools/anaf.py`); data ultimei verificări apare pe /transparenta. Dacă asociația nu mai apare în registru, rularea eșuează și GitHub trimite email.
+Înscrierea în Registrul entităților/unităților de cult (ANAF) se verifică automat în fiecare luni (`.github/workflows/anaf.yml`, `tools/anaf.py`); data ultimei verificări apare în subsolul fiecărei pagini. Dacă asociația nu mai apare în registru, rularea eșuează și GitHub trimite email.

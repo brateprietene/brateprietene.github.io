@@ -1,5 +1,5 @@
 # Verifică săptămânal, prin serviciul web public al ANAF, înscrierea asociației în
-# Registrul entităților/unităților de cult (tools/anaf.py) și publică data verificării pe /transparenta.
+# Registrul entităților/unităților de cult (tools/anaf.py) și publică data verificării în subsolul paginilor.
 # Dacă asociația nu mai apare în registru sau ANAF nu răspunde, rularea eșuează și GitHub trimite email.
 name: Verificare registru ANAF
 
@@ -41,7 +41,7 @@ jobs:
           if git diff --quiet; then echo "Nimic de actualizat."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/anaf.json transparenta.html
+          git add content/anaf.json *.html articole/*.html
           git commit -m "Verificare automată în registrul ANAF"
           git pull --rebase
           git push
