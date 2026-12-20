@@ -1050,3 +1050,6 @@ section.tr-summary { padding: 8px 0 56px; }
 /* Spațiu mai mic între rezumatul transparenței și „Ne sunt alături” */
 section.tr-summary { padding-bottom: 32px; }
 section.tr-summary + section.sponsors { padding-top: 16px; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.foot-bottom p { margin: 0; }
+.foot-ai a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
