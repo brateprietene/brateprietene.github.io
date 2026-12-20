@@ -1047,3 +1047,6 @@ section.tr-summary { padding: 8px 0 56px; }
 .tr-card .tr-asoc { margin-top: -4px; }
 /* Subsol: verificarea automată în registrul ANAF */
 .foot-anaf { font-size: 13px; opacity: .85; }
+/* Spațiu mai mic între rezumatul transparenței și „Ne sunt alături” */
+section.tr-summary { padding-bottom: 32px; }
+section.tr-summary + section.sponsors { padding-top: 16px; }
