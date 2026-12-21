@@ -534,7 +534,7 @@
     const L = I.t('tr.lei');
     const semn = (v) => (v < 0 ? '−' : '+') + lei0(Math.abs(v));
     const rand = (cls, e, v) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(e)}</th><td>${v} ${esc(L)}</td></tr>`;
-    let h = `<h3 class="rc-bal-title">${esc(I.t('br.title'))}</h3><div class="table-wrap"><table class="rc-table rc-bal"><caption class="sr-only">${esc(I.t('br.title'))}</caption><tbody>`;
+    let h = `<h2 class="rc-bal-title">${esc(I.t('br.title'))}</h2><div class="table-wrap"><table class="rc-table rc-bal"><caption class="sr-only">${esc(I.t('br.title'))}</caption><tbody>`;
     h += rand('bal', I.t('br.total'), lei0(total));
     h += rand('', I.t('br.used'), semn(-folosit));
     if (dob) h += rand('', I.t('br.int'), semn(dob));
