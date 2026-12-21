@@ -167,6 +167,12 @@ with sync_playwright() as pw:
         txt = p.inner_text('main')
         ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + fără documente medicale',
            p.locator('.help-short li').count() == 4 and p.locator('.help-faq details').count() == 5 and cuvant in txt)
+    # 8b. Markdown curățat (assets/marked-sigur.js): fără script, on…=, javascript:, iframe
+    p.goto(BAZA + '/acc'); p.wait_for_load_state('networkidle')
+    rez = p.evaluate("""() => marked.parse('<img src=x onerror=alert(1)> [a](javascript:alert(1)) <script>alert(1)</script><iframe src=//e.com></iframe> <figure class=acc-fig><img src=/a.webp alt=b></figure>')""")
+    ok('markdown curățat: fără script, on…=, javascript:, iframe; figurile rămân',
+       all(x not in rez.lower() for x in ('<script', 'onerror', 'javascript:', '<iframe')) and 'class="acc-fig"' in rez and 'alt="b"' in rez, rez)
+
     ctx.close()
 
     # 9. Accesibilitate (axe-core, WCAG 2.1 A/AA): nicio problemă gravă sau critică pe paginile principale, RO și EN
