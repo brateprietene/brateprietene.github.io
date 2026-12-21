@@ -13,7 +13,7 @@
   };
   const GOL = '__________';
   // Versiunea modelului de contract. Schimb-o la orice modificare a clauzelor de mai jos.
-  const MODEL = 'v2026.12-1';
+  const MODEL = 'v2026.12-2';
 
   const val = (x) => {
     const s = (x || '').trim();
@@ -61,6 +61,10 @@
       P(['a) sa nu realizeze nicio actiune care ar putea aduce prejudiciu imaginii acestora;'], { indent: 14 }),
       P(['b) sa pastreze confidentialitatea cu privire la informatiile despre care au luat cunostinta in orice mod in timpul derularii prezentului contract pe o perioada de cel putin doi ani de la finalizarea contractului.'], { indent: 14 }),
       P(['4.5. Partile se obliga sa pastreze confidentialitatea informatiilor furnizate de o parte catre cealalta parte si sa utilizeze aceste informatii numai in scopul in care s-au transmis si numai in cadrul stabilit de acest contract, si nu se pot utiliza in niciun alt scop fara aprobarea prealabila a partii care a transmis informatiile.']),
+      // 4.6–4.7 și 8.2: clauzele din v2026.12-2, aprobate de președinta asociației și văzute de contabil (21.12.2026)
+      P(['4.6. Sponsorul se obliga sa nu urmareasca, direct sau indirect, directionarea activitatii Beneficiarului. Promovarea prevazuta la art. 4.2 se limiteaza la mentionarea sponsorizarii, a numelui, marcii sau imaginii Sponsorului si nu constituie publicitate comerciala.']),
+      P(['4.7. Beneficiarul foloseste suma primita exclusiv pentru activitatile prevazute in statutul sau si pastreaza documentele justificative conform legii. Beneficiarul publica pe site-ul propriu doar sume agregate. Numele sau marca Sponsorului se publica doar daca Sponsorul isi da acordul prin prezentul contract: ',
+         [f.publicare ? '[X] Da, sunt de acord   [ ] Nu' : '[ ] Da, sunt de acord   [X] Nu', true], '.']),
 
       H('Articolul 5 - Forta majora'),
       P(['5.1. Nici una din partile prezentului contract nu va fi raspunzatoare pentru neexecutarea la termen sau/si in mod necorespunzator, totala sau partiala a oricareia din obligatiile care ii revin, daca neexecutarea obligatiei respective a fost cauzata de un eveniment imprevizibil la data incheierii contractului si ale carui consecinte sunt de neinlaturat de catre partea care il invoca, cum ar fi, dar fara a se limita la acestea: razboi, calamitati naturale, greve, restrictiile legale si, in general, orice alt eveniment care este in afara controlului partii care il invoca.']),
@@ -86,6 +90,7 @@
       P([`Adresa: ${ASOC.sediu}`], { after: 0 }),
       P([`Email: ${ASOC.email}`], { after: 0 }),
       P([`Persoana de contact: ${ASOC.reprezentant}`]),
+      P(['8.2. Datele de identificare si de contact ale reprezentantilor si persoanelor de contact ale partilor sunt prelucrate de fiecare parte, in calitate de operator, numai pentru incheierea si executarea prezentului contract si pentru indeplinirea obligatiilor legale, inclusiv a celor contabile si fiscale, potrivit art. 6 alin. (1) lit. b) si c) din Regulamentul (UE) 2016/679. Datele se pastreaza pe durata prevazuta de Legea contabilitatii nr. 82/1991. Informatii despre prelucrarea datelor de catre Beneficiar se gasesc la www.brateprietene.ro/confidentialitate.'], { before: 6 }),
 
       H('Articolul 9 - Prevederi finale'),
       P(['9.1. Modificarea contractului poate fi realizata numai in scris, prin acordul ambelor parti.']),

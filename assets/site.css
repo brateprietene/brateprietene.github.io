@@ -1048,3 +1048,5 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 .foot-bottom p { margin: 0; }
 .foot-ai a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.fields label.co-check { display: flex; flex-direction: row; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.fields label.co-check input { margin-top: .3rem; width: auto; flex: none; }
