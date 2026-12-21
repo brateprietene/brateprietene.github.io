@@ -46,8 +46,36 @@
   const slug = (t) => (t || 'firma').normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'firma';
 
+  // Cifrele de control: IBAN (mod 97, ISO 13616) și CUI (cheia 753217532). Prind greșelile de tastare
+  // pe care tiparul câmpului nu le vede; nu verifică dacă firma sau contul există.
+  const ibanOk = (v) => {
+    const i = String(v || '').replace(/\s+/g, '').toUpperCase();
+    if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$/.test(i)) return false;
+    let r = 0;
+    for (const ch of i.slice(4) + i.slice(0, 4)) r = Number(String(r) + parseInt(ch, 36)) % 97;
+    return r === 1;
+  };
+  const cuiOk = (v) => {
+    const c = String(v || '').replace(/^\s*ro\s*/i, '').replace(/\s+/g, '');
+    if (!/^[0-9]{2,10}$/.test(c)) return false;
+    const corp = c.slice(0, -1).padStart(9, '0');
+    let s = 0;
+    for (let k = 0; k < 9; k++) s += Number(corp[k]) * Number('753217532'[k]);
+    const ctrl = (s * 10) % 11;
+    return (ctrl === 10 ? 0 : ctrl) === Number(c.slice(-1));
+  };
+  const CONTROL = { iban: [ibanOk, 'js.badIban'], cui: [cuiOk, 'js.badCui'] };
+  function control(el) {
+    const c = CONTROL[el.name];
+    if (!c) return;
+    el.setCustomValidity('');
+    if (el.value && el.checkValidity() && !c[0](el.value)) el.setCustomValidity(I.t(c[1]));
+  }
+  campuri.forEach((el) => { if (CONTROL[el.name]) el.addEventListener('input', () => control(el)); });
+
   function valid() {
     for (const el of campuri) {
+      control(el);
       if (!el.checkValidity()) { el.reportValidity(); el.focus(); return false; }
     }
     return true;

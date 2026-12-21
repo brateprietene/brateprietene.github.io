@@ -80,6 +80,38 @@ for p in per:
         for k, v in (p.get(grup) or {}).items():
             tot[(grup, k)] = tot.get((grup, k), 0) + v
     sold = p.get('sold_inchidere', 0)
+# convenția de semn: toate sumele din perioade sunt pozitive (comisioanele și cheltuielile se scad în formulă);
+# diferențele de curs pot avea orice semn. Fără -0.0 și fără text în loc de număr.
+_ids = set()
+_ant = None
+for p in per:
+    pid = p.get('id', '?')
+    if pid in _ids:
+        e(f'reconciliere: perioada {pid} apare de două ori')
+    _ids.add(pid)
+    try:
+        d1, d2 = dt.date.fromisoformat(p.get('de_la', '')), dt.date.fromisoformat(p.get('pana_la', ''))
+        if d2 < d1:
+            e(f'reconciliere {pid}: pana_la ({d2}) e înainte de de_la ({d1})')
+        if _ant and d1 != _ant + dt.timedelta(days=1):
+            e(f'reconciliere {pid}: începe pe {d1}, dar perioada anterioară se termină pe {_ant} (goluri sau suprapuneri)')
+        _ant = d2
+    except (TypeError, ValueError):
+        e(f'reconciliere {pid}: de_la / pana_la trebuie să fie date AAAA-LL-ZZ')
+    for nume, v in [('comisioane', p.get('comisioane')), ('diferente_curs', p.get('diferente_curs')),
+                    ('sold_deschidere', p.get('sold_deschidere')), ('sold_inchidere', p.get('sold_inchidere'))] + \
+                   [(f'intrari.{k}', v) for k, v in (p.get('intrari') or {}).items()] + \
+                   [(f'cheltuieli.{k}', v) for k, v in (p.get('cheltuieli') or {}).items()]:
+        if not isinstance(v, (int, float)) or isinstance(v, bool):
+            e(f'reconciliere {pid}: {nume} = {v!r} nu e număr')
+            continue
+        if nume != 'diferente_curs' and (v < 0 or (v == 0 and str(v).startswith('-'))):
+            e(f'reconciliere {pid}: {nume} = {v!r}; convenția e sumă pozitivă (se scade în formulă), fără -0.0')
+if per and (rc.get('sold_final') or {}).get('data') and _ant and str(_ant) != rc['sold_final']['data']:
+    w(f'reconciliere: ultima perioadă se termină pe {_ant}, soldul pe conturi e la {rc["sold_final"]["data"]}')
+z = tr.get('zelle') or {}
+if z and (not isinstance(z.get('lei'), (int, float)) or abs(z.get('lei', 0) - (tr.get("surse") or {}).get("zelle", 0)) > 1):
+    e(f'zelle.lei = {z.get("lei")!r} ≠ surse.zelle = {(tr.get("surse") or {}).get("zelle")!r}')
 util = tr.get('utilizari') or {}
 if per and abs(sold - util.get('disponibil', 0)) > 1:
     e(f'reconciliere: soldul final {sold:.2f} ≠ utilizari.disponibil {util.get("disponibil")}')
@@ -173,6 +205,41 @@ for f in sorted(R.glob('*.html')):
         for suf in ('.title', '.desc'):
             if m.group(1) + suf not in en:
                 e(f'{f.name}: data-titlu-cheie="{m.group(1)}" dar lipsește {m.group(1)}{suf} în en/de')
+
+ro_js = chei('ro')
+for k in sorted(ro_js - en):
+    e(f'i18n.js: cheia „{k}” există în ro, dar lipsește în en/de')
+
+# ---------- linkuri interne: fiecare href/src local duce la un fișier existent ----------
+from urllib.parse import urlsplit, unquote
+import posixpath
+
+
+def exista(cale):
+    c = (R / cale.lstrip('/')).resolve()
+    if not str(c).startswith(str(R)):
+        return False
+    return c.is_file() or c.with_name(c.name + '.html').is_file() or (c / 'index.html').is_file()
+
+
+_pagini = sorted(R.glob('*.html')) + sorted((R / 'articole').glob('*.html'))
+for f in _pagini:
+    html_ = f.read_text(encoding='utf-8')
+    baza = f.parent.relative_to(R).as_posix()
+    for atr, val in re.findall(r'\s(href|src|data-i18n-link)="([^"]*)"', html_):
+        if atr == 'data-i18n-link':
+            val = val if val.startswith('./') else ('/' + val)
+        u = urlsplit(val)
+        if u.scheme or u.netloc or not u.path or val.startswith(('#', 'mailto:', 'tel:', 'javascript:', 'data:')):
+            continue
+        cale = unquote(u.path)
+        if not cale.startswith('/'):
+            cale = (baza + '/' + cale) if baza != '.' else cale
+        cale = posixpath.normpath('/' + cale.lstrip('/')) + ('/' if cale.endswith('/') else '')
+        if cale in ('/', '') or cale.endswith('/') and exista(cale + 'index.html'):
+            continue
+        if not exista(cale):
+            e(f'{f.relative_to(R)}: linkul „{val}” ({atr}) nu duce la niciun fișier')
 
 # ---------- CSP: fiecare script inline are hash-ul în politica paginii ----------
 import subprocess

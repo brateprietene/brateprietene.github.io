@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Verificarea datelor (cifre, reconciliere, traduceri, linkuri, CSP)
+        run: python3 tools/validate.py
+
       - name: Versiunile în engleză și germană (/en/, /de/)
         run: |
           pip install playwright

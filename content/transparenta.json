@@ -35,10 +35,10 @@
           "dobanda": 0.0,
           "destinatie_speciala": 0.0
         },
-        "comisioane": -0.0,
+        "comisioane": 0.0,
         "cheltuieli": {
-          "alex": -0.0,
-          "destinatie_speciala": -0.0
+          "alex": 0.0,
+          "destinatie_speciala": 0.0
         },
         "diferente_curs": 0.0,
         "sold_inchidere": 24687.98
@@ -60,7 +60,7 @@
         "comisioane": 12.0,
         "cheltuieli": {
           "alex": 176700.0,
-          "destinatie_speciala": -0.0
+          "destinatie_speciala": 0.0
         },
         "diferente_curs": 0.0,
         "sold_inchidere": 89.65
