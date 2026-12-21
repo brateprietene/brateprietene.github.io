@@ -111,8 +111,10 @@ with sync_playwright() as pw:
            all(x in text_pdf.replace(' ', '') for x in ('FirmaTestSRL', '18547290', 'RO49AAAA1B31007593840000')), text_pdf[:200])
         ok(f'PDF: versiunea modelului ({model}) și amprenta SHA-256 în metadate și în subsol',
            model in subiect and 'SHA-256' in subiect and f'Model contract {model}' in text_pdf, subiect[:120])
-        # textul modelului e scris fără diacritice (ca modelul aprobat); datele introduse cu diacritice trebuie să rămână corecte
         ok('PDF: diacriticele din datele introduse se păstrează (Ștefan, Târgu Mureș)', 'Ștefan' in text_pdf and 'Târgu' in text_pdf and 'Mureș' in text_pdf, text_pdf[:160])
+        flat = ' '.join(text_pdf.split())
+        ok('PDF: textul modelului are diacritice (Părți contractante, ASOCIAȚIA BRAȚE PRIETENE, Forța majoră)',
+           all(x in flat for x in ('Părți contractante', 'ASOCIAȚIA BRAȚE PRIETENE', 'Forța majoră', 'președinte')), flat[:200])
         ok(f'PDF: are cel puțin 2 pagini, numerotate', len(cit.pages) >= 2 and f'Pagina 1 din {len(cit.pages)}' in text_pdf, str(len(cit.pages)))
     except ImportError:
         print('(pypdf lipsește: conținutul PDF nu e verificat)')
