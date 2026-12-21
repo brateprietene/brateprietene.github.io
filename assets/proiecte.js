@@ -497,16 +497,54 @@
         [I.t('rc.b.bt_usd'), `${f2(sf.bt_usd)} $ × ${cu.toLocaleString(loc, { minimumFractionDigits: 4 })}`, sf.bt_usd * cu],
         [I.t('rc.b.stripe'), '', sf.stripe_lei],
       ];
+      // soldul Stripe împărțit: disponibil pentru virare și încă în curs de decontare (din contul Stripe)
+      const stripeSub = (sf.stripe_disponibil_lei != null && sf.stripe_in_decontare_lei != null)
+        ? [[I.t('rc.b.stripeAv'), sf.stripe_disponibil_lei], [I.t('rc.b.stripePe'), sf.stripe_in_decontare_lei]] : [];
       const totB = r.reduce((s, x) => s + x[2], 0);
       // soldul bancar efectiv separat de suma încă aflată la Stripe (nevirată în bancă)
       const banca = r.slice(0, 3).reduce((s, x) => s + x[2], 0);
-      bal.innerHTML = `<caption class="sr-only">${esc(I.t('rc.balTitle'))}</caption><tbody>${r.slice(0, 3).map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal"><th scope="row">${esc(I.t('rc.b.bank'))}</th><td>${lei(banca)} ${esc(I.t('tr.lei'))}</td></tr>${r.slice(3).map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal close"><th scope="row">${esc(I.t('rc.b.total'))}</th><td>${lei(totB)} ${esc(I.t('tr.lei'))}</td></tr></tbody>`;
+      bal.innerHTML = `<caption class="sr-only">${esc(I.t('rc.balTitle'))}</caption><tbody>${r.slice(0, 3).map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal"><th scope="row">${esc(I.t('rc.b.bank'))}</th><td>${lei(banca)} ${esc(I.t('tr.lei'))}</td></tr>${r.slice(3).map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}${stripeSub.map(([e, v]) => `<tr class="sub"><th scope="row">${esc(e)}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal close"><th scope="row">${esc(I.t('rc.b.total'))}</th><td>${lei(totB)} ${esc(I.t('tr.lei'))}</td></tr></tbody>`;
       if (balT) balT.textContent = `${I.t('rc.balTitle')} ${data(sf.data, { day: 'numeric', month: 'long', year: 'numeric' })}`;
     }
     const log = document.getElementById('rc-log');
     if (log && Array.isArray(trDate.changelog)) {
       log.innerHTML = trDate.changelog.map((c) => `<li><time datetime="${esc(c.data)}">${esc(data(c.data, { day: 'numeric', month: 'long', year: 'numeric' }))}</time> ${esc(c[I.lang] || c.ro || '')}</li>`).join('');
     }
+  }
+
+  // De la totalul strâns pentru Alex la sold: folosit, dobândă, comisioane, diferențe de curs (în lei, din reconciliere).
+  // Separat: sponsorizările cu destinație specială, care intră și ies integral și nu fac parte din total.
+  function punte(loc) {
+    const el = document.getElementById('tr-bridge');
+    const per = ((trDate.reconciliere || {}).perioade) || [];
+    if (!el || !per.length) return;
+    const sum = (f) => per.reduce((s, p) => s + (Number(f(p)) || 0), 0);
+    const surseIn = ['persoane', 'impozit', 'firme_contracte', 'firme_177', 'card'];
+    const zelle = Number((trDate.zelle || {}).lei) || Number((trDate.surse || {}).zelle) || 0;
+    const total = sum((p) => surseIn.reduce((s, k) => s + (Number((p.intrari || {})[k]) || 0), 0)) + zelle;
+    const folosit = sum((p) => (p.cheltuieli || {}).alex) + zelle;
+    const dob = sum((p) => (p.intrari || {}).dobanda);
+    const com = sum((p) => p.comisioane);
+    const fx = sum((p) => p.diferente_curs);
+    const sold = per[per.length - 1].sold_inchidere;
+    const spIn = sum((p) => (p.intrari || {}).destinatie_speciala);
+    const spOut = sum((p) => (p.cheltuieli || {}).destinatie_speciala);
+    const lei0 = (v) => Math.round(v).toLocaleString(loc);
+    const f2 = (v) => Number(v).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const L = I.t('tr.lei');
+    const semn = (v) => (v < 0 ? '−' : '+') + lei0(Math.abs(v));
+    const rand = (cls, e, v) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(e)}</th><td>${v} ${esc(L)}</td></tr>`;
+    let h = `<h3 class="rc-bal-title">${esc(I.t('br.title'))}</h3><div class="table-wrap"><table class="rc-table rc-bal"><caption class="sr-only">${esc(I.t('br.title'))}</caption><tbody>`;
+    h += rand('bal', I.t('br.total'), lei0(total));
+    h += rand('', I.t('br.used'), semn(-folosit));
+    if (dob) h += rand('', I.t('br.int'), semn(dob));
+    if (com) h += rand('', I.t('br.fees'), semn(-com));
+    if (fx) h += rand('', I.t('br.fx'), semn(fx));
+    h += rand('bal close', I.t('br.bal'), lei0(sold)) + '</tbody></table></div>';
+    const calc = `${f2(total)} − ${f2(folosit)}${dob ? ` + ${f2(dob)}` : ''}${com ? ` − ${f2(com)}` : ''}${fx ? ` ${fx < 0 ? '−' : '+'} ${f2(Math.abs(fx))}` : ''} = ${f2(sold)}`;
+    h += `<p class="fine">${esc(I.t('br.round').replace('{calc}', calc))}</p>`;
+    if (spIn > 0 && Math.abs(spIn - spOut) < 0.01) h += `<p class="fine">${esc(I.t('br.special').replace('{x}', `${lei0(spIn)} ${L}`))}</p>`;
+    el.innerHTML = h;
   }
 
   async function transparenta() {
@@ -557,7 +595,11 @@
           if (cursEur) parti.push(`1 € = ${f4(cursEur)} ${I.t('tr.lei')}`);
           rates.textContent = parti.length ? `${I.t('tr.rates')}${zi ? ' ' + zi : ''}: ${parti.join(' · ')}` : '';
         }
-        document.getElementById('tr-updated').textContent = `${I.t('trs.updated')} ${zi(trDate.actualizat)}`;
+        // data soldurilor, separat de data ultimei corectări și a ultimei verificări
+        const dateTr = [`${I.t('tr.asof')} ${zi(trDate.actualizat)}`];
+        if (trDate.corectat && trDate.corectat !== trDate.actualizat) dateTr.push(`${I.t('tr.corrected')} ${zi(trDate.corectat)}`);
+        if (trDate.verificat && trDate.verificat !== trDate.actualizat) dateTr.push(`${I.t('tr.checked')} ${zi(trDate.verificat)}`);
+        document.getElementById('tr-updated').textContent = dateTr.join(' · ');
         const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
         const bar = document.getElementById('tr-bar');
         bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" role="img" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
@@ -583,6 +625,7 @@
           h += rand('total', I.t('trt.total'), total, '', '');
           tab.innerHTML = h;
         }
+        punte(loc);
         reconciliere(loc);
 
       }
@@ -600,7 +643,10 @@
         const baza = totalChelt + disp;
         const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = baza ? `${(v / baza * 100).toFixed(2)}%` : '0'; };
         seg('trs-seg-spent', totalChelt); seg('trs-seg-avail', disp);
-        set('trs-updated', `${I.t('trs.updated')} ${zi(trDate.actualizat)}`);
+        set('trs-updated', `${I.t('trs.asof')} ${zi(trDate.actualizat)}`);
+        // diferența dintre totalul strâns și cele două sume afișate: comisioanele, după dobândă și diferențele de curs
+        const dif = total - totalChelt - disp;
+        set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', suma(dif)) : '');
       }
       section.hidden = false;
     } catch (e) { console.error(e); }

@@ -13,7 +13,7 @@ mii = lambda n: f'{round(n):,}'.replace(',', '.')
 
 REPERE = {
     '/': [mii(total) + ' lei', 'În conturi și la Stripe'],
-    '/transparenta': [mii(total) + ' lei', 'Total în conturile bancare'],
+    '/transparenta': [mii(total) + ' lei', 'Total în conturile bancare', 'din care în curs de decontare', 'De la totalul strâns la sold', 'Total strâns pentru Alex'],
     '/cere-sprijin': ['nu primim documente medicale'],
     '/acc': ['nu a fost revizuit de un medic'],
     '/en/acc': ['has not been reviewed by a doctor'],

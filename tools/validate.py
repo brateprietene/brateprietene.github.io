@@ -129,6 +129,36 @@ for cheie, cheiRc in (('firme', ('firme_contracte', 'firme_177')), ('persoane', 
         e(f'surse.{cheie} = {su.get(cheie)} ≠ reconcilierea {v:.2f}')
 if per and abs(tot.get(('cheltuieli', 'alex'), 0) - util.get('alex', 0)) > 1:
     e(f'utilizari.alex = {util.get("alex")} ≠ reconcilierea {tot.get(("cheltuieli", "alex"), 0):.2f}')
+# soldul Stripe: disponibil pentru virare + în curs de decontare = soldul Stripe total
+if sf and ('stripe_disponibil_lei' in sf or 'stripe_in_decontare_lei' in sf):
+    sa, sp = sf.get('stripe_disponibil_lei'), sf.get('stripe_in_decontare_lei')
+    if not all(isinstance(x, (int, float)) and x >= 0 for x in (sa, sp)):
+        e(f'sold_final: stripe_disponibil_lei = {sa!r}, stripe_in_decontare_lei = {sp!r} (trebuie numere ≥ 0)')
+    elif abs(sa + sp - sf.get('stripe_lei', 0)) > 0.01:
+        e(f'sold_final: Stripe disponibil {sa} + în decontare {sp} ≠ stripe_lei {sf.get("stripe_lei")}')
+elif sf:
+    w('sold_final: soldul Stripe nu e împărțit în disponibil și în curs de decontare')
+# datele: soldurile sunt la „actualizat”; corectarea și verificarea nu pot fi înaintea lor
+for k in ('corectat', 'verificat'):
+    v = tr.get(k)
+    if v is not None and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(v)) or str(v) < str(tr.get('actualizat'))[:10]):
+        e(f'transparenta.json: {k} = {v!r} (dată AAAA-LL-ZZ, cel puțin data soldurilor {tr.get("actualizat")})')
+# puntea afișată pe Transparență: total pentru Alex − folosit + dobândă − comisioane ± curs = sold (la ban)
+if per:
+    _in = ('persoane', 'impozit', 'firme_contracte', 'firme_177', 'card')
+    _tot = sum(tot.get(('intrari', k), 0) for k in _in) + (z.get('lei') or su.get('zelle', 0))
+    _fol = tot.get(('cheltuieli', 'alex'), 0) + (z.get('lei') or su.get('zelle', 0))
+    _punte = _tot - _fol + tot.get(('intrari', 'dobanda'), 0) - sum(p.get('comisioane', 0) for p in per) + sum(p.get('diferente_curs', 0) for p in per)
+    if abs(_punte - sold) > 0.01:
+        e(f'puntea total → sold: {_punte:.2f} ≠ soldul final {sold:.2f}')
+    if abs(_tot - sum(su.values())) > 1:
+        e(f'totalul pentru Alex din reconciliere ({_tot:.2f}) ≠ suma surselor ({sum(su.values())})')
+    # sponsorizările cu destinație specială: plătite integral și excluse din totalul pentru Alex
+    _spi, _spo = tot.get(('intrari', 'destinatie_speciala'), 0), tot.get(('cheltuieli', 'destinatie_speciala'), 0)
+    if abs(_spi - _spo) > 0.01:
+        e(f'sponsorizări cu destinație specială: intrate {_spi:.2f} ≠ plătite {_spo:.2f} (pagina spune „plătite integral”)')
+    if _spi and abs(sum(su.values()) - _spi - _tot) <= 1:
+        e('sponsorizările cu destinație specială par incluse în sursele totalului pentru Alex')
 log = tr.get('changelog') or []
 if not log:
     w('transparenta.json: istoricul modificărilor (changelog) e gol')

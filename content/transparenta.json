@@ -1,5 +1,7 @@
 {
   "actualizat": "2026-12-16",
+  "corectat": "2026-12-21",
+  "verificat": "2026-12-21",
   "curs_data": "2026-12-16",
   "curs_usd": 4.9913,
   "curs_eur": 5.3459,
@@ -93,10 +95,18 @@
       "bt_lei": 182462.72,
       "bt_eur": 4080.19,
       "bt_usd": 1728.2,
-      "stripe_lei": 14534.73
+      "stripe_lei": 14534.73,
+      "stripe_disponibil_lei": 7106.01,
+      "stripe_in_decontare_lei": 7428.72
     }
   },
   "changelog": [
+    {
+      "data": "2026-12-21",
+      "ro": "Soldul de la Stripe la 16 decembrie, de 14.535 lei, apare acum împărțit: 7.106 lei disponibili pentru virare în bancă și 7.429 lei încă în curs de decontare, după contul Stripe. Totalul pentru Alex se numește acum „Total strâns pentru Alex”, iar pagina arată cum se ajunge de la total la sold (dobânda, comisioanele și diferențele de curs) și separat sponsorizările cu destinație specială pentru alți beneficiari. Data soldurilor (16 decembrie) apare separat de data corectării și a verificării. Cifrele nu se schimbă.",
+      "en": "The Stripe balance on 16 December, 14,535 lei, is now split: 7,106 lei available for payout to the bank and 7,429 lei still pending settlement, according to the Stripe account. The total for Alex is now called “Total raised for Alex”, and the page shows how the total leads to the balance (interest, fees and exchange-rate differences) and, separately, the earmarked sponsorships for other beneficiaries. The date of the balances (16 December) is shown separately from the dates of correction and checking. The figures do not change.",
+      "de": "Der Stripe-Saldo vom 16. Dezember, 14.535 Lei, ist jetzt aufgeteilt: 7.106 Lei zur Auszahlung an die Bank verfügbar und 7.429 Lei noch ausstehend, laut Stripe-Konto. Die Summe für Alex heißt jetzt „Insgesamt für Alex gesammelt“, und die Seite zeigt, wie man von der Gesamtsumme zum Saldo kommt (Zinsen, Gebühren und Wechselkursdifferenzen) sowie getrennt die zweckgebundenen Sponsorings für andere Begünstigte. Das Datum der Salden (16. Dezember) steht getrennt vom Datum der Korrektur und der Prüfung. Die Zahlen ändern sich nicht."
+    },
     {
       "data": "2026-12-21",
       "ro": "Plățile cu cardul, refăcute din contul Stripe: 56.283 lei brut (înainte: 54.767 lei, calculați din virările Stripe), comisioane Stripe de 1.124 lei, trecute acum la comisioane, și soldul real de la Stripe la 16 decembrie, de 14.535 lei (înainte: 9.259 lei). Cei 998 $ din contul în dolari la 1 decembrie nu vin de la Stripe (prima plată cu cardul e din 7 decembrie): extrasul din noiembrie arată un transfer bancar de 1.000 $ pe 23 noiembrie și un comision bancar de 2 $, trecute acum la transferuri bancare și la comisioane. Totalul strâns devine 467.448 lei, iar „Disponibil acum” 227.436 lei. Verificat cu contabilul asociației.",
