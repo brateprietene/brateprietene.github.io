@@ -132,7 +132,7 @@ with sync_playwright() as pw:
     # 7. hreflang și canonical per limbă
     p.goto(BAZA + '/acc?lang=en'); p.wait_for_load_state('networkidle')
     can = p.evaluate("document.querySelector('link[rel=canonical]').href")
-    ok('EN /acc: canonical spre versiunea engleză', can.endswith('/acc?lang=en'), can)
+    ok('EN /acc?lang=en: canonical spre versiunea statică /en/acc', can.endswith('/en/acc'), can)
     p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
     can = p.evaluate("document.querySelector('link[rel=canonical]').href")
     ok('RO /acc: canonical fără parametru', can == 'https://brateprietene.ro/acc', can)
@@ -146,6 +146,19 @@ with sync_playwright() as pw:
     p.goto(BAZA + '/proiect?lang=de'); p.wait_for_load_state('networkidle')
     ok('DE /proiect fără proiect: H1 și titlu în germană', p.locator('#proiect h1').inner_text() == 'Projekt nicht gefunden'
        and p.title().startswith('Projekt nicht gefunden'), p.title())
+
+    # 7c. Versiunile statice /en/ și /de/ (generate de tools/limbi.py), dacă există
+    if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'en', 'acc.html')):
+        erori_l = []
+        for u, limba_a, h1 in (('/en/acc', 'en', 'What is adenoid cystic carcinoma'), ('/de/transparenta', 'de', 'Transparenz'), ('/en/', 'en', 'No one should')):
+            p.goto(BAZA + u); p.wait_for_load_state('networkidle')
+            if p.evaluate('document.documentElement.lang') != limba_a or h1 not in p.locator('h1').first.inner_text():
+                erori_l.append(u)
+        ok('paginile /en/ și /de/: limba și titlul H1 corecte', not erori_l, ', '.join(erori_l))
+        p.goto(BAZA + '/en/acc'); p.wait_for_load_state('networkidle')
+        p.click('.lang-switch button[data-lang="ro"]'); p.wait_for_load_state('networkidle')
+        ok('comutarea limbii pe /en/acc duce la /acc în română', p.url.rstrip('/').endswith('/acc') and p.evaluate('document.documentElement.lang') == 'ro', p.url)
+        p.evaluate("localStorage.setItem('lang','ro')")
 
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)

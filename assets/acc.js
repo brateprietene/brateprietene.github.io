@@ -9,7 +9,7 @@
   });
   async function arata() {
     try {
-      if (!date) { const r = await fetch('content/acc.json', { cache: 'no-cache' }); if (!r.ok) return; date = await r.json(); }
+      if (!date) { const r = await fetch('/content/acc.json', { cache: 'no-cache' }); if (!r.ok) return; date = await r.json(); }
       const v = { ...(date.ro || {}) };
       const tr = date[I.lang] || {};
       Object.keys(tr).forEach((k) => { if (tr[k]) v[k] = tr[k]; });
@@ -17,6 +17,9 @@
       document.getElementById('acc-rezumat').textContent = v.rezumat || '';
       const t = document.getElementById('acc-text');
       t.innerHTML = window.marked.parse(v.text || '');
+      // imaginile din text au căi relative (assets/…): le facem absolute, ca să meargă și din /en/ și /de/
+      t.querySelectorAll('img[src^="assets/"]').forEach((i) => { i.setAttribute('src', '/' + i.getAttribute('src')); });
+      t.querySelectorAll('a[href^="assets/"]').forEach((x) => { x.setAttribute('href', '/' + x.getAttribute('href')); });
       t.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
       t.querySelectorAll('a[href^="./"]').forEach((a) => { if (I.link) a.href = I.link(a.getAttribute('href')); });
       wrapTabele(t);

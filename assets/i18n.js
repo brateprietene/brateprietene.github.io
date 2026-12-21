@@ -898,8 +898,15 @@
     return null;
   }
 
-  // Ordinea: ?lang= din adresă → alegerea salvată → limba browserului → română
+  // Paginile traduse au și versiuni statice la /en/<pagină> și /de/<pagină> (generate de tools/limbi.py la publicare)
+  const STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'faq',
+    'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback'];
+  const pagina = (p) => String(p || '/').replace(/^\/(en|de)(?=\/|$)/, '').replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
+  const dinCale = (location.pathname.match(/^\/(en|de)(?:\/|$)/) || [])[1];
+
+  // Ordinea: /en/ sau /de/ din cale → ?lang= din adresă → alegerea salvată → limba browserului → română
   function detecteaza() {
+    if (dinCale) { stocare('lang', dinCale); return dinCale; }
     const dinUrl = new URLSearchParams(location.search).get('lang');
     if (LIMBI.includes(dinUrl)) { stocare('lang', dinUrl); return dinUrl; } // limba din link rămâne aleasă și pe paginile următoare
     const salvata = stocare('lang');
@@ -952,10 +959,10 @@
 
     if (!radacina) {
       document.documentElement.lang = limba;
-      // Pe paginile traduse (cu hreflang), adresa canonică urmează limba din adresă (?lang=en/de)
+      // Pe paginile traduse, adresa canonică pentru ?lang=en/de este versiunea statică /en/ sau /de/ (din hreflang)
       const can = document.querySelector('link[rel="canonical"]');
       const alt = document.querySelector(`link[rel="alternate"][hreflang="${limba}"]`);
-      if (can && alt && new URLSearchParams(location.search).get('lang') === limba) can.href = alt.href;
+      if (can && alt && !dinCale && new URLSearchParams(location.search).get('lang') === limba) can.href = alt.href;
       // Paginile cu titlu propriu: <body data-titlu-cheie="page.x"> → titlul din page.x.title, descrierea din page.x.desc
       const cheiePag = document.body && document.body.dataset.titluCheie;
       if (cheiePag) {
@@ -980,9 +987,18 @@
     }
   }
 
-  // Adaugă ?lang= la un link intern (doar pentru engleză și germană)
+  // Link intern în limba aleasă: /en/<pagină> sau /de/<pagină> pentru paginile traduse, altfel ?lang=
   function link(href) {
     const u = new URL(href, location.href);
+    if (u.origin === location.origin) {
+      const p = pagina(u.pathname);
+      u.searchParams.delete('lang');
+      if (STATICE.includes(p)) {
+        u.pathname = (limba === 'ro' ? '/' : `/${limba}/`) + p;
+        return u.pathname + u.search + u.hash;
+      }
+      u.pathname = '/' + p + (/^articole$/.test(p) ? '/' : '');
+    }
     if (limba === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', limba);
     // cale absolută, ca linkurile să funcționeze și din subfoldere (de ex. /articole/)
     return (u.origin === location.origin ? u.pathname : u.href.split(/[?#]/)[0]) + u.search + u.hash;
@@ -990,8 +1006,14 @@
 
   function seteaza(noua) {
     if (!LIMBI.includes(noua) || noua === limba) return;
-    limba = noua;
     stocare('lang', noua);
+    // Pe paginile care au versiuni statice în fiecare limbă, schimbarea limbii deschide versiunea respectivă
+    const p = pagina(location.pathname);
+    if (STATICE.includes(p) && (dinCale || noua !== 'ro')) {
+      location.assign((noua === 'ro' ? '/' : `/${noua}/`) + p + location.hash);
+      return;
+    }
+    limba = noua;
     const u = new URL(location.href);
     if (noua === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', noua);
     history.replaceState(null, '', u.pathname + u.search + u.hash);

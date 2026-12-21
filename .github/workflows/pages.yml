@@ -1,5 +1,6 @@
 # Publică pe brateprietene.ro doar fișierele site-ului (pagini, imagini, scripturi, date JSON).
 # Nu se publică: tools/ (unelte și documente interne), .github/, fișierele .md, __pycache__.
+# Paginile /en/ și /de/ se generează aici, la fiecare publicare (tools/limbi.py), din paginile în română.
 # Necesită: Settings → Pages → Build and deployment → Source: „GitHub Actions”.
 name: Publicare site
 
@@ -20,16 +21,28 @@ concurrency:
 jobs:
   construieste:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Versiunile în engleză și germană (/en/, /de/)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python3 tools/server.py 8767 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8767/ > /dev/null && break; sleep 0.5; done
+          python3 tools/limbi.py
 
       - name: Doar fișierele publice
         run: |
           mkdir _site
           rsync -a --exclude='.git/' --exclude='.github/' --exclude='tools/' --exclude='_site/' \
                 --exclude='*.md' --exclude='__pycache__/' --exclude='.gitignore' ./ _site/
-          test -f _site/index.html && test -f _site/CNAME && test -f _site/content/transparenta.json
+          test -f _site/index.html && test -f _site/CNAME && test -f _site/content/transparenta.json && test -f _site/en/index.html && test -f _site/de/acc.html
           test ! -e _site/tools && test ! -e _site/README.md
           echo "Fișiere publicate: $(find _site -type f | wc -l)"
 
