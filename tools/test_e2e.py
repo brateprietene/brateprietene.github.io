@@ -9,7 +9,7 @@ generarea locală a contractului de sponsorizare (fără niciun request extern),
 tabelele la 360 px (fără depășire orizontală a paginii) și fără erori JS.
 Nu trimite nimic în afara calculatorului: requesturile către alte domenii sunt blocate.
 """
-import sys
+import os, sys
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
@@ -145,6 +145,24 @@ with sync_playwright() as pw:
         txt = p.inner_text('main')
         ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + link privat',
            p.locator('.help-short li').count() == 4 and p.locator('.help-faq details').count() == 5 and cuvant in txt)
+    ctx.close()
+
+    # 9. Accesibilitate (axe-core, WCAG 2.1 A/AA): nicio problemă gravă sau critică pe paginile principale, RO și EN
+    axe = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendor', 'axe.min.js')).read()
+    ctx = b.new_context(bypass_csp=True)  # doar ca să putem injecta axe; CSP-ul e testat separat la punctul 6
+    pa = ctx.new_page()
+    pa.route('**/sibforms.com/**', lambda r: r.abort())
+    probleme = []
+    for pag in ('', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'articole/',
+                'faq', 'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback', 'confidentialitate', 'disclaimer'):
+        for limba in ('ro', 'en'):
+            pa.goto(f'{BAZA}/{pag}?lang={limba}'); pa.wait_for_load_state('networkidle')
+            pa.add_script_tag(content=axe)
+            rez = pa.evaluate("""async () => (await axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}))
+                .violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
+                .map(v => v.id + ' (' + v.nodes.length + '): ' + v.nodes[0].target.join(' '))""")
+            probleme += [f'/{pag}?lang={limba} {r}' for r in rez]
+    ok('accesibilitate (axe, WCAG 2.1 AA): nicio problemă gravă pe 14 pagini × 2 limbi', not probleme, '; '.join(probleme[:4]))
     ctx.close()
     b.close()
 
