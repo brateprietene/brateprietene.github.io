@@ -232,6 +232,22 @@ with sync_playwright() as pw:
             ok(f'HTML static /{_l}/{_pg} (fără JavaScript): fără text în română', not _re2.search('[ăâîșțĂÂÎȘȚ]', _t),
                (_re2.search('.{0,60}[ăâîșțĂÂÎȘȚ].{0,60}', _t) or [''])[0])
 
+    # 7g. Auditul final: politica, Zelle la ban, ACC fără „lastReviewed”, nota EN cu echivalent, contact pentru presă
+    p.goto(BAZA + '/confidentialitate?lang=ro'); p.wait_for_load_state('networkidle')
+    pol = p.locator('main').text_content()
+    ok('politica: trimiterea unui mesaj nu e considerată consimțământ explicit',
+       'nu considerăm trimiterea lui drept consimțământ explicit' in pol and 'consimțământul explicit pe care ni-l dați trimițându-le' not in pol)
+    p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
+    ok('puntea: Zelle la ban (467.448,59 − 239.677,38)', '467.448,59 − 239.677,38' in p.locator('#tr-bridge').inner_text())
+    p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
+    _ld = p.locator('script[type="application/ld+json"]').first.text_content()
+    ok('ACC: date structurate fără „lastReviewed” (pagina nu e revizuită medical)', 'lastReviewed' not in _ld and 'dateModified' in _ld)
+    p.goto(BAZA + '/en/'); p.wait_for_load_state('networkidle')
+    ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
+    p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
+    ok('Despre noi: contact pentru presă', 'Pentru presă' in p.locator('main').inner_text())
+    p.evaluate("localStorage.setItem('lang','ro')")
+
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
     for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):

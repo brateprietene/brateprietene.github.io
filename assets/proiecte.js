@@ -651,7 +651,9 @@
         const sumR = (f) => perR.reduce((s, x) => s + (Number(f(x)) || 0), 0);
         const difEx = perR.length ? sumR((x) => x.comisioane) - sumR((x) => (x.intrari || {}).dobanda) - sumR((x) => x.diferente_curs) : dif;
         const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
-        set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', lei2(difEx)) : '');
+        // în EN/DE, lângă lei și echivalentul în moneda în care sunt afișate celelalte sume
+        const difTxt = I.lang === 'ro' ? lei2(difEx) : `${lei2(difEx)} (≈ ${suma(difEx)})`;
+        set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', difTxt) : '');
       }
       section.hidden = false;
     } catch (e) { console.error(e); }

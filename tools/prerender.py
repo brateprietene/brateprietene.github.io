@@ -41,6 +41,13 @@ async def main():
                 a = tag.end(); z = s.index('      </div>\n    </article>', a)
                 html += '\n'
             s = s[:a] + html + s[z:]
+            if fis == 'acc.html':
+                # data ultimei actualizări (text și datetime) și dateModified din datele structurate, din content/acc.json
+                act = await pg.locator('#acc-actualizat').get_attribute('datetime')
+                txt = (await pg.locator('#acc-actualizat').inner_text()).strip()
+                if act:
+                    s = re.sub(r'(id="acc-actualizat"[^>]*datetime=")[0-9-]+("[^>]*>)[^<]*', lambda m: m.group(1) + act + m.group(2) + txt, s, count=1)
+                    s = re.sub(r'"dateModified": "[0-9-]+"', f'"dateModified": "{act}"', s, count=1)
             open(fis, 'w', encoding='utf-8').write(s)
             print(fis, len(html), 'caractere')
             await pg.close()
