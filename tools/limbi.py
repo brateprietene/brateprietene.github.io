@@ -71,6 +71,11 @@ JS = r"""
   doc.title = live.title;
   const d = doc.querySelector('meta[name="description"]'), dl = live.querySelector('meta[name="description"]');
   if (d && dl) d.setAttribute('content', dl.getAttribute('content'));
+  // previzualizarea la distribuire (Open Graph, Twitter) în limba paginii
+  const setm = (q, v) => { const m = doc.querySelector(q); if (m && v) m.setAttribute('content', v); };
+  const dv = dl ? dl.getAttribute('content') : '';
+  setm('meta[property="og:title"]', live.title); setm('meta[name="twitter:title"]', live.title);
+  setm('meta[property="og:description"]', dv); setm('meta[name="twitter:description"]', dv);
   const can = doc.querySelector('link[rel="canonical"]'); if (can) can.setAttribute('href', 'https://brateprietene.ro/' + l + '/' + p);
   const og = doc.querySelector('meta[property="og:url"]'); if (og) og.setAttribute('content', 'https://brateprietene.ro/' + l + '/' + p);
   const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'de_DE');
