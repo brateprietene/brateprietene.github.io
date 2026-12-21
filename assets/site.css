@@ -1046,7 +1046,9 @@ section.help-cta { padding: 28px 0 8px; }
 section.tr-summary { padding: 8px 0 56px; }
 .tr-card .tr-asoc { margin-top: -4px; }
 /* Subsol: verificarea automată în registrul ANAF */
-.foot-anaf { font-size: 13px; opacity: .85; }
+.foot-anaf { font-size: 13px; color: #5a6470; } /* contrast 5:1 pe fondul subsolului (WCAG 1.4.3) */
+/* Linkurile din textul subsolului se recunosc și fără culoare (WCAG 1.4.1) */
+.foot-org p a:not([href^="mailto:"]) { text-decoration: underline; text-underline-offset: 2px; }
 /* Spațiu mai mic între rezumatul transparenței și „Ne sunt alături” */
 section.tr-summary { padding-bottom: 32px; }
 section.tr-summary + section.sponsors { padding-top: 16px; }
