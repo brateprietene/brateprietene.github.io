@@ -139,6 +139,14 @@ with sync_playwright() as pw:
     hl = p.evaluate("[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang).join(',')")
     ok('RO /acc: hreflang ro,en,de,x-default', hl == 'ro,en,de,x-default', hl)
 
+    # 7b. Articolele (doar în română) păstrează descrierea lor și în EN; /proiect fără ?p= are H1 și titlu tradus
+    p.goto(BAZA + '/articole/cancerul-in-romania?lang=en'); p.wait_for_load_state('networkidle')
+    d = p.evaluate("document.querySelector('meta[name=description]').content")
+    ok('EN articol: descrierea articolului, nu cea generală', 'No one should fight' not in d and len(d) > 40, d[:60])
+    p.goto(BAZA + '/proiect?lang=de'); p.wait_for_load_state('networkidle')
+    ok('DE /proiect fără proiect: H1 și titlu în germană', p.locator('#proiect h1').inner_text() == 'Projekt nicht gefunden'
+       and p.title().startswith('Projekt nicht gefunden'), p.title())
+
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     for limba, cuvant in (('ro', 'link privat'), ('en', 'private link'), ('de', 'privaten Link')):
         p.goto(f'{BAZA}/cere-sprijin?lang={limba}'); p.wait_for_load_state('networkidle')

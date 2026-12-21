@@ -365,6 +365,7 @@
       'js.ctaText': 'You can support this project with a donation to the association’s account.',
       'js.ctaButton': 'Support this project',
       'js.notFound': 'Project not found. <a href="./">Back to the home page</a>',
+      'js.notFoundTitle': 'Project not found',
       'js.loadError': 'The content could not be loaded. Please reload the page.',
       'js.untranslated': 'This page has not been translated into English yet, so it is shown in Romanian.',
       'tip.Istoric medical': 'Medical history',
@@ -734,6 +735,7 @@
       'js.ctaText': 'Sie können dieses Projekt mit einer Spende auf das Konto des Vereins unterstützen.',
       'js.ctaButton': 'Projekt unterstützen',
       'js.notFound': 'Projekt nicht gefunden. <a href="./">Zurück zur Startseite</a>',
+      'js.notFoundTitle': 'Projekt nicht gefunden',
       'js.loadError': 'Der Inhalt konnte nicht geladen werden. Bitte laden Sie die Seite neu.',
       'js.untranslated': 'Diese Seite ist noch nicht ins Deutsche übersetzt und wird daher auf Rumänisch angezeigt.',
       'tip.Istoric medical': 'Vorgeschichte',
@@ -869,6 +871,7 @@
       'js.ctaText': 'Poți sprijini acest proiect printr-o donație în contul asociației.',
       'js.ctaButton': 'Susține proiectul',
       'js.notFound': 'Proiectul nu a fost găsit. <a href="./">Înapoi la pagina principală</a>',
+      'js.notFoundTitle': 'Proiect negăsit',
       'js.loadError': 'Conținutul nu a putut fi încărcat. Reîncărcați pagina.',
       'js.untranslated': '',
       'js.generating': 'Se generează contractul…',
@@ -964,7 +967,9 @@
       const desc = document.querySelector('meta[name="description"]');
       if (desc) {
         if (!desc.dataset.ro) desc.dataset.ro = desc.content;
-        desc.content = limba === 'ro' ? desc.dataset.ro : ((cheiePag && t(cheiePag + '.desc')) || t('meta.description'));
+        // Articolele sunt doar în română: descrierea lor rămâne cea a articolului, nu cea generală a site-ului
+        const articol = /\/articole\/[^/]+$/.test(location.pathname);
+        desc.content = limba === 'ro' || articol ? desc.dataset.ro : ((cheiePag && t(cheiePag + '.desc')) || t('meta.description'));
       }
       document.querySelectorAll('.lang-switch button').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.lang === limba));
