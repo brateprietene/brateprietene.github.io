@@ -88,7 +88,7 @@ with sync_playwright() as pw:
     if radio.count():
         radio.check(force=True)
     date_test = {'firma': 'Firma Test SRL', 'sediu': 'Str. Test 1, Cluj-Napoca, Cluj', 'regcom': 'J12/1234/2020',
-                 'cui': 'RO12345678', 'iban': 'RO49AAAA1B31007593840000', 'banca': 'Banca Test',
+                 'cui': 'RO18547290', 'iban': 'RO49AAAA1B31007593840000', 'banca': 'Banca Test',
                  'reprezentant': 'Ion Test', 'calitate': 'Administrator', 'suma': '100',
                  'contact': 'Ion Test', 'email': 'test@example.com'}
     for k, v in date_test.items():
@@ -175,7 +175,7 @@ with sync_playwright() as pw:
 
     ctx.close()
 
-    # 9. Accesibilitate (axe-core, WCAG 2.1 A/AA): nicio problemă gravă sau critică pe paginile principale, RO și EN
+    # 9. Accesibilitate (axe-core, WCAG 2.2 A/AA): nicio problemă gravă sau critică pe paginile principale, RO și EN
     axe = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendor', 'axe.min.js')).read()
     ctx = b.new_context(bypass_csp=True)  # doar ca să putem injecta axe; CSP-ul e testat separat la punctul 6
     pa = ctx.new_page()
@@ -186,12 +186,84 @@ with sync_playwright() as pw:
         for limba in ('ro', 'en'):
             pa.goto(f'{BAZA}/{pag}?lang={limba}'); pa.wait_for_load_state('networkidle')
             pa.add_script_tag(content=axe)
-            rez = pa.evaluate("""async () => (await axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']}))
+            rez = pa.evaluate("""async () => (await axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']}))
                 .violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
                 .map(v => v.id + ' (' + v.nodes.length + '): ' + v.nodes[0].target.join(' '))""")
             probleme += [f'/{pag}?lang={limba} {r}' for r in rez]
-    ok('accesibilitate (axe, WCAG 2.1 AA): nicio problemă gravă pe 14 pagini × 2 limbi', not probleme, '; '.join(probleme[:4]))
+    ok('accesibilitate (axe, WCAG 2.2 AA): nicio problemă gravă pe 14 pagini × 2 limbi', not probleme, '; '.join(probleme[:4]))
     ctx.close()
+
+    # 10. Scenariile din promptul de audit care nu erau acoperite
+    # 10a. Copiere CIF și SWIFT
+    ctx, p, erori, _ = pagina_noua(b)
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
+    p.click('details.bank-details > summary')
+    for cod, nume in (('54572354', 'CIF'), ('BTRLRO22', 'SWIFT')):
+        btn = p.locator(f'button.copy[data-copy="{cod}"]').first
+        btn.scroll_into_view_if_needed(); btn.click()
+        ok(f'copiază {nume} în clipboard', p.evaluate('navigator.clipboard.readText()') == cod)
+
+    # 10b. Zelle: avertizarea apare înaintea datelor, care se arată doar după „Am înțeles”
+    ok('Zelle: panoul e ascuns la încărcare', p.locator('#zelle-panel').is_hidden())
+    p.click('#zelle-toggle')
+    ok('Zelle: avertizarea „nu este o donație către asociație” e vizibilă',
+       p.locator('#zelle-panel .note').is_visible() and 'nu este o donație' in p.inner_text('#zelle-panel .note'))
+    ok('Zelle: datele nu apar înainte de confirmare', p.locator('#zelle-number').is_hidden())
+    p.click('#zelle-show')
+    ok('Zelle: după confirmare apar destinatarul și telefonul', p.locator('#zelle-number').is_visible() and p.locator('#zelle-tel').count() == 1)
+    p.click('#zelle-copy')
+    ok('Zelle: numărul de telefon se copiază (+1…)', p.evaluate('navigator.clipboard.readText()').startswith('+1'))
+    ok('fără erori JS (CIF, SWIFT, Zelle)', not erori, '; '.join(erori))
+    ctx.close()
+
+    # 10c. Contract: IBAN-ul și CUI-ul greșite (cifre de control) nu generează contractul
+    ctx, p, erori, externe = pagina_noua(b, accept_downloads=True)
+    p.goto(BAZA + '/sponsorizare-firme?lang=ro'); p.wait_for_load_state('networkidle')
+    radio = p.locator('input[name="co-varianta"]').first
+    if radio.count():
+        radio.check(force=True)
+    for k, v in date_test.items():
+        el = p.locator(f'[name="{k}"]')
+        if el.count():
+            el.first.fill(v)
+    descarcari = []
+    p.on('download', lambda d: descarcari.append(d))
+    for camp, gresit, corect in (('iban', 'RO48AAAA1B31007593840000', date_test['iban']), ('cui', 'RO18547291', date_test['cui'])):
+        p.fill(f'[name="{camp}"]', gresit)
+        p.click('#gen-contract'); p.wait_for_timeout(400)
+        msg = p.eval_on_selector(f'[name="{camp}"]', 'el => el.validationMessage')
+        ok(f'contract: {camp.upper()} cu cifra de control greșită e respins', not descarcari and 'control' in msg, msg)
+        p.fill(f'[name="{camp}"]', corect)
+    ok('fără erori JS (validare contract)', not erori, '; '.join(erori))
+    ctx.close()
+
+    # 10d. Navigare: Formularul 230 și Cere sprijin din prima pagină; limba aleasă se păstrează
+    ctx, p, erori, _ = pagina_noua(b)
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
+    p.click('a[data-track="click_230"]'); p.wait_for_load_state('networkidle')
+    ok('prima pagină → Formularul 230', '/redirectioneaza-3-5' in p.url and p.locator('h1').count() == 1, p.url)
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
+    p.locator('a[data-i18n="helpcta.button"]').first.click(); p.wait_for_load_state('networkidle')
+    ok('prima pagină → Cere sprijin', '/cere-sprijin' in p.url, p.url)
+    p.goto(BAZA + '/'); p.wait_for_load_state('networkidle')
+    p.click('.lang-switch button[data-lang="en"]'); p.wait_for_load_state('networkidle')
+    p.locator('header a[href*="transparenta"]').first.click(); p.wait_for_load_state('networkidle')
+    ok('limba aleasă (EN) se păstrează la navigare', p.evaluate('document.documentElement.lang') == 'en', p.url)
+    p.click('.lang-switch button[data-lang="ro"]'); p.wait_for_load_state('networkidle')
+    ok('fără erori JS (navigare)', not erori, '; '.join(erori))
+    ctx.close()
+
+    # 10e. Lățimi de ecran: 320, 375, 390, 768, 1024 px, fără depășire orizontală pe paginile principale
+    depasiri = []
+    for lat in (320, 375, 390, 768, 1024):
+        ctx, p, erori, _ = pagina_noua(b, viewport={'width': lat, 'height': 800})
+        for pag in ('', 'povestea-lui-alex', 'transparenta', 'cere-sprijin', 'acc', 'sponsorizare-firme', 'redirectioneaza-3-5', 'faq'):
+            p.goto(f'{BAZA}/{pag}?lang=ro'); p.wait_for_load_state('networkidle')
+            w = p.evaluate('document.documentElement.scrollWidth')
+            if w > lat + 1:
+                depasiri.append(f'{lat}px /{pag}: {w}px')
+        ctx.close()
+    ok('320–1024 px: nicio pagină principală nu iese lateral din ecran', not depasiri, '; '.join(depasiri[:5]))
     b.close()
 
 esec = [r for r in rezultate if not r[1]]
