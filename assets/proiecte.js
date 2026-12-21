@@ -10,13 +10,13 @@
 
   const I = window.I18N || { lang: 'ro', t: () => '', link: (h) => h, onChange() {} };
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const img = (src) => (src ? esc(src.replace(/^\//, '')) : '');
+  const img = (src) => (src ? esc('/' + src.replace(/^\//, '')) : '');
 
   let date = null;
   // Dimensiunile pozelor (assets/dimensiuni.json, generat de tools/dimensiuni.py): width/height pe <img>,
   // ca pagina să nu sară când se încarcă pozele. Lipsa fișierului nu strică nimic.
   let DIM = {};
-  const dimP = fetch('assets/dimensiuni.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((d) => { DIM = d || {}; }).catch(() => {});
+  const dimP = fetch('/assets/dimensiuni.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((d) => { DIM = d || {}; }).catch(() => {});
   // coperta: lățime explicită din proporții (max 640px înălțime), ca spațiul să fie rezervat înainte să se încarce
   const coperta = (src) => { const d = DIM[String(src || '').replace(/^\//, '')]; return d ? ` style="width:min(100%,${Math.round(640 * d[0] / d[1])}px)"` : ''; };
   const wh = (src) => { const d = DIM[String(src || '').replace(/^\//, '')]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
@@ -24,7 +24,7 @@
   async function incarca() {
     await dimP;
     if (!date) {
-      const r = await fetch('content/proiecte.json', { cache: 'no-cache' });
+      const r = await fetch('/content/proiecte.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error('content/proiecte.json: ' + r.status);
       date = await r.json();
     }
@@ -69,7 +69,7 @@
   async function acasa() {
     if (!dateAcasa) {
       try {
-        const r = await fetch('content/acasa.json', { cache: 'no-cache' });
+        const r = await fetch('/content/acasa.json', { cache: 'no-cache' });
         dateAcasa = r.ok ? await r.json() : {};
       } catch (e) { dateAcasa = {}; }
     }
@@ -321,7 +321,7 @@
           .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))
           .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())
           .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')
-          .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${src.replace(/^\//, '')}"${wh(src)} alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
+          .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${'/' + src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${'/' + src.replace(/^\//, '')}"${wh(src)} alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
         ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${wh(g.imagine)} alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         </div>
         ${/\[donatie\]/i.test(p.text || '') ? '' : `<div class="support-cta">
@@ -352,7 +352,7 @@
     const ul = document.getElementById('sponsori-lista');
     if (!section || !ul) return;
     try {
-      const r = await fetch('content/sponsori.json', { cache: 'no-cache' });
+      const r = await fetch('/content/sponsori.json', { cache: 'no-cache' });
       if (!r.ok) return;
       // în ordine alfabetică, indiferent de ordinea din fișier sau din panoul de administrare
       const lista = ((await r.json()).sponsori || []).filter((x) => x && plin(x.nume))
@@ -381,7 +381,7 @@
     if (!section || !ul) return;
     try {
       if (!linkuriDate) {
-        const r = await fetch('content/linkuri.json', { cache: 'no-cache' });
+        const r = await fetch('/content/linkuri.json', { cache: 'no-cache' });
         if (!r.ok) return;
         linkuriDate = await r.json();
       }
@@ -503,7 +503,7 @@
     const rezumat = !!document.getElementById('trs-total');
     try {
       if (!trDate) {
-        const r = await fetch('content/transparenta.json', { cache: 'no-cache' });
+        const r = await fetch('/content/transparenta.json', { cache: 'no-cache' });
         if (!r.ok) return;
         trDate = await r.json();
       }

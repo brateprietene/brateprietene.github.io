@@ -120,12 +120,12 @@
   }
 
   async function genereaza(f) {
-    await Promise.all([incarca('assets/pdf-lib.min.js'), incarca('assets/fontkit.umd.min.js')]);
+    await Promise.all([incarca('/assets/pdf-lib.min.js'), incarca('/assets/fontkit.umd.min.js')]);
     const { PDFDocument, rgb } = window.PDFLib;
     const pdf = await PDFDocument.create();
     pdf.registerFontkit(window.fontkit);
     const [r, b] = await Promise.all(
-      ['assets/LiberationSerif-Regular.ttf', 'assets/LiberationSerif-Bold.ttf'].map((u) => fetch(u).then((x) => x.arrayBuffer()))
+      ['/assets/LiberationSerif-Regular.ttf', '/assets/LiberationSerif-Bold.ttf'].map((u) => fetch(u).then((x) => x.arrayBuffer()))
     );
     const REG = await pdf.embedFont(r, { subset: true });
     const BOLD = await pdf.embedFont(b, { subset: true });
