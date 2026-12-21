@@ -18,7 +18,7 @@
   },
   "zelle": {
     "usd": 2600,
-    "lei": 12977,
+    "lei": 12977.38,
     "nota": "Primite în contul personal al lui Alex din SUA și folosite pentru tratament; nu trec prin conturile asociației și nu apar în bilanțul ei."
   },
   "reconciliere": {
@@ -101,6 +101,12 @@
     }
   },
   "changelog": [
+    {
+      "data": "2026-12-21",
+      "ro": "Zelle trecut la ban: 2.600 $ × 4,9913 (cursul BNR din 16 decembrie) = 12.977,38 lei, în loc de 12.977 lei, rotunjit. Totalul strâns pentru Alex devine 467.448,59 lei, iar suma folosită pentru tratament 239.677,38 lei. Soldul nu se schimbă.",
+      "en": "Zelle recorded to the ban: $2,600 × 4.9913 (BNR rate of 16 December) = 12,977.38 lei, instead of the rounded 12,977 lei. The total raised for Alex becomes 467,448.59 lei and the amount used for treatment 239,677.38 lei. The balance does not change.",
+      "de": "Zelle auf den Ban genau erfasst: 2.600 $ × 4,9913 (BNR-Kurs vom 16. Dezember) = 12.977,38 Lei statt gerundet 12.977 Lei. Die für Alex gesammelte Summe beträgt nun 467.448,59 Lei, der für die Behandlung verwendete Betrag 239.677,38 Lei. Der Saldo ändert sich nicht."
+    },
     {
       "data": "2026-12-21",
       "ro": "Soldul de la Stripe la 16 decembrie, de 14.535 lei, apare acum împărțit: 7.106 lei disponibili pentru virare în bancă și 7.429 lei încă în curs de decontare, după contul Stripe. Totalul pentru Alex se numește acum „Total strâns pentru Alex”, iar pagina arată cum se ajunge de la total la sold (dobânda, comisioanele și diferențele de curs) și separat sponsorizările cu destinație specială pentru alți beneficiari. Data soldurilor (16 decembrie) apare separat de data corectării și a verificării. Cifrele nu se schimbă.",
