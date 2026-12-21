@@ -20,6 +20,16 @@
   // coperta: lățime explicită din proporții (max 640px înălțime), ca spațiul să fie rezervat înainte să se încarce
   const coperta = (src) => { const d = DIM[String(src || '').replace(/^\//, '')]; return d ? ` style="width:min(100%,${Math.round(640 * d[0] / d[1])}px)"` : ''; };
   const wh = (src) => { const d = DIM[String(src || '').replace(/^\//, '')]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
+  // Variantele mai mici ale pozei (<nume>-480.webp, -960.webp, create de tools/dimensiuni.py), oferite prin srcset;
+  // marimi = cât de lată apare poza pe ecran. Fără variante, rămâne doar originalul.
+  const srcset = (src, marimi) => {
+    const k = String(src || '').replace(/^\//, '');
+    const d = DIM[k];
+    if (!d || !/\.(webp|jpe?g|png|avif)$/i.test(k)) return '';
+    const baza = k.replace(/\.[^.]+$/, '');
+    const v = [480, 960].filter((w) => DIM[`${baza}-${w}.webp`]).map((w) => `/${esc(baza)}-${w}.webp ${w}w`);
+    return v.length ? ` srcset="${v.join(', ')}, ${img(k)} ${d[0]}w" sizes="${marimi}"` : '';
+  };
 
   async function incarca() {
     await dimP;
@@ -94,7 +104,7 @@
       if (feat && plin(a.apel)) {
         const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
         feat.innerHTML = `
-          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link(urlProiect(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}"${wh(cur.imagine)} alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
+          ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link(urlProiect(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" src="${img(cur.imagine)}"${srcset(cur.imagine, '(max-width: 760px) 100vw, 560px')}${wh(cur.imagine)} alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
           <div class="feat-body">
             ${a.eticheta ? `<p class="eyebrow">${esc(a.eticheta)}</p>` : ''}
             <h2>${esc(a.titlu || cur.titlu)}</h2>
@@ -112,7 +122,7 @@
       if (!lst.length) { section.hidden = true; return; }
       grid.innerHTML = lst.map((p) => `
         <a class="project-card" href="${esc(I.link(urlProiect(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
-          ${p.imagine ? `<img src="${img(p.imagine)}"${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
+          ${p.imagine ? `<img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 760px) 100vw, 400px')}${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
           <div class="pc-body">
             <h3>${esc(p.titlu)}</h3>
             <p>${esc(faraLinkuri(p.rezumat))}</p>
@@ -160,7 +170,7 @@
       const toate = proiecte(await incarca());
       grid.innerHTML = toate.map((p) => `
         <a class="project-card" href="${esc(I.link(urlProiect(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
-          ${p.imagine ? `<img src="${img(p.imagine)}"${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
+          ${p.imagine ? `<img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 760px) 100vw, 400px')}${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
           <div class="pc-body">
             <h3>${esc(p.titlu)}</h3>
             <p>${esc(faraLinkuri(p.rezumat))}</p>
@@ -182,8 +192,9 @@
   function poze(lista) {
     const ok = (lista || []).filter((g) => g && g.imagine);
     if (!ok.length) return '';
+    const marimiTl = ['(max-width: 600px) calc(100vw - 100px), 440px', '(max-width: 600px) calc(100vw - 100px), 300px', '(max-width: 600px) calc(100vw - 100px), 200px'][Math.min(ok.length, 3) - 1];
     return `<div class="tl-photos n${Math.min(ok.length, 3)}">${ok.map((g) => `<figure>
-        <a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${wh(g.imagine)} alt="${esc(g.descriere || '')}" loading="lazy"></a>
+        <a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${srcset(g.imagine, marimiTl)}${wh(g.imagine)} alt="${esc(g.descriere || '')}" loading="lazy"></a>
         ${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}
       </figure>`).join('')}</div>`;
   }
@@ -316,13 +327,13 @@
         <div${p._tradus ? '' : ' lang="ro"'}>
         <h1>${esc(p.titlu)}</h1>
         ${p.rezumat ? `<p class="lead">${inline(p.rezumat)}</p>` : ''}
-        ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
+        ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 800px) 100vw, 800px')}${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
         <div class="prose">${window.marked.parse(p.text || '')
           .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))
           .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())
           .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')
           .replace(/<p>\s*<img src="([^"]+)" alt="([^"]*)"[^>]*>\s*<\/p>/g, (m, src, alt) => `<figure class="photo"><a href="${'/' + src.replace(/^\//, '')}" target="_blank" rel="noopener"><img src="${'/' + src.replace(/^\//, '')}"${wh(src)} alt="${alt}" loading="lazy"></a>${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`)}</div>
-        ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${wh(g.imagine)} alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+        ${galerie.length ? `<h2>${esc(I.t('js.gallery'))}</h2><div class="gallery">${galerie.map((g) => `<figure><a href="${img(g.imagine)}" target="_blank" rel="noopener"><img src="${img(g.imagine)}"${srcset(g.imagine, '(max-width: 600px) 50vw, 260px')}${wh(g.imagine)} alt="${esc(g.descriere)}" loading="lazy"></a>${g.descriere ? `<figcaption>${esc(g.descriere)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
         </div>
         ${/\[donatie\]/i.test(p.text || '') ? '' : `<div class="support-cta">
           <p>${esc(I.t('js.ctaText'))}</p>
