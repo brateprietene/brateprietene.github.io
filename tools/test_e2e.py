@@ -148,10 +148,11 @@ with sync_playwright() as pw:
        and p.title().startswith('Projekt nicht gefunden'), p.title())
 
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
-    for limba, cuvant in (('ro', 'link privat'), ('en', 'private link'), ('de', 'privaten Link')):
+    # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
+    for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):
         p.goto(f'{BAZA}/cere-sprijin?lang={limba}'); p.wait_for_load_state('networkidle')
         txt = p.inner_text('main')
-        ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + link privat',
+        ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + fără documente medicale',
            p.locator('.help-short li').count() == 4 and p.locator('.help-faq details').count() == 5 and cuvant in txt)
     ctx.close()
 
