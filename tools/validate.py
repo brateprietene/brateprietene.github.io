@@ -118,8 +118,10 @@ if per and abs(sold - util.get('disponibil', 0)) > 1:
 sf = rc.get('sold_final') or {}
 if sf:
     b_ = sf.get('bt_lei', 0) + sf.get('bt_eur', 0) * tr.get('curs_eur', 0) + sf.get('bt_usd', 0) * tr.get('curs_usd', 0) + sf.get('stripe_lei', 0)
-    if abs(b_ - sold) > 1:
-        e(f'reconciliere: soldurile pe conturi ({b_:.2f}) ≠ soldul final ({sold:.2f})')
+    # la ban: soldul final se calculează din valori nerotunjite (inclusiv euro din Stripe), iar stripe_lei e
+    # rotunjit, deci rămâne o diferență sub 1 ban (16.12.2026: 0,0076 lei); orice diferență de 1 ban sau mai mare e o eroare
+    if abs(b_ - sold) >= 0.01:
+        e(f'reconciliere: soldurile pe conturi ({b_:.4f}) ≠ soldul final ({sold:.2f}), diferență {b_ - sold:+.4f} lei')
     if sf.get('data') != str(tr.get('curs_data')):
         w(f'reconciliere: soldul pe conturi e la {sf.get("data")}, cursul BNR la {tr.get("curs_data")}')
 su = tr.get('surse') or {}
