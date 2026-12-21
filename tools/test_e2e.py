@@ -87,7 +87,7 @@ with sync_playwright() as pw:
     radio = p.locator('input[name="co-varianta"]').first
     if radio.count():
         radio.check(force=True)
-    date_test = {'firma': 'Firma Test SRL', 'sediu': 'Str. Test 1, Cluj-Napoca, Cluj', 'regcom': 'J12/1234/2020',
+    date_test = {'firma': 'Firma Test SRL', 'sediu': 'Str. Ștefan cel Mare 1, Târgu Mureș, Mureș', 'regcom': 'J12/1234/2020',
                  'cui': 'RO18547290', 'iban': 'RO49AAAA1B31007593840000', 'banca': 'Banca Test',
                  'reprezentant': 'Ion Test', 'calitate': 'Administrator', 'suma': '100',
                  'contact': 'Ion Test', 'email': 'test@example.com'}
@@ -99,6 +99,23 @@ with sync_playwright() as pw:
         p.click('#gen-contract')
     nume = dl.value.suggested_filename
     ok('contractul PDF se generează în browser', nume.lower().endswith('.pdf'), nume)
+    # conținutul PDF: datele introduse, versiunea modelului, amprenta și diacriticele (dacă pypdf e instalat)
+    try:
+        import pypdf, re as _re
+        cale_pdf = dl.value.path()
+        cit = pypdf.PdfReader(cale_pdf)
+        text_pdf = ' '.join(pg.extract_text() or '' for pg in cit.pages)
+        model = _re.search(r"MODEL = '([^']+)'", open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'contract.js')).read()).group(1)
+        subiect = (cit.metadata or {}).get('/Subject', '') or ''
+        ok('PDF: conține firma, CUI-ul, IBAN-ul și suma introduse',
+           all(x in text_pdf.replace(' ', '') for x in ('FirmaTestSRL', '18547290', 'RO49AAAA1B31007593840000')), text_pdf[:200])
+        ok(f'PDF: versiunea modelului ({model}) și amprenta SHA-256 în metadate și în subsol',
+           model in subiect and 'SHA-256' in subiect and f'Model contract {model}' in text_pdf, subiect[:120])
+        # textul modelului e scris fără diacritice (ca modelul aprobat); datele introduse cu diacritice trebuie să rămână corecte
+        ok('PDF: diacriticele din datele introduse se păstrează (Ștefan, Târgu Mureș)', 'Ștefan' in text_pdf and 'Târgu' in text_pdf and 'Mureș' in text_pdf, text_pdf[:160])
+        ok(f'PDF: are cel puțin 2 pagini, numerotate', len(cit.pages) >= 2 and f'Pagina 1 din {len(cit.pages)}' in text_pdf, str(len(cit.pages)))
+    except ImportError:
+        print('(pypdf lipsește: conținutul PDF nu e verificat)')
     ok('nicio cerere externă la generarea contractului', not externe, '; '.join(externe[:3]))
     ok('fără erori JS (contract)', not erori, '; '.join(erori))
     ctx.close()
