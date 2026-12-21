@@ -46,3 +46,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  verifica-anteturi:
+    needs: publica
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Anteturile de securitate (Cloudflare) sunt prezente
+        run: |
+          sleep 20
+          H=$(curl -sSI https://brateprietene.ro/ | tr -d '\r' | tr 'A-Z' 'a-z')
+          echo "$H"
+          lipsa=0
+          for a in strict-transport-security x-frame-options x-content-type-options referrer-policy permissions-policy "content-security-policy: frame-ancestors"; do
+            echo "$H" | grep -q "^$a" || { echo "LIPSEȘTE: $a"; lipsa=1; }
+          done
+          exit $lipsa
+
