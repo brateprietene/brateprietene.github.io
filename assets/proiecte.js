@@ -300,7 +300,12 @@
     const slug = new URLSearchParams(location.search).get('p') || el.dataset.slug;
     try {
       const p = proiecte(await incarca()).find((x) => x.slug === slug);
-      if (!p) { el.innerHTML = `<p class="lead">${I.t('js.notFound')}</p>`; return; }
+      if (!p) {
+        // Fără proiect (ex. /proiect fără ?p=): titlu H1 și titlu de pagină în limba aleasă
+        el.innerHTML = `<h1>${esc(I.t('js.notFoundTitle'))}</h1><p class="lead">${I.t('js.notFound')}</p>`;
+        document.title = `${I.t('js.notFoundTitle')} – ${I.t('meta.title')}`;
+        return;
+      }
       if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
       document.title = I.lang === 'ro' ? document.body.dataset.titluRo : `${p.titlu} – ${I.t('meta.title')}`;
       const galerie = (p.galerie || []).filter((g) => g && g.imagine);

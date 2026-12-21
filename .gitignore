@@ -1,1 +1,3 @@
 tools/newsletter/out/
+__pycache__/
+*.pyc
