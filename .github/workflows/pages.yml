@@ -76,3 +76,12 @@ jobs:
           done
           exit $lipsa
 
+
+      - name: Paginile în engleză și germană răspund
+        run: |
+          for u in /en/ /en/acc /de/transparenta; do
+            B=$(curl -sSf "https://brateprietene.ro$u") || { echo "EROARE: $u"; exit 1; }
+            l=$(echo "$u" | cut -d/ -f2)
+            echo "$B" | grep -q "<html lang=\"$l\"" || { echo "LIMBA GREȘITĂ: $u"; exit 1; }
+            echo "ok $u"
+          done
