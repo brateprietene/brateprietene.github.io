@@ -581,7 +581,8 @@
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
         set('trs-total', suma(total));
         set('trs-spent', suma(totalChelt)); set('trs-spent-usd', echiv(totalChelt));
-        set('trs-spent-label', chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent'));
+        const zelleSum = (trDate.surse || {}).zelle || 0;
+        set('trs-spent-label', (chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent')) + (zelleSum > 0 ? ` (${I.t('trs.inclZelle')})` : ''));
         set('trs-avail', suma(disp)); set('trs-avail-usd', echiv(disp));
         const baza = totalChelt + disp;
         const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = baza ? `${(v / baza * 100).toFixed(2)}%` : '0'; };
