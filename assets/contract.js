@@ -3,7 +3,7 @@
   'use strict';
 
   const ASOC = {
-    nume: 'ASOCIATIA BRATE PRIETENE',
+    nume: 'ASOCIAȚIA BRAȚE PRIETENE',
     cf: '54572354',
     iban: 'RO03BTRLRONCRT0DE8383501',
     banca: 'Banca Transilvania',
@@ -13,7 +13,7 @@
   };
   const GOL = '__________';
   // Versiunea modelului de contract. Schimb-o la orice modificare a clauzelor de mai jos.
-  const MODEL = 'v2026.12-2';
+  const MODEL = 'v2026.12-3';
 
   const val = (x) => {
     const s = (x || '').trim();
@@ -40,48 +40,49 @@
       P([['CONTRACT DE SPONSORIZARE', true]], { align: 'center', size: 13, after: 2 }),
       P([`Nr. ${GOL} / ${GOL}`], { align: 'center', after: 12 }),
 
-      H('Articolul 1 - Parti contractante'),
-      P(['1.1. ', [firma, true], `, cu sediul in ${val(f.sediu)}, inregistrata la Oficiul Registrului Comertului sub nr. ${val(f.regcom)}, CUI ${val(f.cui)}, avand cont bancar ${val(f.iban)} deschis la ${val(f.banca)}, reprezentata prin ${val(f.reprezentant)} in calitate de ${val(f.calitate)}, denumita in continuare `, ['SPONSOR', true], ',']),
-      P(['si']),
-      P(['1.2. ', [ASOC.nume, true], `, persoana juridica cu scop nepatrimonial, cu sediul in ${ASOC.sediu}, cod fiscal ${ASOC.cf}, cont IBAN ${ASOC.iban} deschis la ${ASOC.banca}, reprezentata legal prin `, [ASOC.reprezentant, true], ' in calitate de presedinte, denumita in continuare ', ['BENEFICIAR', true], '.']),
+      H('Articolul 1 - Părți contractante'),
+      P(['1.1. ', [firma, true], `, cu sediul în ${val(f.sediu)}, înregistrată la Oficiul Registrului Comerțului sub nr. ${val(f.regcom)}, CUI ${val(f.cui)}, având cont bancar ${val(f.iban)} deschis la ${val(f.banca)}, reprezentată prin ${val(f.reprezentant)} în calitate de ${val(f.calitate)}, denumită în continuare `, ['SPONSOR', true], ',']),
+      P(['și']),
+      P(['1.2. ', [ASOC.nume, true], `, persoană juridică cu scop nepatrimonial, cu sediul în ${ASOC.sediu}, cod fiscal ${ASOC.cf}, cont IBAN ${ASOC.iban} deschis la ${ASOC.banca}, reprezentată legal prin `, [ASOC.reprezentant, true], ' în calitate de președinte, denumită în continuare ', ['BENEFICIAR', true], '.']),
 
       H('Articolul 2 - Obiectul contractului'),
-      P([`2.1. Obiectul contractului consta in sponsorizarea in lei a beneficiarului de catre sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectueaza in lei, in contul indicat de catre beneficiar, prin ordin de plata, pana la data de ${data(f.data_plata)}.`]),
-      P(['2.2. Contractul se incheie in conformitate cu prevederile Legii nr. 32/1994 si are ca scop sustinerea activitatii desfasurate de beneficiar.']),
+      P([`2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează în lei, în contul indicat de către beneficiar, prin ordin de plată, până la data de ${data(f.data_plata)}.`]),
+      P(['2.2. Contractul se încheie în conformitate cu prevederile Legii nr. 32/1994 și are ca scop susținerea activității desfășurate de beneficiar.']),
       P(['2.3. Domeniul de activitate al beneficiarului: social-umanitar.']),
 
       H('Articolul 3 - Durata contractului'),
-      P(['3.1. Prezentul contract intra in vigoare la data semnarii lui si este valabil pana la executarea integrala a obligatiilor de catre parti.']),
+      P(['3.1. Prezentul contract intră în vigoare la data semnării lui și este valabil până la executarea integrală a obligațiilor de către părți.']),
 
-      H('Articolul 4 - Obligatiile partilor'),
-      P(['4.1. Sponsorul acorda beneficiarului, asociatie non-profit, un sprijin materializat prin prezenta sponsorizare, in scopul desfasurarii activitatilor sale. Beneficiarul se obliga sa foloseasca sponsorizarea obtinuta numai in scopul prevazut mai sus. Sponsorul se obliga sa vireze suma mentionata la art. 2.1 din prezentul Contract in contul bancar al Asociatiei.']),
-      P(['4.2. Partile au dreptul de a aduce la cunostinta publicului sponsorizarea, prin promovarea numelui, marcii sau imaginii partenerului, in orice modalitate care nu lezeaza imaginii acestora si care nu incalca prevederile legale.']),
-      P(['4.3. In executarea prezentului contract, partile se obliga sa actioneze cu buna-credinta cu respectarea drepturilor celeilalte parti.']),
-      P(['4.4. In special, dar fara a se limita la acestea, partile se obliga:']),
-      P(['a) sa nu realizeze nicio actiune care ar putea aduce prejudiciu imaginii acestora;'], { indent: 14 }),
-      P(['b) sa pastreze confidentialitatea cu privire la informatiile despre care au luat cunostinta in orice mod in timpul derularii prezentului contract pe o perioada de cel putin doi ani de la finalizarea contractului.'], { indent: 14 }),
-      P(['4.5. Partile se obliga sa pastreze confidentialitatea informatiilor furnizate de o parte catre cealalta parte si sa utilizeze aceste informatii numai in scopul in care s-au transmis si numai in cadrul stabilit de acest contract, si nu se pot utiliza in niciun alt scop fara aprobarea prealabila a partii care a transmis informatiile.']),
+      H('Articolul 4 - Obligațiile părților'),
+      P(['4.1. Sponsorul acordă beneficiarului, asociație non-profit, un sprijin materializat prin prezenta sponsorizare, în scopul desfășurării activităților sale. Beneficiarul se obligă să folosească sponsorizarea obținută numai în scopul prevăzut mai sus. Sponsorul se obligă să vireze suma menționată la art. 2.1 din prezentul Contract în contul bancar al Asociației.']),
+      P(['4.2. Părțile au dreptul de a aduce la cunoștința publicului sponsorizarea, prin promovarea numelui, mărcii sau imaginii partenerului, în orice modalitate care nu lezează imaginii acestora și care nu încalcă prevederile legale.']),
+      P(['4.3. În executarea prezentului contract, părțile se obligă să acționeze cu bună-credință cu respectarea drepturilor celeilalte părți.']),
+      P(['4.4. În special, dar fără a se limita la acestea, părțile se obligă:']),
+      P(['a) să nu realizeze nicio acțiune care ar putea aduce prejudiciu imaginii acestora;'], { indent: 14 }),
+      P(['b) să păstreze confidențialitatea cu privire la informațiile despre care au luat cunoștință în orice mod în timpul derulării prezentului contract pe o perioadă de cel puțin doi ani de la finalizarea contractului.'], { indent: 14 }),
+      P(['4.5. Părțile se obligă să păstreze confidențialitatea informațiilor furnizate de o parte către cealaltă parte și să utilizeze aceste informații numai în scopul în care s-au transmis și numai în cadrul stabilit de acest contract, și nu se pot utiliza în niciun alt scop fără aprobarea prealabilă a părții care a transmis informațiile.']),
       // 4.6–4.7 și 8.2: clauzele din v2026.12-2, aprobate de președinta asociației și văzute de contabil (21.12.2026)
-      P(['4.6. Sponsorul se obliga sa nu urmareasca, direct sau indirect, directionarea activitatii Beneficiarului. Promovarea prevazuta la art. 4.2 se limiteaza la mentionarea sponsorizarii, a numelui, marcii sau imaginii Sponsorului si nu constituie publicitate comerciala.']),
-      P(['4.7. Beneficiarul foloseste suma primita exclusiv pentru activitatile prevazute in statutul sau si pastreaza documentele justificative conform legii. Beneficiarul publica pe site-ul propriu doar sume agregate. Numele sau marca Sponsorului se publica doar daca Sponsorul isi da acordul prin prezentul contract: ',
+      // v2026.12-3: același text, cu diacritice (aprobat de președinta asociației, 21.12.2026)
+      P(['4.6. Sponsorul se obligă să nu urmărească, direct sau indirect, direcționarea activității Beneficiarului. Promovarea prevăzută la art. 4.2 se limitează la menționarea sponsorizării, a numelui, mărcii sau imaginii Sponsorului și nu constituie publicitate comercială.']),
+      P(['4.7. Beneficiarul folosește suma primită exclusiv pentru activitățile prevăzute în statutul său și păstrează documentele justificative conform legii. Beneficiarul publică pe site-ul propriu doar sume agregate. Numele sau marca Sponsorului se publică doar dacă Sponsorul își dă acordul prin prezentul contract: ',
          [f.publicare ? '[X] Da, sunt de acord   [ ] Nu' : '[ ] Da, sunt de acord   [X] Nu', true], '.']),
 
-      H('Articolul 5 - Forta majora'),
-      P(['5.1. Nici una din partile prezentului contract nu va fi raspunzatoare pentru neexecutarea la termen sau/si in mod necorespunzator, totala sau partiala a oricareia din obligatiile care ii revin, daca neexecutarea obligatiei respective a fost cauzata de un eveniment imprevizibil la data incheierii contractului si ale carui consecinte sunt de neinlaturat de catre partea care il invoca, cum ar fi, dar fara a se limita la acestea: razboi, calamitati naturale, greve, restrictiile legale si, in general, orice alt eveniment care este in afara controlului partii care il invoca.']),
-      P(['5.2. Partea care invoca unul din evenimentele mai sus mentionate este obligata sa comunice in scris celeilalte parti imposibilitatea executarii obligatiilor contractuale datorata unor cauze de forta majora in termen de 5 zile de la data cand a luat cunostinta de aparitia acestor cauze si sa transmita actele doveditoare in termen de 10 zile de la aceeasi data.']),
-      P(['5.3. Daca in termen de 30 zile de la data producerii lui, respectivul eveniment nu inceteaza, fiecare parte va avea dreptul sa notifice celeilalte parti incetarea de plin drept a acestui contract, fara ca vreuna din parti sa poata pretinde celeilalte daune-interese.']),
+      H('Articolul 5 - Forța majoră'),
+      P(['5.1. Nici una din părțile prezentului contract nu va fi răspunzătoare pentru neexecutarea la termen sau/și în mod necorespunzător, totală sau parțială a oricăreia din obligațiile care îi revin, dacă neexecutarea obligației respective a fost cauzată de un eveniment imprevizibil la data încheierii contractului și ale cărui consecințe sunt de neînlăturat de către partea care îl invocă, cum ar fi, dar fără a se limita la acestea: război, calamități naturale, greve, restricțiile legale și, în general, orice alt eveniment care este în afara controlului părții care îl invocă.']),
+      P(['5.2. Partea care invocă unul din evenimentele mai sus menționate este obligată să comunice în scris celeilalte părți imposibilitatea executării obligațiilor contractuale datorată unor cauze de forță majoră în termen de 5 zile de la data când a luat cunoștință de apariția acestor cauze și să transmită actele doveditoare în termen de 10 zile de la aceeași dată.']),
+      P(['5.3. Dacă în termen de 30 zile de la data producerii lui, respectivul eveniment nu încetează, fiecare parte va avea dreptul să notifice celeilalte părți încetarea de plin drept a acestui contract, fără ca vreuna din părți să poată pretinde celeilalte daune-interese.']),
 
-      H('Articolul 6 - Incetarea contractului'),
-      P(['6.1. Prezentul contract inceteaza in urmatoarele cazuri:']),
-      P(['a) la momentul executarii integrale a obligatiilor reglementate in prezentul Contract;'], { indent: 14 }),
-      P(['b) prin acordul partilor contractante;'], { indent: 14 }),
-      P(['c) prin rezilierea unilaterala de catre oricare parte contractanta, fara acordarea unui preaviz, in cazul in care cealalta parte nu isi indeplineste obligatiile asumate prin prezentul contract si nu remediaza situatia, desi a fost notificata cu privire la acest aspect.'], { indent: 14 }),
+      H('Articolul 6 - Încetarea contractului'),
+      P(['6.1. Prezentul contract încetează în următoarele cazuri:']),
+      P(['a) la momentul executării integrale a obligațiilor reglementate în prezentul Contract;'], { indent: 14 }),
+      P(['b) prin acordul părților contractante;'], { indent: 14 }),
+      P(['c) prin rezilierea unilaterală de către oricare parte contractantă, fără acordarea unui preaviz, în cazul în care cealaltă parte nu își îndeplinește obligațiile asumate prin prezentul contract și nu remediază situația, deși a fost notificată cu privire la acest aspect.'], { indent: 14 }),
 
       H('Articolul 7 - Litigii'),
-      P(['7.1. Eventualele litigii care s-ar putea ivi in legatura cu derularea prezentului contract vor fi solutionate pe cale amiabila. Daca acest lucru este imposibil, litigiul va fi supus spre solutionare instantei de drept comun competente de la sediul Beneficiarului.']),
+      P(['7.1. Eventualele litigii care s-ar putea ivi în legătură cu derularea prezentului contract vor fi soluționate pe cale amiabilă. Dacă acest lucru este imposibil, litigiul va fi supus spre soluționare instanței de drept comun competente de la sediul Beneficiarului.']),
 
       H('Articolul 8 - Comunicarea'),
-      P(['8.1. Orice notificare sau comunicare adresata de catre una dintre parti celeilalte parti se va face in scris, prin e-mail, conform datelor de mai jos:']),
+      P(['8.1. Orice notificare sau comunicare adresată de către una dintre părți celeilalte părți se va face în scris, prin e-mail, conform datelor de mai jos:']),
       P([['Sponsor', true]], { before: 6 }),
       P([`Adresa: ${val(f.sediu)}`], { after: 0 }),
       P([`Email: ${val(f.email)}`], { after: 0 }),
@@ -90,16 +91,16 @@
       P([`Adresa: ${ASOC.sediu}`], { after: 0 }),
       P([`Email: ${ASOC.email}`], { after: 0 }),
       P([`Persoana de contact: ${ASOC.reprezentant}`]),
-      P(['8.2. Datele de identificare si de contact ale reprezentantilor si persoanelor de contact ale partilor sunt prelucrate de fiecare parte, in calitate de operator, numai pentru incheierea si executarea prezentului contract si pentru indeplinirea obligatiilor legale, inclusiv a celor contabile si fiscale, potrivit art. 6 alin. (1) lit. b) si c) din Regulamentul (UE) 2016/679. Datele se pastreaza pe durata prevazuta de Legea contabilitatii nr. 82/1991. Informatii despre prelucrarea datelor de catre Beneficiar se gasesc la www.brateprietene.ro/confidentialitate.'], { before: 6 }),
+      P(['8.2. Datele de identificare și de contact ale reprezentanților și persoanelor de contact ale părților sunt prelucrate de fiecare parte, în calitate de operator, numai pentru încheierea și executarea prezentului contract și pentru îndeplinirea obligațiilor legale, inclusiv a celor contabile și fiscale, potrivit art. 6 alin. (1) lit. b) și c) din Regulamentul (UE) 2016/679. Datele se păstrează pe durata prevăzută de Legea contabilității nr. 82/1991. Informații despre prelucrarea datelor de către Beneficiar se găsesc la www.brateprietene.ro/confidentialitate.'], { before: 6 }),
 
       H('Articolul 9 - Prevederi finale'),
-      P(['9.1. Modificarea contractului poate fi realizata numai in scris, prin acordul ambelor parti.']),
-      P(['9.2. Ambele parti semnatare inteleg sa respecte normele legale in materie de sponsorizare.']),
-      P([`9.3. Prezentul contract a fost incheiat azi ${GOL} si a fost redactat in doua exemplare originale, fiecare parte atestand ca se afla in posesia unui exemplar.`]),
+      P(['9.1. Modificarea contractului poate fi realizată numai în scris, prin acordul ambelor părți.']),
+      P(['9.2. Ambele părți semnatare înțeleg să respecte normele legale în materie de sponsorizare.']),
+      P([`9.3. Prezentul contract a fost încheiat azi ${GOL} și a fost redactat în două exemplare originale, fiecare parte atestând că se află în posesia unui exemplar.`]),
 
       { semnaturi: [
         ['SPONSOR,', firma, `prin ${val(f.reprezentant)}, ${val(f.calitate)}`],
-        ['BENEFICIAR,', ASOC.nume, `prin ${ASOC.reprezentant}, presedinte`]
+        ['BENEFICIAR,', ASOC.nume, `prin ${ASOC.reprezentant}, președinte`]
       ] }
     ];
   }
@@ -187,7 +188,7 @@
         line(c[1], BOLD, 10);
         line(c[2], REG, 9.5);
         yy -= 26;
-        line('Semnatura: ______________________', REG, 10);
+        line('Semnătura: ______________________', REG, 10);
       });
       y -= need;
     }
