@@ -22,6 +22,21 @@ STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin'
            'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback']
 PRERENDER = {'povestea-lui-alex': ['#proiect'], 'acc': ['#acc-titlu', '#acc-rezumat', '#acc-actualizat', '#acc-text']}
 
+
+def _date_statice():
+    """Secțiunile scrise în HTML de tools/date_statice.py (în română) se iau și ele din pagina randată în limba l,
+    ca HTML-ul static din /en/ și /de/ să nu rămână cu cifrele și textele în română."""
+    import ast
+    src = open(os.path.join(RAD, 'tools', 'date_statice.py'), encoding='utf-8').read()
+    for nod in ast.parse(src).body:
+        if isinstance(nod, ast.Assign) and any(getattr(t, 'id', '') == 'PAGINI' for t in nod.targets):
+            for fis, _url, ids, _sec in ast.literal_eval(nod.value):
+                p = '' if fis == 'index.html' else fis[:-5]
+                PRERENDER.setdefault(p, []).extend('#' + i for i in ids)
+
+
+_date_statice()
+
 JS = r"""
 ([raw, l, p, statice, sel]) => {
   const live = document;

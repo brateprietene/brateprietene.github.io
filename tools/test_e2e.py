@@ -200,10 +200,33 @@ with sync_playwright() as pw:
 
     # 7e. Footerul fără mențiunea despre instrumentele AI; povestea fără numele și vârstele copiilor (decizia lui Alex, 21.12.2026)
     p.goto(BAZA + '/povestea-lui-alex?lang=ro'); p.wait_for_load_state('networkidle')
-    corp = p.locator('body').inner_text()
+    corp = p.locator('body').text_content()  # și textul din secțiunile pliate
     ok('footer fără „verificat de Gemini și ChatGPT”', 'Gemini' not in corp and 'ChatGPT' not in corp)
     ok('povestea fără numele copiilor și fără detaliul despre moștenirea variantei ATR',
        'Andrei' not in corp and 'Bogdan' not in corp and 'germinal' not in corp)
+
+    # 7f. Faza 3: nota cu bani, povestea fără „înseamnă că tratamentul funcționează”, HTML static EN/DE fără română
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
+    ok('prima pagină: diferența în lei, cu bani (335,50 lei)', '335,50 lei' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
+    p.goto(BAZA + '/povestea-lui-alex?lang=ro'); p.wait_for_load_state('networkidle')
+    corp = p.locator('body').text_content()  # și textul din secțiunile pliate
+    ok('povestea: speranță, fără afirmația că tratamentul funcționează',
+       'înseamnă că tratamentul funcționează' not in corp and 'îmi dă speranță' in corp)
+    import re as _re2, os as _os2
+    rad = _os2.path.dirname(_os2.path.dirname(_os2.path.abspath(__file__)))
+    for _l in ('en', 'de'):
+        for _pg in ('index', 'transparenta', 'resurse'):
+            _f = _os2.path.join(rad, _l, _pg + '.html')
+            if not _os2.path.exists(_f):
+                continue
+            _s = open(_f, encoding='utf-8').read()
+            _s = _re2.sub(r'<script.*?</script>|<style.*?</style>|<ul class="art-list art-track"[^>]*lang="ro">.*?</ul>', '', _s, flags=_re2.S)
+            _m = _s[_s.find('<main'):_s.find('</main>')]
+            _t = _re2.sub(r'<[^>]+>', ' ', _m)
+            for _x in ('Brațe Prietene', 'Mâță', 'Asociația', 'Tarniței', 'România', 'Registrul entităților'):
+                _t = _t.replace(_x, '')
+            ok(f'HTML static /{_l}/{_pg} (fără JavaScript): fără text în română', not _re2.search('[ăâîșțĂÂÎȘȚ]', _t),
+               (_re2.search('.{0,60}[ăâîșțĂÂÎȘȚ].{0,60}', _t) or [''])[0])
 
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)

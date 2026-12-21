@@ -534,7 +534,7 @@
     const L = I.t('tr.lei');
     const semn = (v) => (v < 0 ? '−' : '+') + lei0(Math.abs(v));
     const rand = (cls, e, v) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(e)}</th><td>${v} ${esc(L)}</td></tr>`;
-    let h = `<h2 class="rc-bal-title">${esc(I.t('br.title'))}</h2><div class="table-wrap"><table class="rc-table rc-bal"><caption class="sr-only">${esc(I.t('br.title'))}</caption><tbody>`;
+    let h = `<h2 class="rc-bal-title" id="tr-bridge-title">${esc(I.t('br.title'))}</h2><div class="table-wrap"><table class="rc-table rc-bal" aria-labelledby="tr-bridge-title"><tbody>`;
     h += rand('bal', I.t('br.total'), lei0(total));
     h += rand('', I.t('br.used'), semn(-folosit));
     if (dob) h += rand('', I.t('br.int'), semn(dob));
@@ -646,7 +646,12 @@
         set('trs-updated', `${I.t('trs.asof')} ${zi(trDate.actualizat)}`);
         // diferența dintre totalul strâns și cele două sume afișate: comisioanele, după dobândă și diferențele de curs
         const dif = total - totalChelt - disp;
-        set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', suma(dif)) : '');
+        // în lei, cu bani, ca puntea de pe Transparență (sumele exacte vin din reconciliere)
+        const perR = ((trDate.reconciliere || {}).perioade) || [];
+        const sumR = (f) => perR.reduce((s, x) => s + (Number(f(x)) || 0), 0);
+        const difEx = perR.length ? sumR((x) => x.comisioane) - sumR((x) => (x.intrari || {}).dobanda) - sumR((x) => x.diferente_curs) : dif;
+        const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
+        set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', lei2(difEx)) : '');
       }
       section.hidden = false;
     } catch (e) { console.error(e); }
