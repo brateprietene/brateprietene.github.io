@@ -18,7 +18,7 @@ REPERE = {
     '/acc': ['nu a fost revizuit de un medic'],
     '/en/acc': ['has not been reviewed by a doctor'],
 }
-INTERZISE = ['cloudflareinsights', 'googletagmanager', 'google-analytics', 'facebook.net/en_US/fbevents']
+INTERZISE = ['verificat de Gemini', 'Andrei (16', 'cloudflareinsights', 'googletagmanager', 'google-analytics', 'facebook.net/en_US/fbevents']
 
 erori = []
 for cale, repere in REPERE.items():
