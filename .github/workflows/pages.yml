@@ -66,7 +66,7 @@ jobs:
   verifica-anteturi:
     needs: publica
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
     steps:
       - name: Anteturile de securitate (Cloudflare) sunt prezente
         run: |
@@ -79,6 +79,11 @@ jobs:
           done
           exit $lipsa
 
+
+      - uses: actions/checkout@v4
+
+      - name: Site-ul live are conținutul din repository și nimic injectat
+        run: python3 tools/verifica_live.py https://brateprietene.ro
 
       - name: Paginile în engleză și germană răspund
         run: |

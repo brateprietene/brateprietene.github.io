@@ -132,7 +132,7 @@ def construieste(luna, test=False):
     linii = [('Total strâns (asociație + Zelle)', sum(s.values())),
              ('Transferate pentru tratamentul lui Alex', u['alex']),
              ('Plăți către alți beneficiari, conform contractelor de sponsorizare', alti),
-             ('Disponibil acum (conturile asociației și Stripe)', u['disponibil'])]
+             ('Sold: în conturile bancare și la Stripe (încă nevirat)', u['disponibil'])]
     tab = ''.join(
         f'<tr><td style="padding:9px 0;border-bottom:1px solid #E4E1DA;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.4;color:{TEXT};">{e(t)}</td>'
         f'<td style="padding:9px 0 9px 12px;border-bottom:1px solid #E4E1DA;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.4;color:{ALBASTRU};font-weight:bold;text-align:right;white-space:nowrap;">{lei(v)}</td></tr>'

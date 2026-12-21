@@ -498,7 +498,9 @@
         [I.t('rc.b.stripe'), '', sf.stripe_lei],
       ];
       const totB = r.reduce((s, x) => s + x[2], 0);
-      bal.innerHTML = `<caption class="sr-only">${esc(I.t('rc.balTitle'))}</caption><tbody>${r.map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal close"><th scope="row">${esc(I.t('rc.b.total'))}</th><td>${lei(totB)} ${esc(I.t('tr.lei'))}</td></tr></tbody>`;
+      // soldul bancar efectiv separat de suma încă aflată la Stripe (nevirată în bancă)
+      const banca = r.slice(0, 3).reduce((s, x) => s + x[2], 0);
+      bal.innerHTML = `<caption class="sr-only">${esc(I.t('rc.balTitle'))}</caption><tbody>${r.slice(0, 3).map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal"><th scope="row">${esc(I.t('rc.b.bank'))}</th><td>${lei(banca)} ${esc(I.t('tr.lei'))}</td></tr>${r.slice(3).map(([e, n, v]) => `<tr><th scope="row">${esc(e)}${n ? `<small>${esc(n)}</small>` : ''}</th><td>${lei(v)} ${esc(I.t('tr.lei'))}</td></tr>`).join('')}<tr class="bal close"><th scope="row">${esc(I.t('rc.b.total'))}</th><td>${lei(totB)} ${esc(I.t('tr.lei'))}</td></tr></tbody>`;
       if (balT) balT.textContent = `${I.t('rc.balTitle')} ${data(sf.data, { day: 'numeric', month: 'long', year: 'numeric' })}`;
     }
     const log = document.getElementById('rc-log');
