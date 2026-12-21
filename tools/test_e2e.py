@@ -225,6 +225,10 @@ with sync_playwright() as pw:
             _t = _re2.sub(r'<[^>]+>', ' ', _m)
             for _x in ('Brațe Prietene', 'Mâță', 'Asociația', 'Tarniței', 'România', 'Registrul entităților'):
                 _t = _t.replace(_x, '')
+            _og = ' '.join(_re2.findall(r'<meta property="og:(?:title|description)" content="([^"]*)"', open(_f, encoding='utf-8').read()))
+            for _x in ('Brațe Prietene', 'Mâță'):
+                _og = _og.replace(_x, '')
+            ok(f'/{_l}/{_pg}: Open Graph în limba paginii', not _re2.search('[ăâîșțĂÂÎȘȚ]', _og), _og[:120])
             ok(f'HTML static /{_l}/{_pg} (fără JavaScript): fără text în română', not _re2.search('[ăâîșțĂÂÎȘȚ]', _t),
                (_re2.search('.{0,60}[ăâîșțĂÂÎȘȚ].{0,60}', _t) or [''])[0])
 
