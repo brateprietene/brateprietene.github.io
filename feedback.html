@@ -24,7 +24,7 @@
 <link rel="preload" href="assets/fonts/lora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=202612210707">
 <link rel="stylesheet" href="assets/site.css?v=202612210707">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YWN8SQpQcS+KvoXeh+/p38Zmfzsq56o8gP2kdy6xlf8=' 'sha256-gHwrq6JYZI5k3Kps8xGlTPN5s5/EHj1gKKuvk90BxLY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self' https://formsubmit.co; frame-src https://d568a95a.sibforms.com; worker-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gHwrq6JYZI5k3Kps8xGlTPN5s5/EHj1gKKuvk90BxLY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://d568a95a.sibforms.com; worker-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body data-titlu-cheie="page.feedback">
@@ -56,29 +56,12 @@
     <article class="privacy feedback">
       <h1 data-i18n="fb.title">Feedback</h1>
       <p class="lead" data-i18n="fb.lead">Ne ajută orice părere: ce nu merge pe site, ce informație lipsește, o greșeală găsită sau o idee. Mesajul ajunge direct pe emailul asociației.</p>
-      <p class="fb-ok" id="fb-ok" hidden data-i18n="fb.sent">Mulțumim! Mesajul a fost trimis.</p>
-      <form class="fb-form" id="fb-form" action="https://formsubmit.co/brateprietene@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Feedback de pe site-ul Brațe Prietene">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://brateprietene.ro/feedback?trimis=1">
-        <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label><span data-i18n="fb.name">Nume (opțional)</span>
-          <input type="text" name="nume" autocomplete="name" maxlength="120"></label>
-        <label><span data-i18n="fb.email">Email (opțional, dacă vreți să vă răspundem)</span>
-          <input type="email" name="email" autocomplete="email" maxlength="160"></label>
-        <label><span data-i18n="fb.message">Mesaj</span>
-          <textarea name="mesaj" rows="7" required maxlength="5000"></textarea></label>
-        <input type="hidden" name="limba" id="fb-lang" value="ro">
-        <button type="submit" class="btn" data-i18n="fb.send">Trimite</button>
-        <p class="fine" data-i18n="fb.privacy">Mesajul este transmis prin serviciul FormSubmit către adresa asociației. Detalii în <a href="confidentialitate">politica de confidențialitate</a>.</p>
-      </form>
+      <p data-i18n="fb.how">Scrie-ne la <a href="mailto:contact@brateprietene.ro?subject=Feedback%20site">contact@brateprietene.ro</a>. Dacă vrei, spune-ne pe ce pagină ai găsit problema.</p>
+      <p><a class="btn" href="mailto:contact@brateprietene.ro?subject=Feedback%20site" data-i18n="fb.button">Scrie-ne un email</a></p>
+      <p class="fine" data-i18n="fb.privacy">Mesajul pleacă din aplicația ta de email direct către asociație. Site-ul nu colectează și nu transmite date. Detalii în <a href="confidentialitate">politica de confidențialitate</a>.</p>
     </article>
   </div>
 </main>
-<script>
-  if (/[?&]trimis=1/.test(location.search)) { document.getElementById('fb-ok').hidden = false; document.getElementById('fb-form').hidden = true; }
-  document.getElementById('fb-form').addEventListener('submit', function () { var l = document.documentElement.lang || 'ro'; document.getElementById('fb-lang').value = l; });
-</script>
 
 <footer id="contact">
   <div class="wrap foot-grid">

@@ -547,13 +547,6 @@ footer a { color: inherit; }
 @media (max-width: 640px) { .co-choice { grid-template-columns: 1fr; } }
 
 /* Feedback */
-.fb-form { display: grid; gap: 1rem; max-width: 640px; margin-top: 1.5rem; }
-.fb-form label { display: grid; gap: .35rem; font-weight: 600; }
-.fb-form input, .fb-form textarea { font: inherit; font-weight: 400; padding: .7rem .8rem; border: 1px solid #cfc8bd; border-radius: 10px; background: #fff; }
-.fb-form input:focus, .fb-form textarea:focus { outline: 2px solid #15456f; outline-offset: 1px; }
-.fb-form .btn { justify-self: start; }
-.fb-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.fb-ok { padding: 1rem 1.2rem; border-radius: 12px; background: #e7f1ea; border: 1px solid #b9d7c1; font-weight: 600; }
 
 /* Pagina despre ACC */
 .acc-page .table-wrap table { table-layout: fixed; width: 100%; }
