@@ -47,7 +47,7 @@ def politica(html):
     script = ' '.join(["'self'", *hashuri(html), *ANALITICA])
     return (f"default-src 'self'; script-src {script}; style-src 'self' 'unsafe-inline'; "
             f"img-src 'self' data: blob:; font-src 'self'; connect-src 'self'{' ' + gazde if gazde else ''}; "
-            f"form-action 'self' https://formsubmit.co; frame-src {cadre(html)}; worker-src 'none'; "
+            f"form-action 'self'; frame-src {cadre(html)}; worker-src 'none'; "
             "object-src 'none'; base-uri 'self'; upgrade-insecure-requests")
 
 
