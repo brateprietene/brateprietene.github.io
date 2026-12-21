@@ -90,8 +90,9 @@ def main():
         f.unlink()
 
     nota_lb = '<p class="art-lang" data-i18n="art.onlyRo"></p>'
-    disclaimer = ('<p class="fine art-disclaimer">Articol cu rol informativ și educativ. '
-                  'Nu înlocuiește consultul și sfatul medicului.</p>')
+    disclaimer = ('<p class="fine art-disclaimer" data-i18n="art.disclaimer">Articol cu rol informativ și educativ, '
+                  'scris de asociație pe baza surselor citate. Nu a fost revizuit de un medic, nu este un sfat medical '
+                  'și nu înlocuiește consultul medicului.</p>')
 
     # Pagina de listă
     desc = ('Articole despre cancer scrise pe înțelesul tuturor: prevenție, depistare, '
