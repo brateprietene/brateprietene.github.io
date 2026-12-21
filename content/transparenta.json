@@ -5,7 +5,7 @@
   "curs_eur": 5.3459,
   "surse": {
     "firme": 237363,
-    "persoane": 109758,
+    "persoane": 109769,
     "impozit": 51056,
     "card": 56283,
     "zelle": 12977
@@ -71,7 +71,7 @@
         "pana_la": "2026-12-16",
         "sold_deschidere": 89.65,
         "intrari": {
-          "persoane": 87588.1,
+          "persoane": 87598.85,
           "impozit": 21681.96,
           "firme_contracte": 112782.0,
           "firme_177": 0.0,
@@ -79,12 +79,12 @@
           "dobanda": 0.0,
           "destinatie_speciala": 41971.0
         },
-        "comisioane": 1140.16,
+        "comisioane": 1149.92,
         "cheltuieli": {
           "alex": 50000.0,
           "destinatie_speciala": 41971.0
         },
-        "diferente_curs": 151.13,
+        "diferente_curs": 150.14,
         "sold_inchidere": 227435.71
       }
     ],
@@ -99,9 +99,9 @@
   "changelog": [
     {
       "data": "2026-12-21",
-      "ro": "Plățile cu cardul, refăcute din contul Stripe: 56.283 lei brut (înainte: 54.767 lei, calculați din virările Stripe), comisioane Stripe de 1.124 lei, trecute acum la comisioane, și soldul real de la Stripe la 16 decembrie, de 14.535 lei (înainte: 9.259 lei). Cei 998 $ intrați în contul în dolari în noiembrie nu vin de la Stripe (prima plată cu cardul e din 7 decembrie) și sunt trecuți la transferuri bancare. Totalul strâns devine 467.437 lei, iar „Disponibil acum” 227.436 lei. Verificat cu contabilul asociației.",
-      "en": "Card payments rebuilt from the Stripe account: 56,283 lei gross (previously 54,767 lei, calculated from Stripe payouts), Stripe fees of 1,124 lei, now shown under fees, and the actual Stripe balance on 16 December, 14,535 lei (previously 9,259 lei). The $998 received in the dollar account in November did not come from Stripe (the first card payment was on 7 December) and is now shown under bank transfers. The total raised becomes 467,437 lei and “Available now” 227,436 lei. Checked with the association’s accountant.",
-      "de": "Kartenzahlungen aus dem Stripe-Konto neu berechnet: 56.283 Lei brutto (bisher 54.767 Lei, aus den Stripe-Auszahlungen berechnet), Stripe-Gebühren von 1.124 Lei, jetzt bei den Gebühren ausgewiesen, und der tatsächliche Stripe-Saldo am 16. Dezember von 14.535 Lei (bisher 9.259 Lei). Die im November auf dem Dollarkonto eingegangenen 998 $ stammen nicht von Stripe (die erste Kartenzahlung war am 7. Dezember) und stehen jetzt bei den Banküberweisungen. Der Gesamtbetrag steigt auf 467.437 Lei, „Derzeit verfügbar“ auf 227.436 Lei. Mit dem Buchhalter des Vereins geprüft."
+      "ro": "Plățile cu cardul, refăcute din contul Stripe: 56.283 lei brut (înainte: 54.767 lei, calculați din virările Stripe), comisioane Stripe de 1.124 lei, trecute acum la comisioane, și soldul real de la Stripe la 16 decembrie, de 14.535 lei (înainte: 9.259 lei). Cei 998 $ din contul în dolari la 1 decembrie nu vin de la Stripe (prima plată cu cardul e din 7 decembrie): extrasul din noiembrie arată un transfer bancar de 1.000 $ pe 23 noiembrie și un comision bancar de 2 $, trecute acum la transferuri bancare și la comisioane. Totalul strâns devine 467.448 lei, iar „Disponibil acum” 227.436 lei. Verificat cu contabilul asociației.",
+      "en": "Card payments rebuilt from the Stripe account: 56,283 lei gross (previously 54,767 lei, calculated from Stripe payouts), Stripe fees of 1,124 lei, now shown under fees, and the actual Stripe balance on 16 December, 14,535 lei (previously 9,259 lei). The $998 in the dollar account on 1 December did not come from Stripe (the first card payment was on 7 December): the November statement shows a $1,000 bank transfer on 23 November and a $2 bank fee, now shown under bank transfers and fees. The total raised becomes 467,448 lei and “Available now” 227,436 lei. Checked with the association’s accountant.",
+      "de": "Kartenzahlungen aus dem Stripe-Konto neu berechnet: 56.283 Lei brutto (bisher 54.767 Lei, aus den Stripe-Auszahlungen berechnet), Stripe-Gebühren von 1.124 Lei, jetzt bei den Gebühren ausgewiesen, und der tatsächliche Stripe-Saldo am 16. Dezember von 14.535 Lei (bisher 9.259 Lei). Die 998 $ auf dem Dollarkonto am 1. Dezember stammen nicht von Stripe (die erste Kartenzahlung war am 7. Dezember): Der Novemberauszug zeigt eine Banküberweisung von 1.000 $ am 23. November und eine Bankgebühr von 2 $, jetzt bei den Banküberweisungen und Gebühren ausgewiesen. Der Gesamtbetrag steigt auf 467.448 Lei, „Derzeit verfügbar“ auf 227.436 Lei. Mit dem Buchhalter des Vereins geprüft."
     },
     {
       "data": "2026-12-18",
