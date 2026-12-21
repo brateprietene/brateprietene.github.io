@@ -1,0 +1,48 @@
+# Publică pe brateprietene.ro doar fișierele site-ului (pagini, imagini, scripturi, date JSON).
+# Nu se publică: tools/ (unelte și documente interne), .github/, fișierele .md, __pycache__.
+# Necesită: Settings → Pages → Build and deployment → Source: „GitHub Actions”.
+name: Publicare site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construieste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Doar fișierele publice
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='tools/' --exclude='_site/' \
+                --exclude='*.md' --exclude='__pycache__/' --exclude='.gitignore' ./ _site/
+          test -f _site/index.html && test -f _site/CNAME && test -f _site/content/transparenta.json
+          test ! -e _site/tools && test ! -e _site/README.md
+          echo "Fișiere publicate: $(find _site -type f | wc -l)"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publica:
+    needs: construieste
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
