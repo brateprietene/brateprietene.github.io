@@ -198,6 +198,13 @@ with sync_playwright() as pw:
     ok('Prima pagină: nota despre diferența dintre total și cele două sume', 'mai puțin decât totalul' in nota, nota)
     p.evaluate("localStorage.setItem('lang','ro')")
 
+    # 7e. Footerul fără mențiunea despre instrumentele AI; povestea fără numele și vârstele copiilor (decizia lui Alex, 21.12.2026)
+    p.goto(BAZA + '/povestea-lui-alex?lang=ro'); p.wait_for_load_state('networkidle')
+    corp = p.locator('body').inner_text()
+    ok('footer fără „verificat de Gemini și ChatGPT”', 'Gemini' not in corp and 'ChatGPT' not in corp)
+    ok('povestea fără numele copiilor și fără detaliul despre moștenirea variantei ATR',
+       'Andrei' not in corp and 'Bogdan' not in corp and 'germinal' not in corp)
+
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
     for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):
