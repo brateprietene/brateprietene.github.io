@@ -179,6 +179,25 @@ with sync_playwright() as pw:
         ok('comutarea limbii pe /en/acc duce la /acc în română', p.url.rstrip('/').endswith('/acc') and p.evaluate('document.documentElement.lang') == 'ro', p.url)
         p.evaluate("localStorage.setItem('lang','ro')")
 
+    # 7d. Transparență: puntea total → sold, Stripe împărțit, datele separate, nota de pe prima pagină
+    p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
+    punte = p.locator('#tr-bridge').inner_text()
+    ok('Transparență: puntea de la totalul pentru Alex la sold, cu calculul la ban',
+       'Total strâns pentru Alex' in punte and 'Comisioane bancare și Stripe' in punte and 'Calculul la ban' in punte, punte[:200])
+    ok('Transparență: sponsorizările speciale apar separat de totalul pentru Alex', 'Separat de acest total' in punte, punte[-200:])
+    bal = p.locator('#rc-bal').inner_text()
+    ok('Transparență: soldul Stripe împărțit în disponibil și în curs de decontare',
+       'disponibil pentru virare' in bal and 'în curs de decontare' in bal, bal[-200:])
+    upd = p.locator('#tr-updated').inner_text()
+    ok('Transparență: data soldurilor separată de data corectării și a verificării',
+       upd.startswith('Situația conturilor la') and 'corectat la' in upd and 'verificat la' in upd, upd)
+    p.goto(BAZA + '/transparenta?lang=en'); p.wait_for_load_state('networkidle')
+    ok('Transparency EN: puntea în engleză', 'Total raised for Alex' in p.locator('#tr-bridge').inner_text())
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
+    nota = p.locator('#trs-note').inner_text()
+    ok('Prima pagină: nota despre diferența dintre total și cele două sume', 'mai puțin decât totalul' in nota, nota)
+    p.evaluate("localStorage.setItem('lang','ro')")
+
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
     for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):
