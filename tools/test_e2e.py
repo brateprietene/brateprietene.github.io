@@ -238,7 +238,9 @@ with sync_playwright() as pw:
     ok('politica: trimiterea unui mesaj nu e considerată consimțământ explicit',
        'nu considerăm trimiterea lui drept consimțământ explicit' in pol and 'consimțământul explicit pe care ni-l dați trimițându-le' not in pol)
     p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
-    ok('puntea: Zelle la ban (467.448,59 − 239.677,38)', '467.448,59 − 239.677,38' in p.locator('#tr-bridge').inner_text())
+    _pt = p.locator('#tr-bridge').inner_text()
+    ok('puntea: Zelle rotunjit la leu, cu valoarea la ban explicată (până la confirmarea contabilului)',
+       '467.448,21 − 239.677,00' in _pt and '12.977,38 lei' in _pt, _pt[-300:])
     p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
     _ld = p.locator('script[type="application/ld+json"]').first.text_content()
     ok('ACC: date structurate fără „lastReviewed” (pagina nu e revizuită medical)', 'lastReviewed' not in _ld and 'dateModified' in _ld)
