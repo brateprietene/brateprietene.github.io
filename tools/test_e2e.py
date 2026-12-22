@@ -257,6 +257,12 @@ with sync_playwright() as pw:
        p.locator('#nl-dialog-title').inner_text() == 'Abonează-te la newsletter' and p.evaluate('document.documentElement.lang') == 'ro')
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
 
+    # 7i. Pagina de mulțumire după donație: invitația la newsletter deschide formularul
+    p.goto(BAZA + '/multumim?lang=ro'); p.wait_for_load_state('networkidle')
+    p.locator('.thanks-card [data-newsletter]').click(); p.wait_for_selector('dialog[open] .nl-frame')
+    ok('Mulțumim: butonul de newsletter deschide formularul', p.locator('dialog[open]').count() == 1)
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
+
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
     for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):
