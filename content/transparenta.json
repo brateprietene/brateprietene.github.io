@@ -18,7 +18,7 @@
   },
   "zelle": {
     "usd": 2600,
-    "lei": 12977.38,
+    "lei": 12977,
     "nota": "Primite în contul personal al lui Alex din SUA și folosite pentru tratament; nu trec prin conturile asociației și nu apar în bilanțul ei."
   },
   "reconciliere": {
@@ -103,9 +103,9 @@
   "changelog": [
     {
       "data": "2026-12-21",
-      "ro": "Zelle trecut la ban: 2.600 $ × 4,9913 (cursul BNR din 16 decembrie) = 12.977,38 lei, în loc de 12.977 lei, rotunjit. Totalul strâns pentru Alex devine 467.448,59 lei, iar suma folosită pentru tratament 239.677,38 lei. Soldul nu se schimbă.",
-      "en": "Zelle recorded to the ban: $2,600 × 4.9913 (BNR rate of 16 December) = 12,977.38 lei, instead of the rounded 12,977 lei. The total raised for Alex becomes 467,448.59 lei and the amount used for treatment 239,677.38 lei. The balance does not change.",
-      "de": "Zelle auf den Ban genau erfasst: 2.600 $ × 4,9913 (BNR-Kurs vom 16. Dezember) = 12.977,38 Lei statt gerundet 12.977 Lei. Die für Alex gesammelte Summe beträgt nun 467.448,59 Lei, der für die Behandlung verwendete Betrag 239.677,38 Lei. Der Saldo ändert sich nicht."
+      "ro": "Zelle rămâne trecut rotunjit la leu, 12.977 lei, ca în varianta verificată cu contabilul asociației; la ban, 2.600 $ × 4,9913 (cursul BNR din 16 decembrie) = 12.977,38 lei. Câteva ore, pagina a arătat valoarea la ban (total 467.448,59 lei); revine la ea doar după confirmarea contabilului. Rotunjirea nu schimbă soldul.",
+      "en": "Zelle stays recorded rounded to the leu, 12,977 lei, as in the version checked with the association’s accountant; to the ban, $2,600 × 4.9913 (BNR rate of 16 December) = 12,977.38 lei. For a few hours the page showed the exact value (total 467,448.59 lei); it will return to it only after the accountant confirms. The rounding does not change the balance.",
+      "de": "Zelle bleibt auf ganze Lei gerundet erfasst, 12.977 Lei, wie in der mit dem Buchhalter des Vereins geprüften Fassung; auf den Ban genau 2.600 $ × 4,9913 (BNR-Kurs vom 16. Dezember) = 12.977,38 Lei. Einige Stunden zeigte die Seite den genauen Wert (Summe 467.448,59 Lei); sie kehrt erst nach Bestätigung des Buchhalters dazu zurück. Die Rundung ändert den Saldo nicht."
     },
     {
       "data": "2026-12-21",

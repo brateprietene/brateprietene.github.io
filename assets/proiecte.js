@@ -543,6 +543,11 @@
     h += rand('bal close', I.t('br.bal'), lei0(sold)) + '</tbody></table></div>';
     const calc = `${f2(total)} − ${f2(folosit)}${dob ? ` + ${f2(dob)}` : ''}${com ? ` − ${f2(com)}` : ''}${fx ? ` ${fx < 0 ? '−' : '+'} ${f2(Math.abs(fx))}` : ''} = ${f2(sold)}`;
     h += `<p class="fine">${esc(I.t('br.round').replace('{calc}', calc))}</p>`;
+    // Zelle e trecut rotunjit la leu (până la confirmarea contabilului): arătăm și valoarea la ban
+    const zu = Number((trDate.zelle || {}).usd) || 0, cu = Number(trDate.curs_usd) || 0;
+    if (zu && cu && Math.abs(zu * cu - zelle) >= 0.005) {
+      h += `<p class="fine">${esc(I.t('br.zelle').replace('{usd}', zu.toLocaleString(loc)).replace('{curs}', cu.toLocaleString(loc, { minimumFractionDigits: 4 })).replace('{exact}', f2(zu * cu)).replace('{rot}', lei0(zelle)))}</p>`;
+    }
     if (spIn > 0 && Math.abs(spIn - spOut) < 0.01) h += `<p class="fine">${esc(I.t('br.special').replace('{x}', `${lei0(spIn)} ${L}`))}</p>`;
     el.innerHTML = h;
   }
