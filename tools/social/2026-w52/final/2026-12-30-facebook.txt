@@ -3,19 +3,19 @@
 Imaginați-vă o operație fără anestezie. Până la mijlocul secolului al XIX-lea, așa se opera de obicei. Chirurgul trebuia să fie, înainte de toate, rapid.
 
 😴 1846: durerea
-La Boston, un pacient adormit cu eter e operat de o tumoră la gât, în fața publicului. Chirurgul nu mai lucrează contra durerii, iar operațiile pot deveni mai lungi și mai precise.
+La Boston, un pacient adormit cu eter e operat de o tumoră la gât, în fața publicului. Anestezia permite operații mai lungi și mai precise.
 
 🧼 1867: infecțiile
-Rămânea a doua problemă: mulți bolnavi mureau din cauza infecțiilor de după operație. Britanicul Joseph Lister publică metoda antiseptică, adică folosirea unor substanțe care distrug microbii din răni.
+Rămânea a doua problemă: mulți bolnavi mureau din cauza infecțiilor de după operație. Britanicul Joseph Lister publică metoda antiseptică, adică folosirea unor substanțe care reduc microbii din răni.
 
 🔪 1894: „cât mai mult”
-Odată rezolvate acestea, chirurgii încearcă operații tot mai mari. Americanul William Halsted prezintă mastectomia radicală, în care scoate sânul, mușchiul de sub el și ganglionii de la subraț. Rămâne regula până în anii 1970.
+Americanul William Halsted prezintă mastectomia radicală, în care scoate sânul, mușchiul de sub el și ganglionii de la subraț. Această abordare a rămas mult timp dominantă.
 
 🤏 Apoi: „atât cât trebuie”
-Era nevoie de atât? Întrebarea a primit răspuns abia prin studii mari, care au urmărit paciente zeci de ani. Ele au arătat că, pentru multe femei, o operație mai mică, urmată de radioterapie, poate fi o alegere la fel de bună. Pentru multe, nu pentru toate: decizia ține de fiecare caz și se ia cu echipa medicală.
+Era nevoie de atât? Studiile clinice au arătat că, pentru anumite forme de cancer mamar și anumite paciente, o operație mai mică, urmată de radioterapie, poate oferi rezultate comparabile cu mastectomia. Nu este o alegere potrivită pentru toate cazurile; decizia se ia împreună cu echipa medicală.
 
-🤖 2000: robotul
-FDA, agenția americană a medicamentului, aprobă robotul chirurgical da Vinci. Nu operează singur: îl conduce chirurgul.
+🤖 2000: sistemul da Vinci
+În iulie 2000, FDA autorizează comercializarea sistemului chirurgical da Vinci pentru anumite intervenții laparoscopice. Nu operează singur: chirurgul controlează instrumentele de la o consolă.
 
 Povestea chirurgiei nu e doar despre a tăia mai mult sau mai puțin. E despre răbdarea de a verifica ce ajută cu adevărat.
 
@@ -26,8 +26,8 @@ Massachusetts General Hospital: https://libguides.massgeneral.org/mghhistory/eth
 Science Museum Group: https://collection.sciencemuseumgroup.org.uk/people/cp37522/joseph-lister
 Embryo Project, Arizona State University: https://embryo.asu.edu/pages/results-operations-cure-cancer-breast-performed-johns-hopkins-hospital-june-1889-january-1894
 Fisher și colab., NEJM, 2002: https://doi.org/10.1056/NEJMoa022152
-ScienceDaily, iulie 2000: https://www.sciencedaily.com/releases/2000/07/000717072719.htm
+FDA, clearance inițial da Vinci, 2000: https://www.accessdata.fda.gov/cdrh_docs/pdf/K990144.pdf
 
-⚠️ Text informativ, neverificat de un medic. Se bazează pe articolele și studiile de la Surse. Nu înlocuiește sfatul medicului.
+⚠️ Text informativ, neverificat de un medic. Se bazează pe sursele menționate și nu înlocuiește sfatul medicului.
 
 #BrațePrietene #IstoriaTratamentelor #istorie

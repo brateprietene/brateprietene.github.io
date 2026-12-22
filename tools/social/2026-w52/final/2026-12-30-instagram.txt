@@ -2,16 +2,16 @@
 
 Până la mijlocul secolului al XIX-lea, de obicei se opera fără anestezie. Chirurgul trebuia să fie, înainte de toate, rapid. Ce s-a schimbat?
 
-😴 1846: la Boston, un pacient adormit cu eter e operat de o tumoră la gât.
-🧼 1867: Joseph Lister publică metoda antiseptică, substanțe care distrug microbii din răni.
-🔪 1894: William Halsted scoate, la cancerul de sân, cât mai mult țesut. Rămâne regula până în anii 1970.
-🤏 Apoi, studii mari arată că, pentru multe femei, o operație mai mică, urmată de radioterapie, poate fi la fel de bună. Pentru multe, nu pentru toate: decizia se ia cu echipa medicală.
-🤖 2000: robotul chirurgical e aprobat în SUA. Îl conduce chirurgul.
+😴 1846: la Boston, un pacient adormit cu eter e operat de o tumoră la gât. Anestezia a făcut posibile operații mai lungi și mai precise.
+🧼 1867: Joseph Lister publică metoda antiseptică, folosind substanțe care reduc microbii din răni.
+🔪 1894: William Halsted prezintă mastectomia radicală, o operație extinsă pentru cancerul de sân.
+🤏 Mai târziu, studii clinice arată că, pentru anumite forme de cancer mamar și anumite paciente, o operație mai mică urmată de radioterapie poate oferi rezultate comparabile. Nu este potrivită pentru toate cazurile; decizia se ia cu echipa medicală.
+🤖 2000: FDA autorizează comercializarea sistemului chirurgical da Vinci pentru anumite intervenții laparoscopice. Nu operează singur: chirurgul îl controlează.
 
 ➡️ Urmează radioterapia.
 
-📚 Surse: Massachusetts General Hospital; Science Museum Group; Embryo Project, ASU; Fisher, NEJM, 2002 (doi 10.1056/NEJMoa022152); ScienceDaily, 2000
+📚 Surse: Massachusetts General Hospital; Science Museum Group; Embryo Project, ASU; Fisher, NEJM, 2002 (doi 10.1056/NEJMoa022152); FDA, clearance inițial da Vinci, 2000 (K990144).
 
-⚠️ Text informativ, neverificat de un medic. Se bazează pe articolele și studiile de la Surse. Nu înlocuiește sfatul medicului.
+⚠️ Text informativ, neverificat de un medic. Nu înlocuiește sfatul medicului.
 
 #BrațePrietene #IstoriaTratamentelor #istorie
