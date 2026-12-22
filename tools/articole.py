@@ -96,7 +96,7 @@ def main():
 
     # Pagina de listă
     desc = ('Articole despre cancer scrise pe înțelesul tuturor: prevenție, depistare, '
-            'date și statistici, nutriție. Cu surse verificate.')
+            'date și statistici, nutriție. Cu surse citate.')
     categorii = []
     for a in articole:
         if a['categorie'] not in categorii:
@@ -124,7 +124,7 @@ def main():
     corp_idx = (f'<main class="article articles">\n  <div class="wrap">\n'
                 f'    <h1 data-i18n="art.title">Articole</h1>\n'
                 f'    <p class="lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
-                f'prevenție, depistare, tratamente și nutriție, cu surse verificate.</p>\n    {nota_lb}\n'
+                f'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n    {nota_lb}\n'
                 f'    <div class="at-tools" hidden>\n'
                 f'      <div class="at-search"><label for="at-q" class="sr-only" data-i18n="art.searchLabel">Caută în articole</label>'
                 f'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
@@ -201,7 +201,7 @@ def main():
         '        <a class="home-art-all" href="articole/" data-i18n-link="articole/" data-i18n="art.all">Toate articolele</a>\n'
         '      </div>\n'
         '      <p class="home-art-lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
-        'prevenție, depistare, tratamente și nutriție, cu surse verificate.</p>\n'
+        'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n'
         '      <p class="art-lang" data-i18n="art.onlyRo"></p>\n'
         '      <div class="art-carousel" aria-roledescription="carusel" data-i18n-attr="aria-roledescription:art.carousel">\n'
         '        <ul class="art-list art-track" id="art-track" lang="ro">\n        ' + carduri + '\n        </ul>\n'
