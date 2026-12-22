@@ -20,7 +20,9 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 - Se spune tipul de studiu, faza, mărimea și populația. Risc relativ vs. absolut. Celule sau animale ≠ oameni. Studiu clinic ≠ tratament aprobat.
 - Titlurile nu exagerează („dovedește” → „arată”, când e un singur studiu).
 - Nicio promisiune de acces la studii clinice sau de eficacitate; formulări de informare și sprijin.
-- Fiecare material are „Rol informativ. Nu înlocuiește sfatul medicului.” și, unde e cazul, „⚖️ Spus corect”.
+- Fiecare postare are „📚 Surse” completate clar și, imediat după, disclaimerul: „⚠️ Text informativ, NEVERIFICAT de un medic. Se bazează pe articolele și studiile publicate online, menționate la Surse. Nu înlocuiește sfatul medicului.” (regula lui Alex, 22 dec. 2026; înlocuiește „ℹ️ Rol informativ și educativ…”). Postările fără conținut medical spun la fel de clar că nu sunt sfat medical și nu sunt verificate de un medic. Unde e cazul, „⚖️ Spus corect”.
+- Termenii pe care cititorul probabil nu îi știe se explică pe loc, iar textul are un fir continuu, fără salturi între idei.
+- „medic ✔” în linia de audit înseamnă verificare față de surse, nu revizuire de către un medic.
 - Nu se menționează medicamentul sau detaliile studiului clinic al lui Alex.
 
 ## Jurist
