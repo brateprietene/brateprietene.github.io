@@ -138,7 +138,7 @@ with sync_playwright() as pw:
     # 6. Toate paginile (RO și EN): fără erori JS și fără resurse blocate de CSP; analiza nu se încarcă implicit
     import pathlib
     rad = pathlib.Path(__file__).resolve().parent.parent
-    pag = [f.stem for f in sorted(rad.glob('*.html')) if f.stem not in ('google40f2770ab8196059', 'donatii')]
+    pag = [f.stem for f in sorted(rad.glob('*.html')) if f.stem not in ('google40f2770ab8196059', 'donatii', 'newsletter')]
     pag += ['articole/' + f.stem for f in sorted((rad / 'articole').glob('*.html')) if f.stem != 'index'] + ['articole/']
     ctx, p, erori, externe = pagina_noua(b)
     for x in pag:
@@ -249,6 +249,13 @@ with sync_playwright() as pw:
     p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
     ok('Despre noi: contact pentru presă', 'Pentru presă' in p.locator('main').inner_text())
     p.evaluate("localStorage.setItem('lang','ro')")
+
+    # 7h. Adresa scurtă /newsletter deschide formularul de abonare, în română
+    p.goto(BAZA + '/newsletter'); p.wait_for_url('**/?lang=ro#newsletter')
+    p.wait_for_selector('dialog[open] .nl-frame')
+    ok('/newsletter deschide formularul de abonare, în română',
+       p.locator('#nl-dialog-title').inner_text() == 'Abonează-te la newsletter' and p.evaluate('document.documentElement.lang') == 'ro')
+    p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
 
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
