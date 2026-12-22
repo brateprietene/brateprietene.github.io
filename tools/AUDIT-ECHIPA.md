@@ -22,6 +22,9 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 - Nicio promisiune de acces la studii clinice sau de eficacitate; formulări de informare și sprijin.
 - Fiecare postare are „📚 Surse” completate clar și, imediat după, disclaimerul: „⚠️ Text informativ, NEVERIFICAT de un medic. Se bazează pe articolele și studiile publicate online, menționate la Surse. Nu înlocuiește sfatul medicului.” (regula lui Alex, 22 dec. 2026; înlocuiește „ℹ️ Rol informativ și educativ…”). Postările fără conținut medical spun la fel de clar că nu sunt sfat medical și nu sunt verificate de un medic. Unde e cazul, „⚖️ Spus corect”.
 - Termenii pe care cititorul probabil nu îi știe se explică pe loc, iar textul are un fir continuu, fără salturi între idei.
+- Asociația nu are medic care să revizuiască postările (22 dec. 2026). Din text ȘI din imagine se scoate orice ar cere validarea unui medic: medicamente recomandate, doze, contraindicații, comparații între tratamente din care un pacient ar putea trage o concluzie pentru el. Se trimite la medic sau la un serviciu oficial.
+- Fără clickbait. Îndemnul la distribuire, urmărire sau donație apare numai când are rost, nu la fiecare postare. Textele de Facebook (mai ample, cu linkuri) și Instagram (compacte) sunt diferite.
+- Nicio modificare în Buffer (text, imagine, dată, ciornă, ștergere) fără aprobarea explicită a lui Alex.
 - „medic ✔” în linia de audit înseamnă verificare față de surse, nu revizuire de către un medic.
 - Nu se menționează medicamentul sau detaliile studiului clinic al lui Alex.
 
