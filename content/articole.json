@@ -1,5 +1,40 @@
 [
   {
+    "slug": "renuntarea-la-fumat-de-anul-nou-de-unde-se-poate-incepe",
+    "data": "2026-12-22",
+    "categorie": "Prevenție",
+    "titlu": "Renunțarea la fumat de Anul Nou: de unde se poate începe",
+    "rezumat": "Mulți fumători își propun să renunțe la fumat de la 1 ianuarie. Ce arată un studiu britanic despre cât cântărește o țigară și ce sprijin gratuit există în România.",
+    "corp": "<p>Mulți fumători își propun să renunțe la fumat de la 1 ianuarie. Hotărârea contează, dar nu trebuie dusă singur: în România există sprijin gratuit pentru cei care vor să se lase.</p><h2>Cât cântărește o țigară</h2><p>Cercetători de la University College London au estimat, într-un studiu publicat în 2025 în revista Addiction, că fiecare țigară scurtează viața, în medie, cu aproximativ 20 de minute, iar un pachet de 20 de țigări, cu aproape 7 ore.</p><p>Pentru o persoană care fumează 10 țigări pe zi și renunță pe 1 ianuarie, calculul arată că, până la sfârșitul anului, ar putea evita pierderea a aproximativ 50 de zile de viață.</p><h2>Spus corect</h2><ul><li>Cifrele sunt medii estimate pentru fumătorii din Marea Britanie, nu o previziune pentru fiecare persoană.</li><li>Efectul real depinde de vârstă, de cât timp și cât de mult a fumat fiecare și de alți factori de sănătate.</li></ul><h2>De unde se poate începe</h2><ul><li>Alegerea unei zile și anunțarea celor apropiați, ca să poată oferi sprijin.</li><li>Un apel la Tel Verde Stop Fumat, 0800 878 673, linia gratuită a Programului Național Stop Fumat al Ministerului Sănătății, pentru informații despre consilierea în vederea renunțării la fumat.</li><li>O discuție cu medicul de familie, care cunoaște istoricul pacientului și poate recomanda ajutorul potrivit.</li></ul><h2>Situația din România</h2><p>Potrivit Eurobarometrului special 539 (date colectate în 2023, publicat în 2024), 34% dintre respondenții din România declară că fumează, față de 24% media Uniunii Europene.</p><h2>De reținut</h2><ul><li>Fiecare țigară nefumată contează, iar renunțarea aduce beneficii la orice vârstă.</li><li>O încercare care nu a reușit nu este un eșec definitiv: mulți foști fumători au avut nevoie de mai multe încercări.</li><li>Cu sprijin, șansele cresc.</li></ul>",
+    "surse": [
+      {
+        "text": "Jackson SE și colab. Studiu privind anii de viață pierduți prin fumat, per țigară. Addiction, 2025",
+        "url": "https://doi.org/10.1111/add.16757"
+      },
+      {
+        "text": "Department of Health and Social Care (Marea Britanie). Quit for a week and save a day, say health experts, 30 decembrie 2024 (circa 20 de minute pe țigară, aproape 7 ore pe pachet, circa 50 de zile într-un an la 10 țigări pe zi)",
+        "url": "https://www.gov.uk/government/news/quit-for-a-week-and-save-a-day-say-health-experts"
+      },
+      {
+        "text": "Comisia Europeană, Knowledge for Policy. Percentage of Europeans self-reporting as active or ex-smokers, după Eurobarometrul special 539, 2023 (România 34%, UE27 24%)",
+        "url": "https://knowledge-for-policy.ec.europa.eu/dataset/k4p-dataset-89185_en"
+      },
+      {
+        "text": "Comisia Europeană. Eurobarometrul special 539, Attitudes of Europeans towards tobacco and related products, 2024",
+        "url": "https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=92697"
+      },
+      {
+        "text": "Direcția de Sănătate Publică Gorj. Pliant Ziua Națională fără Tutun, subprogram al Ministerului Sănătății (Telverde gratuit 0800878673, www.stopfumat.eu)",
+        "url": "https://dsp-gorj.centruldecalcul.ro/wp-content/uploads/2022/11/6.-Pliant-ZNT.pdf"
+      }
+    ],
+    "postari_buffer": [
+      "6b21d211cb7ccd9377a027fe",
+      "6b21d211fd8f7c921cd837b6"
+    ],
+    "verificat": "2026-12-22"
+  },
+  {
     "slug": "miscarea-ca-un-tratament-studiul-challenge",
     "data": "2026-12-21",
     "categorie": "Viața cu cancerul",
