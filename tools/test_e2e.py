@@ -198,7 +198,7 @@ with sync_playwright() as pw:
     ok('Transparency EN: puntea în engleză', 'Total raised for Alex' in p.locator('#tr-bridge').inner_text())
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
     nota = p.locator('#trs-note').inner_text()
-    ok('Prima pagină: nota despre diferența dintre total și cele două sume', 'mai puțin decât totalul' in nota, nota)
+    ok('Prima pagină: nota despre banii disponibili', 'strâns minus plătit' in nota, nota)
     p.evaluate("localStorage.setItem('lang','ro')")
 
     # 7e. Footerul fără mențiunea despre instrumentele AI; povestea fără numele și vârstele copiilor (decizia lui Alex, 21.12.2026)
@@ -255,7 +255,8 @@ with sync_playwright() as pw:
         _d = json.loads(p.locator('script[type="application/ld+json"]').first.text_content())
         ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/en/'); p.wait_for_load_state('networkidle')
-    ok('EN: prima pagină arată și banii plătiți altor beneficiari', p.locator('#trs-other').is_visible() and 'other beneficiaries' in p.locator('#trs-other').inner_text() and '$' in p.locator('#trs-alti').inner_text())
+    _tb = p.locator('.trs-table').inner_text()
+    ok('EN: sumarul pe proiecte (Alex, alte cauze, total)', all(x in _tb for x in ('Alex', 'Other causes', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
     ok('Despre noi: contact pentru presă', 'Pentru presă' in p.locator('main').inner_text())
