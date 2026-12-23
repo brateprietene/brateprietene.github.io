@@ -45,5 +45,6 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 - Orice sumă publicată se reconciliază cu extrasele de cont și cu raportul Stripe (sold de deschidere + intrări − comisioane − cheltuieli ± diferențe de curs = sold de închidere).
 - Se spune data situației, cursul BNR folosit și data lui, dacă suma e netă sau brută.
 - Raportul conține doar banii asociației. Banii primiți personal de Alex (Zelle, scos de pe site pe 23 decembrie 2026) nu se adună și nu se promovează pe site.
+- Istoricul modificărilor nu se rescrie (regula lui Alex, 23 decembrie 2026): notele deja publicate rămân cum sunt. O corectură se face printr-o notă nouă, cu data, suma și motivul.
 - Afișare conservatoare: nicio reclasificare fără confirmare scrisă de la Alex sau Georgiana; fiecare schimbare are o intrare în changelog (RO/EN/DE).
 - `python3 tools/validate.py` trebuie să dea 0 erori înainte de push.
