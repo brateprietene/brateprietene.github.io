@@ -316,10 +316,10 @@ with sync_playwright() as pw:
     ctx, p, erori, _ = pagina_noua(b)
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
     p.evaluate("document.querySelectorAll('details.bank-details').forEach(d => d.open = true)")
-    ro, it = p.locator('#doneaza-romania'), p.locator('#doneaza-international')
-    ok('donații: România (lei, 3,5%, firme) separat de străinătate (euro, dolari, Zelle)',
-       ro.locator('a[data-cur]').count() == 1 and ro.locator('a[data-cur="ron"]').count() == 1 and ro.locator('[data-track=click_230], [data-track=click_company_sponsorship]').count() == 2
-       and it.locator('a[data-cur]').count() == 2 and it.locator('#zelle-toggle').count() == 1 and ro.locator('#zelle-toggle').count() == 0)
+    asoc, alex = p.locator('#doneaza-asociatie'), p.locator('#doneaza-alex')
+    ok('donații: către asociație (card, IBAN, 3,5%, firme), separat de Zelle către Alex, marcat temporar',
+       asoc.locator('a[data-cur]').count() == 3 and asoc.locator('.ibans > div').count() == 3 and asoc.locator('#zelle-toggle, #zelle-panel').count() == 0
+       and alex.locator('#zelle-toggle, #zelle-panel').count() == 2 and alex.locator('a[data-cur]').count() == 0 and 'temporară' in alex.inner_text())
     for cod, nume in (('54572354', 'CIF'), ('BTRLRO22', 'SWIFT')):
         btn = p.locator(f'button.copy[data-copy="{cod}"]').first
         btn.scroll_into_view_if_needed(); btn.click()
