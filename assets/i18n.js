@@ -370,7 +370,7 @@
       'co.privacy': 'The details you enter stay on your device: the contract is generated in your browser, and you send the email yourself.',
 
       'sponsors.title': 'Standing with us',
-      'sponsors.people': '…and hundreds of kind people, from Romania and other countries, who have donated. Thank you!',
+      'sponsors.people': '…and hundreds of kind people. Thank you!',
       'links.title': 'Useful resources',
       'sponsors.lead': 'Organizations and companies that support the association through sponsorship contracts. Thank you!',
       'contact.title': 'Contact',
@@ -764,7 +764,7 @@
       'co.privacy': 'Ihre Angaben bleiben auf Ihrem Gerät: Der Vertrag wird in Ihrem Browser erstellt, und die E-Mail senden Sie selbst.',
 
       'sponsors.title': 'An unserer Seite',
-      'sponsors.people': '…und Hunderte guter Menschen aus Rumänien und anderen Ländern, die gespendet haben. Vielen Dank!',
+      'sponsors.people': '…und Hunderte guter Menschen. Vielen Dank!',
       'links.title': 'Hilfreiche Ressourcen',
       'sponsors.lead': 'Organisationen und Unternehmen, die den Verein mit Sponsoringverträgen unterstützen. Vielen Dank!',
       'contact.title': 'Kontakt',
