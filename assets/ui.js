@@ -253,6 +253,7 @@
     const f = d.querySelector('.nl-frame');
     if (!f.getAttribute('src')) f.src = FORMULAR;
     if (!d.open) d.showModal();
+    ascundeInvitatia();
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('[data-newsletter]');
@@ -261,6 +262,41 @@
     if (nav && nav.classList.contains('open')) { const b = document.querySelector('.menu-toggle'); if (b) b.click(); }
     deschide(e);
   });
+  // Invitația discretă, o singură dată, la prima vizită. Nu identificăm pe nimeni: browserul reține doar
+  // „nl-invitatie=da” (localStorage), nimic nu se trimite, iar Brevo se încarcă abia la clic.
+  // Apare numai pe paginile de mai jos; niciodată pe Cere sprijin, ACC, Feedback, Mulțumim, 3,5%, firme sau paginile juridice.
+  const CU_INVITATIE = /^\/((en|de)\/?)?((index|despre-noi|transparenta|povestea-lui-alex|faq|resurse)(\.html)?|articole(\/.*)?)?$/;
+  const INTARZIERE = 8000;
+  let invitatie = null;
+  function vazuta() { try { return localStorage.getItem('nl-invitatie') === 'da'; } catch (e) { return true; } } // fără stocare nu insistăm
+  function noteaza() { try { localStorage.setItem('nl-invitatie', 'da'); } catch (e) { /* stocare indisponibilă */ } }
+  function ascundeInvitatia() { noteaza(); if (invitatie) { invitatie.remove(); invitatie = null; } }
+  function texteInvitatie() {
+    if (!invitatie) return;
+    invitatie.setAttribute('aria-label', t('nl.dialogTitle', 'Newsletter'));
+    invitatie.querySelector('strong').textContent = t('nl.inviteTitle', 'Prima dată aici?');
+    invitatie.querySelector('.nl-invite-text').textContent = t('nl.inviteText', 'Primește noutățile noastre pe email, o dată pe lună.');
+    invitatie.querySelector('.nl-invite-go').textContent = t('nl.button', 'Abonează-te');
+    invitatie.querySelector('.nl-invite-x').setAttribute('aria-label', t('nl.close', 'Închide'));
+  }
+  function invita() {
+    if (vazuta() || invitatie) return;
+    const nav = document.getElementById('main-nav');
+    // nu deranjăm: fereastră deschisă, meniu deschis, filă în fundal sau cineva care tocmai scrie
+    if (document.hidden || document.querySelector('dialog[open]') || (nav && nav.classList.contains('open'))
+      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) { setTimeout(invita, 4000); return; }
+    noteaza();
+    invitatie = document.createElement('aside');
+    invitatie.className = 'nl-invite';
+    invitatie.innerHTML = '<button type="button" class="nl-invite-open" data-newsletter><strong></strong><span class="nl-invite-text"></span><span class="nl-invite-go"></span></button>'
+      + '<button type="button" class="nl-close nl-invite-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>';
+    texteInvitatie();
+    invitatie.querySelector('.nl-invite-x').addEventListener('click', ascundeInvitatia);
+    document.body.appendChild(invitatie);
+  }
+  if (window.I18N && window.I18N.onChange) window.I18N.onChange(texteInvitatie);
+  if (CU_INVITATIE.test(location.pathname) && !vazuta()) setTimeout(invita, INTARZIERE);
+
   if (location.hash === '#newsletter') deschide();
   window.addEventListener('hashchange', () => { if (location.hash === '#newsletter') deschide(); });
 })();

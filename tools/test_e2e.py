@@ -265,6 +265,18 @@ with sync_playwright() as pw:
     ok('Mulțumim: butonul de newsletter deschide formularul', p.locator('dialog[open]').count() == 1)
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
 
+    # 7j. Invitația la newsletter: la prima vizită, o singură dată, fără Brevo înainte de clic, niciodată pe paginile sensibile
+    ci, pi, _, ext = pagina_noua(b, locale='ro-RO', viewport={'width': 360, 'height': 740})
+    pi.goto(BAZA + '/cere-sprijin'); pi.wait_for_timeout(9000)
+    ok('invitația la newsletter nu apare pe Cere sprijin', pi.locator('.nl-invite').count() == 0)
+    pi.goto(BAZA + '/'); pi.wait_for_selector('.nl-invite', timeout=15000)
+    ok('invitația apare la prima vizită, fără să încarce Brevo', not any('sibforms' in u for u in ext) and 'Prima dată' in pi.locator('.nl-invite').inner_text())
+    pi.locator('.nl-invite-open').click(); pi.wait_for_selector('dialog[open] .nl-frame')
+    ok('clic pe invitație deschide formularul și o ascunde', pi.locator('.nl-invite').count() == 0)
+    pi.goto(BAZA + '/transparenta'); pi.wait_for_timeout(9500)
+    ok('invitația nu mai apare a doua oară', pi.locator('.nl-invite').count() == 0)
+    ci.close()
+
     # 8. Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
     for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):
