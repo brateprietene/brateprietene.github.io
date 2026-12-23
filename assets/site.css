@@ -704,6 +704,7 @@ section.tr-summary { padding: 8px 0 64px; }
 /* Parteneri: compact */
 section.sponsors { padding: 56px 0 56px; }
 .sponsors h2 { font-size: 24px; margin: 0 0 14px; }
+.sponsor-oameni { margin: 20px 0 0; font: 600 20px/1.4 "Lora", Georgia, serif; color: var(--ink); }
 .sponsor-list { gap: 12px; }
 .sponsor-list li { min-width: 160px; }
 .sponsor-list li > a, .sponsor-list li > div { height: 76px; padding: 8px 18px; }
