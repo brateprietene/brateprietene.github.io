@@ -22,8 +22,8 @@
 <link rel="icon" href="logo.png">
 <link rel="preload" href="assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=202612231221">
-<link rel="stylesheet" href="assets/site.css?v=202612231221">
+<link rel="stylesheet" href="assets/fonts.css?v=202612231241">
+<link rel="stylesheet" href="assets/site.css?v=202612231241">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BvlhVFid5aPkkFJA3DhqtwtwwJQ1x8P9XkXAit1fxY8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://d568a95a.sibforms.com; worker-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Asociația Brațe Prietene", "alternateName": "Brațe Prietene", "url": "https://brateprietene.ro/", "logo": "https://brateprietene.ro/logo.png", "image": "https://brateprietene.ro/cover.jpg", "email": "contact@brateprietene.ro", "taxID": "54572354", "foundingLocation": "Cluj-Napoca", "address": {"@type": "PostalAddress", "addressLocality": "Cluj-Napoca", "addressCountry": "RO"}, "areaServed": "RO", "description": "Asociația Brațe Prietene sprijină pacienții oncologici, în special pe cei cu carcinom adenoid chistic (ACC), un cancer rar care apare cel mai des în glandele salivare, cu informații și cu ajutor în găsirea opțiunilor de tratament și a studiilor clinice potrivite, acolo unde există.", "knowsAbout": ["cancer", "carcinom adenoid chistic", "adenoid cystic carcinoma", "studii clinice", "sprijin pentru pacienți oncologici"], "sameAs": ["https://www.facebook.com/brateprietene", "https://www.instagram.com/brateprietene/"]}</script>
@@ -154,61 +154,47 @@
     <div class="wrap">
       <h2 data-i18n="how.title">Cum poți ajuta</h2>
       <p class="ways-note tax-note" data-i18n="how.tax">Donațiile nu sunt deductibile din impozit pentru persoanele fizice. Asociația este înregistrată doar în România (fără statut 501(c)(3) în SUA sau statut caritabil în alte țări), deci nici în străinătate donația nu e deductibilă automat. Plățile prin Zelle merg la Alex, ca persoană fizică. <a href="faq">Detalii în FAQ</a>.</p>
-      <div class="ways ways-4 don-grupe">
-        <div class="way don-grup" id="doneaza-romania">
-          <h3 data-i18n="don.ro">Din România</h3>
-          <h4 data-i18n="don.cardRon">Cu cardul, în lei</h4>
+      <div class="don-asoc" id="doneaza-asociatie">
+        <h3 class="don-titlu" data-i18n="don.asoc">Donații către asociație</h3>
+        <p class="don-sub" data-i18n="don.asocText">Banii intră în conturile Asociației Brațe Prietene.</p>
+      <div class="ways ways-4">
+        <div class="way primary">
+          <h3 data-i18n="card.title">Donează cu cardul</h3>
           <div class="currency-pick">
             <a class="btn donate" data-track="click_stripe" data-cur="ron" href="https://donate.stripe.com/5kQ9AVc5i2YO0Pn9woebu00" target="_blank" rel="noopener" data-i18n="card.ron">Lei</a>
-          </div>
-          <h4 data-i18n="don.bankRon">Prin transfer bancar, în lei</h4>
-          <details class="bank-details">
-            <summary data-i18n="bank.show" data-track="click_bank_transfer">Vezi datele bancare (IBAN)</summary>
-            <dl class="ibans">
-              <div><dt data-i18n="bank.ron">Lei (RON)</dt><dd><code>RO03 BTRL RONC RT0D E838 3501</code><button type="button" class="copy" data-copy="RO03BTRLRONCRT0DE8383501" data-i18n="bank.copy" aria-label="Copiază IBAN-ul în lei" data-i18n-attr="aria-label:copy.ibanRon">Copiază</button></dd></div>
-            </dl>
-            <ul class="bank-meta">
-              <li><span data-i18n="bank.holder">Titular</span>: <strong>Asociația Brațe Prietene</strong></li>
-              <li><span>CIF</span>: <strong>54572354</strong> <button type="button" class="copy" data-copy="54572354" data-i18n="bank.copy" aria-label="Copiază codul fiscal (CIF) al asociației" data-i18n-attr="aria-label:copy.cif">Copiază</button></li>
-              <li><span data-i18n="bank.bank">Banca</span>: <strong>Banca Transilvania</strong></li>
-              <li><span data-i18n="bank.ref">Detalii plată</span>: <strong data-i18n="bank.refValue">Donație</strong></li>
-            </ul>
-          </details>
-          <h4 data-i18n="don.taxRo">Din impozitul pe venit sau pe profit</h4>
-          <div class="don-link">
-            <a class="btn outline" href="redirectioneaza-3-5" data-i18n-link="redirectioneaza-3-5" data-i18n="tax.title" data-track="click_230">Redirecționează 3,5% din impozit</a>
-            <a class="btn outline" href="sponsorizare-firme" data-i18n-link="sponsorizare-firme" data-i18n="firms.show" data-track="click_company_sponsorship">Sponsorizare pentru firme</a>
-          </div>
-        </div>
-        <div class="way don-grup" id="doneaza-international">
-          <h3 data-i18n="don.int">Din străinătate</h3>
-          <h4 data-i18n="don.cardInt">Cu cardul, în euro sau dolari</h4>
-          <div class="currency-pick">
             <a class="btn outline donate" data-track="click_stripe" data-cur="eur" href="https://donate.stripe.com/3cIaEZ9XaargapX6kcebu01" target="_blank" rel="noopener" data-i18n="card.eur">Euro</a>
             <a class="btn outline donate" data-track="click_stripe" data-cur="usd" href="https://donate.stripe.com/3cI28td9mbvkgOlcIAebu02" target="_blank" rel="noopener" data-i18n="card.usd">Dolari</a>
           </div>
-          <h4 data-i18n="don.bankInt">Prin transfer bancar, în euro sau dolari</h4>
+        </div>
+        <div class="way bank">
+          <h3 data-i18n="bank.title">Transfer bancar</h3>
           <details class="bank-details">
             <summary data-i18n="bank.show" data-track="click_bank_transfer">Vezi datele bancare (IBAN)</summary>
-            <dl class="ibans">
-              <div><dt data-i18n="bank.eur">Euro (EUR)</dt><dd><code>RO47 BTRL EURC RT0D E838 3501</code><button type="button" class="copy" data-copy="RO47BTRLEURCRT0DE8383501" data-i18n="bank.copy" aria-label="Copiază IBAN-ul în euro" data-i18n-attr="aria-label:copy.ibanEur">Copiază</button></dd></div>
-              <div><dt data-i18n="bank.usd">Dolari (USD)</dt><dd><code>RO59 BTRL USDC RT0D E838 3501</code><button type="button" class="copy" data-copy="RO59BTRLUSDCRT0DE8383501" data-i18n="bank.copy" aria-label="Copiază IBAN-ul în dolari" data-i18n-attr="aria-label:copy.ibanUsd">Copiază</button></dd></div>
-            </dl>
-            <ul class="bank-meta">
-              <li><span data-i18n="bank.holder">Titular</span>: <strong>Asociația Brațe Prietene</strong></li>
-              <li><span>SWIFT/BIC</span>: <strong>BTRLRO22</strong> <button type="button" class="copy" data-copy="BTRLRO22" data-i18n="bank.copy" aria-label="Copiază codul SWIFT/BIC" data-i18n-attr="aria-label:copy.swift">Copiază</button></li>
-              <li><span data-i18n="bank.bank">Banca</span>: <strong>Banca Transilvania</strong></li>
-              <li><span data-i18n="bank.ref">Detalii plată</span>: <strong data-i18n="bank.refValue">Donație</strong></li>
-            </ul>
+          <dl class="ibans">
+            <div><dt data-i18n="bank.ron">Lei (RON)</dt><dd><code>RO03 BTRL RONC RT0D E838 3501</code><button type="button" class="copy" data-copy="RO03BTRLRONCRT0DE8383501" data-i18n="bank.copy" aria-label="Copiază IBAN-ul în lei" data-i18n-attr="aria-label:copy.ibanRon">Copiază</button></dd></div>
+            <div><dt data-i18n="bank.eur">Euro (EUR)</dt><dd><code>RO47 BTRL EURC RT0D E838 3501</code><button type="button" class="copy" data-copy="RO47BTRLEURCRT0DE8383501" data-i18n="bank.copy" aria-label="Copiază IBAN-ul în euro" data-i18n-attr="aria-label:copy.ibanEur">Copiază</button></dd></div>
+            <div><dt data-i18n="bank.usd">Dolari (USD)</dt><dd><code>RO59 BTRL USDC RT0D E838 3501</code><button type="button" class="copy" data-copy="RO59BTRLUSDCRT0DE8383501" data-i18n="bank.copy" aria-label="Copiază IBAN-ul în dolari" data-i18n-attr="aria-label:copy.ibanUsd">Copiază</button></dd></div>
+          </dl>
+          <ul class="bank-meta">
+            <li><span data-i18n="bank.holder">Titular</span>: <strong>Asociația Brațe Prietene</strong></li>
+            <li><span>CIF</span>: <strong>54572354</strong> <button type="button" class="copy" data-copy="54572354" data-i18n="bank.copy" aria-label="Copiază codul fiscal (CIF) al asociației" data-i18n-attr="aria-label:copy.cif">Copiază</button></li>
+            <li><span data-i18n="bank.bank">Banca</span>: <strong>Banca Transilvania</strong></li>
+            <li><span>SWIFT/BIC</span>: <strong>BTRLRO22</strong> <button type="button" class="copy" data-copy="BTRLRO22" data-i18n="bank.copy" aria-label="Copiază codul SWIFT/BIC" data-i18n-attr="aria-label:copy.swift">Copiază</button></li>
+            <li><span data-i18n="bank.ref">Detalii plată</span>: <strong data-i18n="bank.refValue">Donație</strong></li>
+          </ul>
           </details>
-          <h4 data-i18n="don.zelle">Din SUA, direct către Alex, nu către asociație</h4>
-          <div class="don-link">
-            <button type="button" class="btn outline" id="zelle-toggle" aria-expanded="false" aria-controls="zelle-panel" data-track="click_zelle" data-i18n="zelle.open">Zelle (din SUA), direct către Alex</button>
-          </div>
         </div>
       </div>
-      <div class="way zelle zelle-panel" id="zelle-panel" hidden>
-        <h3 data-i18n="zelle.title">Zelle (din SUA), direct către Alex</h3>
+        <div class="more-ways">
+          <a class="btn outline" href="redirectioneaza-3-5" data-i18n-link="redirectioneaza-3-5" data-i18n="tax.title" data-track="click_230">Redirecționează 3,5% din impozit</a>
+          <a class="btn outline" href="sponsorizare-firme" data-i18n-link="sponsorizare-firme" data-i18n="firms.show" data-track="click_company_sponsorship">Sponsorizare pentru firme</a>
+        </div>
+      </div>
+      <div class="don-alex" id="doneaza-alex">
+        <h3 class="don-titlu" data-i18n="don.alex">Direct către Alex, prin Zelle</h3>
+        <p class="don-sub" data-i18n="don.alexText"><strong>Nu este o donație către asociație.</strong> Este o variantă temporară, doar cât timp Alex se află în Statele Unite, pentru persoanele din Statele Unite.</p>
+        <button type="button" class="btn outline" id="zelle-toggle" aria-expanded="false" aria-controls="zelle-panel" data-track="click_zelle" data-i18n="zelle.open">Zelle (din SUA), direct către Alex</button>
+      <div class="zelle zelle-panel" id="zelle-panel" hidden>
         <p class="note" data-i18n="zelle.warn"><strong>Atenție: Zelle nu este o donație către asociație.</strong> Banii ajung direct în contul personal al lui Alex din SUA, în dolari, iar asociația nu emite chitanță pentru ei. Dacă vrei ca donația să ajungă la asociație, folosește plata cu cardul sau transferul bancar. Includem și sumele primite prin Zelle în raportarea publică.</p>
         <p data-i18n="zelle.text">Dacă ai cont la o bancă din SUA, poți trimite dolari prin Zelle, direct din aplicația băncii, fără comision.</p>
           <div class="zelle-box">
@@ -222,7 +208,7 @@
             </div>
           </div>
       </div>
-      <p class="trust-strip" data-i18n="foot.legal">Personalitate juridică: Încheierea civilă nr. 4948/CC/2026, Judecătoria Cluj-Napoca · CIF 54572354 · Cluj-Napoca, România · Înscrisă în Registrul entităților pentru care se acordă deduceri fiscale (<a href="https://www.anaf.ro/portal/servicii-online/cele-mai-utilizate-servicii/informatii-despre-operatorii-economici" target="_blank" rel="noopener">verificare pe anaf.ro</a>)</p>
+      </div>
     </div>
   </section>
 
@@ -304,7 +290,7 @@
   <div class="wrap foot-bottom"><p>© <span id="y">2026</span> Asociația Brațe Prietene</p></div>
 </footer>
 
-<script src="assets/i18n.js?v=202612231221"></script>
+<script src="assets/i18n.js?v=202612231241"></script>
 <script>
   // Adrese vechi de pe pagina principală, mutate pe pagini separate
   (function () {
@@ -313,11 +299,11 @@
     if (dest) location.replace(window.I18N ? window.I18N.link(dest) : dest);
   })();
 </script>
-<script src="assets/ui.js?v=202612231221"></script>
-<script src="assets/transfer.js?v=202612231221"></script>
-<script src="assets/marked.umd.js?v=202612231221"></script>
+<script src="assets/ui.js?v=202612231241"></script>
+<script src="assets/transfer.js?v=202612231241"></script>
+<script src="assets/marked.umd.js?v=202612231241"></script>
   <script src="assets/marked-sigur.js"></script>
-<script src="assets/carusel.js?v=202612231221" defer></script>
-<script src="assets/proiecte.js?v=202612231221" defer></script>
+<script src="assets/carusel.js?v=202612231241" defer></script>
+<script src="assets/proiecte.js?v=202612231241" defer></script>
 </body>
 </html>

@@ -266,7 +266,7 @@
   // „nl-invitatie=da” (localStorage), nimic nu se trimite, iar Brevo se încarcă abia la clic.
   // Apare numai pe paginile de mai jos; niciodată pe Cere sprijin, ACC, Feedback, Mulțumim, 3,5%, firme sau paginile juridice.
   const CU_INVITATIE = /^\/((en|de)\/?)?((index|despre-noi|transparenta|povestea-lui-alex|faq|resurse)(\.html)?|articole(\/.*)?)?$/;
-  const INTARZIERE = 8000;
+  const INTARZIERE = 2000;
   let invitatie = null;
   function vazuta() { try { return localStorage.getItem('nl-invitatie') === 'da'; } catch (e) { return true; } } // fără stocare nu insistăm
   function noteaza() { try { localStorage.setItem('nl-invitatie', 'da'); } catch (e) { /* stocare indisponibilă */ } }
@@ -284,7 +284,7 @@
     const nav = document.getElementById('main-nav');
     // nu deranjăm: fereastră deschisă, meniu deschis, filă în fundal sau cineva care tocmai scrie
     if (document.hidden || document.querySelector('dialog[open]') || (nav && nav.classList.contains('open'))
-      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) { setTimeout(invita, 4000); return; }
+      || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) { setTimeout(invita, 2000); return; }
     noteaza();
     invitatie = document.createElement('aside');
     invitatie.className = 'nl-invite';
