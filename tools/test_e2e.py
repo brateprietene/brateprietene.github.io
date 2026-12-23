@@ -72,6 +72,8 @@ with sync_playwright() as pw:
     btn.scroll_into_view_if_needed(); btn.click()
     ok('copiază IBAN în clipboard', p.evaluate('navigator.clipboard.readText()') == iban)
     ev = p.evaluate('window._ev')
+    p.wait_for_timeout(120)
+    ok('copierea e anunțată cititoarelor de ecran', p.locator('#copy-status[role=status]').inner_text().strip() != '')
     ok('eveniment de copiere IBAN (doar dacă există un instrument de analiză)', ev[:1] == ['copy_iban_ron'], str(ev))
 
     # 3. Linkurile Stripe
@@ -280,7 +282,8 @@ with sync_playwright() as pw:
 
     # 9. Accesibilitate (axe-core, WCAG 2.2 A/AA): nicio problemă gravă sau critică pe paginile principale, RO și EN
     axe = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendor', 'axe.min.js')).read()
-    ctx = b.new_context(bypass_csp=True)  # doar ca să putem injecta axe; CSP-ul e testat separat la punctul 6
+    # reduced_motion: altfel axe poate măsura contrastul la mijlocul animației de apariție
+    ctx = b.new_context(bypass_csp=True, reduced_motion='reduce')  # doar ca să putem injecta axe; CSP-ul e testat separat la punctul 6
     pa = ctx.new_page()
     pa.route('**/sibforms.com/**', lambda r: r.abort())
     probleme = []
