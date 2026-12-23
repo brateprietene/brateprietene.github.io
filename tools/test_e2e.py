@@ -269,7 +269,10 @@ with sync_playwright() as pw:
     ci, pi, _, ext = pagina_noua(b, locale='ro-RO', viewport={'width': 360, 'height': 740})
     pi.goto(BAZA + '/cere-sprijin'); pi.wait_for_timeout(9000)
     ok('invitația la newsletter nu apare pe Cere sprijin', pi.locator('.nl-invite').count() == 0)
-    pi.goto(BAZA + '/'); pi.wait_for_selector('.nl-invite', timeout=15000)
+    for u in ('/en/', '/de/', '/articole/?lang=en'):
+        pi.goto(BAZA + u); pi.wait_for_timeout(4500)
+        ok(f'invitația la newsletter nu apare în altă limbă ({u})', pi.locator('.nl-invite').count() == 0)
+    pi.goto(BAZA + '/?lang=ro'); pi.wait_for_selector('.nl-invite', timeout=15000)
     ok('invitația apare la prima vizită, fără să încarce Brevo', not any('sibforms' in u for u in ext) and 'Prima dată' in pi.locator('.nl-invite').inner_text())
     pi.locator('.nl-invite-open').click(); pi.wait_for_selector('dialog[open] .nl-frame')
     ok('clic pe invitație deschide formularul și o ascunde', pi.locator('.nl-invite').count() == 0)
