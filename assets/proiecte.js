@@ -436,7 +436,7 @@
 
   // Transparență (content/transparenta.json): totalul strâns, pe surse, și unde au mers banii
   let trDate = null;
-  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4', zelle: '#c9a227' };
+  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4' };
   // Tooltip pe bara cu surse: mouse, tastatură (Tab) și atingere pe telefon
   function tooltipBara(bar, tip) {
     if (!bar || !tip || bar._tip) return;
@@ -543,9 +543,8 @@
     if (!el || !per.length) return;
     const sum = (f) => per.reduce((s, p) => s + (Number(f(p)) || 0), 0);
     const surseIn = ['persoane', 'impozit', 'firme_contracte', 'firme_177', 'card'];
-    const zelle = Number((trDate.zelle || {}).lei) || Number((trDate.surse || {}).zelle) || 0;
-    const total = sum((p) => surseIn.reduce((s, k) => s + (Number((p.intrari || {})[k]) || 0), 0)) + zelle;
-    const folosit = sum((p) => (p.cheltuieli || {}).alex) + zelle;
+    const total = sum((p) => surseIn.reduce((s, k) => s + (Number((p.intrari || {})[k]) || 0), 0));
+    const folosit = sum((p) => (p.cheltuieli || {}).alex);
     const dob = sum((p) => (p.intrari || {}).dobanda);
     const com = sum((p) => p.comisioane);
     const fx = sum((p) => p.diferente_curs);
@@ -566,11 +565,6 @@
     h += rand('bal close', I.t('br.bal'), lei0(sold)) + '</tbody></table></div>';
     const calc = `${f2(total)} − ${f2(folosit)}${dob ? ` + ${f2(dob)}` : ''}${com ? ` − ${f2(com)}` : ''}${fx ? ` ${fx < 0 ? '−' : '+'} ${f2(Math.abs(fx))}` : ''} = ${f2(sold)}`;
     h += `<p class="fine">${esc(I.t('br.round').replace('{calc}', calc))}</p>`;
-    // Zelle e trecut rotunjit la leu (până la confirmarea contabilului): arătăm și valoarea la ban
-    const zu = Number((trDate.zelle || {}).usd) || 0, cu = Number(trDate.curs_usd) || 0;
-    if (zu && cu && Math.abs(zu * cu - zelle) >= 0.005) {
-      h += `<p class="fine">${esc(I.t('br.zelle').replace('{usd}', zu.toLocaleString(loc)).replace('{curs}', cu.toLocaleString(loc, { minimumFractionDigits: 4 })).replace('{exact}', f2(zu * cu)).replace('{rot}', lei0(zelle)))}</p>`;
-    }
     if (spIn > 0 && Math.abs(spIn - spOut) < 0.01) h += `<p class="fine">${esc(I.t('br.special').replace('{x}', `${lei0(spIn)} ${L}`))}</p>`;
     el.innerHTML = h;
   }
@@ -637,20 +631,15 @@
         const uses = document.getElementById('tr-uses');
         if (uses) uses.innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
           .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
-        // Tabelul: fondurile gestionate de asociație, separat de transferurile directe către beneficiar (Zelle)
+        // Tabelul: doar fondurile gestionate de asociație
         const tab = document.getElementById('tr-table');
         if (tab) {
-          const asoc = surse.filter(([k]) => k !== 'zelle');
-          const zelle = (trDate.surse || {}).zelle || 0;
-          const totAsoc = asoc.reduce((x, [, v]) => x + v, 0);
           const util = trDate.utilizari || {};
           const rand = (cls, eticheta, v, nota, culoare) => `<tr class="${cls}"><th scope="row">${culoare ? `<i style="background:${culoare}"></i>` : ''}${esc(eticheta)}${nota ? `<small>${esc(nota)}</small>` : ''}</th><td>${esc(suma(v))}${echiv(v) ? `<small>${esc(echiv(v))}</small>` : ''}</td></tr>`;
-          let h = rand('grp', I.t('trt.asoc'), totAsoc, I.t('trt.asocNote'), '');
-          h += asoc.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
+          let h = rand('grp', I.t('trt.asoc'), total, I.t('trt.asocNote'), '');
+          h += surse.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
           if (util.alex > 0) h += rand('use', I.t('trt.useAsoc'), util.alex, '', '');
           if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, I.t('trt.dispNote'), '');
-          if (zelle > 0) h += rand('grp zelle', I.t('trt.zelle'), zelle, I.t('trt.zelleNote'), CULORI_TR.zelle);
-          h += rand('total', I.t('trt.total'), total, '', '');
           tab.innerHTML = h;
         }
         punte(loc);
@@ -660,13 +649,12 @@
       if (rezumat) {
         const util = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0);
         const chelt = util.filter(([k]) => k !== 'disponibil');
-        const totalChelt = chelt.reduce((s, [, v]) => s + v, 0) + ((trDate.surse || {}).zelle || 0);
+        const totalChelt = chelt.reduce((s, [, v]) => s + v, 0);
         const disp = (trDate.utilizari || {}).disponibil || 0;
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
         set('trs-total', suma(total));
         set('trs-spent', suma(totalChelt)); set('trs-spent-usd', echiv(totalChelt));
-        const zelleSum = (trDate.surse || {}).zelle || 0;
-        set('trs-spent-label', (chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent')) + (zelleSum > 0 ? ` (${I.t('trs.inclZelle')})` : ''));
+        set('trs-spent-label', (chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent')));
         set('trs-avail', suma(disp)); set('trs-avail-usd', echiv(disp));
         const baza = totalChelt + disp;
         const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = baza ? `${(v / baza * 100).toFixed(2)}%` : '0'; };

@@ -241,8 +241,8 @@ with sync_playwright() as pw:
        'nu considerăm trimiterea lui drept consimțământ explicit' in pol and 'consimțământul explicit pe care ni-l dați trimițându-le' not in pol)
     p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
     _pt = p.locator('#tr-bridge').inner_text()
-    ok('puntea: Zelle rotunjit la leu, cu valoarea la ban explicată (până la confirmarea contabilului)',
-       '467.448,21 − 239.677,00' in _pt and '12.977,38 lei' in _pt, _pt[-300:])
+    ok('puntea: doar banii asociației, fără Zelle',
+       '454.471,21 − 226.700,00' in _pt and 'Zelle' not in _pt, _pt[-300:])
     p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
     _ld = p.locator('script[type="application/ld+json"]').first.text_content()
     ok('ACC: date structurate fără „lastReviewed” (pagina nu e revizuită medical)', 'lastReviewed' not in _ld and 'dateModified' in _ld)
@@ -319,26 +319,15 @@ with sync_playwright() as pw:
     ctx, p, erori, _ = pagina_noua(b)
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
     p.evaluate("document.querySelectorAll('details.bank-details').forEach(d => d.open = true)")
-    asoc, alex = p.locator('#doneaza-asociatie'), p.locator('#doneaza-alex')
-    ok('donații: către asociație (card, IBAN, 3,5%, firme), separat de Zelle către Alex, marcat temporar',
-       asoc.locator('a[data-cur]').count() == 3 and asoc.locator('.ibans > div').count() == 3 and asoc.locator('#zelle-toggle, #zelle-panel').count() == 0
-       and alex.locator('#zelle-toggle, #zelle-panel').count() == 2 and alex.locator('a[data-cur]').count() == 0 and 'temporară' in alex.inner_text())
+    ok('donații: card (3 monede), 3 IBAN-uri, 3,5% și firme; Zelle nu mai apare',
+       p.locator('#sustine a[data-cur]').count() == 3 and p.locator('#sustine .ibans > div').count() == 3
+       and p.locator('#sustine [data-track=click_230], #sustine [data-track=click_company_sponsorship]').count() == 2 and 'zelle' not in p.content().lower())
     for cod, nume in (('54572354', 'CIF'), ('BTRLRO22', 'SWIFT')):
         btn = p.locator(f'button.copy[data-copy="{cod}"]').first
         btn.scroll_into_view_if_needed(); btn.click()
         ok(f'copiază {nume} în clipboard', p.evaluate('navigator.clipboard.readText()') == cod)
 
-    # 10b. Zelle: avertizarea apare înaintea datelor, care se arată doar după „Am înțeles”
-    ok('Zelle: panoul e ascuns la încărcare', p.locator('#zelle-panel').is_hidden())
-    p.click('#zelle-toggle')
-    ok('Zelle: avertizarea „nu este o donație către asociație” e vizibilă',
-       p.locator('#zelle-panel .note').is_visible() and 'nu este o donație' in p.inner_text('#zelle-panel .note'))
-    ok('Zelle: datele nu apar înainte de confirmare', p.locator('#zelle-number').is_hidden())
-    p.click('#zelle-show')
-    ok('Zelle: după confirmare apar destinatarul și telefonul', p.locator('#zelle-number').is_visible() and p.locator('#zelle-tel').count() == 1)
-    p.click('#zelle-copy')
-    ok('Zelle: numărul de telefon se copiază (+1…)', p.evaluate('navigator.clipboard.readText()').startswith('+1'))
-    ok('fără erori JS (CIF, SWIFT, Zelle)', not erori, '; '.join(erori))
+    ok('fără erori JS (CIF, SWIFT)', not erori, '; '.join(erori))
     ctx.close()
 
     # 10c. Contract: IBAN-ul și CUI-ul greșite (cifre de control) nu generează contractul
