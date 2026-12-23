@@ -1060,3 +1060,31 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .foot-bottom p { margin: 0; }
 .fields label.co-check { display: flex; flex-direction: row; gap: .6rem; align-items: flex-start; font-weight: 400; }
 .fields label.co-check input { margin-top: .3rem; width: auto; flex: none; }
+
+/* Tabelele late, pe telefon: rânduri suprapuse, fără derulare laterală și fără coloane tăiate */
+@media (max-width: 600px) {
+  .rc-trim, .rc-trim thead, .rc-trim tbody, .tab-stiva, .tab-stiva tbody { display: block; }
+  .rc-trim tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .rc-trim th, .rc-trim td { border-bottom: 0; padding: 4px 5px; }
+  .rc-trim thead td { display: none; }
+  .rc-trim thead th { white-space: normal; }
+  .rc-trim tbody th { grid-column: 1 / -1; min-width: 0; padding: 8px 5px 0; }
+  .rc-trim tr.sub th { padding-left: 5px; }
+  .rc-trim td { padding-bottom: 8px; }
+  .rc-trim tr.bal { background: rgba(21, 69, 111, .05); }
+  .rc-trim tr.bal th, .rc-trim tr.bal td { background: none; }
+  .rc-trim tr.close { border-top: 2px solid var(--ink, #1c2228); }
+  .rc-trim tr.close th, .rc-trim tr.close td { border-top: 0; }
+
+  .prose .tab-stiva thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose .tab-stiva tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 12px; border-bottom: 1px solid var(--line); }
+  .prose .tab-stiva tbody tr:last-child { border-bottom: 0; background: #faf6ef; }
+  .prose .tab-stiva tbody tr > td { display: block; min-width: 0; padding: 0; border: 0; background: none; white-space: normal; position: static; }
+  .prose .tab-stiva tbody tr > td:first-child { font-weight: 600; }
+  .prose .tab-stiva tbody tr > td:nth-child(2) { white-space: nowrap; }
+  .prose .tab-stiva tbody tr > td:nth-child(n+3) { grid-column: 1 / -1; }
+  .prose .tab-stiva tbody tr > td:empty { display: none; }
+  .prose .tab-lat tbody tr > td:nth-child(n+3) { display: flex; justify-content: space-between; gap: 12px; color: var(--muted, #5c6670); }
+  .prose .tab-lat tbody tr > td:nth-child(n+3)::before { content: attr(data-eticheta); }
+}
+@media (max-width: 480px) { .acc-page .table-wrap td, .acc-page .table-wrap th { overflow-wrap: anywhere; hyphens: auto; } }

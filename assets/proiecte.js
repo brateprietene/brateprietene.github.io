@@ -350,6 +350,7 @@
       etape().forEach((li, i) => {
         if (deschise.has(i)) { const d = li.querySelector('details'); if (d) d.open = true; }
       });
+      stiva(el);
       cuprins(el);
       if (window.UI) window.UI.reveal(el);
       el.querySelectorAll('.js-share').forEach((b) => b.addEventListener('click', () => distribuie(b, p.titlu)));
@@ -359,6 +360,21 @@
       console.error(e);
       el.innerHTML = `<p class="lead">${esc(I.t('js.loadError'))}</p>`;
     }
+  }
+
+  // Tabelele din poveste, pe telefon: fiecare rând devine o casetă (vezi .tab-stiva în site.css), fără derulare laterală.
+  // Rolurile ARIA păstrează structura de tabel pentru cititoarele de ecran, chiar dacă CSS-ul schimbă afișarea.
+  function stiva(radacina) {
+    radacina.querySelectorAll('.prose .table-wrap > table').forEach((t) => {
+      const cap = [...t.querySelectorAll('thead th')].map((x) => x.textContent.trim());
+      t.classList.add('tab-stiva');
+      if (cap.length > 3) t.classList.add('tab-lat');
+      t.setAttribute('role', 'table');
+      t.querySelectorAll('thead, tbody').forEach((x) => x.setAttribute('role', 'rowgroup'));
+      t.querySelectorAll('tr').forEach((x) => x.setAttribute('role', 'row'));
+      t.querySelectorAll('th').forEach((x) => x.setAttribute('role', 'columnheader'));
+      t.querySelectorAll('tbody tr').forEach((r) => [...r.children].forEach((c, i) => { c.setAttribute('role', 'cell'); if (cap[i]) c.dataset.eticheta = cap[i]; }));
+    });
   }
 
   // Firmele care ne sprijină prin contracte de sponsorizare (content/sponsori.json)
@@ -488,6 +504,9 @@
     h += rand('grp', I.t('rc.fx'), per.map((p) => p.diferente_curs), tot((p) => p.diferente_curs));
     h += rand('bal close', I.t('rc.close'), per.map((p) => p.sold_inchidere), per.length ? per[per.length - 1].sold_inchidere : 0);
     tab.innerHTML = h + '</tbody>';
+    tab.classList.add('rc-trim');
+    tab.setAttribute('role', 'table');
+    [['thead, tbody', 'rowgroup'], ['tr', 'row'], ['thead th', 'columnheader'], ['tbody th', 'rowheader'], ['td', 'cell']].forEach(([s, r]) => tab.querySelectorAll(s).forEach((x) => x.setAttribute('role', r)));
 
     const sf = rc.sold_final;
     const bal = document.getElementById('rc-bal');

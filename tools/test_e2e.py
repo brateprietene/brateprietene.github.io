@@ -381,6 +381,15 @@ with sync_playwright() as pw:
             if w > lat + 1:
                 depasiri.append(f'{lat}px /{pag}: {w}px')
         ctx.close()
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 360, 'height': 740})
+    taiate = []
+    for pref in ('', 'en/', 'de/'):
+        for pag in ('transparenta', 'povestea-lui-alex', 'acc'):
+            p.goto(f'{BAZA}/{pref}{pag}'); p.wait_for_load_state('networkidle'); p.wait_for_timeout(500)
+            p.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+            taiate += [f'{pref}{pag}: {x}' for x in p.evaluate("[...document.querySelectorAll('.table-wrap')].filter(w => w.offsetParent && w.scrollWidth > w.clientWidth + 1).map(w => w.scrollWidth + '/' + w.clientWidth)")]
+    ctx.close()
+    ok('360 px: niciun tabel nu e tăiat și nu cere derulare laterală (RO/EN/DE)', not taiate, '; '.join(taiate[:5]))
     ok('320–1024 px: nicio pagină principală nu iese lateral din ecran', not depasiri, '; '.join(depasiri[:5]))
     b.close()
 
