@@ -318,7 +318,7 @@
         return;
       }
       if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
-      document.title = I.lang === 'ro' ? document.body.dataset.titluRo : `${p.titlu} – ${I.t('meta.title')}`;
+      document.title = I.lang === 'ro' ? document.body.dataset.titluRo : ((document.body.dataset.titluCheie && I.t(document.body.dataset.titluCheie + '.title')) || `${p.titlu} – ${I.t('meta.title')}`);
       const galerie = (p.galerie || []).filter((g) => g && g.imagine);
       const etape = () => [...el.querySelectorAll('.timeline > .tl-item')];
       const deschise = new Set(etape().map((li, i) => (li.querySelector('details[open]') ? i : -1)).filter((i) => i >= 0));
@@ -328,6 +328,10 @@
         <h1>${esc(p.titlu)}</h1>
         ${p.rezumat ? `<p class="lead">${inline(p.rezumat)}</p>` : ''}
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 800px) 100vw, 800px')}${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
+        <aside class="page-meta" aria-label="${esc(I.t('meta.about'))}">
+          ${/^\d{4}-\d{2}-\d{2}$/.test(p.actualizat || '') ? `<dl><div><dt>${esc(I.t('meta.updated'))}</dt><dd><time datetime="${p.actualizat}">${esc(new Date(p.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</time></dd></div></dl>` : ''}
+          <p>${esc(I.t('meta.discPoveste'))}</p>
+        </aside>
         <div class="prose">${window.marked.parse(p.text || '')
           .replace(/<p>\s*\[cronologie\]\s*<\/p>/i, () => cronologie(p.cronologie))
           .replace(/<p>\s*\[donatie\]\s*<\/p>/i, () => casetaDonatie())

@@ -149,6 +149,14 @@ collections:
                 hint: "Doar litere mici, cifre și cratime, fără diacritice. Ex.: povestea-lui-alex"
                 widget: string
                 pattern: ["^[a-z0-9-]+$", "Folosiți doar litere mici, cifre și cratime."]
+              - name: actualizat
+                i18n: duplicate
+                label: Ultima actualizare a textului
+                hint: "Data la care s-a schimbat ultima dată conținutul. Apare pe pagină, lângă nota medicală."
+                widget: datetime
+                type: date
+                format: YYYY-MM-DD
+                required: false
               - name: publicat
                 i18n: duplicate
                 label: Publicat pe site
