@@ -81,6 +81,26 @@ JS = r"""
   const can = doc.querySelector('link[rel="canonical"]'); if (can) can.setAttribute('href', 'https://brateprietene.ro/' + l + '/' + p);
   const og = doc.querySelector('meta[property="og:url"]'); if (og) og.setAttribute('content', 'https://brateprietene.ro/' + l + '/' + p);
   const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'de_DE');
+  // datele structurate (JSON-LD) în limba paginii: titlu, descriere, adresă, limbă
+  const h1 = (live.querySelector('main h1') || {}).textContent, url = 'https://brateprietene.ro/' + l + '/' + p;
+  const BOALA = { en: ['Adenoid cystic carcinoma', 'Salivary glands'], de: ['Adenoid-zystisches Karzinom', 'Speicheldrüsen'] }[l];
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
+    const o = JSON.parse(sc.textContent);
+    if (dv) o.description = dv;
+    if (o['@type'] !== 'NGO') {
+      if ('name' in o && h1) o.name = h1.trim();
+      if ('headline' in o) o.headline = live.title.split(' | ')[0];
+      if ('url' in o) o.url = url;
+      if ('mainEntityOfPage' in o) o.mainEntityOfPage = url;
+      o.inLanguage = l;
+      [].concat(o.about || []).forEach((x) => {
+        if (x['@type'] !== 'MedicalCondition') return;
+        x.name = BOALA[0]; x.alternateName = 'ACC';
+        if (x.associatedAnatomy) x.associatedAnatomy.name = BOALA[1];
+      });
+    } else o.knowsAbout = l === 'en' ? ['cancer', 'adenoid cystic carcinoma', 'clinical trials', 'support for cancer patients'] : ['Krebs', 'adenoid-zystisches Karzinom', 'klinische Studien', 'Unterstützung für Krebspatienten'];
+    sc.textContent = JSON.stringify(o);
+  });
   // 4. adrese relative → absolute; paginile traduse → /l/<pagină>, restul → /<pagină>?lang=l
   const pag = (path) => path.replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
   const fix = (v) => {

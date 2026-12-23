@@ -9,6 +9,7 @@ generarea locală a contractului de sponsorizare (fără niciun request extern),
 tabelele la 360 px (fără depășire orizontală a paginii) și fără erori JS.
 Nu trimite nimic în afara calculatorului: requesturile către alte domenii sunt blocate.
 """
+import json
 import os, sys
 from urllib.parse import urlparse
 
@@ -234,7 +235,7 @@ with sync_playwright() as pw:
             ok(f'HTML static /{_l}/{_pg} (fără JavaScript): fără text în română', not _re2.search('[ăâîșțĂÂÎȘȚ]', _t),
                (_re2.search('.{0,60}[ăâîșțĂÂÎȘȚ].{0,60}', _t) or [''])[0])
 
-    # 7g. Auditul final: politica, Zelle la ban, ACC fără „lastReviewed”, nota EN cu echivalent, contact pentru presă
+    # 7g. Auditul final: politica, puntea, ACC fără „lastReviewed”, nota EN cu echivalent, contact pentru presă
     p.goto(BAZA + '/confidentialitate?lang=ro'); p.wait_for_load_state('networkidle')
     pol = p.locator('main').text_content()
     ok('politica: trimiterea unui mesaj nu e considerată consimțământ explicit',
@@ -246,6 +247,10 @@ with sync_playwright() as pw:
     p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
     _ld = p.locator('script[type="application/ld+json"]').first.text_content()
     ok('ACC: date structurate fără „lastReviewed” (pagina nu e revizuită medical)', 'lastReviewed' not in _ld and 'dateModified' in _ld)
+    for _l in ('en', 'de'):
+        p.goto(BAZA + f'/{_l}/acc'); p.wait_for_load_state('networkidle')
+        _d = json.loads(p.locator('script[type="application/ld+json"]').first.text_content())
+        ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/en/'); p.wait_for_load_state('networkidle')
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
