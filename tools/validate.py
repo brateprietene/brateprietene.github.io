@@ -196,6 +196,56 @@ for f in ('index.html', 'transparenta.html'):
     if total_txt not in html:
         e(f'{f}: copia statică nu conține totalul curent {total_txt} lei; rulați python3 tools/date_statice.py')
 
+# fiecare sumă scrisă static trebuie să vină din transparenta.json (nu doar totalul): prinde o cifră modificată de mână
+def _bloc(html, id_):
+    m = re.search(r'<([a-z0-9]+)[^>]*\sid="%s"[^>]*>' % re.escape(id_), html)
+    if not m:
+        return None
+    z = html.find(f'</{m.group(1)}>', m.end())
+    return html[m.end():z]
+
+
+_tr_h, _ix_h = (R / 'transparenta.html').read_text(encoding='utf-8'), (R / 'index.html').read_text(encoding='utf-8')
+_ut = tr.get('utilizari') or {}
+_chelt = sum(v for k, v in _ut.items() if k != 'disponibil')
+for f, html, id_, v in (('index.html', _ix_h, 'trs-total', intrari), ('index.html', _ix_h, 'trs-spent', _chelt),
+                        ('index.html', _ix_h, 'trs-avail', _ut.get('disponibil', 0)), ('transparenta.html', _tr_h, 'tr-total', intrari)):
+    b = _bloc(html, id_)
+    if b is None or b.strip() != f'{mii(v)} lei':
+        e(f'{f}: #{id_} = {b!r}, dar în transparenta.json e {mii(v)} lei; rulați python3 tools/date_statice.py')
+if per and sf:
+    _bt_e, _bt_u = sf.get('bt_eur', 0) * tr.get('curs_eur', 0), sf.get('bt_usd', 0) * tr.get('curs_usd', 0)
+    _val = [intrari, *su.values(), *_ut.values(), _tot, _fol, sold, _spi, _spo]
+    for p in per:
+        _i, _c = p.get('intrari') or {}, p.get('cheltuieli') or {}
+        _val += [p.get('sold_deschidere', 0), p.get('sold_inchidere', 0), p.get('comisioane', 0), p.get('diferente_curs', 0),
+                 *_i.values(), *_c.values(), sum(_i.values()), sum(_c.values())]
+    _val += list(tot.values()) + [sum(v for (g, _), v in tot.items() if g == 'intrari'), sum(v for (g, _), v in tot.items() if g == 'cheltuieli'),
+             sum(p.get('comisioane', 0) for p in per), sum(p.get('diferente_curs', 0) for p in per)]
+    _val += [sf.get('bt_lei', 0), _bt_e, _bt_u, sf.get('bt_lei', 0) + _bt_e + _bt_u,
+             sf.get('stripe_lei', 0), sf.get('stripe_disponibil_lei', 0), sf.get('stripe_in_decontare_lei', 0)]
+    _permise = {mii(abs(v)) for v in _val}
+    for id_ in ('tr-table', 'tr-bridge', 'rc-table', 'rc-bal'):
+        i = _tr_h.find(f'id="{id_}"')
+        zona = _tr_h[i:_tr_h.find('</table>', i) if id_ != 'tr-table' else _tr_h.find('</tbody>', i)]
+        zona = re.sub(r'≈[^<]*|<small>.*?</small>', '', zona)   # echivalentele în dolari și notele cu cursul
+        for x in re.findall(r'(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])', zona):
+            if x not in _permise:
+                e(f'transparenta.html: #{id_} arată {x} lei, sumă care nu rezultă din transparenta.json; rulați python3 tools/date_statice.py')
+
+# Zelle nu mai e o modalitate de donație: cuvântul poate rămâne doar în istoricul modificărilor (care nu se rescrie)
+for f in [*R.glob('*.html'), *R.glob('articole/*.html'), *R.glob('assets/*.js'), *R.glob('content/*.json'), R / 'admin/config.yml']:
+    if f.name.endswith('.min.js'):
+        continue
+    t = f.read_text(encoding='utf-8')
+    if f.name == 'transparenta.json':
+        t = json.dumps({k: v for k, v in json.loads(t).items() if k != 'changelog'}, ensure_ascii=False)
+    elif f.name == 'transparenta.html':
+        i = t.find('id="rc-log"')
+        t = t[:i] + t[t.find('</ul>', i):]
+    if re.search(r'\bzelle\b', t, re.I):
+        e(f'{f.relative_to(R)}: menționează Zelle în afara istoricului modificărilor (decizie din 23 decembrie 2026)')
+
 # ---------- articole ----------
 art = json.loads((R / 'content/articole.json').read_text(encoding='utf-8'))
 slugs = set()
