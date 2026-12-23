@@ -251,6 +251,35 @@ from urllib.parse import urlsplit, unquote
 import posixpath
 
 
+# Datele de plată: content/plati.json este sursa unică; orice altă valoare din site oprește publicarea
+def iban_ok(x):
+    return int(''.join(str(int(c, 36)) for c in x[4:] + x[:4])) % 97 == 1
+
+
+_pl = json.loads((R / 'content' / 'plati.json').read_text(encoding='utf-8'))
+for _m, _i in _pl['iban'].items():
+    if not iban_ok(_i):
+        e(f'plati.json: IBAN-ul {_m} are cifra de control greșită')
+for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('content/*.json')), R / 'assets/i18n.js', R / 'assets/contract.js', R / 'assets/proiecte.js', R / 'assets/sponsor.js']:
+    _t = _f.read_text(encoding='utf-8')
+    for _x in re.findall(r'\bRO\d{2}(?:(?: |&nbsp;)?[A-Z0-9]{4}){5}\b', _t):
+        if re.sub(r' |&nbsp;', '', _x) not in _pl['iban'].values():
+            e(f'{_f.name}: IBAN necunoscut „{_x}” (vezi content/plati.json)')
+    for _x in re.findall(r'https://(?:donate|buy)\.stripe\.com/[A-Za-z0-9]+', _t):
+        if _x not in _pl['stripe'].values():
+            e(f'{_f.name}: link Stripe necunoscut {_x} (vezi content/plati.json)')
+    for _x in re.findall(r'\bBTRLRO[A-Z0-9]{2,5}\b', _t):
+        if _x != _pl['swift']:
+            e(f'{_f.name}: SWIFT necunoscut {_x}')
+_h = (R / 'index.html').read_text(encoding='utf-8')
+for _m, _u in _pl['stripe'].items():
+    if not re.search(r'data-cur="%s" href="%s"' % (_m, re.escape(_u)), _h):
+        e(f'index.html: butonul de card „{_m}” nu duce la linkul Stripe din content/plati.json')
+for _x in (*_pl['iban'].values(), _pl['cif'], _pl['swift']):
+    if f'data-copy="{_x}"' not in _h:
+        e(f'index.html: lipsește butonul de copiere pentru {_x}')
+
+
 def exista(cale):
     c = (R / cale.lstrip('/')).resolve()
     if not str(c).startswith(str(R)):

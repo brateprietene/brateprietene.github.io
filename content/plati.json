@@ -1,0 +1,12 @@
+{
+  "nota": "Sursa unică pentru datele de plată. tools/validate.py oprește publicarea dacă în site apare alt IBAN, alt link Stripe, alt CIF sau alt SWIFT.",
+  "titular": "Asociația Brațe Prietene",
+  "cif": "54572354",
+  "swift": "BTRLRO22",
+  "iban": { "ron": "RO03BTRLRONCRT0DE8383501", "eur": "RO47BTRLEURCRT0DE8383501", "usd": "RO59BTRLUSDCRT0DE8383501" },
+  "stripe": {
+    "ron": "https://donate.stripe.com/5kQ9AVc5i2YO0Pn9woebu00",
+    "eur": "https://donate.stripe.com/3cIaEZ9XaargapX6kcebu01",
+    "usd": "https://donate.stripe.com/3cI28td9mbvkgOlcIAebu02"
+  }
+}
