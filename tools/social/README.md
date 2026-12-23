@@ -1,9 +1,20 @@
 # Social posts (Facebook + Instagram)
 
-- `post-template.html`: 1080×1080 card. Copy it next to this file (fonts and logo use relative paths `../../`), edit title, sub, 3 cards, sources, 2 comparison boxes, band.
-- `shoot.py`: renders the cards to PNG (needs Playwright + Chromium).
+- `ilustratii.py`: imaginile postărilor, 1080×1080, scene desenate în SVG (needs Playwright + Chromium). `python3 ilustratii.py dosar_iesire 28`.
 - `bold.py "text"`: Unicode bold for the post title.
 - `examples/`: published post texts, for style.
+
+## Imaginile (Alex, 23 decembrie 2026)
+
+Fiecare imagine e o **scenă desenată, caldă și umană**, cu puțin text. Înlocuiește modelul vechi cu trei casete de cifre (`post-template.html`, scos).
+
+- În imagine intră doar: titlul scurt (cel mult două rânduri), **o singură idee** pe un rând, eticheta „Episodul X din 15” la serii și logo-ul. Restul detaliilor rămân în text.
+- Cel mult o cifră statistică, numai dacă e esențială. Fără casete, tabele, liste, surse sau bandă cu episodul următor.
+- Scena arată oameni, animale sau obiecte din poveste, cu personaje prietenoase, în stilul celor din `ilustratii.py`. Personajele sunt simbolice: fără portrete ale unor persoane reale, fără personaje sau mărci cunoscute.
+- Tonul se potrivește cu subiectul: umor doar unde are rost (newsletterul), niciodată pe seama bolii. Fără sânge, răni, corpuri suferinde sau scene care sperie. Verifică și ce se poate înțelege greșit (de exemplu, un robot care ține o inimă la o operație).
+- Ideea din imagine trece prin același audit ca textul și nu promite mai mult decât el.
+- Textul alternativ descrie scena și redă textul din imagine.
+- Privește fiecare PNG înainte de livrare: logo-ul nu acoperă personajele, textul nu iese din cadru.
 
 ## Politica soluțiilor (Alex, 22 decembrie 2026)
 
