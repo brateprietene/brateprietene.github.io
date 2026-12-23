@@ -2,6 +2,11 @@
 (function () {
   'use strict';
   const I = window.I18N || { t: (k) => ({ 'bank.copy': 'Copiază', 'bank.copied': 'Copiat' }[k]) };
+  // Cititoarele de ecran: butoanele au aria-label, deci schimbarea textului în „Copiat” nu se aude; o anunțăm separat
+  const anunt = document.createElement('p');
+  anunt.id = 'copy-status'; anunt.className = 'sr-only'; anunt.setAttribute('role', 'status');
+  document.body.appendChild(anunt);
+  const spune = (t) => { anunt.textContent = ''; setTimeout(() => { anunt.textContent = t; }, 50); };
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('button.copy[data-copy]');
     if (!b) return;
@@ -19,6 +24,7 @@
       const code = b.parentElement && b.parentElement.querySelector('code');
       if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
       b.textContent = I.t('bank.copyManual') || 'Selectat: Ctrl+C';
+      spune(b.textContent);
       clearTimeout(b._t);
       b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); }, 3000);
       return;
@@ -28,6 +34,7 @@
     const ev = b.dataset.trackCopy || (k ? 'copy_' + k.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase()) : 'copy');
     if (window.UI && window.UI.track) window.UI.track(ev);
     b.textContent = I.t('bank.copied');
+    spune(b.textContent);
     b.classList.add('done');
     clearTimeout(b._t);
     b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); b.classList.remove('done'); }, 1800);

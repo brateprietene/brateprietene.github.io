@@ -117,7 +117,7 @@
   //  3. actualizați secțiunea 5 din Politica de confidențialitate (textul e în tools/AUDIT-2026-12.md).
   // Nu se încarcă pe paginile sensibile și nici pentru vizitatorii care cer să nu fie urmăriți (GPC/DNT).
   const ANALITICA = { script: '', id: '' };
-  const FARA_ANALIZA = /\/(cere-sprijin|feedback|multumim)(\.html)?\/?$/;
+  const FARA_ANALIZA = /\/(cere-sprijin|feedback|multumim|acc|resurse|povestea-lui-alex|proiect)(\.html)?\/?$/;
   if (ANALITICA.script && ANALITICA.id && !FARA_ANALIZA.test(location.pathname)
       && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' && window.doNotTrack !== '1') {
     const s = document.createElement('script');
@@ -132,6 +132,7 @@
   // Măsurarea clicurilor (fără date personale): trimite doar numele evenimentului, și numai dacă pe site
   // este activ un instrument de analiză (Umami, Plausible, Google Analytics sau Google Tag Manager).
   function trimite(nume) {
+    if (FARA_ANALIZA.test(location.pathname)) return;
     try {
       if (window.umami && typeof window.umami.track === 'function') window.umami.track(nume);
       if (typeof window.plausible === 'function') window.plausible(nume);
