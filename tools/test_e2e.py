@@ -315,7 +315,11 @@ with sync_playwright() as pw:
     # 10a. Copiere CIF și SWIFT
     ctx, p, erori, _ = pagina_noua(b)
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
-    p.click('details.bank-details > summary')
+    p.evaluate("document.querySelectorAll('details.bank-details').forEach(d => d.open = true)")
+    ro, it = p.locator('#doneaza-romania'), p.locator('#doneaza-international')
+    ok('donații: România (lei, 3,5%, firme) separat de străinătate (euro, dolari, Zelle)',
+       ro.locator('a[data-cur]').count() == 1 and ro.locator('a[data-cur="ron"]').count() == 1 and ro.locator('[data-track=click_230], [data-track=click_company_sponsorship]').count() == 2
+       and it.locator('a[data-cur]').count() == 2 and it.locator('#zelle-toggle').count() == 1 and ro.locator('#zelle-toggle').count() == 0)
     for cod, nume in (('54572354', 'CIF'), ('BTRLRO22', 'SWIFT')):
         btn = p.locator(f'button.copy[data-copy="{cod}"]').first
         btn.scroll_into_view_if_needed(); btn.click()
