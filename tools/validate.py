@@ -263,7 +263,8 @@ for _m, _i in _pl['iban'].items():
 for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('content/*.json')), R / 'assets/i18n.js', R / 'assets/contract.js', R / 'assets/proiecte.js', R / 'assets/sponsor.js']:
     _t = _f.read_text(encoding='utf-8')
     for _x in re.findall(r'\bRO\d{2}(?:(?: |&nbsp;)?[A-Z0-9]{4}){5}\b', _t):
-        if re.sub(r' |&nbsp;', '', _x) not in _pl['iban'].values():
+        # RO49AAAA1B31007593840000 e IBAN-ul-model din standard, folosit ca exemplu în formularul firmelor
+        if re.sub(r' |&nbsp;', '', _x) not in (*_pl['iban'].values(), 'RO49AAAA1B31007593840000'):
             e(f'{_f.name}: IBAN necunoscut „{_x}” (vezi content/plati.json)')
     for _x in re.findall(r'https://(?:donate|buy)\.stripe\.com/[A-Za-z0-9]+', _t):
         if _x not in _pl['stripe'].values():
