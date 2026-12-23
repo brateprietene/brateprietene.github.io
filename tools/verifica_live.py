@@ -8,11 +8,11 @@ import json, pathlib, re, sys, time, urllib.request
 R = pathlib.Path(__file__).resolve().parent.parent
 BAZA = (sys.argv[1] if len(sys.argv) > 1 else 'https://brateprietene.ro').rstrip('/')
 tr = json.loads((R / 'content/transparenta.json').read_text(encoding='utf-8'))
-total = sum((tr.get('surse') or {}).values())
+total = sum((tr.get('surse') or {}).values()) + sum((p.get('intrari') or {}).get('destinatie_speciala') or 0 for p in tr['reconciliere']['perioade'])
 mii = lambda n: f'{round(n):,}'.replace(',', '.')
 
 REPERE = {
-    '/': [mii(total) + ' lei', 'În conturi și la Stripe'],
+    '/': [mii(total) + ' lei', 'total strâns de asociație', 'Alte cauze'],
     '/transparenta': [mii(total) + ' lei', 'Total în conturile bancare', 'din care în curs de decontare', 'De la totalul strâns la sold', 'Total strâns pentru Alex'],
     '/cere-sprijin': ['nu primim documente medicale'],
     '/acc': ['nu a fost revizuit de un medic'],

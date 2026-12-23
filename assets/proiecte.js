@@ -436,7 +436,7 @@
 
   // Transparență (content/transparenta.json): totalul strâns, pe surse, și unde au mers banii
   let trDate = null;
-  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4' };
+  const CULORI_TR = { firme: '#15456f', persoane: '#2f7a66', impozit: '#a8693a', card: '#7fb3a4', alte_cauze: '#8a7bb0' };
   // Tooltip pe bara cu surse: mouse, tastatură (Tab) și atingere pe telefon
   function tooltipBara(bar, tip) {
     if (!bar || !tip || bar._tip) return;
@@ -597,7 +597,13 @@
       const surse = Object.entries(trDate.surse || {}).filter(([, v]) => v > 0);
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
-      const pr = (v) => `${Math.round(v / total * 100)}%`;
+      // sponsorizările cu destinație specială (alte cauze): strâns și plătit, separat de banii pentru Alex
+      const perioade = ((trDate.reconciliere || {}).perioade) || [];
+      const altiIn = perioade.reduce((s, x) => s + (Number((x.intrari || {}).destinatie_speciala) || 0), 0);
+      const altiOut = perioade.reduce((s, x) => s + (Number((x.cheltuieli || {}).destinatie_speciala) || 0), 0);
+      const totalGen = total + altiIn;
+      const surseGen = altiIn > 0 ? [...surse, ['alte_cauze', altiIn]] : surse;
+      const pr = (v) => `${Math.round(v / totalGen * 100)}%`;
       // „actualizat” poate fi o dată (AAAA-LL-ZZ) sau dată și oră (AAAA-LL-ZZTHH:MM, ora României)
       const zi = (x) => {
         const s = String(x || '');
@@ -606,8 +612,8 @@
         return s.includes('T') ? `${data}, ${d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}` : data;
       };
       if (complet) {
-        document.getElementById('tr-total').textContent = suma(total);
-        document.getElementById('tr-usd').textContent = echiv(total);
+        document.getElementById('tr-total').textContent = suma(totalGen);
+        document.getElementById('tr-usd').textContent = echiv(totalGen);
         const rates = document.getElementById('tr-rates');
         if (rates) {
           const zi = trDate.curs_data ? new Date(trDate.curs_data + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -624,24 +630,27 @@
         document.getElementById('tr-updated').textContent = dateTr.join(' · ');
         const textTip = (k, v) => `${I.t('tr.s.' + k)}: ${suma(v)}${echiv(v) ? ` (${echiv(v)})` : ''} · ${pr(v)}`;
         const bar = document.getElementById('tr-bar');
-        bar.innerHTML = surse.map(([k, v]) => `<span tabindex="0" role="img" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / total * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
+        bar.innerHTML = surseGen.map(([k, v]) => `<span tabindex="0" role="img" aria-label="${esc(textTip(k, v))}" data-tip="${esc(textTip(k, v))}" style="width:${(v / totalGen * 100).toFixed(2)}%;background:${CULORI_TR[k] || '#999'}"></span>`).join('');
         tooltipBara(bar, document.getElementById('tr-tip'));
         const leg = document.getElementById('tr-legend');
-        if (leg) leg.innerHTML = surse.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
+        if (leg) leg.innerHTML = surseGen.map(([k, v]) => `<li><i style="background:${CULORI_TR[k] || '#999'}"></i>${esc(I.t('tr.s.' + k))}<b>${esc(suma(v))}<small>${echiv(v) ? esc(echiv(v)) + ' · ' : ''}${pr(v)}</small></b></li>`).join('');
         const uses = document.getElementById('tr-uses');
         if (uses) uses.innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
           .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
-        // Tabelul: doar fondurile gestionate de asociație
+        // Tabelul: totalul asociației, apoi pe proiecte (Alex, alte cauze) și ce e disponibil
         const tab = document.getElementById('tr-table');
         if (tab) {
           const util = trDate.utilizari || {};
           const rand = (cls, eticheta, v, nota, culoare) => `<tr class="${cls}"><th scope="row">${culoare ? `<i style="background:${culoare}"></i>` : ''}${esc(eticheta)}${nota ? `<small>${esc(nota)}</small>` : ''}</th><td>${esc(suma(v))}${echiv(v) ? `<small>${esc(echiv(v))}</small>` : ''}</td></tr>`;
-          let h = rand('grp', I.t('trt.asoc'), total, I.t('trt.asocNote'), '');
+          let h = rand('total', I.t('trt.asoc'), totalGen, I.t('trt.asocNote'), '');
+          h += rand('grp', I.t('trt.alex'), total, '', '');
           h += surse.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
           if (util.alex > 0) h += rand('use', I.t('trt.useAsoc'), util.alex, '', '');
+          if (altiIn > 0) {
+            h += rand('grp', I.t('trt.other'), altiIn, I.t('trt.otherNote'), CULORI_TR.alte_cauze);
+            h += rand('use', I.t('trt.otherPaid'), altiOut, '', '');
+          }
           if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, I.t('trt.dispNote'), '');
-          const alti = (((trDate.reconciliere || {}).perioade) || []).reduce((s, x) => s + (Number((x.cheltuieli || {}).destinatie_speciala) || 0), 0);
-          if (alti > 0) h += rand('use other', I.t('trt.other'), alti, I.t('trt.otherNote'), '');
           tab.innerHTML = h;
         }
         punte(loc);
@@ -654,13 +663,20 @@
         const totalChelt = chelt.reduce((s, [, v]) => s + v, 0);
         const disp = (trDate.utilizari || {}).disponibil || 0;
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        set('trs-total', suma(total));
-        set('trs-spent', suma(totalChelt)); set('trs-spent-usd', echiv(totalChelt));
-        set('trs-spent-label', (chelt.map(([k]) => I.t('tr.u.' + k)).join(' · ') || I.t('trs.spent')));
-        set('trs-avail', suma(disp)); set('trs-avail-usd', echiv(disp));
-        const baza = totalChelt + disp;
-        const seg = (id, v) => { const el = document.getElementById(id); if (el) el.style.width = baza ? `${(v / baza * 100).toFixed(2)}%` : '0'; };
-        seg('trs-seg-spent', totalChelt); seg('trs-seg-avail', disp);
+        set('trs-total', suma(totalGen));
+        // tabelul pe proiecte: strâns, plătit, disponibil (în română sumele sunt în lei, unitatea e în capul de tabel)
+        const n = (v) => (moneda === 'RON' ? nr(v) : suma(v));
+        const altiDisp = altiIn - altiOut;
+        const pct = (c) => `<i class="${c}"></i>`;
+        const linie = (cls, et, a, b, c, i1, i2) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(et)}</th><td>${esc(n(a))}</td><td>${i1}${esc(n(b))}</td><td>${i2}${esc(n(c))}</td></tr>`;
+        const corp = document.getElementById('trs-tab');
+        if (corp) corp.innerHTML = linie('', I.t('trs.pAlex'), total, totalChelt, disp - altiDisp, pct('spent'), pct('avail'))
+          + (altiIn > 0 ? linie('', I.t('trs.pOther'), altiIn, altiOut, altiDisp, pct('other'), '') : '')
+          + linie('sum', I.t('trs.pTotal'), totalGen, totalChelt + altiOut, disp, '', '');
+        const baza = totalChelt + altiOut + disp;
+        const bara = document.getElementById('trs-bar');
+        if (bara) bara.innerHTML = [['spent', totalChelt], ['other', altiOut], ['avail', disp]].filter(([, v]) => v > 0)
+          .map(([c, v]) => `<span class="seg ${c}" style="width:${(v / baza * 100).toFixed(2)}%"></span>`).join('');
         set('trs-updated', `${I.t('trs.asof')} ${zi(trDate.actualizat)}`);
         // diferența dintre totalul strâns și cele două sume afișate: comisioanele, după dobândă și diferențele de curs
         const dif = total - totalChelt - disp;
@@ -671,11 +687,6 @@
         const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
         // în EN/DE, lângă lei și echivalentul în moneda în care sunt afișate celelalte sume
         const difTxt = I.lang === 'ro' ? lei2(difEx) : `${lei2(difEx)} (≈ ${suma(difEx)})`;
-        // plătit altor beneficiari (sponsorizări cu destinație specială), separat de totalul pentru Alex
-        const alti = perR.reduce((s, x) => s + (Number((x.cheltuieli || {}).destinatie_speciala) || 0), 0);
-        const cutie = document.getElementById('trs-other');
-        if (cutie) cutie.hidden = !(alti > 0);
-        set('trs-alti', suma(alti)); set('trs-alti-usd', echiv(alti));
         set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', difTxt) : '');
       }
       section.hidden = false;

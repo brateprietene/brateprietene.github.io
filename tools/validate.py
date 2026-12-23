@@ -190,7 +190,7 @@ except ValueError:
     pass
 
 # copiile statice (prerender) trebuie să conțină totalul curent
-total_txt = mii(intrari)
+total_txt = mii(intrari + tot.get(('intrari', 'destinatie_speciala'), 0))
 for f in ('index.html', 'transparenta.html'):
     html = (R / f).read_text(encoding='utf-8')
     if total_txt not in html:
@@ -208,14 +208,21 @@ def _bloc(html, id_):
 _tr_h, _ix_h = (R / 'transparenta.html').read_text(encoding='utf-8'), (R / 'index.html').read_text(encoding='utf-8')
 _ut = tr.get('utilizari') or {}
 _chelt = sum(v for k, v in _ut.items() if k != 'disponibil')
-for f, html, id_, v in (('index.html', _ix_h, 'trs-total', intrari), ('index.html', _ix_h, 'trs-spent', _chelt),
-                        ('index.html', _ix_h, 'trs-avail', _ut.get('disponibil', 0)), ('index.html', _ix_h, 'trs-alti', tot.get(('cheltuieli', 'destinatie_speciala'), 0)), ('transparenta.html', _tr_h, 'tr-total', intrari)):
+_alti_in, _alti_out = tot.get(('intrari', 'destinatie_speciala'), 0), tot.get(('cheltuieli', 'destinatie_speciala'), 0)
+_gen = intrari + _alti_in
+for f, html, id_, v in (('index.html', _ix_h, 'trs-total', _gen), ('transparenta.html', _tr_h, 'tr-total', _gen)):
     b = _bloc(html, id_)
     if b is None or b.strip() != f'{mii(v)} lei':
         e(f'{f}: #{id_} = {b!r}, dar în transparenta.json e {mii(v)} lei; rulați python3 tools/date_statice.py')
+# tabelul pe proiecte de pe prima pagină: Alex, alte cauze, total × strâns, plătit, disponibil
+_disp = _ut.get('disponibil', 0)
+_ast = [mii(x) for x in (intrari, _chelt, _disp - (_alti_in - _alti_out), _alti_in, _alti_out, _alti_in - _alti_out, _gen, _chelt + _alti_out, _disp)]
+_are = re.findall(r'<td>(?:<i[^>]*></i>)?([^<]*)</td>', _bloc(_ix_h, 'trs-tab') or '')
+if _are != _ast:
+    e(f'index.html: tabelul pe proiecte arată {_are}, dar din transparenta.json rezultă {_ast}; rulați python3 tools/date_statice.py')
 if per and sf:
     _bt_e, _bt_u = sf.get('bt_eur', 0) * tr.get('curs_eur', 0), sf.get('bt_usd', 0) * tr.get('curs_usd', 0)
-    _val = [intrari, *su.values(), *_ut.values(), _tot, _fol, sold, _spi, _spo]
+    _val = [_gen, intrari, *su.values(), *_ut.values(), _tot, _fol, sold, _spi, _spo]
     for p in per:
         _i, _c = p.get('intrari') or {}, p.get('cheltuieli') or {}
         _val += [p.get('sold_deschidere', 0), p.get('sold_inchidere', 0), p.get('comisioane', 0), p.get('diferente_curs', 0),

@@ -97,6 +97,12 @@
   "changelog": [
     {
      "data": "2026-12-23",
+     "ro": "Prima pagină și raportul încep acum cu totalul strâns de asociație, 496.442 lei: 454.471 lei pentru Alex și 41.971 lei pentru alte cauze, plătiți integral. Înainte, sus apărea doar suma pentru Alex. Este o schimbare de prezentare: încasările, plățile și soldul rămân aceleași.",
+     "en": "The home page and the report now start with the total raised by the association, 496,442 lei: 454,471 lei for Alex and 41,971 lei for other causes, paid out in full. Previously, only the amount for Alex appeared at the top. This is a change in presentation: receipts, payments and the balance stay the same.",
+     "de": "Startseite und Bericht beginnen jetzt mit dem insgesamt vom Verein gesammelten Betrag, 496.442 Lei: 454.471 Lei für Alex und 41.971 Lei für andere Zwecke, vollständig ausgezahlt. Vorher stand oben nur der Betrag für Alex. Das ist eine Änderung der Darstellung: Einnahmen, Zahlungen und Saldo bleiben gleich."
+    },
+    {
+     "data": "2026-12-23",
      "ro": "Raportul conține de acum doar banii asociației. Am scos 2.600 $ (12.977 lei), primiți de Alex prin Zelle direct în contul lui personal: nu sunt donații către asociație. Totalul strâns trece de la 467.448 la 454.471 lei, iar suma folosită pentru tratament, de la 239.677 la 226.700 lei. Soldul asociației nu se schimbă. Opțiunea Zelle a fost scoasă de pe site.",
      "en": "From now on, the report covers only the association’s money. We removed $2,600 (12,977 lei) that Alex received through Zelle directly in his personal account: these are not donations to the association. The total raised goes from 467,448 to 454,471 lei, and the amount used for treatment from 239,677 to 226,700 lei. The association’s balance does not change. The Zelle option has been removed from the site.",
      "de": "Ab jetzt enthält der Bericht nur das Geld des Vereins. Wir haben 2.600 $ (12.977 Lei) entfernt, die Alex über Zelle direkt auf sein Privatkonto erhalten hat: Das sind keine Spenden an den Verein. Der Gesamtbetrag geht von 467.448 auf 454.471 Lei zurück, der für die Behandlung verwendete Betrag von 239.677 auf 226.700 Lei. Der Saldo des Vereins ändert sich nicht. Die Zelle-Option wurde von der Website entfernt."
