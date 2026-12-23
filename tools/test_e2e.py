@@ -244,6 +244,9 @@ with sync_playwright() as pw:
     _pt = p.locator('#tr-bridge').inner_text()
     ok('puntea: doar banii asociației, fără Zelle',
        '454.471,21 − 226.700,00' in _pt and 'Zelle' not in _pt, _pt[-300:])
+    for _l, _g in (('ro', 'soția lui Alex'), ('en', 'the wife of Alex'), ('de', 'die Ehefrau von Alex')):
+        p.goto(BAZA + ('/transparenta?lang=ro' if _l == 'ro' else f'/{_l}/transparenta')); p.wait_for_load_state('networkidle')
+        ok(f'transparența {_l}: nota de guvernanță', _g in p.locator('#guvernanta + ul').inner_text())
     p.goto(BAZA + '/acc?lang=ro'); p.wait_for_load_state('networkidle')
     _ld = p.locator('script[type="application/ld+json"]').first.text_content()
     ok('ACC: date structurate fără „lastReviewed” (pagina nu e revizuită medical)', 'lastReviewed' not in _ld and 'dateModified' in _ld)
@@ -252,6 +255,7 @@ with sync_playwright() as pw:
         _d = json.loads(p.locator('script[type="application/ld+json"]').first.text_content())
         ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/en/'); p.wait_for_load_state('networkidle')
+    ok('EN: prima pagină arată și banii plătiți altor beneficiari', p.locator('#trs-other').is_visible() and 'other beneficiaries' in p.locator('#trs-other').inner_text() and '$' in p.locator('#trs-alti').inner_text())
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
     ok('Despre noi: contact pentru presă', 'Pentru presă' in p.locator('main').inner_text())
