@@ -129,7 +129,7 @@ def construieste(luna, test=False):
     alti = sum(abs(x['cheltuieli'].get('destinatie_speciala') or 0) for x in tr['reconciliere']['perioade'])
     if tr['actualizat'] < f'{luna}-01':
         avertizari.append(f"Raportul de transparență e din {tr['actualizat']}, mai vechi decât luna {luna}: actualizează-l întâi.")
-    linii = [('Total strâns pentru Alex (asociație + Zelle)', sum(s.values())),
+    linii = [('Total strâns pentru Alex', sum(s.values())),
              ('Transferate pentru tratamentul lui Alex', u['alex']),
              ('Plăți către alți beneficiari, conform contractelor de sponsorizare', alti),
              ('Sold: în conturile bancare și la Stripe (încă nevirat)', u['disponibil'])]

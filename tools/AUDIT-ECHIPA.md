@@ -36,7 +36,7 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 - Nicio afirmație de fapt neverificabilă (greșeala din decembrie: „Ne-ați întrebat…” fără dovadă că cineva a întrebat). Citatele și atribuirile au sursă.
 - Statutul juridic și fiscal (Registrul entităților, deductibilitate, 501(c)(3), Formular 230/177) se afirmă doar dacă e verificat; donațiile din străinătate nu sunt deductibile.
 - GDPR: nu se publică date de sănătate ale altor persoane; beneficiarii sponsorizărilor cu destinație specială nu se numesc; sponsorii se publică doar cu acordul lor; politica de confidențialitate rămâne valabilă pentru orice flux nou de date.
-- Textul contractelor, datele legale, IBAN-urile, linkurile Stripe și textul de avertizare Zelle se schimbă doar cu acordul explicit al lui Alex sau al Georgianei; la contract se crește versiunea modelului (assets/contract.js, `MODEL`).
+- Textul contractelor, datele legale, IBAN-urile, și linkurile Stripe se schimbă doar cu acordul explicit al lui Alex sau al Georgianei; la contract se crește versiunea modelului (assets/contract.js, `MODEL`).
 - Conflict de interese: orice decizie care îi privește pe Alex sau pe Georgiana (plăți, sponsorizări, comunicare) e semnalată, iar regula de abținere se aplică după ce asociația adoptă politica.
 - Imagini: doar proprii sau cu drept de folosire; nicio fotografie a unei persoane publice.
 
@@ -44,6 +44,6 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 
 - Orice sumă publicată se reconciliază cu extrasele de cont și cu raportul Stripe (sold de deschidere + intrări − comisioane − cheltuieli ± diferențe de curs = sold de închidere).
 - Se spune data situației, cursul BNR folosit și data lui, dacă suma e netă sau brută.
-- Banii gestionați de asociație rămân separați de cei primiți direct de Alex (Zelle).
+- Raportul conține doar banii asociației. Banii primiți personal de Alex (Zelle, scos de pe site pe 23 decembrie 2026) nu se adună și nu se promovează pe site.
 - Afișare conservatoare: nicio reclasificare fără confirmare scrisă de la Alex sau Georgiana; fiecare schimbare are o intrare în changelog (RO/EN/DE).
 - `python3 tools/validate.py` trebuie să dea 0 erori înainte de push.

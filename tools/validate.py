@@ -109,13 +109,9 @@ for p in per:
             e(f'reconciliere {pid}: {nume} = {v!r}; convenția e sumă pozitivă (se scade în formulă), fără -0.0')
 if per and (rc.get('sold_final') or {}).get('data') and _ant and str(_ant) != rc['sold_final']['data']:
     w(f'reconciliere: ultima perioadă se termină pe {_ant}, soldul pe conturi e la {rc["sold_final"]["data"]}')
-z = tr.get('zelle') or {}
-# Zelle: suma în dolari × cursul BNR din data actualizării; rotunjită la leu până la confirmarea contabilului
-# (2.600 $ × 4,9913 = 12.977,38 lei, trecut 12.977); pagina explică rotunjirea sub punte
-if z.get('usd') and tr.get('curs_usd') and abs(z['usd'] * tr['curs_usd'] - (z.get('lei') or 0)) >= 0.5:
-    e(f'zelle.lei = {z.get("lei")} ≠ {z["usd"]} $ × {tr["curs_usd"]} = {z["usd"] * tr["curs_usd"]:.2f} lei')
-if z and (not isinstance(z.get('lei'), (int, float)) or abs(z.get('lei', 0) - (tr.get("surse") or {}).get("zelle", 0)) > 1):
-    e(f'zelle.lei = {z.get("lei")!r} ≠ surse.zelle = {(tr.get("surse") or {}).get("zelle")!r}')
+# Raportul conține doar banii asociației (decizie din 23 decembrie 2026): Zelle nu se mai adună
+if tr.get('zelle') or (tr.get('surse') or {}).get('zelle'):
+    e('transparenta.json: Zelle nu face parte din raportul asociației (decizie din 23 decembrie 2026)')
 util = tr.get('utilizari') or {}
 if per and abs(sold - util.get('disponibil', 0)) > 1:
     e(f'reconciliere: soldul final {sold:.2f} ≠ utilizari.disponibil {util.get("disponibil")}')
@@ -152,8 +148,8 @@ for k in ('corectat', 'verificat'):
 # puntea afișată pe Transparență: total pentru Alex − folosit + dobândă − comisioane ± curs = sold (la ban)
 if per:
     _in = ('persoane', 'impozit', 'firme_contracte', 'firme_177', 'card')
-    _tot = sum(tot.get(('intrari', k), 0) for k in _in) + (z.get('lei') or su.get('zelle', 0))
-    _fol = tot.get(('cheltuieli', 'alex'), 0) + (z.get('lei') or su.get('zelle', 0))
+    _tot = sum(tot.get(('intrari', k), 0) for k in _in)
+    _fol = tot.get(('cheltuieli', 'alex'), 0)
     _punte = _tot - _fol + tot.get(('intrari', 'dobanda'), 0) - sum(p.get('comisioane', 0) for p in per) + sum(p.get('diferente_curs', 0) for p in per)
     if abs(_punte - sold) > 0.01:
         e(f'puntea total → sold: {_punte:.2f} ≠ soldul final {sold:.2f}')

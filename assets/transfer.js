@@ -40,42 +40,6 @@
     b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); b.classList.remove('done'); }, 1800);
   });
 
-  // Zelle (pe pagina principală): butonul deschide chenarul cu explicația și datele
-  const zTog = document.getElementById('zelle-toggle');
-  const zPanel = document.getElementById('zelle-panel');
-  if (zTog && zPanel) {
-    zTog.addEventListener('click', () => {
-      const deschis = zPanel.hidden;
-      zPanel.hidden = !deschis;
-      zTog.setAttribute('aria-expanded', String(deschis));
-      if (deschis) zPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-  }
-
-  // Zelle: numărul de telefon apare doar după clic
-  const zBtn = document.getElementById('zelle-show');
-  if (zBtn) {
-    zBtn.addEventListener('click', () => {
-      const p = ['943', '238', '3530'];
-      // rândul cu telefonul se creează abia acum, ca în pagină să nu existe un câmp gol
-      const box = document.getElementById('zelle-number');
-      if (!document.getElementById('zelle-tel')) {
-        const row = document.createElement('div');
-        row.className = 'zrow';
-        row.innerHTML = '<span class="cp-label"></span><code id="zelle-tel"></code><button type="button" class="copy" id="zelle-copy" data-i18n="bank.copy"></button>';
-        row.querySelector('.cp-label').textContent = I.t('zelle.label') || 'Telefon:';
-        row.querySelector('button').textContent = I.t('bank.copy') || 'Copiază';
-        row.querySelector('button').setAttribute('aria-label', I.t('copy.zelleTel') || 'Copiază numărul de telefon Zelle');
-        box.appendChild(row);
-      }
-      const tel = document.getElementById('zelle-tel');
-      tel.textContent = '+1 (' + p[0] + ') ' + p[1] + '-' + p[2];
-      document.getElementById('zelle-copy').setAttribute('data-copy', '+1' + p.join(''));
-      document.getElementById('zelle-number').hidden = false;
-      zBtn.hidden = true;
-    });
-  }
-
   // Donația cu cardul: moneda evidențiată după limba paginii (română → lei, engleză → dolari, germană → euro)
   function evidentiaza() {
     const lang = (window.I18N && window.I18N.lang) || 'ro';

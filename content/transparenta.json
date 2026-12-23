@@ -1,6 +1,6 @@
 {
   "actualizat": "2026-12-16",
-  "corectat": "2026-12-21",
+  "corectat": "2026-12-23",
   "verificat": "2026-12-21",
   "curs_data": "2026-12-16",
   "curs_usd": 4.9913,
@@ -9,17 +9,11 @@
     "firme": 237363,
     "persoane": 109769,
     "impozit": 51056,
-    "card": 56283,
-    "zelle": 12977
+    "card": 56283
   },
   "utilizari": {
     "alex": 226700,
     "disponibil": 227436
-  },
-  "zelle": {
-    "usd": 2600,
-    "lei": 12977,
-    "nota": "Primite în contul personal al lui Alex din SUA și folosite pentru tratament; nu trec prin conturile asociației și nu apar în bilanțul ei."
   },
   "reconciliere": {
     "perioade": [
@@ -101,6 +95,12 @@
     }
   },
   "changelog": [
+    {
+     "data": "2026-12-23",
+     "ro": "Raportul conține de acum doar banii asociației. Am scos 2.600 $ (12.977 lei), primiți de Alex prin Zelle direct în contul lui personal: nu sunt donații către asociație. Totalul strâns trece de la 467.448 la 454.471 lei, iar suma folosită pentru tratament, de la 239.677 la 226.700 lei. Soldul asociației nu se schimbă. Opțiunea Zelle a fost scoasă de pe site.",
+     "en": "From now on, the report covers only the association’s money. We removed $2,600 (12,977 lei) that Alex received through Zelle directly in his personal account: these are not donations to the association. The total raised goes from 467,448 to 454,471 lei, and the amount used for treatment from 239,677 to 226,700 lei. The association’s balance does not change. The Zelle option has been removed from the site.",
+     "de": "Ab jetzt enthält der Bericht nur das Geld des Vereins. Wir haben 2.600 $ (12.977 Lei) entfernt, die Alex über Zelle direkt auf sein Privatkonto erhalten hat: Das sind keine Spenden an den Verein. Der Gesamtbetrag geht von 467.448 auf 454.471 Lei zurück, der für die Behandlung verwendete Betrag von 239.677 auf 226.700 Lei. Der Saldo des Vereins ändert sich nicht. Die Zelle-Option wurde von der Website entfernt."
+    },
     {
       "data": "2026-12-21",
       "ro": "Zelle rămâne trecut rotunjit la leu, 12.977 lei, ca în varianta verificată cu contabilul asociației; la ban, 2.600 $ × 4,9913 (cursul BNR din 16 decembrie) = 12.977,38 lei. Câteva ore, pagina a arătat valoarea la ban (total 467.448,59 lei); revine la ea doar după confirmarea contabilului. Rotunjirea nu schimbă soldul.",
