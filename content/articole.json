@@ -1,5 +1,32 @@
 [
   {
+    "slug": "galleri-testul-de-sange-pentru-mai-multe-cancere",
+    "data": "2026-12-23",
+    "categorie": "Depistare",
+    "titlu": "Galleri: un test de sânge poate depista mai multe cancere. Poate salva și vieți?",
+    "rezumat": "FDA a aprobat pe 15 decembrie 2026 primul test de sânge pentru depistarea mai multor tipuri de cancer. În studii a identificat aproximativ 1 din 3 cancere; nu se știe încă dacă reduce decesele prin cancer.",
+    "corp": "<p>Pe 15 decembrie 2026, FDA, agenția americană a medicamentului, a aprobat Galleri, un test de sânge care caută semnale asociate mai multor tipuri de cancer. Testul este adesea prezentat drept „testul pentru toate cancerele”. Nu este însă un astfel de test.</p><h2>Ce face testul</h2><p>Tumorile pot elibera în sânge fragmente de ADN. Testul caută aceste semnale și estimează din ce organ ar putea proveni. Testul nu pune un diagnostic: un rezultat pozitiv trebuie urmat de investigații medicale.</p><h2>Pentru cine a fost aprobat</h2><p>În Statele Unite, aprobarea privește adulții de cel puțin 50 de ani, iar testul se face pe bază de prescripție medicală, în condițiile stabilite de FDA. Aprobarea nu se aplică automat în Uniunea Europeană sau în România.</p><h2>Ce au arătat studiile</h2><p>FDA a analizat două studii mari: PATHFINDER 2, desfășurat în Statele Unite și Canada, și NHS-Galleri, desfășurat în Regatul Unit.</p><ul><li>Testul a identificat aproximativ 1 din 3 cancere.</li><li>Rezultatele fals pozitive, adică un semnal de cancer la o persoană care nu are cancer, au fost rare: aproximativ 15 la 10.000 de persoane fără cancer în PATHFINDER 2 și 26 la 10.000 în NHS-Galleri.</li><li>Testul detectează mai greu cancerele aflate în stadii incipiente; sensibilitatea crește odată cu stadiul bolii.</li><li>Un rezultat fără semnal de cancer nu exclude prezența unui cancer.</li></ul><h2>Ce nu se știe încă</h2><p>Nu se știe dacă testul reduce numărul deceselor prin cancer. În studiul NHS-Galleri, cu 142.942 de participanți fără simptome, obiectivul principal nu a fost atins: nu s-a demonstrat o reducere semnificativă a numărului de cancere diagnosticate în stadiile III și IV. Un rezultat secundar privind cancerele în stadiul IV a fost încurajator, dar nu dovedește că testul salvează vieți. Efectul asupra mortalității va fi evaluat în continuarea studiului.</p><h2>Ce înseamnă pentru România</h2><p>Aprobarea FDA este valabilă în Statele Unite, nu în România. Testul nu înlocuiește screeningul recomandat în funcție de vârstă și de risc. Investigațiile potrivite pentru fiecare persoană se stabilesc împreună cu medicul de familie.</p><h2>De reținut</h2><ul><li>Galleri este primul test de sânge pentru mai multe tipuri de cancer aprobat de FDA, pentru adulții de cel puțin 50 de ani din Statele Unite.</li><li>Un rezultat pozitiv nu este un diagnostic, iar un rezultat negativ nu exclude cancerul.</li><li>Nu există încă dovezi că testul reduce decesele prin cancer.</li><li>Screeningul obișnuit rămâne recomandarea de bază.</li></ul>",
+    "surse": [
+      {
+        "text": "U.S. Food and Drug Administration. First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older, comunicat de presă, 15 decembrie 2026",
+        "url": "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"
+      },
+      {
+        "text": "The ASCO Post. Annual Galleri Screening Reduced Stage IV Cancer Diagnoses but Missed Primary Endpoint in First Randomized MCED Trial (studiul NHS-Galleri), iunie 2026",
+        "url": "https://ascopost.com/news/june-2026/annual-galleri-screening-reduced-stage-iv-cancer-diagnoses-but-missed-primary-endpoint-in-first-randomized-mced-trial/"
+      },
+      {
+        "text": "Targeted Oncology. FDA Approves First Multi-Cancer Detection Blood Test, Galleri, 15 decembrie 2026",
+        "url": "https://www.targetedonc.com/view/fda-approves-first-multi-cancer-detection-blood-test-galleri"
+      }
+    ],
+    "postari_buffer": [
+      "6b2965a57b445fa26105e46d",
+      "6b2965a5a56bea5a802db5ae"
+    ],
+    "verificat": "2026-12-23"
+  },
+  {
     "slug": "renuntarea-la-fumat-de-anul-nou-de-unde-se-poate-incepe",
     "data": "2026-12-22",
     "categorie": "Prevenție",
