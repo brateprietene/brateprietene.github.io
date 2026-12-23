@@ -4,7 +4,7 @@
       {
         "titlu": "Povestea lui Alex",
         "slug": "povestea-lui-alex",
-        "actualizat": "2026-12-22",
+        "actualizat": "2026-12-23",
         "publicat": true,
         "rezumat": "Alex are [carcinom adenoid chistic](acc) metastatic, un cancer rar care apare cel mai des în glandele salivare. Din noiembrie 2026 urmează un tratament experimental într-un studiu clinic din Atlanta.",
         "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
@@ -179,7 +179,7 @@
           },
           {
             "data": "Martie 2026",
-            "detalii": "Consult la [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, cu Dr. Glenn Hanna, unul dintre cei mai importanți specialiști în ACC din lume. Pe atunci, Dr. Hanna conducea [Centrul pentru Cancerele Rare de Cap și Gât](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers) de la Dana-Farber și a fost investigator principal în mai multe studii clinice pe ACC. Înainte de consult, biopsia a fost repetată. Pe baza rezultatului histopatologic și a tiparului solid, forma agresivă a ACC, Dr. Hanna mi-a recomandat un studiu clinic cu un medicament experimental. Tot aici s-a stabilit stadiul bolii: stadiul 4C.\n\nDin păcate, unul dintre criteriile de eligibilitate pentru studiu era prezența a cel puțin unei leziuni (metastaze) măsurabile radiologic. Având la momentul respectiv doar metastaze osoase, care sunt considerate ca fiind nemăsurabile radiologic ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), nu am fost admis în studiu. Am rămas înțeleși că ne vom reauzi atunci când boala va progresa și voi avea metastaze măsurabile (la organe, nu la oase).",
+            "detalii": "Consult la [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, cu un medic specializat în ACC. Înainte de consult, biopsia a fost repetată. Pe baza rezultatului histopatologic și a tiparului solid, forma agresivă a ACC, medicul mi-a recomandat un studiu clinic cu un medicament experimental. Tot aici s-a stabilit stadiul bolii: stadiul 4C.\n\nDin păcate, unul dintre criteriile de eligibilitate pentru studiu era prezența a cel puțin unei leziuni (metastaze) măsurabile radiologic. Având la momentul respectiv doar metastaze osoase, care sunt considerate ca fiind nemăsurabile radiologic ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), nu am fost admis în studiu. Am rămas înțeleși că ne vom reauzi atunci când boala va progresa și voi avea metastaze măsurabile (la organe, nu la oase).",
             "in_curs": false,
             "rezumat": "Recomandare pentru un studiu clinic, dar nu eram eligibil: aveam doar metastaze osoase, care nu se pot măsura.",
             "tip": "Consult",
@@ -193,9 +193,9 @@
           },
           {
             "data": "Aprilie – septembrie 2026",
-            "detalii": "**Ce este.** [Abemaciclib](https://www.ema.europa.eu/ro/medicines/human/EPAR/verzenios) (Verzenios) este un medicament oral, sub formă de tablete, din clasa inhibitorilor CDK4/6. Blochează două enzime, CDK4 și CDK6, care au un rol cheie în felul în care celulele cresc și se divid. Astfel, încetinește înmulțirea celulelor tumorale.\n\n**Pentru ce e aprobat.** Deocamdată, doar pentru cancerul de sân cu receptori hormonali pozitivi și HER2 negativ, de obicei împreună cu un tratament hormonal: în forma avansată sau metastatică și, după operație, în forma incipientă cu risc mare de recidivă. Pentru ACC nu e aprobat.\n\n**De ce l-am luat.** Dr. Hanna de la Dana-Farber mi l-a recomandat ca terapie punte: un tratament care să țină boala sub control până devin eligibil pentru studiul clinic recomandat. La Dana-Farber exista și un studiu clinic cu abemaciclib pentru ACC. L-am primit gratuit în România după ce am câștigat un proces cu CNAS.",
+            "detalii": "**Ce este.** [Abemaciclib](https://www.ema.europa.eu/ro/medicines/human/EPAR/verzenios) (Verzenios) este un medicament oral, sub formă de tablete, din clasa inhibitorilor CDK4/6. Blochează două enzime, CDK4 și CDK6, care au un rol cheie în felul în care celulele cresc și se divid. Astfel, încetinește înmulțirea celulelor tumorale.\n\n**Pentru ce e aprobat.** Deocamdată, doar pentru cancerul de sân cu receptori hormonali pozitivi și HER2 negativ, de obicei împreună cu un tratament hormonal: în forma avansată sau metastatică și, după operație, în forma incipientă cu risc mare de recidivă. Pentru ACC nu e aprobat.\n\n**De ce l-am luat.** Medicul de la Dana-Farber mi l-a recomandat ca terapie punte: un tratament care să țină boala sub control până devin eligibil pentru studiul clinic recomandat. La Dana-Farber exista și un studiu clinic cu abemaciclib pentru ACC. L-am primit gratuit în România după ce am câștigat un proces cu CNAS.",
             "in_curs": false,
-            "rezumat": "Terapie punte recomandată de Dr. Hanna, până să devin eligibil pentru studiul clinic. L-am primit gratuit după un proces câștigat cu CNAS.",
+            "rezumat": "Terapie punte recomandată de medicul de la Dana-Farber, până să devin eligibil pentru studiul clinic. L-am primit gratuit după un proces câștigat cu CNAS.",
             "tip": "Tratament",
             "titlu": "Abemaciclib",
             "imagini": [
@@ -238,7 +238,7 @@
             "in_curs": true,
             "titlu": "Atlanta: o lună grea, apoi o gură de oxigen",
             "rezumat": "Am ajuns pe 28 septembrie. A urmat o lună grea, iar pe 6 noiembrie am primit prima doză din tratamentul experimental.",
-            "detalii": "**Sosirea.** Am ajuns în Atlanta pe 28 septembrie 2026. Prima lună și jumătate am stat la un prieten de aici, fost coleg de liceu, care m-a primit în casa lui. Îi sunt profund recunoscător.\n\n**O lună grea.** Octombrie a fost o lună grea. Investigațiile de început au durat mult și au costat foarte mulți bani. Am avut un accident de mașină pe autostradă. Și am început să mă simt rău: frisoane, dureri, insomnii, mobilitate scăzută.\n\n**Prima doză: o gură de oxigen.** Pe 6 noiembrie 2026 am primit prima doză de tratament experimental, într-un studiu clinic din Atlanta. E tratamentul pe care mi-l recomandase Dr. Hanna la Boston. Primesc câte o doză la 28 de zile, iar la fiecare 6 săptămâni fac un RMN care arată dacă tratamentul funcționează.",
+            "detalii": "**Sosirea.** Am ajuns în Atlanta pe 28 septembrie 2026. Prima lună și jumătate am stat la un prieten de aici, fost coleg de liceu, care m-a primit în casa lui. Îi sunt profund recunoscător.\n\n**O lună grea.** Octombrie a fost o lună grea. Investigațiile de început au durat mult și au costat foarte mulți bani. Am avut un accident de mașină pe autostradă. Și am început să mă simt rău: frisoane, dureri, insomnii, mobilitate scăzută.\n\n**Prima doză: o gură de oxigen.** Pe 6 noiembrie 2026 am primit prima doză de tratament experimental, într-un studiu clinic din Atlanta. E tratamentul pe care mi-l recomandase medicul de la Boston. Primesc câte o doză la 28 de zile, iar la fiecare 6 săptămâni fac un RMN care arată dacă tratamentul funcționează.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/atlanta-rasarit-v2.webp",
@@ -269,7 +269,7 @@
       {
         "titlu": "Alex's story",
         "slug": "povestea-lui-alex",
-        "actualizat": "2026-12-22",
+        "actualizat": "2026-12-23",
         "publicat": true,
         "rezumat": "Alex has metastatic [adenoid cystic carcinoma](acc), a rare cancer that most often starts in the salivary glands. Since November 2026 he has been receiving an experimental treatment in a clinical trial in Atlanta.",
         "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
@@ -448,7 +448,7 @@
             "in_curs": false,
             "titlu": "Dana-Farber, Boston",
             "rezumat": "A clinical trial recommended, but I wasn't eligible: I only had bone metastases, which can't be measured.",
-            "detalii": "Consultation at [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, with Dr. Glenn Hanna, one of the world's leading experts in ACC. At the time, Dr. Hanna directed Dana-Farber's [Center for Salivary and Rare Head and Neck Cancers](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers), and he was the lead investigator on several ACC clinical trials. Before the consultation, the biopsy was repeated. Based on the histopathology and the solid pattern, the aggressive form of ACC, Dr. Hanna recommended a clinical trial of an experimental drug. This is also where the disease was staged: stage 4C.\n\nUnfortunately, one of the trial's eligibility criteria was having at least one radiologically measurable lesion (metastasis). Since at the time I only had bone metastases, which are considered non-measurable ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), I wasn't admitted to the trial. We agreed to get back in touch once the disease progressed and I had measurable metastases (in organs, not in bones).",
+            "detalii": "Consultation at [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, with a doctor who specializes in ACC. Before the consultation, the biopsy was repeated. Based on the histopathology and the solid pattern, the aggressive form of ACC, the doctor recommended a clinical trial of an experimental drug. This is also where the disease was staged: stage 4C.\n\nUnfortunately, one of the trial's eligibility criteria was having at least one radiologically measurable lesion (metastasis). Since at the time I only had bone metastases, which are considered non-measurable ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), I wasn't admitted to the trial. We agreed to get back in touch once the disease progressed and I had measurable metastases (in organs, not in bones).",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/dana-farber-boston.webp",
@@ -461,8 +461,8 @@
             "tip": "Tratament",
             "in_curs": false,
             "titlu": "Abemaciclib",
-            "rezumat": "A bridging therapy recommended by Dr. Hanna until I became eligible for the clinical trial. I got it free of charge after winning a lawsuit against Romania's national health insurance fund.",
-            "detalii": "**What it is.** [Abemaciclib](https://www.ema.europa.eu/en/medicines/human/EPAR/verzenios) (Verzenio) is an oral drug, taken as tablets, from the class of CDK4/6 inhibitors. It blocks two enzymes, CDK4 and CDK6, that play a key role in how cells grow and divide, and so slows the multiplication of tumor cells.\n\n**What it's approved for.** So far, only for breast cancer that is hormone receptor-positive and HER2-negative, usually together with hormone therapy: in its advanced or metastatic form and, after surgery, in early-stage disease at high risk of coming back. It is not approved for ACC.\n\n**Why I took it.** Dr. Hanna at Dana-Farber recommended it to me as a bridging therapy: a treatment to keep the disease under control until I became eligible for the recommended clinical trial. Dana-Farber also had a clinical trial of abemaciclib for ACC. I received it free of charge in Romania after winning a lawsuit against CNAS, the national health insurance fund.",
+            "rezumat": "A bridging therapy recommended by my doctor at Dana-Farber until I became eligible for the clinical trial. I got it free of charge after winning a lawsuit against Romania's national health insurance fund.",
+            "detalii": "**What it is.** [Abemaciclib](https://www.ema.europa.eu/en/medicines/human/EPAR/verzenios) (Verzenio) is an oral drug, taken as tablets, from the class of CDK4/6 inhibitors. It blocks two enzymes, CDK4 and CDK6, that play a key role in how cells grow and divide, and so slows the multiplication of tumor cells.\n\n**What it's approved for.** So far, only for breast cancer that is hormone receptor-positive and HER2-negative, usually together with hormone therapy: in its advanced or metastatic form and, after surgery, in early-stage disease at high risk of coming back. It is not approved for ACC.\n\n**Why I took it.** My doctor at Dana-Farber recommended it to me as a bridging therapy: a treatment to keep the disease under control until I became eligible for the recommended clinical trial. Dana-Farber also had a clinical trial of abemaciclib for ACC. I received it free of charge in Romania after winning a lawsuit against CNAS, the national health insurance fund.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/abemaciclib.webp",
@@ -503,7 +503,7 @@
             "in_curs": true,
             "titlu": "Atlanta: a hard month, then a breath of fresh air",
             "rezumat": "I arrived on September 28. A hard month followed, and on November 6 I received my first dose of the experimental treatment.",
-            "detalii": "**Arriving.** I arrived in Atlanta on September 28, 2026. For the first month and a half I stayed with a friend here, a former high school classmate, who took me into his home. I am deeply grateful to him.\n\n**A hard month.** October was a hard month. The initial tests took a long time and cost a great deal of money. I had a car accident on the highway. And I started feeling unwell: chills, pain, insomnia, reduced mobility.\n\n**First dose: a breath of fresh air.** On November 6, 2026 I received my first dose of experimental treatment, in a clinical trial in Atlanta. It is the treatment Dr. Hanna had recommended in Boston. I get one dose every 28 days, and every 6 weeks I have an MRI that shows whether the treatment is working.",
+            "detalii": "**Arriving.** I arrived in Atlanta on September 28, 2026. For the first month and a half I stayed with a friend here, a former high school classmate, who took me into his home. I am deeply grateful to him.\n\n**A hard month.** October was a hard month. The initial tests took a long time and cost a great deal of money. I had a car accident on the highway. And I started feeling unwell: chills, pain, insomnia, reduced mobility.\n\n**First dose: a breath of fresh air.** On November 6, 2026 I received my first dose of experimental treatment, in a clinical trial in Atlanta. It is the treatment the doctor in Boston had recommended. I get one dose every 28 days, and every 6 weeks I have an MRI that shows whether the treatment is working.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/atlanta-rasarit-v2.webp",
@@ -534,7 +534,7 @@
       {
         "titlu": "Alex' Geschichte",
         "slug": "povestea-lui-alex",
-        "actualizat": "2026-12-22",
+        "actualizat": "2026-12-23",
         "publicat": true,
         "rezumat": "Alex hat ein metastasiertes [adenoid-zystisches Karzinom](acc), einen seltenen Krebs, der meist in den Speicheldrüsen entsteht. Seit November 2026 erhält er eine experimentelle Behandlung in einer klinischen Studie in Atlanta.",
         "imagine": "/assets/proiecte/299020345_10160210849710987_5079564297594416851_n.webp",
@@ -713,7 +713,7 @@
             "in_curs": false,
             "titlu": "Dana-Farber, Boston",
             "rezumat": "Empfehlung für eine klinische Studie – aber ich kam nicht infrage: Ich hatte nur Knochenmetastasen, die sich nicht messen lassen.",
-            "detalii": "Konsultation am [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, bei Dr. Glenn Hanna, einem der weltweit führenden Experten für ACC. Damals leitete Dr. Hanna das [Zentrum für Speicheldrüsenkrebs und seltene Kopf-Hals-Tumoren](https://www.dana-farber.org/cancer-care/treatment/head-neck-cancers/programs/salivary-rare-head-neck-cancers) am Dana-Farber und war Studienleiter mehrerer klinischer Studien zum ACC. Vor der Konsultation wurde die Biopsie wiederholt. Auf Grundlage des feingeweblichen Befunds und des soliden Musters, der aggressiven Form des ACC, empfahl mir Dr. Hanna eine klinische Studie mit einem experimentellen Medikament. Hier wurde auch das Stadium festgelegt: Stadium 4C.\n\nLeider war eines der Einschlusskriterien mindestens eine radiologisch messbare Läsion (Metastase). Da ich damals nur Knochenmetastasen hatte, die als nicht messbar gelten ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), wurde ich nicht in die Studie aufgenommen. Wir vereinbarten, uns wieder zu melden, sobald die Krankheit fortschreitet und ich messbare Metastasen habe (in Organen, nicht in den Knochen).",
+            "detalii": "Konsultation am [Dana-Farber Cancer Institute](https://www.dana-farber.org/), Boston, bei einem auf ACC spezialisierten Arzt. Vor der Konsultation wurde die Biopsie wiederholt. Auf Grundlage des feingeweblichen Befunds und des soliden Musters, der aggressiven Form des ACC, empfahl mir der Arzt eine klinische Studie mit einem experimentellen Medikament. Hier wurde auch das Stadium festgelegt: Stadium 4C.\n\nLeider war eines der Einschlusskriterien mindestens eine radiologisch messbare Läsion (Metastase). Da ich damals nur Knochenmetastasen hatte, die als nicht messbar gelten ([RECIST 1.1](https://recist.eortc.org/recist-1-1/)), wurde ich nicht in die Studie aufgenommen. Wir vereinbarten, uns wieder zu melden, sobald die Krankheit fortschreitet und ich messbare Metastasen habe (in Organen, nicht in den Knochen).",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/dana-farber-boston.webp",
@@ -726,8 +726,8 @@
             "tip": "Tratament",
             "in_curs": false,
             "titlu": "Abemaciclib",
-            "rezumat": "Eine Überbrückungstherapie, die mir Dr. Hanna empfahl, bis ich für die klinische Studie infrage kam. Ich bekam es kostenlos, nachdem ich einen Prozess gegen die rumänische Krankenkasse gewonnen hatte.",
-            "detalii": "**Was es ist.** [Abemaciclib](https://www.ema.europa.eu/de/medicines/human/EPAR/verzenios) (Verzenios) ist ein Medikament zum Einnehmen, in Tablettenform, aus der Klasse der CDK4/6-Hemmer. Es blockiert zwei Enzyme, CDK4 und CDK6, die eine Schlüsselrolle dabei spielen, wie Zellen wachsen und sich teilen, und bremst so die Vermehrung der Tumorzellen.\n\n**Wofür es zugelassen ist.** Bisher nur für Brustkrebs, der hormonrezeptor-positiv und HER2-negativ ist, meist zusammen mit einer Hormontherapie: im fortgeschrittenen oder metastasierten Stadium und, nach der Operation, im frühen Stadium mit hohem Rückfallrisiko. Für ACC ist es nicht zugelassen.\n\n**Warum ich es nahm.** Dr. Hanna am Dana-Farber empfahl es mir als Überbrückungstherapie: eine Behandlung, die die Krankheit unter Kontrolle halten sollte, bis ich für die empfohlene klinische Studie infrage kam. Am Dana-Farber gab es auch eine klinische Studie mit Abemaciclib bei ACC. Ich bekam es in Rumänien kostenlos, nachdem ich einen Prozess gegen die CNAS, die staatliche Krankenkasse, gewonnen hatte.",
+            "rezumat": "Eine Überbrückungstherapie, die mir der Arzt am Dana-Farber empfahl, bis ich für die klinische Studie infrage kam. Ich bekam es kostenlos, nachdem ich einen Prozess gegen die rumänische Krankenkasse gewonnen hatte.",
+            "detalii": "**Was es ist.** [Abemaciclib](https://www.ema.europa.eu/de/medicines/human/EPAR/verzenios) (Verzenios) ist ein Medikament zum Einnehmen, in Tablettenform, aus der Klasse der CDK4/6-Hemmer. Es blockiert zwei Enzyme, CDK4 und CDK6, die eine Schlüsselrolle dabei spielen, wie Zellen wachsen und sich teilen, und bremst so die Vermehrung der Tumorzellen.\n\n**Wofür es zugelassen ist.** Bisher nur für Brustkrebs, der hormonrezeptor-positiv und HER2-negativ ist, meist zusammen mit einer Hormontherapie: im fortgeschrittenen oder metastasierten Stadium und, nach der Operation, im frühen Stadium mit hohem Rückfallrisiko. Für ACC ist es nicht zugelassen.\n\n**Warum ich es nahm.** Der Arzt am Dana-Farber empfahl es mir als Überbrückungstherapie: eine Behandlung, die die Krankheit unter Kontrolle halten sollte, bis ich für die empfohlene klinische Studie infrage kam. Am Dana-Farber gab es auch eine klinische Studie mit Abemaciclib bei ACC. Ich bekam es in Rumänien kostenlos, nachdem ich einen Prozess gegen die CNAS, die staatliche Krankenkasse, gewonnen hatte.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/abemaciclib.webp",
@@ -768,7 +768,7 @@
             "in_curs": true,
             "titlu": "Atlanta: ein schwerer Monat, dann endlich wieder durchatmen",
             "rezumat": "Am 28. September kam ich an. Es folgte ein schwerer Monat, und am 6. November bekam ich die erste Dosis der experimentellen Behandlung.",
-            "detalii": "**Die Ankunft.** Am 28. September 2026 kam ich in Atlanta an. Die ersten anderthalb Monate wohnte ich bei einem Freund hier, einem ehemaligen Schulkameraden, der mich bei sich aufgenommen hat. Ich bin ihm zutiefst dankbar.\n\n**Ein schwerer Monat.** Der Oktober war ein schwerer Monat. Die Voruntersuchungen dauerten lange und kosteten sehr viel Geld. Ich hatte einen Autounfall auf der Autobahn. Und es ging mir zunehmend schlecht: Schüttelfrost, Schmerzen, Schlaflosigkeit, eingeschränkte Beweglichkeit.\n\n**Erste Dosis: endlich wieder durchatmen.** Am 6. November 2026 bekam ich die erste Dosis einer experimentellen Behandlung, in einer klinischen Studie in Atlanta. Es ist die Behandlung, die mir Dr. Hanna in Boston empfohlen hatte. Ich bekomme alle 28 Tage eine Dosis, und alle 6 Wochen zeigt ein MRT, ob die Behandlung wirkt.",
+            "detalii": "**Die Ankunft.** Am 28. September 2026 kam ich in Atlanta an. Die ersten anderthalb Monate wohnte ich bei einem Freund hier, einem ehemaligen Schulkameraden, der mich bei sich aufgenommen hat. Ich bin ihm zutiefst dankbar.\n\n**Ein schwerer Monat.** Der Oktober war ein schwerer Monat. Die Voruntersuchungen dauerten lange und kosteten sehr viel Geld. Ich hatte einen Autounfall auf der Autobahn. Und es ging mir zunehmend schlecht: Schüttelfrost, Schmerzen, Schlaflosigkeit, eingeschränkte Beweglichkeit.\n\n**Erste Dosis: endlich wieder durchatmen.** Am 6. November 2026 bekam ich die erste Dosis einer experimentellen Behandlung, in einer klinischen Studie in Atlanta. Es ist die Behandlung, die mir der Arzt in Boston empfohlen hatte. Ich bekomme alle 28 Tage eine Dosis, und alle 6 Wochen zeigt ein MRT, ob die Behandlung wirkt.",
             "imagini": [
               {
                 "imagine": "/assets/proiecte/cronologie/atlanta-rasarit-v2.webp",
