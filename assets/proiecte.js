@@ -640,6 +640,8 @@
           h += surse.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
           if (util.alex > 0) h += rand('use', I.t('trt.useAsoc'), util.alex, '', '');
           if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, I.t('trt.dispNote'), '');
+          const alti = (((trDate.reconciliere || {}).perioade) || []).reduce((s, x) => s + (Number((x.cheltuieli || {}).destinatie_speciala) || 0), 0);
+          if (alti > 0) h += rand('use other', I.t('trt.other'), alti, I.t('trt.otherNote'), '');
           tab.innerHTML = h;
         }
         punte(loc);
@@ -669,6 +671,11 @@
         const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
         // în EN/DE, lângă lei și echivalentul în moneda în care sunt afișate celelalte sume
         const difTxt = I.lang === 'ro' ? lei2(difEx) : `${lei2(difEx)} (≈ ${suma(difEx)})`;
+        // plătit altor beneficiari (sponsorizări cu destinație specială), separat de totalul pentru Alex
+        const alti = perR.reduce((s, x) => s + (Number((x.cheltuieli || {}).destinatie_speciala) || 0), 0);
+        const cutie = document.getElementById('trs-other');
+        if (cutie) cutie.hidden = !(alti > 0);
+        set('trs-alti', suma(alti)); set('trs-alti-usd', echiv(alti));
         set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', difTxt) : '');
       }
       section.hidden = false;

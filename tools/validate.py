@@ -209,7 +209,7 @@ _tr_h, _ix_h = (R / 'transparenta.html').read_text(encoding='utf-8'), (R / 'inde
 _ut = tr.get('utilizari') or {}
 _chelt = sum(v for k, v in _ut.items() if k != 'disponibil')
 for f, html, id_, v in (('index.html', _ix_h, 'trs-total', intrari), ('index.html', _ix_h, 'trs-spent', _chelt),
-                        ('index.html', _ix_h, 'trs-avail', _ut.get('disponibil', 0)), ('transparenta.html', _tr_h, 'tr-total', intrari)):
+                        ('index.html', _ix_h, 'trs-avail', _ut.get('disponibil', 0)), ('index.html', _ix_h, 'trs-alti', tot.get(('cheltuieli', 'destinatie_speciala'), 0)), ('transparenta.html', _tr_h, 'tr-total', intrari)):
     b = _bloc(html, id_)
     if b is None or b.strip() != f'{mii(v)} lei':
         e(f'{f}: #{id_} = {b!r}, dar în transparenta.json e {mii(v)} lei; rulați python3 tools/date_statice.py')

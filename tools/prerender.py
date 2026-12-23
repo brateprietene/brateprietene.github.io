@@ -6,7 +6,7 @@ despre ACC (content/acc.json), cu site-ul servit local:
     python3 tools/prerender.py
 Așa, motoarele de căutare și vizitatorii fără JavaScript văd textul întreg.
 """
-import asyncio, re, sys
+import json, asyncio, re, sys
 from playwright.async_api import async_playwright
 
 BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
@@ -43,6 +43,13 @@ async def main():
             s = s[:a] + html + s[z:]
             if fis == 'acc.html':
                 # data ultimei actualizări (text și datetime) și dateModified din datele structurate, din content/acc.json
+                # sursele din pagină, trecute și în datele structurate (citation)
+                m = re.search(r'(ld\+json">)(.*?)(</script>)', s, re.S)
+                ld = json.loads(m.group(2))
+                i = s.index('id="surse"')
+                ld['citation'] = [{'@type': 'CreativeWork', 'name': re.sub('<[^>]+>', '', t), 'url': u.replace('&amp;', '&')}
+                                  for u, t in re.findall(r'<a href="(http[^"]+)"[^>]*>(.*?)</a>', s[i:s.index('</ul>', i)])]
+                s = s[:m.start(2)] + json.dumps(ld, ensure_ascii=False) + s[m.end(2):]
                 act = await pg.locator('#acc-actualizat').get_attribute('datetime')
                 txt = (await pg.locator('#acc-actualizat').inner_text()).strip()
                 if act:
