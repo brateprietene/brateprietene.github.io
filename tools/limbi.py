@@ -66,7 +66,7 @@ JS = r"""
     });
     doc.querySelector(s).innerHTML = h;
   });
-  doc.querySelectorAll('.doar-ro').forEach((el) => el.remove()); // articolele sunt doar în română
+  if (l === 'de') doc.querySelectorAll('.fara-de').forEach((el) => el.remove()); // articolele, în română, nu apar în germană
   const an = live.querySelector('#anaf-status'), ad = doc.querySelector('#anaf-status');
   if (an && ad && !an.hidden) ad.textContent = an.textContent; // verificarea ANAF din subsol
   // 3. titlu, descriere, limbă, adresă canonică

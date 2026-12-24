@@ -221,13 +221,14 @@ def main():
     carduri = '\n        '.join(card_poza(a, 'articole/') for a in articole[:8])
     sectiune = (
         '  <!--ARTICOLE-START-->\n'
-        '  <section class="home-art doar-ro" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
+        '  <section class="home-art fara-de" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
         '      <div class="home-art-head">\n'
         '        <h2 id="home-art-title" data-i18n="art.homeTitle">Articole recente</h2>\n'
         '        <a class="home-art-all" href="articole/" data-i18n-link="articole/" data-i18n="art.all">Toate articolele</a>\n'
         '      </div>\n'
         '      <p class="home-art-lead" data-i18n="art.lead">Informații despre sănătate pe înțelesul tuturor: '
         'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n'
+        '      <p class="art-lang" data-i18n="art.onlyRo"></p>\n'
         '      <div class="art-carousel" aria-roledescription="carusel" data-i18n-attr="aria-roledescription:art.carousel">\n'
         '        <ul class="art-list art-track" id="art-track" lang="ro">\n        ' + carduri + '\n        </ul>\n'
         '        <div class="art-controls" hidden>\n'
