@@ -66,6 +66,7 @@ JS = r"""
     });
     doc.querySelector(s).innerHTML = h;
   });
+  doc.querySelectorAll('.doar-ro').forEach((el) => el.remove()); // articolele sunt doar în română
   const an = live.querySelector('#anaf-status'), ad = doc.querySelector('#anaf-status');
   if (an && ad && !an.hidden) ad.textContent = an.textContent; // verificarea ANAF din subsol
   // 3. titlu, descriere, limbă, adresă canonică

@@ -256,6 +256,8 @@ with sync_playwright() as pw:
         ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/en/'); p.wait_for_load_state('networkidle')
     _tb = p.locator('.trs-table').inner_text()
+    ok('EN: articolele (doar în română) nu apar pe prima pagină și nici în meniu',
+       p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0)
     ok('EN: sumarul pe proiecte (Alex, alte cauze, total)', all(x in _tb for x in ('Alex', 'Other causes', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
