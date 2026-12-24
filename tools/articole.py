@@ -128,16 +128,20 @@ def main():
     } for a in articole], ensure_ascii=False).replace('</', '<\\/')
 
     def element_timeline(a):
+        # poza, ca pe prima pagină (cerut de Alex, 24 dec 2026); alt gol: titlul de lângă ea spune despre ce e articolul
+        b = f'assets/articole/{a["slug"]}'
+        are_poza = (ROOT / f'{b}.jpg').exists()
+        poza = f'<img class="at-foto" src="../{b}-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">' if are_poza else ''
         return (f'<li class="at-item" data-slug="{a["slug"]}" data-cat="{esc(a["categorie"])}">'
                 f'<div class="at-date"><time datetime="{a["data"]}">{data_ro(a["data"])}</time></div>'
                 f'<div class="at-dot" aria-hidden="true"></div>'
-                f'<div class="at-card"><a href="{a["slug"]}">'
+                f'<div class="at-card{" at-card-foto" if are_poza else ""}"><a href="{a["slug"]}">{poza}<div class="at-text">'
                 f'<span class="art-cat">{esc(a["categorie"])}</span>'
                 f'<h2 class="at-title">{esc(a["titlu"])}</h2>'
                 f'<p class="at-sum">{esc(a["rezumat"])}</p>'
                 f'<p class="at-snippet" hidden></p>'
                 f'<span class="art-meta"><span class="at-date-inline">{data_ro(a["data"])} · </span>{minute(a["corp"])} min de citit</span>'
-                f'</a></div></li>')
+                f'</div></a></div></li>')
 
     subiecte = ''.join(
         f'<button type="button" class="at-topic" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}</button>'
