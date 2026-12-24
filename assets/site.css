@@ -947,6 +947,15 @@ section.home-links { padding: 56px 0 8px; }
 .articles .at-timeline { padding-left: 0; }
 @media (max-width: 700px) { .articles .at-title { font-size: 20px; } }
 .at-card .art-meta { margin: 0; }
+/* poza articolului în listă: lângă text pe ecran mare, deasupra textului pe telefon */
+.at-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.at-card-foto a { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: center; padding: 16px 22px 16px 16px; }
+.at-foto { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; }
+@media (max-width: 700px) {
+  .at-card-foto a { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; }
+  .at-card-foto .at-foto { border-radius: 0; border-bottom: 1px solid var(--line); }
+  .at-card-foto .at-text { padding: 16px 18px 18px; }
+}
 
 /* Audit dec. 2026: tabele lizibile pe mobil, focus pe tabelele derulabile, note de încredere */
 .prose .table-wrap:focus-visible { outline: 3px solid var(--accent, #15456f); outline-offset: 2px; }

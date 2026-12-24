@@ -310,6 +310,24 @@ with sync_playwright() as pw:
 
     ctx.close()
 
+    # 8c. Lista de articole: fiecare articol care are imagine în assets/articole o arată (fără imagine e permis, vezi ARTICOLE.md)
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 844})
+    p.goto(BAZA + '/articole/?lang=ro'); p.wait_for_load_state('networkidle')
+    fara = p.evaluate("""async () => {
+        const rele = [];
+        for (const li of document.querySelectorAll('.at-item')) {
+            const img = li.querySelector('.at-foto');
+            const r = img && img.src.includes('/' + li.dataset.slug + '-640.webp') && await fetch(img.src);
+            if (!r || !r.ok) rele.push(li.dataset.slug);
+        }
+        return rele;
+    }""")
+    fara = [x for x in fara if (pathlib.Path(rad) / 'assets/articole' / f'{x}.jpg').exists()]
+    ok('lista de articole: fiecare articol are poza lui', p.locator('.at-item').count() > 0 and not fara, ', '.join(fara))
+    ok('lista de articole: prima poză se afișează', p.evaluate("(() => { const i = document.querySelector('.at-foto'); return !!i && i.complete && i.naturalWidth > 0; })()"))
+    ok('fără erori JS (lista de articole)', not erori, '; '.join(erori))
+    ctx.close()
+
     # 9. Accesibilitate (axe-core, WCAG 2.2 A/AA): nicio problemă gravă sau critică pe paginile principale, RO și EN
     axe = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendor', 'axe.min.js')).read()
     # reduced_motion: altfel axe poate măsura contrastul la mijlocul animației de apariție
