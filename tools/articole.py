@@ -88,6 +88,18 @@ def card(a, prefix):
             f'</a></li>')
 
 
+def card_poza(a, prefix):
+    """Cardul de pe prima pagină: doar poza și titlul (cerut de Alex, 23 dec 2026)."""
+    b = f'assets/articole/{a["slug"]}'
+    if not (ROOT / f'{b}.jpg').exists():
+        return (f'<li class="art-card art-card-foto"><a href="{prefix}{a["slug"]}">'
+                f'<span class="art-card-title">{esc(a["titlu"])}</span></a></li>')
+    # poza are alt gol: titlul de sub ea spune deja despre ce e articolul, iar linkul are un singur nume
+    return (f'<li class="art-card art-card-foto"><a href="{prefix}{a["slug"]}">'
+            f'<img src="{b}-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">'
+            f'<span class="art-card-title">{esc(a["titlu"])}</span></a></li>')
+
+
 def main():
     articole = json.loads((ROOT / 'content/articole.json').read_text(encoding='utf-8'))
     articole.sort(key=lambda a: a['data'], reverse=True)
@@ -104,7 +116,7 @@ def main():
                   'și nu înlocuiește consultul medicului.</p>')
 
     # Pagina de listă
-    desc = ('Articole despre cancer scrise pe înțelesul tuturor: prevenție, depistare, '
+    desc = ('Articole despre sănătate scrise pe înțelesul tuturor: prevenție, depistare, '
             'date și statistici, nutriție. Cu surse citate.')
     categorii = []
     for a in articole:
@@ -132,7 +144,7 @@ def main():
         for c in categorii)
     corp_idx = (f'<main class="article articles">\n  <div class="wrap">\n'
                 f'    <h1 data-i18n="art.title">Articole</h1>\n'
-                f'    <p class="lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
+                f'    <p class="lead" data-i18n="art.lead">Informații despre sănătate pe înțelesul tuturor: '
                 f'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n    {nota_lb}\n'
                 f'    <div class="at-tools" hidden>\n'
                 f'      <div class="at-search"><label for="at-q" class="sr-only" data-i18n="art.searchLabel">Caută în articole</label>'
@@ -206,17 +218,16 @@ def main():
 
     # Secțiunea de pe prima pagină (cele mai recente 8 articole, în HTML static)
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
-    carduri = '\n        '.join(card(a, 'articole/') for a in articole[:8])
+    carduri = '\n        '.join(card_poza(a, 'articole/') for a in articole[:8])
     sectiune = (
         '  <!--ARTICOLE-START-->\n'
-        '  <section class="home-art" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
+        '  <section class="home-art doar-ro" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
         '      <div class="home-art-head">\n'
         '        <h2 id="home-art-title" data-i18n="art.homeTitle">Articole recente</h2>\n'
         '        <a class="home-art-all" href="articole/" data-i18n-link="articole/" data-i18n="art.all">Toate articolele</a>\n'
         '      </div>\n'
-        '      <p class="home-art-lead" data-i18n="art.lead">Informații despre cancer pe înțelesul tuturor: '
+        '      <p class="home-art-lead" data-i18n="art.lead">Informații despre sănătate pe înțelesul tuturor: '
         'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n'
-        '      <p class="art-lang" data-i18n="art.onlyRo"></p>\n'
         '      <div class="art-carousel" aria-roledescription="carusel" data-i18n-attr="aria-roledescription:art.carousel">\n'
         '        <ul class="art-list art-track" id="art-track" lang="ro">\n        ' + carduri + '\n        </ul>\n'
         '        <div class="art-controls" hidden>\n'
