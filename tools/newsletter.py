@@ -15,7 +15,7 @@ Date folosite (nimic nu se inventează aici):
 Rezultatul: tools/newsletter/out/newsletter-AAAA-LL.html (nu se publică pe site).
 Pașii lunari sunt în tools/NEWSLETTER.md.
 """
-import html, json, os, sys, datetime
+import html, json, os, re, sys, datetime
 
 RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://brateprietene.ro'
@@ -68,6 +68,43 @@ def element(titlu, text, link):
             + p(e(text), f'color:{GRI};font-size:15px;margin:0 0 18px;'))
 
 
+CU_POZA = 8   # câte articole apar cu imagine; restul, doar ca listă de linkuri (altfel emailul devine prea lung)
+
+
+def scurt(text, maxim=150):
+    """Primul enunț din rezumat; emailul trimite la articol, nu îl înlocuiește."""
+    text = ' '.join(str(text).split())
+    prima = re.split(r'(?<=[.!?])\s+(?=[A-ZĂÂÎȘȚ])', text)[0]
+    if len(prima) <= maxim:
+        return prima
+    return prima[:maxim].rsplit(' ', 1)[0].rstrip(',;:–') + '…'
+
+
+def card_poza(a):
+    url = f"{SITE}/articole/{a['slug']}"
+    poza = ''
+    if os.path.exists(os.path.join(RAD, 'assets/articole', a['slug'] + '.jpg')):
+        poza = (f'<a href="{e(url)}" style="text-decoration:none;"><img src="{SITE}/assets/articole/{a["slug"]}.jpg" '
+                f'alt="{e(a.get("imagine_alt") or a["titlu"])}" width="250" style="width:100%;max-width:250px;height:auto;display:block;border:0;border-radius:10px;"></a>')
+    return ('<!--[if mso]><td width="260" valign="top"><![endif]-->'
+            '<div style="display:inline-block;width:100%;max-width:259px;vertical-align:top;">'
+            f'<div style="padding:0 4px 26px;">{poza}'
+            f'<p style="margin:12px 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.35;font-weight:bold;">'
+            f'<a href="{e(url)}" style="color:{ALBASTRU};text-decoration:none;">{e(a["titlu"])}</a></p>'
+            f'<p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:{GRI};">{e(scurt(a.get("rezumat", "")))}</p>'
+            f'<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;">'
+            f'<a href="{e(url)}" style="color:{ALBASTRU};text-decoration:underline;font-weight:bold;">Citește pe site</a></p>'
+            '</div></div><!--[if mso]></td><![endif]-->')
+
+
+def grila(lista):
+    r = ''
+    for i in range(0, len(lista), 2):
+        r += ('<!--[if mso]><table role="presentation" width="520" cellpadding="0" cellspacing="0"><tr><![endif]-->'
+              + ''.join(card_poza(a) for a in lista[i:i + 2]) + '<!--[if mso]></tr></table><![endif]-->')
+    return f'<div style="font-size:0;margin:0 -4px;">{r}</div>'
+
+
 def construieste(luna, test=False):
     an, ll = map(int, luna.split('-'))
     nume_luna = f'{LUNI[ll - 1]} {an}'
@@ -79,7 +116,8 @@ def construieste(luna, test=False):
     extra_f = os.path.join(RAD, 'content/newsletter', f'{luna}.json')
     extra = json.load(open(extra_f)) if os.path.exists(extra_f) else {}
     tr = json.load(open(os.path.join(RAD, 'content/transparenta.json')))
-    avertizari = []
+    avertizari = [f'Articolul „{a["titlu"]}” nu are imagine.' for a in art
+                  if not os.path.exists(os.path.join(RAD, 'assets/articole', a['slug'] + '.jpg'))]
 
     r = []
     # „Vezi în browser”
@@ -105,18 +143,21 @@ def construieste(luna, test=False):
     r.append(rand(p(intro), sus=18))
 
     if articole:
-        c = h2('Articolele lunii') + ''.join(
-            element(a['titlu'], a.get('rezumat', ''), f"{SITE}/articole/{a['slug']}") for a in articole)
+        articole = articole[::-1]  # cele mai noi primele
+        c = h2('Articolele lunii') + grila(articole[:CU_POZA])
+        if articole[CU_POZA:]:
+            c += p('Și încă:', f'color:{GRI};font-size:15px;margin:0 0 6px;') + ''.join(
+                p(f'<a href="{SITE}/articole/{a["slug"]}" style="color:{ALBASTRU};text-decoration:underline;">{e(a["titlu"])}</a>',
+                  'font-size:15px;margin:0 0 8px;') for a in articole[CU_POZA:])
         c += p(f'<a href="{SITE}/articole/" style="color:{ALBASTRU};text-decoration:underline;">Toate articolele</a>',
                'font-size:15px;')
         r.append(rand(c))
     else:
         avertizari.append('Nu e niciun articol publicat în luna aceasta în content/articole.json.')
 
-    nout = [(a['titlu'], a.get('rezumat', ''), f"{SITE}/articole/{a['slug']}") for a in noutati_art]
-    nout += [(n['titlu'], n.get('text', ''), n.get('link')) for n in extra.get('noutati', [])]
-    if nout:
-        r.append(rand(h2('Noutăți și proiecte') + ''.join(element(*n) for n in nout), fond=NUANTA))
+    nout = [(n['titlu'], n.get('text', ''), n.get('link')) for n in extra.get('noutati', [])]
+    if nout or noutati_art:
+        r.append(rand(h2('Noutăți și proiecte') + ''.join(element(*n) for n in nout) + (grila(noutati_art) if noutati_art else ''), fond=NUANTA))
     else:
         avertizari.append('Secțiunea „Noutăți și proiecte” e goală: cere-i lui Alex noutățile lunii.')
 

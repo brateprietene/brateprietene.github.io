@@ -70,6 +70,15 @@ def nav_curent(header, cale):
                           f'href="{cale}" data-i18n-link="{cale}" data-i18n="nav.articles" aria-current="page"')
 
 
+def imagine(a):
+    """Imaginea postării: assets/articole/<slug>.jpg (1080 × 1080), cu varianta .webp făcută de tools/imagini_articole.py."""
+    if not (ROOT / 'assets/articole' / f'{a["slug"]}.jpg').exists():
+        return ''
+    b = f'../assets/articole/{a["slug"]}'
+    return (f'      <figure class="art-foto"><picture><source type="image/webp" srcset="{b}-640.webp 640w, {b}.webp 1080w" sizes="(max-width: 640px) 92vw, 560px">'
+            f'<img src="{b}.jpg" width="1080" height="1080" alt="{esc(a.get("imagine_alt", ""))}" decoding="async"></picture></figure>\n')
+
+
 def card(a, prefix):
     return (f'<li class="art-card"><a href="{prefix}{a["slug"]}">'
             f'<span class="art-cat">{esc(a["categorie"])}</span>'
@@ -149,10 +158,11 @@ def main():
     # Paginile de articol
     for i, a in enumerate(articole):
         url = f'{SITE}/articole/{a["slug"]}'
+        poza = f'{SITE}/assets/articole/{a["slug"]}.jpg' if imagine(a) else f'{SITE}/cover.jpg'
         ld = {
             '@context': 'https://schema.org', '@type': 'Article', 'headline': a['titlu'],
             'description': a['rezumat'], 'datePublished': a['data'], 'dateModified': max(a['data'], a.get('actualizat') or '', a.get('verificat') or ''),
-            'inLanguage': 'ro', 'mainEntityOfPage': url, 'image': f'{SITE}/cover.jpg',
+            'inLanguage': 'ro', 'mainEntityOfPage': url, 'image': poza,
             'author': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene', 'url': SITE + '/'},
             'publisher': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene',
                           'logo': {'@type': 'ImageObject', 'url': f'{SITE}/logo.png'}},
@@ -180,13 +190,17 @@ def main():
                 f'      <p class="art-meta"><time datetime="{a["data"]}">{data_ro(a["data"])}</time> · '
                 f'Asociația Brațe Prietene · {minute(a["corp"])} min de citit</p>\n      {nota_lb}\n'
                 f'      <p class="lead">{esc(a["rezumat"])}</p>\n'
+                + imagine(a) +
                 f'      <div class="prose">{a["corp"]}</div>\n'
                 f'      <section class="art-sources" aria-labelledby="surse-{i}"><h2 id="surse-{i}">Surse</h2><ul>{surse}</ul>{verif}</section>\n'
                 f'      {disclaimer}\n    </article>\n'
                 f'    <section class="art-more" aria-labelledby="altele"><h2 id="altele" data-i18n="art.more">Alte articole</h2>\n'
                 f'      <ul class="art-list">' + ''.join(card(x, '') for x in altele) + '</ul>\n    </section>\n'
                 '  </div>\n</main>')
-        pag = (construieste_head(head, a['titlu'], a['rezumat'], url, 'article', extra) +
+        cap = construieste_head(head, a['titlu'], a['rezumat'], url, 'article', extra)
+        cap = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + poza, cap)
+        cap = re.sub(r'<meta property="og:image:(?:width|height|alt)"[^>]*>\n?', '', cap)
+        pag = (cap +
                '<body data-titlu="dinamic">\n' + nav_curent(header_rel, '../articole/') + corp + footer_rel)
         (out / f'{a["slug"]}.html').write_text(pag, encoding='utf-8')
 

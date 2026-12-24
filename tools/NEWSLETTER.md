@@ -3,6 +3,8 @@
 Un email pe lună, la începutul lunii, despre luna care tocmai s-a încheiat (decizia lui Alex, 19 dec 2026).
 Conținut: articolele publicate, noutățile asociației și proiectele, campaniile în curs, situația din raportul de transparență și, în ianuarie–mai, redirecționarea a 3,5% din impozit.
 
+Articolele apar cu poza lor, titlul, un singur enunț și linkul „Citește pe site”, niciodată cu tot textul (decizia lui Alex, 23 dec 2026). Primele 8 cu imagine, restul ca linkuri (`CU_POZA` în `tools/newsletter.py`). Pozele vin de pe site (`assets/articole/<slug>.jpg`), deci articolele trebuie să fie deja publicate.
+
 Totul trece prin filtrul din `tools/AUDIT-ECHIPA.md` (contabil, jurist, medic).
 
 ## Calendar
