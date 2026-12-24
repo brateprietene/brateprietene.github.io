@@ -13,9 +13,12 @@ Pe Mac, Python-ul proiectului e în afara repository-ului: `PY=../python/bin/pyt
 1. **Început:** `git fetch`, apoi o ramură nouă din `origin/main`. În `main` publică și sarcinile automate, deci nu porni de la o versiune veche. Dacă există modificări nesalvate, întreabă-l pe Alex; nu le șterge.
 2. **Vezi local:** `$PY tools/server.py 8767`, apoi http://127.0.0.1:8767
 3. **Pregătește:** `$PY tools/pregateste.py --teste` regenerează articolele, cifrele statice, CSP-ul, `/en/` și `/de/`, apoi validează și testează. Trebuie 0 erori și toate testele trecute.
-4. **Arată-i lui Alex** ce s-a schimbat și linia de audit (mai jos).
-5. **Publică numai după ce Alex spune da:** commit, `git push -u origin <ramura>`, `gh pr create`, `gh pr merge --squash`. Nu face push direct pe `main` și nici force push.
-6. **Verifică după publicare:** `gh run watch` pentru „Publicare site”, apoi pagina live.
+4. **Review Codex, la orice modificare:** `$PY tools/review_codex.py`, apoi urmează [tools/REVIEW-CODEX.md](tools/REVIEW-CODEX.md): verifici fiecare observație, corectezi ce se confirmă și ține de cerere, reiei pasul 3 dacă ai schimbat ceva. Dacă nu poate rula, îi spui lui Alex; nu îl sari în tăcere.
+5. **Arată-i lui Alex** ce s-a schimbat, rezultatul review-ului (acceptat, respins și de ce) și linia de audit (mai jos).
+6. **Publică numai după ce Alex spune da:** commit, `git push -u origin <ramura>`, `gh pr create`, `gh pr merge --squash`. Nu face push direct pe `main` și nici force push.
+7. **Verifică după publicare:** `gh run watch` pentru „Publicare site”, apoi pagina live.
+
+**Excepții:** sarcina automată care publică articolele din postări are aprobarea permanentă a lui Alex și urmează [tools/ARTICOLE.md](tools/ARTICOLE.md). Sesiunile din cloud (aplicația Claude, sarcinile automate) nu au Codex: acolo pasul 4 nu se aplică.
 
 La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e autentificat, Alex rulează singur `gh auth login --hostname github.com --git-protocol https --web`. Nu cere și nu primi tokenuri sau parole. Pentru commituri folosește adresa noreply de la GitHub, setată doar pentru acest repository.
 
@@ -41,5 +44,6 @@ Româna e în HTML. Engleza și germana sunt în `assets/i18n.js`: orice text no
 
 - Articole: [tools/ARTICOLE.md](tools/ARTICOLE.md)
 - Newsletter: [tools/NEWSLETTER.md](tools/NEWSLETTER.md)
+- Review cu Codex: [tools/REVIEW-CODEX.md](tools/REVIEW-CODEX.md)
 - Postări și imagini: [tools/social/README.md](tools/social/README.md)
 - Biblioteci incluse: [tools/BIBLIOTECI.md](tools/BIBLIOTECI.md)
