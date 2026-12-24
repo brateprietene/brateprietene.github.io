@@ -43,10 +43,10 @@ jobs:
       - name: Doar fișierele publice
         run: |
           mkdir _site
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='tools/' --exclude='_site/' \
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='tools/' --exclude='_site/' \
                 --exclude='*.md' --exclude='__pycache__/' --exclude='.gitignore' ./ _site/
           test -f _site/index.html && test -f _site/CNAME && test -f _site/content/transparenta.json && test -f _site/en/index.html && test -f _site/de/acc.html
-          test ! -e _site/tools && test ! -e _site/README.md
+          test ! -e _site/tools && test ! -e _site/README.md && test ! -e _site/CLAUDE.md && test ! -e _site/.claude
           echo "Fișiere publicate: $(find _site -type f | wc -l)"
 
       - uses: actions/upload-pages-artifact@v3
