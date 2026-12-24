@@ -1081,5 +1081,5 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .art-card-foto a { padding: 0 0 18px; gap: 14px; overflow: hidden; }
 .art-card-foto img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-bottom: 1px solid var(--line); }
 .art-card-foto .art-card-title { padding: 0 18px; font-size: 19px; }
-/* Articolele sunt doar în română: secțiunea și linkurile din meniu nu apar în engleză și germană */
-html:not([lang="ro"]) .doar-ro { display: none !important; }
+/* Articolele sunt în română: apar și în engleză (pentru românii din străinătate), dar nu în germană (cerut de Alex, 23 dec 2026) */
+html[lang="de"] .fara-de { display: none !important; }
