@@ -264,6 +264,10 @@ for i, a in enumerate(art):
     if s in slugs:
         e(f'articole.json: slug duplicat „{s}”')
     slugs.add(s)
+    if s and not (R / 'assets/articole' / f'{s}.jpg').exists():
+        w(f'articole.json: „{s}” nu are imagine (assets/articole/{s}.jpg)')
+    elif s and (not a.get('imagine_alt') or not (R / 'assets/articole' / f'{s}-640.webp').exists()):
+        e(f'articole.json: „{s}”: lipsește imagine_alt sau varianta .webp (python3 tools/imagini_articole.py)')
     if s and not (R / 'articole' / f'{s}.html').exists():
         e(f'articole.json: „{s}” nu are pagina articole/{s}.html; rulați python3 tools/articole.py')
     try:

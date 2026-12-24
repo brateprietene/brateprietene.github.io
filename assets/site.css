@@ -1075,3 +1075,6 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
   .prose .tab-lat tbody tr > td:nth-child(n+3)::before { content: attr(data-eticheta); }
 }
 @media (max-width: 480px) { .acc-page .table-wrap td, .acc-page .table-wrap th { overflow-wrap: anywhere; hyphens: auto; } }
+/* Imaginea postării, în articol */
+.art-foto { margin: 0 0 28px; max-width: 560px; }
+.art-foto img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }

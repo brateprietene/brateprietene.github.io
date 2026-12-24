@@ -12,10 +12,13 @@ Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene d
    - `data`: data publicării postării (AAAA-LL-ZZ, ora României);
    - `categorie`: una dintre `Date și statistici`, `Prevenție`, `Depistare`, `Tratamente`, `Istoria tratamentelor`, `Nutriție`, `Viața cu cancerul`, `Noutăți` (anunțurile asociației);
    - `titlu`, `rezumat` (1–2 propoziții), `corp` (HTML: `<p>`, `<h2>`, `<ul><li>`, `<strong>`), `surse` (listă de texte), `postari_buffer` (ID-urile Facebook și Instagram).
+   - `imagine_alt`: descrierea imaginii postării (textul alternativ din Buffer, corectat dacă articolul a corectat o cifră).
+   **Imaginea postării (cerută de Alex, 23 dec 2026):** fiecare articol are și poza din postare. Fișierele originale sunt pe ramurile `social-*` ale acestui repository (`git ls-tree -r --name-only origin/social-2026-w52 | grep social`; `git show origin/<ramură>:<cale> > /tmp/poza.png`); de exemplu `tools/social/2026-w52/ilustrate/28-foto.jpg` pentru postarea din 28 decembrie. Uită-te la imagine și compară-o cu textul alternativ din Buffer: trebuie să fie chiar cea publicată. Apoi `python3 tools/imagini_articole.py /tmp/poza.png <slug>` (face .jpg și .webp).
+   Cifrele de pe imagine trebuie să fie cele din articol. Dacă nu se potrivesc sau nu găsești originalul, publică articolul fără imagine și spune-i lui Alex; serverul de imagini Buffer nu e accesibil din linia de comandă, așa că îi poți cere poza.
 4. `python3 tools/articole.py` (refăce și secțiunea „Articole recente” de pe prima pagină, cu cele mai noi 8 articole), apoi cache-bust: `NV=$(date +%Y%m%d%H%M); sed -i -E "s#\?v=[0-9]+#?v=$NV#g" *.html articole/*.html`.
 5. `python3 tools/csp.py` (actualizează politica de securitate a paginilor noi), apoi `python3 tools/validate.py` (trebuie 0 erori).
 6. Verifică local (`python3 tools/server.py 8767`): pagina se deschide, fără erori, fără depășire orizontală la 390 px.
-7. Commit și push pe `main`.
+7. `git add assets/articole articole content sitemap.xml index.html`, apoi commit și push pe `main` (și imaginile noi, .jpg și .webp).
 
 ## Cum se rescrie o postare
 - Ton profesional, de articol, nu de social media: fără emoticoane, fără titluri cu litere Unicode bold, fără hashtaguri, fără „dă share”, „urmărește-ne”, „link în bio”.
