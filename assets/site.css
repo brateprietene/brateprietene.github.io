@@ -620,7 +620,7 @@ header .wrap { gap: 12px; }
 .main-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .main-nav > a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; padding: 8px 12px; border-radius: 999px; transition: background .15s, color .15s; white-space: nowrap; }
 .main-nav > a:hover { background: rgba(21, 69, 111, .07); color: var(--accent); }
-.main-nav > a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--copper); border-radius: 0; }
+.main-nav > a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--copper); border-radius: 0; }
 .main-nav > a:focus-visible, .nav-donate:focus-visible, .menu-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .lang-slot { margin-left: 8px; }
 header .nav-donate { flex: none; background: var(--warm); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 9px 20px; border-radius: 999px; white-space: nowrap; transition: background .15s; }
@@ -637,7 +637,7 @@ header .nav-donate:hover { background: var(--warm-dark); }
   .main-nav { display: none; position: absolute; top: calc(100% + 10px); left: 16px; right: 16px; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 40px rgba(21, 69, 111, .16); z-index: 40; }
   .main-nav.open { display: flex; }
   .main-nav > a { padding: 13px 14px; border-radius: 10px; font-size: 17px; }
-  .main-nav > a[aria-current="page"] { box-shadow: none; background: rgba(21, 69, 111, .07); border-radius: 10px; }
+  .main-nav > a[aria-current] { box-shadow: none; background: rgba(21, 69, 111, .07); border-radius: 10px; }
   .lang-slot { margin: 8px 0 2px; padding: 10px 4px 2px; border-top: 1px solid var(--line); display: flex; justify-content: center; }
 }
 @media (max-width: 560px) {
@@ -1008,7 +1008,7 @@ section.home-links { padding: 56px 0 8px; }
 @media (max-width: 560px) { .page-meta dl > div { grid-template-columns: 1fr; gap: 0; } }
 
 /* Pe ecrane late, „Contact” (subsolul) iese din meniu ca să încapă „Newsletter”; rămâne în meniul de pe mobil */
-@media (min-width: 1221px) { .main-nav > a[href="#contact"] { display: none; } .main-nav > a { padding: 8px 10px; } }
+@media (min-width: 1221px) { .main-nav > a { padding: 8px 12px; } }
 
 /* Newsletter: banda de pe prima pagină și fereastra cu formularul Brevo */
 section.newsletter { padding: 48px 0 0; }
@@ -1152,3 +1152,22 @@ html[lang="de"] .fara-de { display: none !important; }
 @media (max-width: 860px) { .trk { grid-template-columns: 1fr 1fr; gap: 10px; } .trk li { padding: 12px; } .trk b { font-size: 20px; } .trk span { font-size: 15px; } .trk small { font-size: 13.5px; } .trk-lead { font-size: 17px; } }
 @media (max-width: 340px) { .trk b { font-size: 18px; } }
 @media print { .trd details::details-content { content-visibility: visible; } }
+
+/* ===================== Structura nouă: pagini pentru pacienți, subsol, 404 (dec. 2026) ===================== */
+.article .subnav { margin-bottom: 28px; }
+.article:has(.subnav) { padding-top: 32px; }
+.subnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.subnav a { display: block; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--accent); font-size: 16px; font-weight: 600; text-decoration: none; }
+.subnav a:hover { border-color: var(--accent); }
+.subnav a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.subnav a:focus-visible, .nf-list a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.help-res { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-legal a { color: var(--accent); text-decoration: none; }
+.foot-legal a:hover { text-decoration: underline; }
+.nf-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.nf-list a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: inherit; text-decoration: none; }
+.nf-list a:hover { border-color: var(--accent); }
+.nf-list strong { display: block; color: var(--accent); font-size: 18px; }
+@media (max-width: 480px) { .subnav a { padding: 8px 13px; font-size: 15px; } }
+@media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr 1fr; } }

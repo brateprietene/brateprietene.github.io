@@ -436,6 +436,34 @@ with sync_playwright() as pw:
     ctx.close()
     ok('360 px: niciun tabel nu e tăiat și nu cere derulare laterală (RO/EN/DE)', not taiate, '; '.join(taiate[:5]))
     ok('320–1024 px: nicio pagină principală nu iese lateral din ecran', not depasiri, '; '.join(depasiri[:5]))
+    # 11. Structura din dec. 2026: meniu cu 4 intrări, drumul pacientului, subsol, pagina 404
+    for limba, asteptat in (('ro', ['Pentru pacienți', 'Despre noi', 'Transparență', 'Articole']),
+                            ('en', ['For patients', 'About us', 'Transparency', 'Articles']),
+                            ('de', ['Für Patienten', 'Über uns', 'Transparenz'])):
+        ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
+        p.goto(f'{BAZA}/?lang={limba}'); p.wait_for_load_state('networkidle')
+        m = [x.inner_text() for x in p.locator('.main-nav > a').all() if x.is_visible()]
+        ok(f'{limba.upper()}: meniul are intrările stabilite', m == asteptat, str(m))
+        ok(f'{limba.upper()}: butonul pentru pacienți e sus pe prima pagină și duce la Cere sprijin',
+           p.locator('.hero a.btn[href$="cere-sprijin"]').is_visible())
+        for pag in ('acc', 'resurse'):
+            p.goto(f'{BAZA}/{pag}?lang={limba}'); p.wait_for_load_state('networkidle')
+            ok(f'{limba.upper()}: /{pag} se încheie cu drumul către Cere sprijin',
+               p.locator('#ai-nevoie-de-sprijin a.btn[href$="cere-sprijin"]').is_visible() and p.locator('.subnav a').count() == 3)
+        legale = p.locator('footer .foot-legal a')
+        ok(f'{limba.upper()}: subsolul are confidențialitate, termeni, feedback, FAQ și newsletter',
+           legale.count() == 3 and p.locator('footer a[data-i18n="faq.title"]').is_visible() and p.locator('footer [data-newsletter]').is_visible())
+        ctx.close()
+    for cale, cheie in (('/adresa-care-nu-exista', 'Pagina nu există'), ('/articole/adresa-veche', 'Pagina nu există'),
+                        ('/en/adresa-care-nu-exista', 'Page not found'), ('/de/adresa-care-nu-exista', 'Seite nicht gefunden')):
+        ctx, p, erori, _ = pagina_noua(b, locale='ro-RO')
+        r = p.goto(BAZA + cale); p.wait_for_load_state('networkidle')
+        linkuri = p.evaluate("[...document.querySelectorAll('main a')].filter(a => a.offsetParent).map(a => a.href)")
+        coduri = [p.request.get(u.split('#')[0]).status for u in linkuri]
+        ok(f'404 la {cale}: mesajul potrivit, stilurile încărcate, linkuri bune',
+           r.status == 404 and p.locator('main h1').inner_text() == cheie and not erori and coduri and set(coduri) == {200}
+           and p.evaluate("getComputedStyle(document.querySelector('.nf-list')).display") == 'grid', f'{r.status} {coduri} {erori}')
+        ctx.close()
     b.close()
 
 esec = [r for r in rezultate if not r[1]]

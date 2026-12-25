@@ -159,7 +159,7 @@ async def main():
             await ctx.close()
             # redirecționări pentru paginile fără versiune statică tradusă
             netraduse = [f for f in glob.glob(os.path.join(RAD, '*.html'))
-                         if os.path.basename(f)[:-5] not in STATICE and os.path.basename(f) != 'index.html'
+                         if os.path.basename(f)[:-5] not in STATICE and os.path.basename(f) not in ('index.html', '404.html')
                          and not os.path.basename(f).startswith('google')]
             for f in netraduse:
                 nume = os.path.basename(f)[:-5]

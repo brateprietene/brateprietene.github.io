@@ -302,6 +302,11 @@ for k in sorted(en - de):
     e(f'i18n.js: cheia „{k}” există în en, dar lipsește în de')
 for k in sorted(de - en):
     e(f'i18n.js: cheia „{k}” există în de, dar lipsește în en')
+# meniul și subsolul: aceeași sursă pe toate paginile (tools/antet_subsol.py)
+import subprocess as _sp
+_as = _sp.run([sys.executable, str(R / 'tools/antet_subsol.py'), '--verifica'], capture_output=True, text=True)
+if _as.returncode:
+    e((_as.stderr or _as.stdout).strip())
 for f in sorted(R.glob('*.html')):
     m = re.search(r'data-titlu-cheie="([^"]+)"', f.read_text(encoding='utf-8'))
     if m:
