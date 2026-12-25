@@ -1125,6 +1125,30 @@ html[lang="de"] .fara-de { display: none !important; }
 .trd summary small { font-size: 14.5px; font-weight: 400; color: var(--muted); }
 .trd-body { padding: 0 0 18px; }
 .trk-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0; }
+.trk em { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.trp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.trp-p { padding: 16px 18px; border-radius: 12px; background: var(--bg); }
+.trp-p h3 { margin: 0 0 6px !important; padding: 0 !important; border: 0 !important; font-size: 18px !important; }
+.trp dl { margin: 0; }
+.trp dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.trp dt { font-size: 16px; } .trp dd { margin: 0; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trp .sold { border-bottom: 0; } .trp .alex .sold dd { color: var(--hope); }
+.trp .fine { margin: 4px 0 0; }
+.trp-per { margin: 14px 0 0; }
+.trk-left.tr-card { border-left: 5px solid var(--hope); }
+.trk-left p { margin: 0 0 8px; } .trk-left ul { margin: 0 0 10px; padding-left: 22px; } .trk-left li { margin: 4px 0; } .trk-left p:last-child { margin: 0; font-weight: 600; }
+@media (max-width: 700px) { .trp { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  /* reconcilierea pe telefon: trimestrul e scris lângă fiecare sumă, iar totalul e pe rândul lui */
+  .rc-table.rc-trim { font-size: 15px; }
+  .rc-table.rc-trim thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rc-table.rc-trim tr { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px 6px 8px; }
+  .rc-table.rc-trim tbody th { padding: 6px 0 2px; font-size: 15px; }
+  .rc-table.rc-trim td, .rc-table.rc-trim td:last-child { padding: 2px 0; border: 0; text-align: left; }
+  .rc-table.rc-trim td::before { content: attr(data-et); display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .rc-table.rc-trim td:last-child { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 4px; font-weight: 600; }
+  .rc-table.rc-trim td:last-child::before { font-size: 14px; }
+}
 @media (max-width: 860px) { .trk { grid-template-columns: 1fr 1fr; gap: 10px; } .trk li { padding: 12px; } .trk b { font-size: 20px; } .trk span { font-size: 15px; } .trk small { font-size: 13.5px; } .trk-lead { font-size: 17px; } }
 @media (max-width: 340px) { .trk b { font-size: 18px; } }
 @media print { .trd details::details-content { content-visibility: visible; } }
