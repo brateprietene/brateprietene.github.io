@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
 BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
 PAGINI = [
     ('index.html', '/', ['proiect-curent', 'trs-total', 'trs-updated', 'trs-bar', 'trs-tab', 'trs-note', 'sponsori-lista'], ['transparenta', 'acum', 'sponsori']),
-    ('transparenta.html', '/transparenta', ['tr-updated', 'tr-total', 'tr-usd', 'tr-bar', 'tr-table', 'tr-rates', 'tr-bridge', 'rc-table', 'rc-bal', 'rc-bal-title', 'rc-log'], ['transparenta']),
+    ('transparenta.html', '/transparenta', ['tr-updated', 'tr-total', 'tr-k-out', 'tr-k-out-note', 'tr-k-fee', 'tr-k-av', 'tr-w-bar', 'tr-w-list', 'tr-w-note', 'tr-bar', 'tr-src', 'tr-table', 'tr-rates', 'tr-bridge', 'rc-table', 'rc-bal', 'rc-bal-title', 'rc-log', 'rc-log-n'], ['transparenta']),
     ('resurse.html', '/resurse', ['linkuri-lista'], ['linkuri']),
 ]
 

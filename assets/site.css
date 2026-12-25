@@ -1092,3 +1092,39 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .art-card-foto .art-card-title { padding: 0 18px; font-size: 19px; }
 /* Articolele sunt în română: apar și în engleză (pentru românii din străinătate), dar nu în germană (cerut de Alex, 23 dec 2026) */
 html[lang="de"] .fara-de { display: none !important; }
+
+/* ===================== Transparență: cifre pe scurt sus, detalii pliate (dec. 2026) ===================== */
+.trk-lead { max-width: 44em; margin: 0 0 6px; font-size: 18px; line-height: 1.55; color: var(--ink); }
+.trk-date { margin: 0 0 18px; font-size: 15px; color: var(--muted); }
+.trk { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.trk li { --c: var(--accent); background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 14px; padding: 16px 18px; }
+.trk .out { --c: #8f5629; } .trk .fee { --c: var(--muted); } .trk .av { --c: var(--hope); }
+.trk span { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.trk b { display: block; font: 600 26px/1.2 "Lora", Georgia, serif; color: var(--c); white-space: nowrap; }
+.trk small { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.trk-block, .article .transparency .trk-block.tr-card { margin-top: 20px; }
+.article .transparency .faq + .trk-block.tr-card { margin-top: 32px; }
+.transparency .trk-block h2, .transparency .trk-where h2 { margin: 0 0 14px; padding: 0; border: 0; font: 600 22px/1.3 "Lora", Georgia, serif; color: var(--accent); }
+.trk-block.faq, .trk-cta { margin-top: 32px; padding: 0; }
+.trk-block .faq-list { max-width: none; }
+.trk-block .tr-how { margin-bottom: 0; }
+.trw-bar { display: flex; height: 26px; border-radius: 13px; overflow: hidden; background: var(--line); }
+.trw-bar span { display: block; min-width: 3px; }
+.trw-bar .out, .trw-list i.out { background: #a8693a; } .trw-bar .fee, .trw-list i.fee { background: var(--muted); } .trw-bar .av, .trw-list i.av { background: var(--hope); }
+.trw-list { list-style: none; margin: 14px 0 8px; padding: 0; }
+.trw-list li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.trw-list i { flex: none; width: 12px; height: 12px; border-radius: 3px; }
+.trw-list b { margin-left: auto; white-space: nowrap; }
+.trd details { border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.trd summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; cursor: pointer; list-style: none; }
+.trd summary::-webkit-details-marker { display: none; }
+.trd summary::after { content: "+"; flex: none; font: 400 24px/1 system-ui, sans-serif; color: var(--copper); }
+.trd details[open] summary::after { content: "−"; }
+.trd summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.tr-card.trd summary h3 { margin: 0; padding: 0; border: 0; font: 600 17px/1.35 "Source Sans 3", system-ui, sans-serif; color: var(--ink); }
+.trd summary small { font-size: 14.5px; font-weight: 400; color: var(--muted); }
+.trd-body { padding: 0 0 18px; }
+.trk-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0; }
+@media (max-width: 860px) { .trk { grid-template-columns: 1fr 1fr; gap: 10px; } .trk li { padding: 12px; } .trk b { font-size: 20px; } .trk span { font-size: 15px; } .trk small { font-size: 13.5px; } .trk-lead { font-size: 17px; } }
+@media (max-width: 340px) { .trk b { font-size: 18px; } }
+@media print { .trd details::details-content { content-visibility: visible; } }

@@ -232,9 +232,18 @@ if per and sf:
     _val += [sf.get('bt_lei', 0), _bt_e, _bt_u, sf.get('bt_lei', 0) + _bt_e + _bt_u,
              sf.get('stripe_lei', 0), sf.get('stripe_disponibil_lei', 0), sf.get('stripe_in_decontare_lei', 0)]
     _permise = {mii(abs(v)) for v in _val}
-    for id_ in ('tr-table', 'tr-bridge', 'rc-table', 'rc-bal'):
+    # cele patru cifre de sus: ajutor + comisioane + sold = încasări + dobândă ± curs (baza barei „Unde sunt banii”)
+    _aj, _com = _fol + _spo, sum(p.get('comisioane', 0) for p in per)
+    if abs(_aj + _com + sold - (_gen + tot.get(('intrari', 'dobanda'), 0) + sum(p.get('diferente_curs', 0) for p in per))) > 1:
+        e('transparenta.json: ajutor + comisioane + sold ≠ încasări + dobândă ± diferențe de curs')
+    for id_, v in (('tr-k-out', _aj), ('tr-k-fee', _com), ('tr-k-av', sold)):
+        if (_bloc(_tr_h, id_) or '').strip() != f'{mii(v)} lei':
+            e(f'transparenta.html: #{id_} = {_bloc(_tr_h, id_)!r}, dar din transparenta.json rezultă {mii(v)} lei; rulați python3 tools/date_statice.py')
+    if _spo and not (isinstance(tr.get('alti_beneficiari'), int) and tr['alti_beneficiari'] > 0):
+        e('transparenta.json: lipsește „alti_beneficiari” (câți alți beneficiari au primit sponsorizările cu destinație specială)')
+    for id_ in ('tr-src', 'tr-table', 'tr-bridge', 'rc-table', 'rc-bal'):
         i = _tr_h.find(f'id="{id_}"')
-        zona = _tr_h[i:_tr_h.find('</table>', i) if id_ != 'tr-table' else _tr_h.find('</tbody>', i)]
+        zona = _tr_h[i:_tr_h.find('</table>', i) if id_ not in ('tr-table', 'tr-src') else _tr_h.find('</tbody>', i)]
         zona = re.sub(r'≈[^<]*|<small>.*?</small>', '', zona)   # echivalentele în dolari și notele cu cursul
         for x in re.findall(r'(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])', zona):
             if x not in _permise:

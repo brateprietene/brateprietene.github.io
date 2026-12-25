@@ -15,6 +15,7 @@
     "alex": 226700,
     "disponibil": 227436
   },
+  "alti_beneficiari": 2,
   "reconciliere": {
     "perioade": [
       {
@@ -95,6 +96,12 @@
     }
   },
   "changelog": [
+    {
+     "data": "2026-12-25",
+     "ro": "Pagina are o structură nouă: patru cifre sus, o bară care arată unde sunt banii și detaliile în secțiuni care se deschid. Spunem acum și câți alți beneficiari au primit sponsorizările cu destinație specială: doi. Este o schimbare de prezentare: încasările, plățile și soldul rămân aceleași, la 16 decembrie 2026.",
+     "en": "The page has a new structure: four figures at the top, a bar showing where the money is, and the details in sections that open. We now also say how many other beneficiaries received the earmarked sponsorships: two. This is a change in presentation: receipts, payments and the balance stay the same, as of 16 December 2026.",
+     "de": "Die Seite hat einen neuen Aufbau: oben vier Zahlen, ein Balken, der zeigt, wo das Geld ist, und die Einzelheiten in aufklappbaren Abschnitten. Wir nennen jetzt auch, wie viele andere Begünstigte die zweckgebundenen Sponsorings erhalten haben: zwei. Das ist eine Änderung der Darstellung: Einnahmen, Zahlungen und Saldo bleiben gleich, Stand 16. Dezember 2026."
+    },
     {
      "data": "2026-12-23",
      "ro": "Prima pagină și raportul încep acum cu totalul strâns de asociație, 496.442 lei: 454.471 lei pentru Alex și 41.971 lei pentru alte cauze, plătiți integral. Înainte, sus apărea doar suma pentru Alex. Este o schimbare de prezentare: încasările, plățile și soldul rămân aceleași.",
