@@ -277,7 +277,7 @@ with sync_playwright() as pw:
     ok('EN: articolele apar, cu nota că sunt în română; newsletterul spune și el limba',
        p.locator('.home-art:visible').count() == 1 and 'Romanian only' in p.locator('.home-art .art-lang').inner_text()
        and p.locator('footer [data-i18n="nav.articles"]').is_visible() and 'in Romanian' in p.locator('[data-i18n="nl.text"]').inner_text())
-    ok('EN: sumarul pe proiecte (Alex, alte cauze, total)', all(x in _tb for x in ('Alex', 'Other causes', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
+    ok('EN: sumarul pe proiecte (Alex, alți beneficiari, total)', all(x in _tb for x in ('Alex', 'Others', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/despre-noi?lang=ro'); p.wait_for_load_state('networkidle')
     ok('Despre noi: contact pentru presă', 'Pentru presă' in p.locator('main').inner_text())
@@ -463,6 +463,26 @@ with sync_playwright() as pw:
         ok(f'404 la {cale}: mesajul potrivit, stilurile încărcate, linkuri bune',
            r.status == 404 and p.locator('main h1').inner_text() == cheie and not erori and coduri and set(coduri) == {200}
            and p.evaluate("getComputedStyle(document.querySelector('.nf-list')).display") == 'grid', f'{r.status} {coduri} {erori}')
+        ctx.close()
+    # 12. Finisarea din dec. 2026: povestea pe capitole, costurile separate, un singur nume pentru banii rămași
+    for limba, short, tag in (('ro', 'Pe scurt', ['Cheltuit', 'Cheltuit', 'Depozit', 'Estimat']), ('en', 'In short', ['Spent', 'Spent', 'Deposit', 'Estimated']),
+                              ('de', 'Kurz gesagt', ['Ausgegeben', 'Ausgegeben', 'Kaution', 'Geschätzt'])):
+        ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 844})
+        p.goto(f'{BAZA}/povestea-lui-alex?lang={limba}'); p.wait_for_load_state('networkidle')
+        cap = p.locator('.tl-cap')
+        ok(f'{limba.upper()} povestea: rezumat, 4 capitole (ultimul deschis), 20 de etape',
+           p.locator('.pe-scurt h2').inner_text() == short and cap.count() == 4 and p.locator('.tl-cap[open]').count() == 1
+           and cap.nth(3).get_attribute('open') is not None and p.locator('.tl-item').count() == 20)
+        ok(f'{limba.upper()} povestea: cheltuit, depozit și estimat, separat', p.locator('.cost-tag').all_inner_texts() == tag, str(p.locator('.cost-tag').all_inner_texts()))
+        cap.nth(0).locator('> summary').click(); cap.nth(0).locator('.tl-item').nth(3).locator('summary').click()
+        ok(f'{limba.upper()} povestea: un capitol și o etapă se deschid', cap.nth(0).locator('.tl-more').first.is_hidden() and cap.nth(0).locator('.tl-item').nth(3).locator('.tl-more').is_visible())
+        t = p.locator('#proiect').text_content()
+        ok(f'{limba.upper()} povestea: fără ziua primei doze și fără cine a recomandat tratamentul (decizia lui Alex, 25.12.2026)',
+           not any(x in t for x in ('6 noiembrie', 'November 6', '6. November', 'medicul de la Boston', 'doctor in Boston', 'Arzt in Boston')) and not erori, str(erori))
+        p.goto(f'{BAZA}/transparenta?lang={limba}'); p.wait_for_load_state('networkidle')
+        av = p.locator('.trk .av > span').inner_text()
+        ok(f'{limba.upper()} transparența: același nume pentru banii rămași, cu împărțirea bancă și Stripe',
+           av in p.locator('#tr-w-list').inner_text() and 'Stripe' in p.locator('#tr-k-split').inner_text() and '{' not in p.locator('main').inner_text(), av)
         ctx.close()
     b.close()
 

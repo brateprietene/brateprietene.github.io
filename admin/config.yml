@@ -184,6 +184,7 @@ collections:
                 label: Povestea
                 hint: "Pe rânduri separate: [cronologie] = locul cronologiei de mai jos; [donatie] = caseta cu butoanele Donează și Distribuie. La fel în engleză și germană."
                 widget: markdown
+              - { name: pe_scurt, label: "Pe scurt (începutul paginii)", widget: markdown, i18n: true, required: false, hint: "Apare imediat sub titlu. Dacă e gol, apare rezumatul." }
               - name: cronologie
                 i18n: true
                 label: Cronologie
@@ -210,6 +211,8 @@ collections:
                     widget: boolean
                     default: false
                     required: false
+                  - { name: capitol, label: "Titlu de capitol (doar la prima etapă a capitolului)", widget: string, i18n: true, required: false, hint: "Etapele de aici până la următorul titlu se grupează într-o secțiune care se deschide." }
+                  - { name: capitol_perioada, label: "Perioada capitolului", widget: string, i18n: true, required: false }
                   - name: separator
                     i18n: true
                     label: Separator înaintea etapei (opțional)

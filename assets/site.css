@@ -177,8 +177,8 @@
   .tl-item > .dot { position: absolute; left: -27px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--tl); box-shadow: 0 0 0 4px var(--bg); }
   .tl-card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--tl); border-radius: 12px; padding: 16px 20px; }
   .tl-date { font-size: 14px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--tl); }
-  .tl-live { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; letter-spacing: .04em; background: var(--tl); color: #fff; vertical-align: 1px; }
-  .prose .tl-card h3 { font: 600 20px/1.3 "Lora", Georgia, serif; margin: 4px 0 6px; }
+  .tl-live { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 14px; letter-spacing: .02em; background: var(--tl); color: #fff; vertical-align: 1px; }
+  .prose .tl-card .tl-titlu { font: 600 20px/1.3 "Lora", Georgia, serif; margin: 4px 0 6px; }
   .prose .tl-card .tl-sum { font-size: 17px; line-height: 1.55; margin: 0; color: var(--muted); }
   .tl-card details { margin-top: 10px; }
   .tl-card summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: 16px; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
@@ -267,7 +267,7 @@
   /* Pagina poveștii: cuprins, caseta de donație, distribuire, butonul plutitor */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .toc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 32px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  .toc .toc-label { width: 100%; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .toc .toc-label { width: 100%; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
   .toc a { font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
   .toc a:hover { border-color: var(--accent); }
   .prose h2 { scroll-margin-top: 16px; }
@@ -329,7 +329,7 @@
   .tl-photos img { width: 100%; height: 250px; object-fit: cover; object-position: 50% 40%; border-radius: 10px; display: block; background: var(--bg); }
   .tl-photos.n2 img { height: 190px; }
   .tl-photos.n3 img { height: 140px; }
-  .tl-photos figcaption { font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 5px; }
+  .tl-photos figcaption { font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 5px; }
   @media (max-width: 560px) {
     .tl-photos img { height: 240px; }
     .tl-photos.n3 { grid-template-columns: 1fr 1fr; }
@@ -706,7 +706,7 @@ footer { padding: 40px 0 20px; font-size: 15px; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
 .foot-grid .foot-name { font: 600 18px/1.3 "Lora", Georgia, serif; color: var(--accent); margin: 0 0 6px; }
 .foot-grid p { margin: 0 0 8px; line-height: 1.5; }
-.foot-grid h2 { font: 700 13px/1.3 "Source Sans 3", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5b6168; margin: 4px 0 10px; }
+.foot-grid h2 { font: 700 14px/1.3 "Source Sans 3", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5b6168; margin: 4px 0 10px; }
 .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .foot-grid a { color: var(--accent); text-decoration: none; }
 .foot-grid a:hover { text-decoration: underline; }
@@ -792,7 +792,7 @@ section.tr-summary { padding: 8px 0 64px; }
 .trs-link { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
 .trs-link:hover { border-bottom-color: #fff; }
 .trs-link:focus-visible { outline: 3px solid #e0a76f; outline-offset: 3px; }
-@media (max-width: 560px) { .trs-card { padding: 22px 18px; } .trs-table { font-size: 15px; } .trs-table thead th { font-size: 13px; } }
+@media (max-width: 560px) { .trs-card { padding: 22px 18px; } .trs-table { font-size: 15px; } .trs-table thead th { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
 .mission .help-btn { margin-top: 12px; }
 /* antet pe desktop: limbile doar cu steaguri, ca să încapă și linkul FAQ */
@@ -1046,7 +1046,7 @@ section.help-cta { padding: 28px 0 8px; }
 section.tr-summary { padding: 8px 0 56px; }
 .tr-card .tr-asoc { margin-top: -4px; }
 /* Subsol: verificarea automată în registrul ANAF */
-.foot-anaf { font-size: 13px; color: #5a6470; } /* contrast 5:1 pe fondul subsolului (WCAG 1.4.3) */
+.foot-anaf { font-size: 14px; color: #5a6470; } /* contrast 5:1 pe fondul subsolului (WCAG 1.4.3) */
 /* Linkurile din textul subsolului se recunosc și fără culoare (WCAG 1.4.1) */
 .foot-org p a:not([href^="mailto:"]) { text-decoration: underline; text-underline-offset: 2px; }
 /* Spațiu mai mic între rezumatul transparenței și „Ne sunt alături” */
@@ -1125,7 +1125,7 @@ html[lang="de"] .fara-de { display: none !important; }
 .trd summary small { font-size: 14.5px; font-weight: 400; color: var(--muted); }
 .trd-body { padding: 0 0 18px; }
 .trk-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0; }
-.trk em { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.trk em { display: block; margin-top: 8px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--muted); }
 .trp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .trp-p { padding: 16px 18px; border-radius: 12px; background: var(--bg); }
 .trp-p h3 { margin: 0 0 6px !important; padding: 0 !important; border: 0 !important; font-size: 18px !important; }
@@ -1149,7 +1149,7 @@ html[lang="de"] .fara-de { display: none !important; }
   .rc-table.rc-trim td:last-child { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 4px; font-weight: 600; }
   .rc-table.rc-trim td:last-child::before { font-size: 14px; }
 }
-@media (max-width: 860px) { .trk { grid-template-columns: 1fr 1fr; gap: 10px; } .trk li { padding: 12px; } .trk b { font-size: 20px; } .trk span { font-size: 15px; } .trk small { font-size: 13.5px; } .trk-lead { font-size: 17px; } }
+@media (max-width: 860px) { .trk { grid-template-columns: 1fr 1fr; gap: 10px; } .trk li { padding: 12px; } .trk b { font-size: 20px; } .trk span { font-size: 15px; } .trk small { font-size: 14px; } .trk-lead { font-size: 17px; } }
 @media (max-width: 340px) { .trk b { font-size: 18px; } }
 @media print { .trd details::details-content { content-visibility: visible; } }
 
@@ -1171,3 +1171,30 @@ html[lang="de"] .fara-de { display: none !important; }
 .nf-list strong { display: block; color: var(--accent); font-size: 18px; }
 @media (max-width: 480px) { .subnav a { padding: 8px 13px; font-size: 15px; } }
 @media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ===================== Finisare UX (dec. 2026): povestea pe capitole, costurile, banii rămași ===================== */
+.pe-scurt { margin: 0 0 28px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 14px; }
+.pe-scurt h2 { margin: 0 0 10px; font: 600 24px/1.25 "Lora", Georgia, serif; color: var(--accent); }
+.pe-scurt p { margin: 0 0 10px; font-size: 18px; line-height: 1.55; } .pe-scurt p:last-child { margin: 0; }
+.tl-cap { border-top: 1px solid var(--line); } .tl-cap:last-of-type { border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.tl-cap > summary { position: relative; display: block; padding: 16px 44px 16px 0; cursor: pointer; list-style: none; }
+.tl-cap > summary::-webkit-details-marker { display: none; }
+.tl-cap > summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 400 28px/1 system-ui, sans-serif; color: var(--copper); }
+.tl-cap[open] > summary::after { content: "−"; }
+.tl-cap > summary:focus-visible, .cost-c summary:focus-visible, .cost-luni > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.prose .tl-cap > summary h3 { margin: 0; font: 600 21px/1.3 "Lora", Georgia, serif; color: var(--accent); }
+.tl-cap > summary span { display: block; margin-top: 2px; font-size: 16px; color: var(--muted); }
+.cost-carduri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.cost-c { --c: #8a4b12; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; }
+.cost-c.dep { --c: var(--accent); } .cost-c.est { --c: #5b6168; border-style: solid dashed dashed; }
+.prose .cost-c .cost-tag { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border: 1px solid var(--c); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--c); }
+.prose .cost-c h3 { margin: 0; font: 600 19px/1.3 "Lora", Georgia, serif; color: var(--accent); }
+.prose .cost-c .cost-sum { margin: 4px 0 8px; font: 600 25px/1.25 "Lora", Georgia, serif; color: var(--c); }
+.prose .cost-c p, .prose .cost-c li { font-size: 16.5px; line-height: 1.5; } .prose .cost-c p { margin: 0 0 8px; } .prose .cost-c ul { margin: 0 0 8px; padding-left: 20px; }
+.cost-c summary, .cost-luni > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
+.cost-luni { margin: 0 0 20px; }
+.trk-split { margin: -6px 0 20px; font-size: 16.5px; line-height: 1.5; color: var(--muted); }
+.foot-grid li a, .foot-legal a { display: inline-block; min-height: 24px; line-height: 24px; }
+.cost-c.dep, .cost-c.est { grid-column: 1 / -1; }
+@media (max-width: 700px) { .cost-carduri { grid-template-columns: 1fr; } }
+@media print { .tl-cap::details-content, .cost-luni::details-content { content-visibility: visible; } }

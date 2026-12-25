@@ -97,6 +97,12 @@
   },
   "changelog": [
     {
+      "data": "2026-12-25",
+      "ro": "Banii rămași au acum același nume peste tot: „Rămași pentru Alex”. Sub cele patru cifre spunem cât era în bancă și cât la Stripe, iar diferența de 335,50 lei apare pe componente: comisioane, dobândă și diferențe de curs. „Alte cauze” se numește acum „alți beneficiari”. Este o schimbare de prezentare: cifrele rămân aceleași, la 16 decembrie 2026.",
+      "en": "The money left now has the same name everywhere: “Remaining for Alex”. Below the four figures we say how much was in the bank and how much at Stripe, and the 335.50 lei difference is shown by component: fees, interest and exchange-rate differences. “Other causes” is now called “other beneficiaries”. This is a change in presentation: the figures stay the same, as of 16 December 2026.",
+      "de": "Das verbliebene Geld heißt jetzt überall gleich: „Verblieben für Alex“. Unter den vier Zahlen steht, wie viel auf der Bank und wie viel bei Stripe lag, und die Differenz von 335,50 Lei ist nach Bestandteilen aufgeschlüsselt: Gebühren, Zinsen und Wechselkursdifferenzen. „Andere Zwecke“ heißt jetzt „andere Begünstigte“. Das ist eine Änderung der Darstellung: Die Zahlen bleiben gleich, Stand 16. Dezember 2026."
+    },
+    {
      "data": "2026-12-25",
      "ro": "Pagina are o structură nouă: patru cifre sus, o bară care arată unde sunt banii și detaliile în secțiuni care se deschid. Spunem acum și câți alți beneficiari au primit sponsorizările cu destinație specială: doi. Este o schimbare de prezentare: încasările, plățile și soldul rămân aceleași, la 16 decembrie 2026.",
      "en": "The page has a new structure: four figures at the top, a bar showing where the money is, and the details in sections that open. We now also say how many other beneficiaries received the earmarked sponsorships: two. This is a change in presentation: receipts, payments and the balance stay the same, as of 16 December 2026.",
