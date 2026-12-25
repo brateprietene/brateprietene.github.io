@@ -7,6 +7,18 @@ class H(http.server.SimpleHTTPRequestHandler):
         if cale != '/' and '.' not in os.path.basename(cale) and os.path.exists('.' + cale + '.html'):
             self.path = cale + '.html' + self.path[len(cale):]
         return super().send_head()
+    def send_error(self, code, message=None, explain=None):
+        # ca GitHub Pages: orice adresă inexistentă primește 404.html, cu codul 404
+        if code == 404 and os.path.exists('404.html'):
+            corp = open('404.html', 'rb').read()
+            self.send_response(404)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(corp)))
+            self.end_headers()
+            if self.command != 'HEAD':
+                self.wfile.write(corp)
+            return
+        super().send_error(code, message, explain)
     def log_message(self, *a): pass
 
 http.server.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1]) if len(sys.argv) > 1 else 8767), H).serve_forever()

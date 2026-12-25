@@ -100,6 +100,24 @@ def card_poza(a, prefix):
             f'<span class="art-card-title">{esc(a["titlu"])}</span></a></li>')
 
 
+# teme apropiate, când o categorie are prea puține articole
+APROAPE = {'Prevenție': ('Nutriție', 'Depistare'), 'Nutriție': ('Prevenție',), 'Depistare': ('Prevenție', 'Date și statistici'),
+           'Date și statistici': ('Depistare', 'Prevenție'), 'Viața cu cancerul': ('Nutriție', 'Prevenție'), 'Noutăți': ('Viața cu cancerul', 'Prevenție')}
+
+
+def similare(a, articole, folosit, cate=3):
+    """Trei articole de la finalul unui articol: întâi aceeași categorie, apoi o temă apropiată, apoi restul.
+    La egalitate, cele recomandate mai rar până acum, ca fiecare articol să primească linkuri; apoi cele mai noi."""
+    def ordine(x):
+        c = x['categorie']
+        treapta = 0 if c == a['categorie'] else 1 if c in APROAPE.get(a['categorie'], ()) else 3 if c == 'Noutăți' else 2
+        return treapta, folosit.get(x['slug'], 0), articole.index(x)
+    alese = sorted((x for x in articole if x is not a), key=ordine)[:cate]
+    for x in alese:
+        folosit[x['slug']] = folosit.get(x['slug'], 0) + 1
+    return alese
+
+
 def main():
     articole = json.loads((ROOT / 'content/articole.json').read_text(encoding='utf-8'))
     articole.sort(key=lambda a: a['data'], reverse=True)
@@ -172,6 +190,7 @@ def main():
     (out / 'index.html').write_text(pag, encoding='utf-8')
 
     # Paginile de articol
+    folosit = {}
     for i, a in enumerate(articole):
         url = f'{SITE}/articole/{a["slug"]}'
         poza = f'{SITE}/assets/articole/{a["slug"]}.jpg' if imagine(a) else f'{SITE}/cover.jpg'
@@ -198,7 +217,7 @@ def main():
             if a.get('actualizat'):
                 verif += f' Text actualizat la <time datetime="{a["actualizat"]}">{data_ro(a["actualizat"])}</time>.'
             verif += '</p>'
-        altele = [x for x in articole if x is not a][:3]
+        altele = similare(a, articole, folosit)
         corp = (f'<main class="article">\n  <div class="wrap">\n    <article class="art">\n'
                 f'      <p class="art-back"><a href="./" data-i18n="art.back">Toate articolele</a></p>\n'
                 f'      <p class="art-cat">{esc(a["categorie"])}</p>\n'

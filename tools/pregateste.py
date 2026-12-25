@@ -49,7 +49,7 @@ if not raspunde():
         srv.terminate()
         sys.exit('✗ Serverul local nu a pornit.')
 try:
-    for g in ('articole.py', 'date_statice.py', 'prerender.py'):
+    for g in ('antet_subsol.py', 'articole.py', 'date_statice.py', 'prerender.py'):
         ruleaza(g)
     versiuni()
     for g in ('csp.py', 'validate.py', 'limbi.py'):
