@@ -190,6 +190,10 @@ with sync_playwright() as pw:
     ok('Transparență: patru cifre, în lei', all(x.endswith(' lei') for x in _k) and len(set(_k)) == 4, str(_k))
     _w = p.locator('#tr-w-list').inner_text()
     ok('Transparență: bara „Unde sunt banii” are trei părți cu procente', p.locator('#tr-w-bar span').count() == 3 and _w.count('%') == 3, _w)
+    ok('Transparență: banii altor beneficiari, separat de totalul pentru Alex',
+       p.locator('#trp-sp').inner_text() not in p.locator('.trp-p.alex').inner_text() and 'Nu intră în totalul' in p.locator('.trp-p.alti').inner_text())
+    ok('Transparență: fiecare cifră de sus are perioada', all('2026' in x or '202' in x for x in p.locator('.trk em').all_inner_texts()) and p.locator('.trk em').count() == 4)
+    ok('Transparență: destinația banilor rămași se vede fără clic', p.locator('#bani-ramasi').is_visible() and 'o anunțăm aici' in p.locator('.trk-left').inner_text())
     p.goto(BAZA + '/transparenta?lang=ro#metodologie'); p.wait_for_load_state('networkidle')
     ok('Transparență: un link către o secțiune pliată o deschide', p.locator('#metodologie[open]').count() == 1)
     p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')

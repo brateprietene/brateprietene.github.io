@@ -505,6 +505,8 @@
     h += rand('bal close', I.t('rc.close'), per.map((p) => p.sold_inchidere), per.length ? per[per.length - 1].sold_inchidere : 0);
     tab.innerHTML = h + '</tbody>';
     tab.classList.add('rc-trim');
+    const etichete = [...per.map((p) => `${I.t('rc.q')}${Math.floor((Number(p.de_la.slice(5, 7)) - 1) / 3) + 1}`), I.t('rc.total')];
+    tab.querySelectorAll('tbody tr').forEach((r) => r.querySelectorAll('td').forEach((c, i) => { c.dataset.et = etichete[i] || ''; }));
     tab.setAttribute('role', 'table');
     [['thead, tbody', 'rowgroup'], ['tr', 'row'], ['thead th', 'columnheader'], ['tbody th', 'rowheader'], ['td', 'cell']].forEach(([s, r]) => tab.querySelectorAll(s).forEach((x) => x.setAttribute('role', r)));
 
@@ -636,6 +638,25 @@
         const proc = (v) => (v / baza < 0.01 ? I.t('trw.under') : (v / baza).toLocaleString(loc, { style: 'percent', maximumFractionDigits: 0 }).replace(I.lang === 'ro' ? /\s/ : /^$/, ''));
         if (wl) wl.innerHTML = parti3.map(([c, v]) => `<li><i class="${c}"></i><span>${esc(I.t('trw.' + c))}</span><b>${esc(proc(v))}</b></li>`).join('');
         pune('tr-w-note', I.t(curs < 0 ? 'trw.noteNeg' : 'trw.note').replace('{t}', suma(baza)).replace('{d}', suma(dobanda)).replace('{c}', suma(Math.abs(curs))));
+        // perioada fiecărei cifre: încasările și plățile pe interval, soldul la o dată
+        const ziS = (x) => new Date(String(x).slice(0, 10) + 'T12:00:00');
+        const fmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+        const interval = perioade.length ? fmt.formatRange(ziS(perioade[0].de_la), ziS(trDate.actualizat)) : '';
+        const la = I.t('trk.at').replace('{d}', fmt.format(ziS(trDate.actualizat)));
+        ['tr-per-in', 'tr-per-out', 'tr-per-fee'].forEach((id) => pune(id, interval));
+        pune('tr-per-av', la);
+        // proiectele, separat: Alex și alți beneficiari
+        const zero = (v) => (Math.round(v) ? suma(v) : (moneda === 'RON' ? `0 ${I.t('tr.lei')}` : suma(0)));
+        pune('trp-in', suma(total));
+        pune('trp-out', suma(alexOut));
+        pune('trp-bal', suma(sold - (altiIn - altiOut)));
+        pune('trp-sp', zero(altiIn));
+        pune('trp-sp-out', zero(altiOut));
+        pune('trp-sp-bal', zero(altiIn - altiOut));
+        const costuri = comis - dobanda - curs;
+        const costTxt = `${costuri.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
+        pune('trp-note', costuri > 0.005 ? I.t('trp.note').replace('{x}', I.lang === 'ro' ? costTxt : `${costTxt} (≈ ${suma(costuri)})`) : '');
+        pune('trp-per', I.t('trp.per').replace('{p}', interval).replace('{d}', la));
         pune('rc-log-n', `(${I.t('trd.notes').replace('{n}', (trDate.changelog || []).length)})`);
         const rates = document.getElementById('tr-rates');
         if (rates) {

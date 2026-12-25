@@ -236,7 +236,8 @@ if per and sf:
     _aj, _com = _fol + _spo, sum(p.get('comisioane', 0) for p in per)
     if abs(_aj + _com + sold - (_gen + tot.get(('intrari', 'dobanda'), 0) + sum(p.get('diferente_curs', 0) for p in per))) > 1:
         e('transparenta.json: ajutor + comisioane + sold ≠ încasări + dobândă ± diferențe de curs')
-    for id_, v in (('tr-k-out', _aj), ('tr-k-fee', _com), ('tr-k-av', sold)):
+    for id_, v in (('tr-k-out', _aj), ('tr-k-fee', _com), ('tr-k-av', sold), ('trp-in', intrari), ('trp-out', _fol),
+                   ('trp-bal', sold - (_spi - _spo)), ('trp-sp', _spi), ('trp-sp-out', _spo), ('trp-sp-bal', _spi - _spo)):
         if (_bloc(_tr_h, id_) or '').strip() != f'{mii(v)} lei':
             e(f'transparenta.html: #{id_} = {_bloc(_tr_h, id_)!r}, dar din transparenta.json rezultă {mii(v)} lei; rulați python3 tools/date_statice.py')
     if _spo and not (isinstance(tr.get('alti_beneficiari'), int) and tr['alti_beneficiari'] > 0):
