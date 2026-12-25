@@ -184,6 +184,16 @@ with sync_playwright() as pw:
 
     # 7d. Transparență: puntea total → sold, Stripe împărțit, datele separate, nota de pe prima pagină
     p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
+    ok('Transparență: detaliile sunt pliate la început, cifrele de sus sunt vizibile',
+       p.locator('.trd details[open]').count() == 0 and p.locator('.trk li:visible').count() == 4 and p.locator('#rc-log').is_hidden())
+    _k = [p.locator(x).inner_text() for x in ('#tr-total', '#tr-k-out', '#tr-k-fee', '#tr-k-av')]
+    ok('Transparență: patru cifre, în lei', all(x.endswith(' lei') for x in _k) and len(set(_k)) == 4, str(_k))
+    _w = p.locator('#tr-w-list').inner_text()
+    ok('Transparență: bara „Unde sunt banii” are trei părți cu procente', p.locator('#tr-w-bar span').count() == 3 and _w.count('%') == 3, _w)
+    p.goto(BAZA + '/transparenta?lang=ro#metodologie'); p.wait_for_load_state('networkidle')
+    ok('Transparență: un link către o secțiune pliată o deschide', p.locator('#metodologie[open]').count() == 1)
+    p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
+    p.evaluate("document.querySelectorAll('.trd details').forEach(d => d.open = true)")
     punte = p.locator('#tr-bridge').inner_text()
     ok('Transparență: puntea de la totalul pentru Alex la sold, cu calculul la ban',
        'Total strâns pentru Alex' in punte and 'Comisioane bancare și Stripe' in punte and 'Calculul la ban' in punte, punte[:200])
@@ -195,6 +205,7 @@ with sync_playwright() as pw:
     ok('Transparență: data soldurilor separată de data corectării și a verificării',
        upd.startswith('Situația conturilor la') and 'corectat la' in upd and 'verificat la' in upd, upd)
     p.goto(BAZA + '/transparenta?lang=en'); p.wait_for_load_state('networkidle')
+    p.evaluate("document.querySelectorAll('.trd details').forEach(d => d.open = true)")
     ok('Transparency EN: puntea în engleză', 'Total raised for Alex' in p.locator('#tr-bridge').inner_text())
     p.goto(BAZA + '/?lang=ro'); p.wait_for_load_state('networkidle')
     nota = p.locator('#trs-note').inner_text()
@@ -241,6 +252,7 @@ with sync_playwright() as pw:
     ok('politica: trimiterea unui mesaj nu e considerată consimțământ explicit',
        'nu considerăm trimiterea lui drept consimțământ explicit' in pol and 'consimțământul explicit pe care ni-l dați trimițându-le' not in pol)
     p.goto(BAZA + '/transparenta?lang=ro'); p.wait_for_load_state('networkidle')
+    p.evaluate("document.querySelectorAll('.trd details').forEach(d => d.open = true)")
     _pt = p.locator('#tr-bridge').inner_text()
     ok('puntea: doar banii asociației, fără Zelle',
        '454.471,21 − 226.700,00' in _pt and 'Zelle' not in _pt, _pt[-300:])

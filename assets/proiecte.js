@@ -556,7 +556,7 @@
     const L = I.t('tr.lei');
     const semn = (v) => (v < 0 ? '−' : '+') + lei0(Math.abs(v));
     const rand = (cls, e, v) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(e)}</th><td>${v} ${esc(L)}</td></tr>`;
-    let h = `<h2 class="rc-bal-title" id="tr-bridge-title">${esc(I.t('br.title'))}</h2><div class="table-wrap"><table class="rc-table rc-bal" aria-labelledby="tr-bridge-title"><tbody>`;
+    let h = `<h4 class="rc-bal-title" id="tr-bridge-title">${esc(I.t('br.title'))}</h4><div class="table-wrap"><table class="rc-table rc-bal" aria-labelledby="tr-bridge-title"><tbody>`;
     h += rand('bal', I.t('br.total'), lei0(total));
     h += rand('', I.t('br.used'), semn(-folosit));
     if (dob) h += rand('', I.t('br.int'), semn(dob));
@@ -613,7 +613,30 @@
       };
       if (complet) {
         document.getElementById('tr-total').textContent = suma(totalGen);
-        document.getElementById('tr-usd').textContent = echiv(totalGen);
+        // Cele patru cifre și bara „Unde sunt banii”: ajutor + comisioane + sold = încasări + dobândă ± curs (la ban, din reconciliere)
+        const sumP = (f) => perioade.reduce((a, x) => a + (Number(f(x)) || 0), 0);
+        const alexOut = sumP((x) => (x.cheltuieli || {}).alex);
+        const ajutor = alexOut + altiOut;
+        const comis = sumP((x) => x.comisioane);
+        const dobanda = sumP((x) => (x.intrari || {}).dobanda);
+        const curs = sumP((x) => x.diferente_curs);
+        const sold = perioade.length ? perioade[perioade.length - 1].sold_inchidere : 0;
+        const baza = ajutor + comis + sold;
+        const pune = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        pune('tr-k-out', suma(ajutor));
+        pune('tr-k-fee', suma(comis));
+        pune('tr-k-av', suma(sold));
+        const cati = Number(trDate.alti_beneficiari) || 0;
+        const cheieOut = altiOut > 0 && cati ? (cati === 1 ? 'trk.outNote1' : 'trk.outNote') : 'trk.outNote0';
+        pune('tr-k-out-note', I.t(cheieOut).replace('{a}', suma(alexOut)).replace('{b}', suma(altiOut)).replace('{n}', cati));
+        const parti3 = [['out', ajutor], ['fee', comis], ['av', sold]].filter(([, v]) => v > 0);
+        const wb = document.getElementById('tr-w-bar');
+        if (wb) wb.innerHTML = parti3.map(([c, v]) => `<span class="${c}" style="width:${(v / baza * 100).toFixed(2)}%"></span>`).join('');
+        const wl = document.getElementById('tr-w-list');
+        const proc = (v) => (v / baza < 0.01 ? I.t('trw.under') : (v / baza).toLocaleString(loc, { style: 'percent', maximumFractionDigits: 0 }).replace(I.lang === 'ro' ? /\s/ : /^$/, ''));
+        if (wl) wl.innerHTML = parti3.map(([c, v]) => `<li><i class="${c}"></i><span>${esc(I.t('trw.' + c))}</span><b>${esc(proc(v))}</b></li>`).join('');
+        pune('tr-w-note', I.t(curs < 0 ? 'trw.noteNeg' : 'trw.note').replace('{t}', suma(baza)).replace('{d}', suma(dobanda)).replace('{c}', suma(Math.abs(curs))));
+        pune('rc-log-n', `(${I.t('trd.notes').replace('{n}', (trDate.changelog || []).length)})`);
         const rates = document.getElementById('tr-rates');
         if (rates) {
           const zi = trDate.curs_data ? new Date(trDate.curs_data + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -644,14 +667,15 @@
           const rand = (cls, eticheta, v, nota, culoare) => `<tr class="${cls}"><th scope="row">${culoare ? `<i style="background:${culoare}"></i>` : ''}${esc(eticheta)}${nota ? `<small>${esc(nota)}</small>` : ''}</th><td>${esc(suma(v))}${echiv(v) ? `<small>${esc(echiv(v))}</small>` : ''}</td></tr>`;
           let h = rand('total', I.t('trt.asoc'), totalGen, I.t('trt.asocNote'), '');
           h += rand('grp', I.t('trt.alex'), total, '', '');
-          h += surse.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
           if (util.alex > 0) h += rand('use', I.t('trt.useAsoc'), util.alex, '', '');
           if (altiIn > 0) {
-            h += rand('grp', I.t('trt.other'), altiIn, I.t('trt.otherNote'), CULORI_TR.alte_cauze);
+            h += rand('grp', I.t('trt.other'), altiIn, I.t('trt.otherNote'), '');
             h += rand('use', I.t('trt.otherPaid'), altiOut, '', '');
           }
           if (util.disponibil > 0) h += rand('use avail', I.t('trt.disp'), util.disponibil, I.t('trt.dispNote'), '');
           tab.innerHTML = h;
+          const src = document.getElementById('tr-src');
+          if (src) src.innerHTML = rand('total', I.t('trt.asoc'), totalGen, '', '') + surseGen.map(([k, v]) => rand('sub', I.t('tr.s.' + k), v, '', CULORI_TR[k])).join('');
         }
         punte(loc);
         reconciliere(loc);
@@ -693,6 +717,15 @@
     } catch (e) { console.error(e); }
   }
 
+
+  // Un link către o secțiune pliată (de exemplu /transparenta#metodologie) o și deschide
+  function deschideSectiunea() {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const d = el && el.closest('.trd details');
+    if (d) { d.open = true; d.scrollIntoView(); }
+  }
+  deschideSectiunea();
+  window.addEventListener('hashchange', deschideSectiunea);
 
   lista();
   misiune();
