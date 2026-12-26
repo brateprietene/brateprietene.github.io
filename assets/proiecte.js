@@ -1,5 +1,5 @@
 /*
- * Afișează proiectele asociației din content/proiecte.json (editat din /admin).
+ * Afișează proiectele asociației din content/proiecte.json (texte în content/).
  *
  * Fișierul are câte o secțiune pentru fiecare limbă: { "ro": { "proiecte": [...] }, "en": {...}, "de": {...} }.
  * Româna e versiunea de bază: de acolo se iau proiectele publicate, adresele, imaginile și tipurile.

@@ -1,4 +1,4 @@
-# După fiecare modificare în content/ sau în pozele proiectelor (de exemplu din /admin), regenerează cifrele
+# După fiecare modificare în content/ sau în pozele proiectelor (de exemplu direct pe GitHub), regenerează cifrele
 # scrise static în HTML, variantele mici ale pozelor (tools/dimensiuni.py),
 # actualizează politica de securitate și verifică datele. Dacă verificarea găsește erori, GitHub trimite email.
 name: Cifre statice și verificări
