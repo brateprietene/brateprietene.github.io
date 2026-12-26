@@ -320,6 +320,8 @@ with sync_playwright() as pw:
            p.locator('.help-short li').count() == 4 and p.locator('.help-faq details').count() == 5 and cuvant in txt)
         ok(f'{limba.upper()} /cere-sprijin: buton de email cu subiect și adresa care se copiază',
            (p.locator('.help-cta a.btn').get_attribute('href') or '').startswith('mailto:contact@brateprietene.ro?subject=') and p.locator('.help-cta .copy').get_attribute('data-copy') == 'contact@brateprietene.ro')
+        ok(f'{limba.upper()} /cere-sprijin: emailul precompletat nu are litere pe care unele aplicații le strică (Yahoo Mail pe Android)',
+           p.evaluate("[...document.querySelectorAll('main a[href^=mailto]')].every((a) => /^[\\x20-\\x7e\\r\\n]*$/.test(decodeURIComponent(a.href)))"))
         p.click('.help-cta .copy'); p.wait_for_timeout(150)
         ok(f'{limba.upper()} /cere-sprijin: butonul de copiere răspunde', p.locator('#copy-status').inner_text().strip() != '', p.locator('.help-cta .copy').inner_text())
     # 8b. Markdown curățat (assets/marked-sigur.js): fără script, on…=, javascript:, iframe
