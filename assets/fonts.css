@@ -79,3 +79,55 @@
   src: url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
+/* Literele românești ă, ș, ț (majuscule și mici), din subseturile latin-ext: 1,5 KB în loc de 12–33 KB.
+   Declarate după latin-ext, deci au prioritate; latin-ext se descarcă doar pentru alte litere (ł, č, ő…). */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/lora-ro-500-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0218-021B;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/lora-ro-600-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0218-021B;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/lora-ro-500-italic.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0218-021B;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/source-sans-3-ro-400-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0218-021B;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/source-sans-3-ro-600-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103,U+0218-021B;
+}
+
+/* Fonturi de rezervă, din telefon sau calculator, aduse la dimensiunile celor de mai sus: textul nu se mai mută
+   când ajung fonturile site-ului. Fiecare familie are alt font local, pentru că dimensiunile diferă. */
+@font-face { font-family: 'SS3 Arial'; font-style: normal; font-weight: 400; src: local('Arial'), local('ArialMT'); size-adjust: 94.7%; ascent-override: 108.1%; descent-override: 42.2%; line-gap-override: 0%; }
+@font-face { font-family: 'SS3 Arial'; font-style: normal; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 90.1%; ascent-override: 113.7%; descent-override: 44.4%; line-gap-override: 0%; }
+@font-face { font-family: 'SS3 Roboto'; font-style: normal; font-weight: 400; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 94.4%; ascent-override: 108.5%; descent-override: 42.4%; line-gap-override: 0%; }
+@font-face { font-family: 'SS3 Roboto'; font-style: normal; font-weight: 600 700; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 95.7%; ascent-override: 107.0%; descent-override: 41.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Lora Georgia'; font-style: normal; font-weight: 500 700; src: local('Georgia Bold'), local('Georgia-Bold'), local('Gelasio Bold'); size-adjust: 92.2%; ascent-override: 109.1%; descent-override: 29.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Lora Georgia'; font-style: italic; font-weight: 500; src: local('Georgia Italic'), local('Georgia-Italic'), local('Gelasio Italic'); size-adjust: 101.5%; ascent-override: 99.2%; descent-override: 27.0%; line-gap-override: 0%; }
