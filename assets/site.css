@@ -970,6 +970,8 @@ section.home-links { padding: 56px 0 8px; }
 .help-short h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .help-short ul { margin: 0; padding-left: 1.2em; }
 .help-short li { margin: 4px 0; }
+.help-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0 2px; }
+.help-cta .copy { min-height: 44px; margin: 0; padding: 8px 16px; font-size: 16px; }
 .help-faq-title { margin-top: 36px; }
 .help-faq { margin-top: 12px; }
 
@@ -1197,6 +1199,8 @@ html[lang="de"] .fara-de { display: none !important; }
 .prose .cost-g small { display: block; font-size: 15px; color: var(--muted); }
 .cost-g { display: flex; flex-direction: column; } .cost-g ul { flex: 1; display: flex; flex-direction: column; }
 .prose .cost-g li.cost-tot { margin-top: auto; border-top: 2px solid var(--accent); font-weight: 700; color: var(--accent); }
+.prose .cost-g li.cost-tot:not(:last-child) { margin-top: 0; }
+.prose .cost-g li.cost-dep { margin-top: 14px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
 .prose .cost-grupe + ul { font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 20px; }
 .prose .cost-grupe + ul li { margin: 4px 0; }
 @media (max-width: 700px) { .cost-grupe { grid-template-columns: 1fr; } }

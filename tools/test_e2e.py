@@ -318,6 +318,10 @@ with sync_playwright() as pw:
         txt = p.inner_text('main')
         ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + fără documente medicale',
            p.locator('.help-short li').count() == 4 and p.locator('.help-faq details').count() == 5 and cuvant in txt)
+        ok(f'{limba.upper()} /cere-sprijin: buton de email cu subiect și adresa care se copiază',
+           (p.locator('.help-cta a.btn').get_attribute('href') or '').startswith('mailto:contact@brateprietene.ro?subject=') and p.locator('.help-cta .copy').get_attribute('data-copy') == 'contact@brateprietene.ro')
+        p.click('.help-cta .copy'); p.wait_for_timeout(150)
+        ok(f'{limba.upper()} /cere-sprijin: butonul de copiere răspunde', p.locator('#copy-status').inner_text().strip() != '', p.locator('.help-cta .copy').inner_text())
     # 8b. Markdown curățat (assets/marked-sigur.js): fără script, on…=, javascript:, iframe
     p.goto(BAZA + '/acc'); p.wait_for_load_state('networkidle')
     rez = p.evaluate("""() => marked.parse('<img src=x onerror=alert(1)> [a](javascript:alert(1)) <script>alert(1)</script><iframe src=//e.com></iframe> <figure class=acc-fig><img src=/a.webp alt=b></figure>')""")
@@ -476,6 +480,7 @@ with sync_playwright() as pw:
         ok(f'{limba.upper()} povestea: costurile în două grupe, inițiale și recurente', p.locator('.cost-g h3').all_inner_texts() == tag, str(p.locator('.cost-g h3').all_inner_texts()))
         ok(f'{limba.upper()} povestea: câte 4 costuri și un total în grupă, frecvența la fiecare cost recurent, fără tabel, cu cele două note în aceeași secțiune',
            [p.locator('.cost-g').nth(k).locator('li').count() for k in (0, 1)] == [5, 5] and p.locator('.cost-tot').count() == 2 and p.locator('.cost-g').nth(1).locator('small').count() == 4 and p.locator('.prose table').count() == 0 and p.locator('.prose > .cost-grupe + ul > li').count() == 2)
+        ok(f'{limba.upper()} povestea: depozitul e separat de totalul cheltuielilor', '11' in p.locator('.cost-tot').first.inner_text() and '100' not in p.locator('.cost-tot').first.inner_text() and '100' in p.locator('.cost-dep').inner_text())
         cap.nth(0).locator('> summary').click(); cap.nth(0).locator('.tl-item').nth(3).locator('summary').click()
         ok(f'{limba.upper()} povestea: un capitol și o etapă se deschid', cap.nth(0).locator('.tl-more').first.is_hidden() and cap.nth(0).locator('.tl-item').nth(3).locator('.tl-more').is_visible())
         t = p.locator('#proiect').text_content()
