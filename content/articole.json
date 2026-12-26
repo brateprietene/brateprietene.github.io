@@ -1,5 +1,63 @@
 [
   {
+    "slug": "de-la-nu-exista-tratament-la-medicina-moderna",
+    "data": "2026-12-26",
+    "categorie": "Istoria tratamentelor",
+    "titlu": "Cum s-a ajuns de la „nu există tratament” la medicina modernă?",
+    "rezumat": "Un papirus egiptean copiat în jurul anului 1600 î. Hr. descrie tumori ale sânului, iar pentru una dintre ele medicul nu avea niciun tratament. Din 28 decembrie, o serie în episoade despre trecutul, prezentul și viitorul tratamentelor împotriva cancerului.",
+    "corp": "<p>Un papirus egiptean copiat în jurul anului 1600 î. Hr., după texte și mai vechi, cunoscut astăzi drept papirusul Edwin Smith, descrie mai multe tumori ale sânului. Pe unele, medicul încerca să le trateze, inclusiv prin cauterizare, adică arderea țesutului bolnav. Pentru una dintre ele însă nu mai avea nimic de oferit: textul nu prescrie niciun tratament.</p><p>Astăzi există numeroase opțiuni de tratament pentru multe tipuri de cancer: chirurgie, radioterapie, chimioterapie, imunoterapie, terapii țintite, terapie hormonală și altele. Unele sunt bine stabilite, altele sunt încă evaluate în studii clinice. Pentru unele forme de boală, opțiunile rămân puține.</p><p>Ce s-a întâmplat între timp? Începând de luni, 28 decembrie 2026, seria „Istoria tratamentelor” prezintă, în episoade, ce a funcționat, ce nu a funcționat și cum au învățat medicii să facă diferența.</p><h2>Trecutul</h2><p>De la medicii Antichității la operațiile, razele și medicamentele de astăzi. Fiecare termen de specialitate este explicat la momentul potrivit.</p><h2>Prezentul</h2><p>Ce se testează acum în studii clinice, adică pe voluntari, după reguli stricte. Un tratament aflat în studiu nu este un tratament aprobat.</p><h2>Viitorul</h2><p>Idei încercate deocamdată doar pe celule sau pe animale. Multe dintre ele nu vor ajunge la pacienți, iar seria va spune acest lucru deschis.</p><h2>Ce câștigă cititorul</h2><p>La finalul seriei, cititorul va ști ce întrebări să pună atunci când află despre un „tratament nou”: este aprobat, este în studiu sau este doar o idee de laborator?</p><p>Asociația Brațe Prietene nu este o instituție medicală. Sursele fiecărui episod sunt publicate la vedere, iar articolele nu promit vindecări.</p>",
+    "surse": [
+      {
+        "text": "Hajdu SI. A note from history: landmarks in history of cancer, part 1. Cancer, 2011; 117(5): 1097–1102. doi:10.1002/cncr.25553",
+        "url": "https://doi.org/10.1002/cncr.25553"
+      },
+      {
+        "text": "The Cancer Letter. How the ancient Egyptians treated cancer, aprilie 2023 (tumorile sânului din papirusul Edwin Smith, cauterizarea, cazul fără tratament)",
+        "url": "https://cancerletter.com/in-the-archives/20230407_5/"
+      },
+      {
+        "text": "National Cancer Institute, SEER Training Modules. Cancer: A Historic Perspective (papirusul scris în jurul anului 1600 î. Hr., după surse mai vechi)",
+        "url": "https://training.seer.cancer.gov/disease/history/"
+      },
+      {
+        "text": "National Cancer Institute. Types of Cancer Treatment (tipurile de tratament de astăzi)",
+        "url": "https://www.cancer.gov/about-cancer/treatment/types"
+      }
+    ],
+    "postari_buffer": [
+      "6b296bffe64b62e1bd153efc",
+      "6b296c007a792a6c599f5727"
+    ],
+    "verificat": "2026-12-26",
+    "imagine_alt": "Ilustrație: un bunic cu ochelari citește o carte într-un fotoliu verde. Din carte pornește un drum cu o piramidă, un papirus și un microscop. Titlu: „De la «nu există tratament» la medicina de azi”. Dedesubt: „O poveste în episoade, din 28 decembrie”. Sigla Brațe Prietene.",
+    "titlu_seo": "De la „nu există tratament” la medicina modernă",
+    "descriere_seo": "Un papirus egiptean din jurul anului 1600 î. Hr. descrie tumori ale sânului fără tratament. Din 28 decembrie, o serie despre istoria tratamentelor."
+  },
+  {
+    "slug": "de-craciun-nu-trebuie-sa-zambesti-daca-nu-poti",
+    "data": "2026-12-24",
+    "categorie": "Viața cu cancerul",
+    "titlu": "De Crăciun, nu trebuie să zâmbești dacă nu poți",
+    "rezumat": "Pentru mulți, Ajunul înseamnă masa plină și casa zgomotoasă. Pentru alții, înseamnă un salon de spital, un drum lung până la tratament sau un loc gol la masă. Câteva gânduri pentru pacienți, pentru cei care îi îngrijesc și pentru cei care duc dorul cuiva.",
+    "corp": "<p>Pentru mulți, Ajunul Crăciunului înseamnă masa plină și casa zgomotoasă. Pentru alții, înseamnă un salon de spital, un drum lung până la tratament sau un loc gol la masă. Sărbătorile sunt și pentru ei.</p><h2>Pentru cei care trec acum prin tratament</h2><p>Nimeni nu trebuie să fie „puternic” tot timpul. Oboseala, tristețea sau nevoia de liniște sunt firești.</p><h2>Pentru cei care îngrijesc</h2><p>Drumurile la tratamente, mesele gătite, mâna ținută și nopțile de veghe se văd rar, dar contează enorm. Și cei care îngrijesc au nevoie de grijă.</p><h2>Pentru cei care duc dorul cuiva</h2><p>Sărbătorile pot face lipsa cuiva drag mai grea. Niciun cuvânt nu umple golul. Plânsul, amintirile povestite sau tăcerea sunt la fel de firești.</p><h2>Pentru cei de gardă</h2><p>Medicilor, asistentelor și tuturor celor care lucrează în noaptea de Crăciun: mulțumim.</p><h2>Un gest simplu</h2><p>Un mesaj scurt către cineva la care vă gândiți poate însemna mult. „M-am gândit la tine azi” este de ajuns.</p><p>Asociația Brațe Prietene vă dorește un Crăciun liniștit, cu oameni dragi aproape.</p>",
+    "surse": [
+      {
+        "text": "CancerCare. Coping With Cancer During the Holidays, fișă informativă (în engleză)",
+        "url": "https://www.cancercare.org/publications/55-coping_with_cancer_during_the_holidays"
+      },
+      {
+        "text": "CancerCare. Caregiving During the Holidays, fișă informativă pentru cei care îngrijesc (în engleză)",
+        "url": "https://media.cancercare.org/publications/original/145-fs_caregiving_holidays.pdf"
+      }
+    ],
+    "postari_buffer": [
+      "6b29670c41d6af49db6a29be",
+      "6b29670d7b445fa261066ad8"
+    ],
+    "verificat": "2026-12-26",
+    "imagine_alt": "Seară de iarnă văzută de la fereastră: ninge peste case cu ferestrele luminate. Pe pervazul de lemn ard o lumânare și stau o cană cu brazi, o pătură roșie tricotată, o crenguță de brad și o felicitare goală."
+  },
+  {
     "slug": "galleri-testul-de-sange-pentru-mai-multe-cancere",
     "data": "2026-12-23",
     "categorie": "Depistare",
