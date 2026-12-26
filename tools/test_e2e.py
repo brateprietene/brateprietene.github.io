@@ -169,6 +169,19 @@ with sync_playwright() as pw:
     ok('DE /proiect fără proiect: H1 și titlu în germană', p.locator('#proiect h1').inner_text() == 'Projekt nicht gefunden'
        and p.title().startswith('Projekt nicht gefunden'), p.title())
 
+    # 7b2. Cardul de pe prima pagină e deja în HTML: JavaScript nu îl redesenează când e identic (altfel poza apare de două ori)
+    ctx2, p2, _, _ = pagina_noua(b)
+    p2.add_init_script("document.addEventListener('DOMContentLoaded', () => { window.__poza = document.querySelector('#proiect-curent .feat-img'); })")
+    for u in ['/?lang=ro', '/?lang=en', '/?lang=de'] + [f'/{l}/' for l in ('en', 'de') if os.path.exists(f'{l}/index.html')]:
+        p2.goto(BAZA + u); p2.wait_for_load_state('networkidle')
+        ok(f'{u}: poza de pe prima pagină nu e redesenată', p2.evaluate("!!window.__poza && window.__poza === document.querySelector('#proiect-curent .feat-img')"))
+    p2.goto(BAZA + '/?lang=en'); p2.wait_for_load_state('networkidle')
+    ok('/?lang=en: cardul de pe prima pagină e tradus complet (text, link, descrierea pozei)', p2.evaluate("""() => {
+        const c = document.querySelector('#proiect-curent'), l = c.querySelector('.feat-img-link');
+        return !/[ăâîșț]/i.test(c.querySelector('h2').textContent + l.getAttribute('aria-label')) && l.getAttribute('href') === c.querySelector('.cta-actions a').getAttribute('href');
+    }"""))
+    ctx2.close()
+
     # 7c. Versiunile statice /en/ și /de/ (generate de tools/limbi.py), dacă există
     if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'en', 'acc.html')):
         erori_l = []

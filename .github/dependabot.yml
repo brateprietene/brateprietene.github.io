@@ -1,0 +1,13 @@
+# O dată pe lună, GitHub verifică dacă acțiunile folosite la publicare (.github/workflows) au versiuni noi
+# și propune actualizarea într-un singur pull request. Nimic nu se publică singur: propunerea așteaptă aprobare.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: Europe/Bucharest
+    groups:
+      actiuni:
+        patterns: ["*"]

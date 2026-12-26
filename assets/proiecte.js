@@ -103,7 +103,7 @@
       const feat = document.getElementById('proiect-curent');
       if (feat && plin(a.apel)) {
         const md = (t) => (window.marked ? window.marked.parse(t || '') : `<p>${esc(t)}</p>`);
-        feat.innerHTML = `
+        const card = `
           ${cur.imagine ? `<a class="feat-img-link" href="${esc(I.link(urlProiect(cur.slug)))}" aria-label="${esc(a.buton_poveste || I.t('js.readStory'))}"><img class="feat-img" fetchpriority="high" src="${img(cur.imagine)}"${srcset(cur.imagine, '(max-width: 760px) 100vw, 560px')}${wh(cur.imagine)} alt="${esc(cur.imagine_descriere || cur.titlu)}"></a>` : ''}
           <div class="feat-body">
             ${a.eticheta ? `<p class="eyebrow">${esc(a.eticheta)}</p>` : ''}
@@ -113,6 +113,18 @@
               <a class="btn outline" href="${esc(I.link(urlProiect(cur.slug)))}">${esc(a.buton_poveste || I.t('js.readStory'))}</a>
             </div>
           </div>`;
+        // Cardul e deja scris în HTML. Poza rămâne pe loc dacă e aceeași (altfel s-ar desena de două ori și pagina s-ar încărca
+        // mai greu); se schimbă doar linkul, descrierea și textul, când limba e alta.
+        const nou = document.createElement('template');
+        nou.innerHTML = card;
+        const [l0, l1] = [feat, nou.content].map((x) => x.querySelector('.feat-img-link'));
+        const [t0, t1] = [feat, nou.content].map((x) => x.querySelector('.feat-body'));
+        const [p0, p1] = [l0, l1].map((x) => x && x.querySelector('img'));
+        if (p0 && p1 && t0 && p0.getAttribute('src') === p1.getAttribute('src')) {
+          ['href', 'aria-label'].forEach((k) => l0.setAttribute(k, l1.getAttribute(k)));
+          p0.alt = p1.alt;
+          if (t0.innerHTML.replace(/\s+/g, ' ') !== t1.innerHTML.replace(/\s+/g, ' ')) t0.replaceWith(t1);
+        } else feat.innerHTML = card;
         document.getElementById('acum').hidden = false;
         document.getElementById('acum').classList.remove('pending');
         if (window.UI) window.UI.reveal(document);
