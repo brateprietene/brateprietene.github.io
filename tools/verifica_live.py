@@ -12,7 +12,7 @@ total = sum((tr.get('surse') or {}).values()) + sum((p.get('intrari') or {}).get
 mii = lambda n: f'{round(n):,}'.replace(',', '.')
 
 REPERE = {
-    '/': [mii(total) + ' lei', 'total strâns de asociație', 'Alte cauze'],
+    '/': [mii(total) + ' lei', 'total strâns de asociație', 'Alți beneficiari'],
     '/transparenta': [mii(total) + ' lei', 'Total în conturile bancare', 'din care în curs de decontare', 'De la totalul strâns la sold', 'Total strâns pentru Alex'],
     '/cere-sprijin': ['nu primim documente medicale'],
     '/acc': ['nu a fost revizuit de un medic'],
