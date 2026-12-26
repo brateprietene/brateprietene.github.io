@@ -41,8 +41,8 @@
     return date;
   }
 
-  const TEXTE = ['titlu', 'rezumat', 'imagine_descriere', 'text'];
-  const TEXTE_ETAPA = ['data', 'titlu', 'rezumat', 'detalii', 'separator'];
+  const TEXTE = ['titlu', 'rezumat', 'pe_scurt', 'imagine_descriere', 'text'];
+  const TEXTE_ETAPA = ['data', 'capitol', 'capitol_perioada', 'titlu', 'rezumat', 'detalii', 'separator'];
   const plin = (v) => typeof v === 'string' ? v.trim() !== '' : v != null;
 
   // Proiectele publicate, cu textele în limba curentă. Fiecare are `_tradus` (false = afișat în română).
@@ -204,7 +204,12 @@
     if (!list.length) return '';
     let dupa = false; // după un separator, linia cronologiei se schimbă
     let viitor = false;
-    return `<ol class="timeline">${list.map((x) => {
+    // Capitolele: încep la etapa care are câmpul „capitol”; cel cu etapa în curs e deschis de la început
+    const capitole = [];
+    list.forEach((x) => { if ((x.capitol || '').trim() || !capitole.length) capitole.push([]); capitole[capitole.length - 1].push(x); });
+    const cuCapitole = capitole.length > 1 && capitole.every((c) => (c[0].capitol || '').trim());
+    const H = cuCapitole ? 'h4' : 'h3';
+    const lista = (etape) => `<ol class="timeline">${etape.map((x) => {
       const cls = TIPURI[x.tip] || 'consult';
       const det = (x.detalii || '').trim();
       const sep = (x.separator || '').trim();
@@ -220,13 +225,18 @@
         <div class="tl-card">
           <span class="sr-only">${esc(numeTip(x.tip))}: </span>
           <div class="tl-date">${esc(x.data)}${x.in_curs ? ` <span class="tl-live">${esc(I.t('js.ongoing'))}</span>` : ''}</div>
-          <h3>${esc(x.titlu)}</h3>
+          <${H} class="tl-titlu">${esc(x.titlu)}</${H}>
           ${x.rezumat ? `<p class="tl-sum">${esc(x.rezumat)}</p>` : ''}
           ${poze(x.imagini)}
           ${det ? `<details><summary>${esc(I.t('js.details'))}</summary><div class="tl-more">${window.marked.parse(det)}</div></details>` : ''}
         </div>
       </li>`;
     }).join('')}</ol>`;
+    if (!cuCapitole) return lista(list);
+    return capitole.map((c) => `<details class="tl-cap"${c.some((x) => x.in_curs) ? ' open' : ''}>
+      <summary><h3>${esc(c[0].capitol)}</h3><span>${c[0].capitol_perioada ? `${esc(c[0].capitol_perioada)} · ` : ''}${esc(I.t('js.steps').replace('{n}', c.length))}</span></summary>
+      ${lista(c)}
+    </details>`).join('');
   }
 
   // Caseta de donație, inserată în text acolo unde apare [donatie]
@@ -321,12 +331,13 @@
       document.title = I.lang === 'ro' ? document.body.dataset.titluRo : ((document.body.dataset.titluCheie && I.t(document.body.dataset.titluCheie + '.title')) || `${p.titlu} – ${I.t('meta.title')}`);
       const galerie = (p.galerie || []).filter((g) => g && g.imagine);
       const etape = () => [...el.querySelectorAll('.timeline > .tl-item')];
+      const capitoleVechi = [...el.querySelectorAll('.tl-cap')].map((x) => x.open);
       const deschise = new Set(etape().map((li, i) => (li.querySelector('details[open]') ? i : -1)).filter((i) => i >= 0));
       el.innerHTML = `
         ${p._tradus ? '' : `<p class="untranslated">${esc(I.t('js.untranslated'))}</p>`}
         <div${p._tradus ? '' : ' lang="ro"'}>
         <h1>${esc(p.titlu)}</h1>
-        ${p.rezumat ? `<p class="lead">${inline(p.rezumat)}</p>` : ''}
+        ${p.pe_scurt ? `<section class="pe-scurt" aria-label="${esc(I.t('js.short'))}"><h2>${esc(I.t('js.short'))}</h2>${window.marked.parse(p.pe_scurt)}</section>` : (p.rezumat ? `<p class="lead">${inline(p.rezumat)}</p>` : '')}
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 800px) 100vw, 800px')}${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
         <aside class="page-meta" aria-label="${esc(I.t('meta.about'))}">
           ${/^\d{4}-\d{2}-\d{2}$/.test(p.actualizat || '') ? `<dl><div><dt>${esc(I.t('meta.updated'))}</dt><dd><time datetime="${p.actualizat}">${esc(new Date(p.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</time></dd></div></dl>` : ''}
@@ -347,6 +358,8 @@
           </div>
         </div>`}`;
       // La schimbarea limbii, etapele deschise rămân deschise
+      const capitoleNoi = [...el.querySelectorAll('.tl-cap')];
+      if (capitoleVechi.length === capitoleNoi.length) capitoleNoi.forEach((x, i) => { x.open = capitoleVechi[i]; });
       etape().forEach((li, i) => {
         if (deschise.has(i)) { const d = li.querySelector('details'); if (d) d.open = true; }
       });
@@ -595,11 +608,14 @@
         if (moneda === 'EUR') return Math.round(lei / cursEur).toLocaleString(loc, { style: 'currency', currency: 'EUR', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
         return `${nr(lei)} ${I.t('tr.lei')}`;
       };
+      // diferența față de strâns minus transferat, pe componente, în lei rotunjiți: {c} comisioane, {d} dobândă, {f} curs
+      const cuSemn = (v) => `${v < 0 ? '−' : '+'}${Math.round(Math.abs(v)).toLocaleString(loc)} ${I.t('tr.lei')}`;
+      const componente = (t, c, d, f) => t.replace('{c}', cuSemn(-c)).replace('{d}', cuSemn(d)).replace('{f}', cuSemn(f));
       const echiv = (lei) => (moneda !== 'USD' && cursUsd ? `≈ ${inUsd(lei)}` : '');
       const surse = Object.entries(trDate.surse || {}).filter(([, v]) => v > 0);
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
-      // sponsorizările cu destinație specială (alte cauze): strâns și plătit, separat de banii pentru Alex
+      // sponsorizările cu destinație specială (alți beneficiari): strâns și plătit, separat de banii pentru Alex
       const perioade = ((trDate.reconciliere || {}).perioade) || [];
       const altiIn = perioade.reduce((s, x) => s + (Number((x.intrari || {}).destinatie_speciala) || 0), 0);
       const altiOut = perioade.reduce((s, x) => s + (Number((x.cheltuieli || {}).destinatie_speciala) || 0), 0);
@@ -655,7 +671,10 @@
         pune('trp-sp-bal', zero(altiIn - altiOut));
         const costuri = comis - dobanda - curs;
         const costTxt = `${costuri.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
-        pune('trp-note', costuri > 0.005 ? I.t('trp.note').replace('{x}', I.lang === 'ro' ? costTxt : `${costTxt} (≈ ${suma(costuri)})`) : '');
+        pune('trp-note', costuri > 0.005 ? componente(I.t('trp.note').replace('{x}', I.lang === 'ro' ? costTxt : `${costTxt} (≈ ${suma(costuri)})`), comis, dobanda, curs) : '');
+        // unde se află banii rămași: în bancă și la Stripe (la ban, din soldurile pe conturi)
+        const sfin = (trDate.reconciliere || {}).sold_final;
+        if (sfin && Number(sfin.stripe_lei) > 0) pune('tr-k-split', I.t('trk.split').replace('{t}', suma(sold)).replace('{b}', suma(sold - sfin.stripe_lei)).replace('{s}', suma(sfin.stripe_lei)).replace('{p}', suma(sfin.stripe_in_decontare_lei || 0)));
         pune('trp-per', I.t('trp.per').replace('{p}', interval).replace('{d}', la));
         pune('rc-log-n', `(${I.t('trd.notes').replace('{n}', (trDate.changelog || []).length)})`);
         const rates = document.getElementById('tr-rates');
@@ -681,7 +700,7 @@
         const uses = document.getElementById('tr-uses');
         if (uses) uses.innerHTML = Object.entries(trDate.utilizari || {}).filter(([, v]) => v > 0)
           .map(([k, v]) => `<li><span>${esc(I.t('tr.u.' + k))}</span><b>${esc(suma(v))}</b>${echiv(v) ? `<em>${esc(echiv(v))}</em>` : ''}</li>`).join('');
-        // Tabelul: totalul asociației, apoi pe proiecte (Alex, alte cauze) și ce e disponibil
+        // Tabelul: totalul asociației, apoi pe proiecte (Alex, alți beneficiari) și ce e disponibil
         const tab = document.getElementById('tr-table');
         if (tab) {
           const util = trDate.utilizari || {};
@@ -732,7 +751,7 @@
         const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
         // în EN/DE, lângă lei și echivalentul în moneda în care sunt afișate celelalte sume
         const difTxt = I.lang === 'ro' ? lei2(difEx) : `${lei2(difEx)} (≈ ${suma(difEx)})`;
-        set('trs-note', Math.round(dif) > 0 ? I.t('trs.diff').replace('{x}', difTxt) : '');
+        set('trs-note', Math.round(dif) > 0 ? componente(I.t('trs.diff').replace('{x}', difTxt), sumR((x) => x.comisioane), sumR((x) => (x.intrari || {}).dobanda), sumR((x) => x.diferente_curs)) : '');
       }
       section.hidden = false;
     } catch (e) { console.error(e); }
