@@ -465,17 +465,19 @@ with sync_playwright() as pw:
            and p.evaluate("getComputedStyle(document.querySelector('.nf-list')).display") == 'grid', f'{r.status} {coduri} {erori}')
         ctx.close()
     # 12. Finisarea din dec. 2026: povestea pe capitole, costurile separate, un singur nume pentru banii rămași
-    for limba, short, tag in (('ro', 'Pe scurt', ['Cheltuit', 'Cheltuit', 'Depozit', 'Estimat']), ('en', 'In short', ['Spent', 'Spent', 'Deposit', 'Estimated']),
-                              ('de', 'Kurz gesagt', ['Ausgegeben', 'Ausgegeben', 'Kaution', 'Geschätzt'])):
+    for limba, short, tag in (('ro', 'Pe scurt', ['Medical', 'Logistică', 'Trai']), ('en', 'In short', ['Medical', 'Logistics', 'Living']),
+                              ('de', 'Kurz gesagt', ['Medizin', 'Logistik', 'Leben'])):
         ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 844})
         p.goto(f'{BAZA}/povestea-lui-alex?lang={limba}'); p.wait_for_load_state('networkidle')
         cap = p.locator('.tl-cap')
         ok(f'{limba.upper()} povestea: rezumat, 4 capitole (ultimul deschis), 20 de etape',
            p.locator('.pe-scurt h2').inner_text() == short and cap.count() == 4 and p.locator('.tl-cap[open]').count() == 1
            and cap.nth(3).get_attribute('open') is not None and p.locator('.tl-item').count() == 20)
-        ok(f'{limba.upper()} povestea: cheltuit, depozit și estimat, separat', p.locator('.cost-tag').all_inner_texts() == tag, str(p.locator('.cost-tag').all_inner_texts()))
-        med = {'ro': 'Plăți medicale înainte', 'en': 'Medical payments before', 'de': 'Medizinische Zahlungen vor'}[limba]
-        ok(f'{limba.upper()} povestea: suma dinaintea tratamentului e doar pentru plățile medicale', p.locator('.prose').inner_text().count(med) == 2)
+        ok(f'{limba.upper()} povestea: costurile în trei grupe', p.locator('.cost-g h3').all_inner_texts() == tag, str(p.locator('.cost-g h3').all_inner_texts()))
+        r = p.evaluate('''() => [...document.querySelectorAll('.cost-tabel tbody tr, .cost-tabel tfoot tr')].map((x) => [...x.querySelectorAll('td')].map((c) => +c.textContent.replace(/\\D/g, '')))''')
+        ok(f'{limba.upper()} povestea: tabelul costurilor are 8 luni, iar sumele se adună pe rânduri și pe coloane',
+           len(r) == 9 and all(sum(x[:3]) == x[3] for x in r) and [sum(c) for c in zip(*r[:-1])] == r[-1], str(r))
+        ok(f'{limba.upper()} povestea: tabelul costurilor încape pe telefon, cu notele în aceeași secțiune', p.locator('.prose > .cost-cadru + ul > li').count() == 3 and p.evaluate("(() => { const t = document.querySelector('.cost-tabel'); return t.scrollWidth <= t.parentElement.clientWidth; })()"))
         cap.nth(0).locator('> summary').click(); cap.nth(0).locator('.tl-item').nth(3).locator('summary').click()
         ok(f'{limba.upper()} povestea: un capitol și o etapă se deschid', cap.nth(0).locator('.tl-more').first.is_hidden() and cap.nth(0).locator('.tl-item').nth(3).locator('.tl-more').is_visible())
         t = p.locator('#proiect').text_content()
