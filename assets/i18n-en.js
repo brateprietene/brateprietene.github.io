@@ -346,7 +346,6 @@
   'meta.title': 'Brațe Prietene Association',
   'meta.description': 'No one should fight illness alone. The Brațe Prietene Association supports cancer patients, especially people with adenoid cystic carcinoma (ACC), with information and help finding suitable treatment options and clinical trials, where they exist.',
   'lang.label': 'Language',
-  'lang.nota': '',
 
   'hero.title': 'No one should fight illness <em>alone</em>.',
   'hero.text': 'We support cancer patients, especially people diagnosed with rare cancers such as adenoid cystic carcinoma (ACC), with information, help finding suitable treatment options and clinical trials where they exist, and support throughout their illness.',
