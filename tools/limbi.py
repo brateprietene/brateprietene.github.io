@@ -83,6 +83,8 @@ JS = r"""
   const an = live.querySelector('#anaf-status'), ad = doc.querySelector('#anaf-status');
   if (an && ad && !an.hidden) ad.textContent = an.textContent; // verificarea ANAF din subsol
   // 3. titlu, descriere, limbă, adresă canonică
+  const nota = document.querySelector('.nota-limba'); // „traducere automată”, sub meniu (chineză)
+  if (nota) doc.querySelector('main').before(doc.importNode(nota, true));
   const htmlLang = { zh: 'zh-CN' }[l] || l;
   doc.documentElement.lang = htmlLang;
   const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', { en: 'en_US', de: 'de_DE', zh: 'zh_CN' }[l]);

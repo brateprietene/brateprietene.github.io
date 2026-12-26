@@ -164,6 +164,7 @@
       'newsok.title': 'Abonare confirmată',
       'meta.title': 'Asociația Brațe Prietene',
       'lang.label': 'Limba',
+      'lang.nota': '', // nota de sub meniu, pentru o limbă cu traducere neverificată (acum: chineza)
       'firms.show': 'Sponsorizare pentru firme',
       'firms.hide': 'Ascunde sponsorizarea pentru firme',
       'js.readStory': 'Citește povestea →',
@@ -283,6 +284,20 @@
     original.set(el, { html: el.innerHTML, attrs });
   }
 
+  function notaLimba() {
+    const text = limba === 'ro' || eArticol(pagina(location.pathname)) ? '' : dict(limba)['lang.nota'];
+    const main = document.querySelector('main');
+    let nota = document.querySelector('.nota-limba');
+    if (!text || !main) { if (nota) nota.remove(); return; }
+    if (!nota) {
+      nota = document.createElement('aside');
+      nota.className = 'nota-limba';
+      nota.setAttribute('aria-label', dict(limba)['lang.label']);
+      main.before(nota);
+    }
+    if (nota.textContent !== text) nota.textContent = text;
+  }
+
   function aplica(radacina) {
     const root = radacina || document;
     root.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach((el) => {
@@ -303,6 +318,7 @@
 
     if (!radacina) {
       document.documentElement.lang = HTML_LANG[limba] || limba;
+      notaLimba();
       // Pe paginile traduse, adresa canonică pentru ?lang=en/de este versiunea statică /en/ sau /de/ (din hreflang)
       const can = document.querySelector('link[rel="canonical"]');
       const alt = document.querySelector(`link[rel="alternate"][hreflang="${limba}"]`);

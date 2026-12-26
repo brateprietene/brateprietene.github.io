@@ -13,6 +13,7 @@ Nu trimite nimic în afara calculatorului: requesturile către alte domenii sunt
 """
 import json
 import os
+import glob
 import pathlib
 import re
 import subprocess
@@ -501,8 +502,12 @@ def audit_final(b):
     p.goto(BAZA + '/zh/'); gata(p)
     ok('ZH: articolele nu apar, sumele sunt în dolari, donația evidențiată e în dolari', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0
        and '$99,461' in p.locator('#trs-total').inner_text() and p.locator('.currency-pick a:not(.outline)').first.get_attribute('data-cur') == 'usd', p.locator('#trs-total').inner_text())
+    ok('nota „traducere automată” e în HTML-ul static /zh/ și lipsește în celelalte limbi',
+       all('class="nota-limba"' in open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(RAD, 'zh', '*.html')) if '<main' in open(f, encoding='utf-8').read())
+       and not any('class="nota-limba"' in open(os.path.join(RAD, l, 'acc.html'), encoding='utf-8').read() for l in ('en', 'de')))
     for _pg in ('', 'acc', 'povestea-lui-alex', 'transparenta', 'cere-sprijin', 'faq'):
         p.goto(BAZA + '/zh/' + _pg); gata(p)
+        ok(f'/zh/{_pg}: nota „traducere automată”, o singură dată, vizibilă', p.locator('.nota-limba').count() == 1 and p.locator('.nota-limba').is_visible() and '罗马尼亚语版本为准' in p.locator('.nota-limba').inner_text())
         _z = p.locator('main').text_content()
         ok(f'/zh/{_pg}: text în chineză, fără marcaje Markdown rămase', len(re.findall('[\u4e00-\u9fff]', _z)) > 150 and '**' not in _z and '@@' not in _z and not re.search('[ăâîșț]', re.sub('Brațe|Asociația|Mâță|Tarniței|Viață|Chiricuță|entităților', '', _z)))
     p.goto(BAZA + '/en/'); gata(p)

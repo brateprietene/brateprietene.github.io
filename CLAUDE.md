@@ -41,7 +41,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 
 Meniul și subsolul se schimbă numai în `index.html`; `tools/antet_subsol.py` (pornit de `pregateste.py`) le copiază în toate paginile și reface `404.html`.
 
-Româna e în HTML. Engleza, germana și chineza simplificată sunt în `assets/i18n-en.js`, `assets/i18n-de.js` și `assets/i18n-zh.js`, iar conținutul din `content/` are câte o secțiune `en`, `de`, `zh` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/`, `/de/` și `/zh/` se generează (`tools/limbi.py`) și nu se editează. Elementele cu clasa `fara-de` nu apar în germană și chineză. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană sau chineză. Chineza e tradusă automat și nu a fost verificată de un vorbitor nativ.
+Româna e în HTML. Engleza, germana și chineza simplificată sunt în `assets/i18n-en.js`, `assets/i18n-de.js` și `assets/i18n-zh.js`, iar conținutul din `content/` are câte o secțiune `en`, `de`, `zh` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/`, `/de/` și `/zh/` se generează (`tools/limbi.py`) și nu se editează. Elementele cu clasa `fara-de` nu apar în germană și chineză. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană sau chineză. Chineza e tradusă automat și nu a fost verificată de un vorbitor nativ; de aceea paginile ei au o notă sub meniu (`lang.nota`), care se scoate doar după verificare.
 
 ## Ghiduri
 
