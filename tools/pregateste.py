@@ -1,7 +1,7 @@
 """Pregătește site-ul pentru publicare, într-o singură comandă (Mac, Linux).
 
     python3 tools/pregateste.py            regenerează, actualizează versiunile fișierelor, validează
-    python3 tools/pregateste.py --teste    la fel, plus testele complete (câteva minute)
+    python3 tools/pregateste.py --teste    la fel, plus testele complete, în paralel (cam un minut)
 
 Nu face commit și nu publică. Se oprește la prima eroare.
 """
@@ -19,9 +19,10 @@ def raspunde():
 
 
 def ruleaza(nume, *arg):
-    print(f'→ {nume}', flush=True)
+    t = time.time()
     if subprocess.run([sys.executable, f'tools/{nume}', *arg], cwd=RAD).returncode:
         sys.exit(f'✗ {nume} a găsit o problemă. Nimic nu a fost publicat.')
+    print(f'→ {nume} ({time.time() - t:.1f} s)', flush=True)
 
 
 def versiuni():
@@ -49,7 +50,7 @@ if not raspunde():
         srv.terminate()
         sys.exit('✗ Serverul local nu a pornit.')
 try:
-    for g in ('antet_subsol.py', 'articole.py', 'date_statice.py', 'prerender.py'):
+    for g in ('dimensiuni.py', 'antet_subsol.py', 'articole.py', 'date_statice.py', 'prerender.py'):
         ruleaza(g)
     versiuni()
     for g in ('csp.py', 'validate.py', 'limbi.py'):

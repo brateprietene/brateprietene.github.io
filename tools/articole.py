@@ -95,9 +95,14 @@ def card_poza(a, prefix):
     if not (ROOT / f'{b}.jpg').exists():
         return (f'<li class="art-card art-card-foto"><a href="{prefix}{a["slug"]}">'
                 f'<span class="art-card-title">{esc(a["titlu"])}</span></a></li>')
+    # coperta simplă (tools/coperte.py) se citește și la mărimea cardului; fără ea, imaginea postării
+    if (ROOT / f'{b}-card.webp').exists():
+        b_card = f'{b}-card.webp'
+    else:
+        b_card = f'{b}-640.webp'
     # poza are alt gol: titlul de sub ea spune deja despre ce e articolul, iar linkul are un singur nume
     return (f'<li class="art-card art-card-foto"><a href="{prefix}{a["slug"]}">'
-            f'<img src="{b}-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">'
+            f'<img src="{b_card}" width="640" height="640" alt="" loading="lazy" decoding="async">'
             f'<span class="art-card-title">{esc(a["titlu"])}</span></a></li>')
 
 
@@ -237,6 +242,10 @@ def main():
                 f'      <div class="prose">{a["corp"]}</div>\n'
                 f'      <section class="art-sources" aria-labelledby="surse-{i}"><h2 id="surse-{i}">Surse</h2><ul>{surse}</ul>{verif}</section>\n'
                 f'      {disclaimer}\n    </article>\n'
+                '    <aside class="art-nl" aria-labelledby="art-nl-titlu"><div class="nl-band"><div>'
+                '<h2 id="art-nl-titlu" data-i18n="nl.title">Primește noutățile pe email</h2>'
+                '<p data-i18n="nl.text">Un email pe lună: articolele publicate, noutăți despre asociație, proiecte și campanii, plus redirecționarea impozitului, când e momentul.</p></div>'
+                '<a class="btn" href="#newsletter" data-newsletter data-i18n="nl.button">Abonează-te</a></div></aside>\n'
                 f'    <section class="art-more" aria-labelledby="altele"><h2 id="altele" data-i18n="art.more">Alte articole</h2>\n'
                 f'      <ul class="art-list">' + ''.join(card(x, '') for x in altele) + '</ul>\n    </section>\n'
                 '  </div>\n</main>')

@@ -9,6 +9,8 @@ Așa, motoarele de căutare și vizitatorii fără JavaScript văd textul între
 import json, asyncio, re, sys
 from playwright.async_api import async_playwright
 
+from comun import NUMARA, gata_async, lansare
+
 BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
 PAGINI = [
     # (fișierul de actualizat, adresa de randat, selectorul conținutului)
@@ -25,12 +27,13 @@ def curata(html):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(**lansare())
         for fis, url, sel in PAGINI:
             pg = await b.new_page()
+            await pg.add_init_script(NUMARA)
             await pg.add_init_script("try{localStorage.setItem('lang','ro')}catch(e){}")
-            await pg.goto(BAZA + url, wait_until='networkidle')
-            await pg.wait_for_timeout(800)
+            await pg.goto(BAZA + url)
+            await gata_async(pg)
             html = curata(await pg.locator(sel).inner_html())
             s = open(fis, encoding='utf-8').read()
             if '<!-- prerender:start -->' in s:

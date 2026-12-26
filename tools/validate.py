@@ -178,7 +178,7 @@ _LUNI_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Augus
 try:
     _y, _m, _d = (int(x) for x in str(tr.get('actualizat'))[:10].split('-'))
     _tr_html = (R / 'transparenta.html').read_text(encoding='utf-8')
-    _i18n = (R / 'assets/i18n.js').read_text(encoding='utf-8')
+    _i18n = ''.join((R / f'assets/i18n-{_l}.js').read_text(encoding='utf-8') for _l in ('en', 'de'))
     for _unde, _txt, _nevoie in (
         ('transparenta.html (metodologie RO)', _tr_html, f'Situația este la {_d} {_LUNI_RO[_m - 1]} {_y}'),
         ('i18n.js (rc.method EN)', _i18n, f'Figures are as of {_d} {_LUNI_EN[_m - 1]} {_y}'),
@@ -290,7 +290,7 @@ js = (R / 'assets/i18n.js').read_text(encoding='utf-8')
 
 
 def chei(limba):
-    m = re.search(r'\n    ' + limba + r': \{\n(.*?)\n    \},?\n', js, re.S)
+    m = re.search(r'\n    ro: \{\n(.*?)\n    \},?\n', js, re.S) if limba == 'ro' else re.search(r' = \{\n(.*)\n\};', (R / f'assets/i18n-{limba}.js').read_text(encoding='utf-8'), re.S)
     if not m:
         e(f'i18n.js: nu găsesc secțiunea {limba}')
         return set()
@@ -332,7 +332,7 @@ _pl = json.loads((R / 'content' / 'plati.json').read_text(encoding='utf-8'))
 for _m, _i in _pl['iban'].items():
     if not iban_ok(_i):
         e(f'plati.json: IBAN-ul {_m} are cifra de control greșită')
-for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('content/*.json')), R / 'assets/i18n.js', R / 'assets/contract.js', R / 'assets/proiecte.js', R / 'assets/sponsor.js']:
+for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('content/*.json')), R / 'assets/i18n.js', R / 'assets/i18n-en.js', R / 'assets/i18n-de.js', R / 'assets/contract.js', R / 'assets/proiecte.js', R / 'assets/sponsor.js']:
     _t = _f.read_text(encoding='utf-8')
     for _x in re.findall(r'\bRO\d{2}(?:(?: |&nbsp;)?[A-Z0-9]{4}){5}\b', _t):
         # RO49AAAA1B31007593840000 e IBAN-ul-model din standard, folosit ca exemplu în formularul firmelor
