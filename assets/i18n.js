@@ -82,6 +82,7 @@
       'art.title': 'Articole',
       'art.lead': 'Informații despre sănătate pe înțelesul tuturor: prevenție, depistare, tratamente și nutriție, cu surse citate.',
       'art.onlyRo': '',
+      'art.readEn': '',
       'art.crumbs': 'Ești aici',
       'art.home': 'Acasă',
       'art.more': 'Alte articole',
@@ -221,6 +222,9 @@
   const STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'faq',
     'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback'];
   const pagina = (p) => String(p || '/').replace(/^\/(en|de)(?=\/|$)/, '').replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
+  // Articolele au versiune statică doar în engleză (/en/articole/…); cele netraduse sunt redirecționate de acolo la română
+  const eArticol = (p) => /^articole(\/|$)/.test(p);
+  const arEn = () => document.querySelector('head link[rel="alternate"][hreflang="en"]');
   const dinCale = (location.pathname.match(/^\/(en|de)(?:\/|$)/) || [])[1];
 
   // Ordinea: /en/ sau /de/ din cale → ?lang= din adresă → alegerea salvată → limba browserului → română
@@ -305,11 +309,11 @@
         if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
         document.title = limba === 'ro' ? document.body.dataset.titluRo : (t(cheiePag + '.title') || document.body.dataset.titluRo);
       }
-      // Fără cheie: titlul static din HTML rămâne (paginile de articol sunt doar în română)
+      // Fără cheie: titlul static din HTML rămâne (paginile de articol)
       const desc = document.querySelector('meta[name="description"]');
       if (desc) {
         if (!desc.dataset.ro) desc.dataset.ro = desc.content;
-        // Articolele sunt doar în română: descrierea lor rămâne cea a articolului, nu cea generală a site-ului
+        // Descrierea unui articol rămâne a lui, nu cea generală a site-ului
         const articol = /\/articole\/[^/]+$/.test(location.pathname);
         desc.content = limba === 'ro' || articol ? desc.dataset.ro : ((cheiePag && t(cheiePag + '.desc')) || t('meta.description'));
       }
@@ -333,7 +337,8 @@
         u.pathname = (limba === 'ro' ? '/' : `/${limba}/`) + p;
         return u.pathname + u.search + u.hash;
       }
-      u.pathname = '/' + p + (/^articole$/.test(p) ? '/' : '');
+      u.pathname = (limba === 'en' && eArticol(p) ? '/en/' : '/') + p + (p === 'articole' ? '/' : '');
+      if (u.pathname.startsWith('/en/')) return u.pathname + u.search + u.hash;
     }
     if (limba === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', limba);
     // cale absolută, ca linkurile să funcționeze și din subfoldere (de ex. /articole/)
@@ -350,6 +355,7 @@
       return;
     }
     limba = noua;
+    if (eArticol(p) && (dinCale || (noua === 'en' && arEn()))) { location.assign(link(location.pathname + location.hash)); return; }
     const u = new URL(location.href);
     if (noua === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', noua);
     history.replaceState(null, '', u.pathname + u.search + u.hash);
@@ -378,6 +384,12 @@
     seteaza,
     onChange(fn) { ascultatori.push(fn); }
   };
+
+  // ?lang=en pe un articol tradus duce la versiunea lui în engleză
+  if (!dinCale && limba === 'en' && eArticol(pagina(location.pathname)) && arEn() && new URLSearchParams(location.search).get('lang') === 'en') {
+    location.replace(link(location.pathname + location.search + location.hash));
+    return;
+  }
 
   function init() { comutator(); if (incarcat(limba)) aplica(); else incarcaDict(limba); }
   // Scriptul e încărcat la finalul paginii, deci conținutul există deja: traducem imediat, fără să

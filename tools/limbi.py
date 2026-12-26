@@ -9,11 +9,13 @@ Pentru fiecare pagină: pornește de la HTML-ul static în română și înlocui
 data-i18n / data-i18n-attr cu traducerile din assets/i18n-en.js și i18n-de.js (luate din pagina randată în limba respectivă),
 plus titlul, descrierea, limba documentului, adresa canonică și conținutul precompletat al poveștii și al
 paginii despre ACC. Scripturile din pagină rămân aceleași, deci CSP-ul paginii în română rămâne valabil.
-Pentru paginile netraduse (politici, articole) scrie redirecționări către versiunea în română cu ?lang=.
+Articolele în engleză (content/articole-en.json) vin gata scrise din tools/articole.py; aici se traduc meniul, subsolul și butoanele.
+Pentru paginile netraduse (politici, articolele în germană) scrie redirecționări către versiunea în română cu ?lang=.
 """
 import glob, os, re, sys, asyncio
 from playwright.async_api import async_playwright
 
+import articole
 from comun import NUMARA, gata_async, lansare
 
 RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +42,7 @@ def _date_statice():
 _date_statice()
 
 JS = r"""
-([raw, l, p, statice, sel]) => {
+([raw, l, p, statice, sel, articol]) => {
   const live = document;
   const doc = new DOMParser().parseFromString(raw, 'text/html');
   // 1. textele traduse, luate din pagina randată în limba l
@@ -68,11 +70,22 @@ JS = r"""
     });
     doc.querySelector(s).innerHTML = h;
   });
-  if (l === 'de') doc.querySelectorAll('.fara-de').forEach((el) => el.remove()); // articolele, în română, nu apar în germană
+  if (l === 'de') doc.querySelectorAll('.fara-de').forEach((el) => el.remove()); // articolele (română și engleză) nu apar în germană
+  // cardurile cu articole de pe prima pagină, ca în assets/carusel.js: titlul și coperta în engleză; fără traducere, cardul lipsește
+  if (l === 'en') doc.querySelectorAll('.art-track').forEach((ul) => {
+    ul.setAttribute('lang', 'en');
+    ul.querySelectorAll('li').forEach((li) => {
+      if (!li.dataset.en) { li.remove(); return; }
+      li.querySelector('.art-card-title').textContent = li.dataset.en;
+      const im = li.querySelector('img'); if (im) im.setAttribute('src', im.getAttribute('src').replace(/-(card|640)\.webp$/, '-card-en.webp'));
+    });
+  });
   const an = live.querySelector('#anaf-status'), ad = doc.querySelector('#anaf-status');
   if (an && ad && !an.hidden) ad.textContent = an.textContent; // verificarea ANAF din subsol
   // 3. titlu, descriere, limbă, adresă canonică
   doc.documentElement.lang = l;
+  const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'de_DE');
+  if (!articol) {  // articolele au deja titlul, descrierea, adresa și datele structurate în engleză
   doc.title = live.title;
   const d = doc.querySelector('meta[name="description"]'), dl = live.querySelector('meta[name="description"]');
   if (d && dl) d.setAttribute('content', dl.getAttribute('content'));
@@ -83,7 +96,6 @@ JS = r"""
   setm('meta[property="og:description"]', dv); setm('meta[name="twitter:description"]', dv);
   const can = doc.querySelector('link[rel="canonical"]'); if (can) can.setAttribute('href', 'https://brateprietene.ro/' + l + '/' + p);
   const og = doc.querySelector('meta[property="og:url"]'); if (og) og.setAttribute('content', 'https://brateprietene.ro/' + l + '/' + p);
-  const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'de_DE');
   // datele structurate (JSON-LD) în limba paginii: titlu, descriere, adresă, limbă
   const h1 = (live.querySelector('main h1') || {}).textContent, url = 'https://brateprietene.ro/' + l + '/' + p;
   const BOALA = { en: ['Adenoid cystic carcinoma', 'Salivary glands'], de: ['Adenoid-zystisches Karzinom', 'Speicheldrüsen'] }[l];
@@ -104,6 +116,7 @@ JS = r"""
     } else o.knowsAbout = l === 'en' ? ['cancer', 'adenoid cystic carcinoma', 'clinical trials', 'support for cancer patients'] : ['Krebs', 'adenoid-zystisches Karzinom', 'klinische Studien', 'Unterstützung für Krebspatienten'];
     sc.textContent = JSON.stringify(o);
   });
+  }
   // 4. adrese relative → absolute; paginile traduse → /l/<pagină>, restul → /<pagină>?lang=l
   const pag = (path) => path.replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
   const fix = (v) => {
@@ -112,7 +125,7 @@ JS = r"""
     const q = pag(u.pathname);
     const ext = /\.[a-z0-9]{2,5}$/i.test(u.pathname) && !/\.html$/i.test(u.pathname);
     if (ext) return u.pathname + u.search + u.hash;                      // fișiere: imagini, scripturi, PDF
-    if (statice.includes(q)) { u.searchParams.delete('lang'); return `/${l}/${q}` + u.search + u.hash; }
+    if (statice.includes(q)) { u.searchParams.delete('lang'); return `/${l}/${q}` + (q === 'articole' ? '/' : '') + u.search + u.hash; }
     u.searchParams.set('lang', l);
     return u.pathname + u.search + u.hash;
   };
@@ -155,19 +168,25 @@ async def main():
             await ctx.route('**/formular230.ro/**', lambda r: r.abort())
             await ctx.add_init_script(NUMARA)
 
-            async def pagina(p, l=l, ctx=ctx):
+            art = articole.pagini_en() if l == 'en' else {}
+            traduse = STATICE + ['articole' + ('' if n == 'index' else '/' + n) for n in art]
+
+            async def pagina(p, raw=None, l=l, ctx=ctx, traduse=traduse):
                 async with rand:
-                    fis = 'index.html' if p == '' else p + '.html'
-                    raw = open(os.path.join(RAD, fis), encoding='utf-8').read()
+                    articol = raw is not None
+                    fis = 'index.html' if p == '' else p + ('index.html' if p.endswith('/') else '.html')
+                    raw = raw or open(os.path.join(RAD, fis), encoding='utf-8').read()
                     pg = await ctx.new_page()
-                    await pg.goto(f"{BAZA}/{p}?lang={l}")
+                    # articolele: fără ?lang=, care ar duce la /en/articole/ (limba vine din localStorage)
+                    await pg.goto(f"{BAZA}/{p}" + ('' if articol else f'?lang={l}'))
                     await gata_async(pg)
-                    html = await pg.evaluate(JS, [raw, l, p, STATICE, PRERENDER.get(p)])
+                    html = await pg.evaluate(JS, [raw, l, p, traduse, PRERENDER.get(p), articol])
                     await pg.close()
                     tinta = os.path.join(RAD, l, fis)
                     os.makedirs(os.path.dirname(tinta), exist_ok=True)
                     open(tinta, 'w', encoding='utf-8').write(html)
-            await asyncio.gather(*(pagina(p) for p in STATICE))
+            await asyncio.gather(*(pagina(p) for p in STATICE),
+                                 *(pagina('articole/' + ('' if n == 'index' else n), raw) for n, raw in art.items()))
             await ctx.close()
             # redirecționări pentru paginile fără versiune statică tradusă
             netraduse = [f for f in glob.glob(os.path.join(RAD, '*.html'))
@@ -180,11 +199,13 @@ async def main():
             os.makedirs(os.path.join(RAD, l, 'articole'), exist_ok=True)
             for f in glob.glob(os.path.join(RAD, 'articole', '*.html')):
                 nume = os.path.basename(f)[:-5]
+                if nume in art:
+                    continue
                 tinta = '/articole/' + ('' if nume == 'index' else nume) + f'?lang={l}'
                 open(os.path.join(RAD, l, 'articole', nume + '.html'), 'w', encoding='utf-8').write(
                     STUB.format(l=l, site=SITE, tinta=tinta))
         await b.close()
-    print(f'{len(STATICE) * len(LIMBI)} pagini traduse în en/ și de/, plus redirecționări pentru paginile netraduse')
+    print(f'{len(STATICE) * len(LIMBI)} pagini traduse în en/ și de/, {len(articole.pagini_en())} pagini cu articole în en/, plus redirecționări pentru paginile netraduse')
 
 
 if __name__ == '__main__':

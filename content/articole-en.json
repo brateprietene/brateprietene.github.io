@@ -1,0 +1,267 @@
+{
+ "galleri-testul-de-sange-pentru-mai-multe-cancere": {
+  "ro": "51fe2fe2b423",
+  "titlu": "Galleri: one blood test can detect several cancers. Can it also save lives?",
+  "titlu_seo": "The Galleri blood test for multiple cancers",
+  "rezumat": "On 15 December 2026 the FDA approved the first blood test for detecting multiple types of cancer. In studies it identified about 1 in 3 cancers; it is not yet known whether it reduces cancer deaths.",
+  "descriere_seo": "The FDA approved the first blood test for detecting several cancers. It found about 1 in 3; it is not yet known whether it reduces deaths.",
+  "coperta": {
+   "mare": "1 in 3",
+   "text": "cancers found by the Galleri blood test. We don’t yet know if it saves lives"
+  },
+  "corp": "<p>On 15 December 2026 the FDA, the US medicines regulator, approved Galleri, a blood test that looks for signals associated with several types of cancer. The test is often presented as “the test for all cancers”. It is not such a test.</p><h2>What the test does</h2><p>Tumours can release fragments of DNA into the blood. The test looks for these signals and estimates which organ they may come from. It does not make a diagnosis: a positive result must be followed by medical investigations.</p><h2>Who it is approved for</h2><p>In the United States, the approval covers adults aged at least 50, and the test is available on medical prescription, under the conditions set by the FDA. The approval does not automatically apply in the European Union or in Romania.</p><h2>What the studies showed</h2><p>The FDA reviewed two large studies: PATHFINDER 2, conducted in the United States and Canada, and NHS-Galleri, conducted in the United Kingdom.</p><ul><li>The test identified about 1 in 3 cancers.</li><li>False positive results, meaning a cancer signal in a person who does not have cancer, were rare: about 15 per 10,000 people without cancer in PATHFINDER 2 and 26 per 10,000 in NHS-Galleri.</li><li>The test has more difficulty detecting early-stage cancers; its sensitivity increases with the stage of the disease.</li><li>A result with no cancer signal does not rule out the presence of a cancer.</li></ul><h2>What is not yet known</h2><p>It is not known whether the test reduces the number of cancer deaths. In the NHS-Galleri study, with 142,942 participants without symptoms, the primary endpoint was not met: a significant reduction in the number of cancers diagnosed at stages III and IV was not demonstrated. A secondary result on stage IV cancers was encouraging, but it does not prove that the test saves lives. The effect on mortality will be assessed as the study continues.</p><h2>What it means for Romania</h2><p>The FDA approval is valid in the United States, not in Romania. The test does not replace the screening recommended according to age and risk. The right investigations for each person are decided together with their family doctor.</p><h2>Key points</h2><ul><li>Galleri is the first blood test for multiple types of cancer approved by the FDA, for adults aged at least 50 in the United States.</li><li>A positive result is not a diagnosis, and a negative result does not rule out cancer.</li><li>There is no evidence yet that the test reduces cancer deaths.</li><li>Standard screening remains the basic recommendation.</li></ul>",
+  "surse": [
+   "U.S. Food and Drug Administration. First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older, press release, 15 December 2026",
+   "The ASCO Post. Annual Galleri Screening Reduced Stage IV Cancer Diagnoses but Missed Primary Endpoint in First Randomized MCED Trial (the NHS-Galleri study), June 2026",
+   "Targeted Oncology. FDA Approves First Multi-Cancer Detection Blood Test, Galleri, 15 December 2026"
+  ]
+ },
+ "renuntarea-la-fumat-de-anul-nou-de-unde-se-poate-incepe": {
+  "ro": "9030f9fbfbc0",
+  "titlu": "Quitting smoking at New Year: where to start",
+  "rezumat": "Many smokers plan to quit on 1 January. What a British study says about the cost of a cigarette, and what free support is available in Romania.",
+  "coperta": {
+   "mare": "20 min",
+   "text": "of life lost, on average, with every cigarette (estimate)"
+  },
+  "corp": "<p>Many smokers plan to quit on 1 January. The decision matters, but it does not have to be carried alone: in Romania there is free support for people who want to stop.</p><h2>The cost of a cigarette</h2><p>Researchers at University College London estimated, in a study published in 2025 in the journal Addiction, that each cigarette shortens life by about 20 minutes on average, and a pack of 20 cigarettes by almost 7 hours.</p><p>For a person who smokes 10 cigarettes a day and quits on 1 January, the calculation shows that, by the end of the year, they could avoid losing about 50 days of life.</p><h2>To be precise</h2><ul><li>The figures are estimated averages for smokers in the United Kingdom, not a prediction for each person.</li><li>The actual effect depends on age, on how long and how much each person has smoked, and on other health factors.</li></ul><h2>Where to start</h2><ul><li>Choosing a day and telling the people close to you, so that they can offer support.</li><li>A call to Tel Verde Stop Fumat, 0800 878 673, the free line of the Romanian Ministry of Health’s National Stop Smoking Programme, for information about counselling to quit smoking.</li><li>A conversation with the family doctor, who knows the patient’s history and can recommend the right help.</li></ul><h2>The situation in Romania</h2><p>According to Special Eurobarometer 539 (data collected in 2023, published in 2024), 34% of respondents in Romania say they smoke, compared with a European Union average of 24%.</p><h2>Key points</h2><ul><li>Every cigarette not smoked counts, and quitting brings benefits at any age.</li><li>An attempt that did not work is not a final failure: many former smokers needed several attempts.</li><li>With support, the chances increase.</li></ul>",
+  "surse": [
+   "Jackson SE et al. Study on the years of life lost to smoking, per cigarette. Addiction, 2025",
+   "Department of Health and Social Care (United Kingdom). Quit for a week and save a day, say health experts, 30 December 2024 (about 20 minutes per cigarette, almost 7 hours per pack, about 50 days in a year at 10 cigarettes a day)",
+   "European Commission, Knowledge for Policy. Percentage of Europeans self-reporting as active or ex-smokers, based on Special Eurobarometer 539, 2023 (Romania 34%, EU27 24%)",
+   "European Commission. Special Eurobarometer 539, Attitudes of Europeans towards tobacco and related products, 2024",
+   "Gorj County Public Health Directorate (Romania). National No Tobacco Day leaflet, Ministry of Health subprogramme (free line 0800878673, www.stopfumat.eu; in Romanian)",
+   "National Centre for Quitting Smoking (Romania). Contact (Tel Verde Stop Fumat 0800 878 673, free from all networks; in Romanian)"
+  ]
+ },
+ "miscarea-ca-un-tratament-studiul-challenge": {
+  "ro": "07ec0f455c0a",
+  "titlu": "Exercise after colon cancer: what the CHALLENGE trial shows",
+  "titlu_seo": "Exercise after colon cancer: CHALLENGE",
+  "rezumat": "In the CHALLENGE trial, published in 2025, colon cancer patients who followed an exercise programme after chemotherapy lived longer: 90% were alive after 8 years, compared with 83% in the control group.",
+  "descriere_seo": "Colon cancer patients who followed an exercise programme after chemotherapy lived longer: 90% were alive after 8 years, compared with 83%.",
+  "coperta": {
+   "mare": "90%",
+   "text": "of colon cancer patients alive after 8 years with an exercise programme. Without it, 83%"
+  },
+  "corp": "<p>It has long been known that physically active people have, on average, a lower risk of cancer. In 2025 a clinical trial added something new: in patients with colon cancer who have finished treatment, an exercise programme can prolong life.</p><h2>The CHALLENGE trial</h2><p>The results were published in 2025 in the New England Journal of Medicine. It is a randomised phase 3 trial, conducted at 55 centres in 6 countries.</p><ul><li>The participants were 889 patients with operated colon cancer (stage III or high-risk stage II) who had completed adjuvant chemotherapy.</li><li>Assigned at random, half of them followed a 3-year exercise programme with the support of a specialised consultant (usually a physiotherapist). The other half received only information materials about physical activity and healthy eating.</li><li>After 5 years, 80% of the patients in the exercise group were living without a recurrence or a new cancer, compared with 74% in the control group.</li><li>After 8 years, 90% were alive, compared with 83%. The relative risk of death was 37% lower.</li></ul><h2>How much exercise</h2><p>The programme did not involve extreme effort. The target was an increase in physical activity of at least 10 MET-hours a week over the previous level, equivalent to about 2.5 hours of moderate effort a week, for example brisk walking, on top of usual activity.</p><h2>To be precise</h2><ul><li>The trial concerns colon cancer, after treatment. For other types of cancer, the data are promising but less solid.</li><li>Muscle or joint pain was somewhat more common in the exercise group (19% compared with 12%). This is why effort is increased gradually.</li><li>Patients with bone metastases, new pain or heart problems need a medical assessment before starting an exercise programme.</li></ul><h2>The situation in Romania</h2><p>According to the Special Eurobarometer on sport and physical activity (April–May 2026), 66% of respondents in Romania say they never exercise or play sport, compared with a European Union average of 39%.</p><h2>Key points</h2><ul><li>In colon cancer, after treatment, exercise can be part of recovery.</li><li>The right type and level of effort are decided together with the oncologist.</li><li>Support matters: a trainer, a group or a companion can help people keep up the programme.</li></ul><p>For other types of cancer or for metastatic disease, the results of this trial do not apply directly. The medical team decides what kind of exercise is suitable.</p>",
+  "surse": [
+   "Courneya KS et al. Structured Exercise after Adjuvant Chemotherapy for Colon Cancer (the CHALLENGE trial). New England Journal of Medicine, 2025",
+   "The ASCO Post. Structured exercise program improves survival outcomes in patients with stage III or high-risk stage II colon cancer, 2025 (55 centres, 6 countries; 80% vs. 74%; 90% vs. 83%; musculoskeletal effects 19% vs. 12%)",
+   "Queen’s University. Landmark clinical trial shows exercise improves colon cancer survival, 2025 (about 2.5 hours of additional moderate effort a week; 3-year programme)",
+   "University of Alberta. ‘Definitive test’ finds exercise a potent weapon against colon cancer, 2025 (risk of death 37% lower)",
+   "European Commission. Special Eurobarometer 574, Sport and physical activity, April–May 2026 (data annex, QB1: Romania 66%, EU27 39%)",
+   "Campbell KL et al. Exercise Recommendation for People With Bone Metastases: Expert Consensus. JCO Oncology Practice, 2022 (risk assessment and consulting the medical team before exercising)"
+  ]
+ },
+ "alcoolul-si-cancerul-un-risc-putin-cunoscut": {
+  "ro": "222d47b2d37e",
+  "titlu": "Alcohol and cancer, a little-known risk",
+  "rezumat": "Alcohol increases the risk of at least seven types of cancer. What the official warning in the United States says, what the situation is in Romania and what is known about cutting down.",
+  "descriere_seo": "Alcohol increases the risk of at least seven types of cancer. What the official US warning says and what the situation is in Romania.",
+  "coperta": {
+   "mare": "at least 7",
+   "text": "types of cancer are more likely because of alcohol"
+  },
+  "corp": "<p>Almost everyone knows about the link between smoking and cancer. Far fewer people know about the link between alcohol and cancer: in a survey carried out in the United States in 2019, 45% of participants recognised alcohol as a risk factor for cancer, compared with 89% for smoking. In January 2025 the US Surgeon General published an official advisory on this subject.</p><h2>What the advisory says</h2><ul><li>In the United States, alcohol is the third leading preventable cause of cancer, after smoking and obesity.</li><li>Drinking alcohol increases the risk of at least seven types of cancer: breast (in women), colorectal, liver, oesophageal, mouth, throat (pharynx) and voice box (larynx).</li><li>For cancers of the breast, mouth and throat, the risk may start to rise at around one drink a day or even less.</li><li>The link exists regardless of the type of drink: wine, beer or spirits.</li></ul><h2>How alcohol contributes to cancer</h2><p>In the body, alcohol is converted into acetaldehyde, a substance that damages DNA. It also promotes inflammation, changes the levels of some hormones, including oestrogen, and can make it easier to absorb the carcinogens in tobacco smoke. The first two mechanisms are the best documented; the others are considered important but are not yet fully understood.</p><h2>The situation in Romania</h2><ul><li>In 2023, more than 11.5 litres of pure alcohol were consumed in Romania per person aged at least 15, one of the highest values in the OECD report, alongside Latvia and Portugal. Romania is a candidate country for OECD membership.</li><li>The average for OECD countries was 8.5 litres.</li><li>Between 2013 and 2023, consumption fell in most of the countries analysed by the OECD. In Romania it rose by 2 litres or more.</li></ul><h2>What happens when people drink less</h2><p>A group of experts at the International Agency for Research on Cancer (IARC) concluded that there is sufficient evidence that reducing or stopping alcohol consumption lowers the risk of mouth and oesophageal cancer. For cancers of the larynx, colorectum and breast the evidence is limited for now, and for those of the pharynx and liver it is inadequate. It can take years for the risk to fall.</p><h2>Key points</h2><ul><li>Where cancer is concerned, there is no risk-free amount of alcohol. The lower the consumption, the lower the risk.</li><li>Alcohol and smoking together greatly increase the risk of cancer of the mouth, pharynx, larynx and oesophagus.</li><li>At holiday meals, smaller glasses, water between drinks and alcohol-free drinks can help.</li><li>A higher risk does not mean that the disease will develop, and people who become ill are not to blame for it.</li></ul><p>For people who are dependent on alcohol, stopping suddenly can be very dangerous. In this situation, medical help is needed before giving up.</p>",
+  "surse": [
+   "U.S. Surgeon General. Alcohol and Cancer Risk: The U.S. Surgeon General’s Advisory, 2025",
+   "OECD. Health at a Glance 2025, alcohol consumption",
+   "IARC. Handbooks of Cancer Prevention, volume 20A: reduction or cessation of alcohol consumption, evaluations",
+   "WHO. No level of alcohol consumption is safe for our health, 4 January 2023",
+   "National Cancer Institute (USA). Alcohol and Cancer Risk: alcohol combined with smoking and the effect of stopping",
+   "NHS (United Kingdom). Alcohol-use disorder: stopping suddenly when dependent on alcohol"
+  ]
+ },
+ "ce-sa-i-spui-unui-om-drag-bolnav-de-cancer": {
+  "ro": "aed05fe1a591",
+  "titlu": "What to say to a loved one with cancer (and what not to say)",
+  "titlu_seo": "What to say to a loved one with cancer",
+  "rezumat": "Being there and offering practical help matter more than perfect words. What helps, what does not, and what psychological support, paid leave and free groups exist in Romania for patients and those who accompany them.",
+  "descriere_seo": "Being there and offering practical help matter more than perfect words. What helps, what does not and what support exists in Romania.",
+  "coperta": {
+   "mare": "“I’m here”",
+   "text": "matters more than the perfect words"
+  },
+  "corp": "<p>“Everything will be fine” seems like the right thing to say. For a person with cancer, however, it can be one of the hardest things to hear. Below are a few things that help in practice, a few that can hurt without meaning to, and the forms of support available in Romania.</p><h2>What helps</h2><ul><li><strong>Asking, not assuming.</strong> For example: “Would you like to talk about it today, or about something else?”</li><li><strong>Listening, without trying to fix things.</strong> Sitting with someone in silence is also a form of support.</li><li><strong>Practical help.</strong> “I’ll take you to your treatment on Thursday” is more useful than “Call me if you need anything”.</li><li><strong>Keeping things normal.</strong> Jokes, small plans and everyday life remain important.</li><li><strong>Accepting anger, fear and bad days.</strong> They are not a failure.</li></ul><h2>What does not help</h2><ul><li>Telling someone to “Think positive!”, which can seem to minimise what the person who is ill feels.</li><li>Stories about other patients and recommendations for “miracle” cures.</li><li>Disappearing from the life of the person who is ill, for fear of saying something wrong. A short message is enough.</li></ul><h2>What support exists in Romania</h2><h3>A psycho-oncologist, for the patient</h3><p>Insured patients with cancer can receive psycho-oncology services paid for by the public health insurance fund, on the recommendation of an oncologist, haematologist, radiotherapist, surgical oncologist or palliative care doctor. Few psychologists offer these services under contract, so it is useful for patients to ask early.</p><h3>Paid leave and counselling, for the companion</h3><p>An insured person who, with the consent of the adult patient, accompanies them to surgery or to treatments prescribed by the specialist is entitled to leave and an allowance:</p><ul><li>at most 45 calendar days in a year for one patient;</li><li>a gross allowance of 85% of the calculation base set by law;</li><li>in the year in which they take the leave, at least one psychological assessment session and five psychological counselling sessions.</li></ul><p>The patient can give consent for only one person for each operation or treatment. The general rule requires 6 months of insurance contributions in the last 12 months. The certificate is issued by the specialist.</p><h3>Support groups and free psychological support</h3><ul><li><strong>Restart la Viață:</strong> free groups for patients and families, in 14 towns and cities, according to the list published by the association in December 2026.</li><li><strong>Sus Inima:</strong> cancer support centres in Sibiu and Bucharest, with free psychological support and support groups.</li><li><strong>Oameni Buni (Cluj-Napoca):</strong> free psychological support for cancer patients.</li><li><strong>DepreHUB, 0374 456 420:</strong> a round-the-clock emotional support line, free and confidential. In an emergency, call 112.</li></ul><p>Schedules and conditions may change; it is best to check them directly with each organisation or with the health insurance fund.</p><h2>Carers need support too</h2><p>No one can take the illness off another person’s shoulders, but they can be by their side. It is natural for the person providing care to feel tired, and it is good to ask for help early, not only once their strength has run out.</p><h2>Key points</h2><ul><li>Being there matters more than perfect words.</li><li>Psychological support is part of care and is provided for by law; it is not a luxury.</li></ul>",
+  "surse": [
+   "Emergency Ordinance (OUG) 158/2005 on health insurance leave and allowances, art. 30¹–30³ (introduced by Law 24/2022), text updated in December 2026 (in Romanian)",
+   "Ghidul legal. Leave for accompanying a cancer patient: who receives the 45 days, November 2026 (in Romanian)",
+   "CNAS (Romania’s National Health Insurance House). Government Decision (HG) 521/2023 (the framework contract), updated version: psycho-oncology services for insured people with cancer (in Romanian)",
+   "Order of the Minister of Health 3,303/2023 on psychology services for cancer patients, text published by Sănătatea TV (in Romanian)",
+   "Euronews Romania. Reimbursed psychological therapy sessions for cancer patients, September 2025 (the small number of psychologists under contract; in Romanian)",
+   "Asociația Restart la Viață. Support groups: locations and schedule (in Romanian)",
+   "Asociația Sus Inima. The cancer support centres in Sibiu and Bucharest (in Romanian)",
+   "Asociația Sus Inima. Activity report 2025 (services are free for beneficiaries; in Romanian)",
+   "Asociația Oameni Buni. A cancer diagnosis is first of all a shock for the patient (in Romanian)",
+   "DepreHUB. Support line numbers (in Romanian)",
+   "Find A Helpline. DepreHUB: round-the-clock, free and confidential",
+   "American Cancer Society. When Someone You Know Has Cancer",
+   "Irish Cancer Society. Talking to someone with cancer",
+   "Cancer Council Australia. How to talk to someone with cancer"
+  ]
+ },
+ "zero-cazuri-ce-a-aflat-scotia-despre-vaccinul-hpv": {
+  "ro": "9745bd6aff2d",
+  "titlu": "Zero cases: what Scotland learned about the HPV vaccine",
+  "titlu_seo": "The HPV vaccine: what a Scottish study found",
+  "rezumat": "A study published in 2024 found no cases of cervical cancer among women in Scotland vaccinated against HPV at age 12–13. In Romania, the vaccine is free for girls and boys aged 11–26.",
+  "descriere_seo": "A Scottish study found no cases of cervical cancer among women vaccinated against HPV at 12–13. In Romania, the vaccine is free at ages 11–26.",
+  "coperta": {
+   "mare": "Zero",
+   "text": "cases of cervical cancer among women vaccinated at age 12–13 in Scotland"
+  },
+  "corp": "<p>Scotland has been vaccinating girls aged 12–13 against HPV since 2008. A study published in 2024 analysed the screening data of all women born between 1988 and 1996.</p><h2>What the researchers found</h2><ul><li>Among women vaccinated at age 12–13, no cases of cervical cancer were recorded.</li><li>Among unvaccinated women, the incidence was 8.4 cases per 100,000 per year.</li><li>Vaccination at age 14–22, with three doses, also offered protection, but less of it: 3.2 cases per 100,000 per year.</li></ul><p>The women being followed are still young, so the study continues. The result is, however, consistent with data from England.</p><h2>Why it matters</h2><p>HPV is a very common virus, passed on through intimate contact. Most of the time it clears on its own, but sometimes it persists and can lead, over the years, to cervical cancer, as well as to cancers of the throat, anus or genitals, in both women and men.</p><h2>The situation in Romania</h2><ul><li>In Romania, cervical cancer incidence and mortality are almost three times the European Union average.</li><li>Vaccination coverage is very low: in 2022 only 5–6% of girls had received the full course, and preliminary data for 2024 show around 10%.</li></ul><h2>How to get vaccinated in Romania</h2><ul><li>The vaccine is free for girls and boys aged between 11 and 26.</li><li>Women aged between 27 and 45 have 50% of the cost covered.</li><li>Vaccination is done through the family doctor, on prescription.</li></ul><h2>Key points</h2><ul><li>The vaccine protects best when given early, ideally at age 9–14, when two doses are enough.</li><li>The vaccine does not replace screening: the HPV test or the Pap test is still needed.</li><li>Vaccinating boys protects both them and their partners.</li></ul><p>Cervical cancer is one of the few cancers that can be almost eliminated, and the data from Scotland show that this goal is realistic. Parents of children over 11 can talk to their family doctor about vaccination.</p>",
+  "surse": [
+   "Palmer TJ et al. Invasive cervical cancer incidence following bivalent HPV vaccination. Journal of the National Cancer Institute, 2024;116(6):857–865",
+   "Falcaro M et al. The effects of the national HPV vaccination programme in England on cervical cancer and grade 3 CIN incidence. The Lancet, 2021",
+   "OECD and European Commission. Country Cancer Profile – Romania, 2025 (incidence, mortality and HPV vaccination coverage; in Romanian)",
+   "Romanian Ministry of Health. Eligibility criteria for reimbursed HPV vaccination (age 11–26: 100%; women aged 27–45: 50%; in Romanian)",
+   "Digi24. Free HPV vaccination extended to ages 11–26 from 1 October 2025 (in Romanian)",
+   "European Code Against Cancer, 5th edition: infections that cause cancer (vaccination of girls and boys; in Romanian)"
+  ]
+ },
+ "500-de-oameni-1000-de-brate-prietene": {
+  "ro": "c506f61eaa9d",
+  "titlu": "500 people, 1,000 friendly arms. Thank you!",
+  "rezumat": "The Facebook page of the Brațe Prietene Association has passed 500 followers. A look at what we have achieved together and at the plans for the period ahead.",
+  "coperta": {
+   "mare": "1,000",
+   "text": "friendly arms. Thank you!"
+  },
+  "corp": "<p>A few months ago, Brațe Prietene (“Friendly Arms”) was a group of friends who wanted to help Alex. Today, more than 500 people on the association’s Facebook page read, share and support this cause. For such a difficult subject, that is important support.</p><h2>What we have achieved together</h2><ul><li>From its founding until 16 December 2026, 461,057 lei were raised (figure recalculated on 18 December 2026, when reconciled with the bank statements; initially published as 461,181 lei), from company sponsorships, donations from individuals, the redirection of 3.5% of income tax and card donations.</li><li>On the website, in the Transparency section, we publish the totals: how much was raised, from which sources and how much was transferred for treatment.</li><li>The association publishes information about cancer that everyone can understand, on prevention, treatments and myths, with cited sources.</li></ul><h2>What comes next</h2><ul><li>Accessible explanations about new therapies and about how each treatment works.</li><li>Support for other patients with adenoid cystic carcinoma too: treatment options, clinical trials, a second opinion.</li><li>In 2027 the association aims to receive as many 3.5% income tax redirections as possible. For the taxpayer, the redirection involves no additional cost.</li></ul><h2>Topics suggested by readers</h2><p>The association is interested in the topics readers would like to know more about. Questions and topics suggested in the comments on our posts or through the feedback form on the website will be included in future materials.</p><p>Thank you to everyone who is part of the Brațe Prietene community.</p>",
+  "surse": [
+   "Asociația Brațe Prietene, Transparency page: quarterly reconciliation and change history"
+  ]
+ },
+ "site-ul-asociatiei-are-o-adresa-noua": {
+  "ro": "9deb2e7bdcae",
+  "titlu": "The association’s website has a new address: brateprietene.ro",
+  "titlu_seo": "Our new website address: brateprietene.ro",
+  "rezumat": "The website of the Brațe Prietene Association is now at brateprietene.ro. The goal for 2027 is to increase the support that comes from redirecting 3.5% of income tax and from sponsorships.",
+  "descriere_seo": "The Brațe Prietene Association’s website is now at brateprietene.ro. The goal for 2027: more support from the 3.5% of income tax and sponsorships.",
+  "coperta": {
+   "mare": "New home",
+   "text": "Our website is now at brateprietene.ro"
+  },
+  "corp": "<p>Since 12 December 2026, the website of the Brațe Prietene Association has had a new address that is easier to remember and pass on: brateprietene.ro.</p><h2>What the website contains</h2><ul><li>Alex’s story, from diagnosis to treatment, with all the costs explained.</li><li>A page about Alex’s disease: what it is and what types of treatment exist.</li><li>Useful resources for patients.</li><li>The Transparency section: how much money the association received and how it was used.</li><li>A feedback form where visitors can point out what is missing or what can be improved.</li></ul><h2>The goal for 2027</h2><p>The association aims to increase the share of funds that comes from the redirection of 3.5% of income tax and from company sponsorships. These are amounts that go to the state anyway. Through Form 230 or a sponsorship contract, taxpayers in Romania choose the cause they are directed to, at no additional cost (for companies, within the limits set by law).</p><h2>Key points</h2><ul><li>The website’s new address is brateprietene.ro.</li><li>The amounts raised are public on the website, broken down by source.</li><li>Form 230 can be completed online, directly on the website, in a few minutes. To redirect tax on 2026 income, the form is submitted between 1 January and 25 May 2027.</li><li>Companies can find the steps for sponsorship on the website.</li></ul><p>Every completed form and every company that supports the association means more help: now for Alex’s treatment and, in the future, for other patients too.</p><p>This information is general and does not replace the advice of an accountant or tax adviser.</p>",
+  "surse": [
+   "ANAF (Romania’s tax authority). Procedure for Form 230 for redirecting up to 3.5% of income tax (OPANAF no. 103/2025), under the Tax Code, art. 123 para. (3) (in Romanian)",
+   "Asociația Brațe Prietene, the Redirect 3.5% page",
+   "Asociația Brațe Prietene, the Transparency page"
+  ]
+ },
+ "fibrele-alimentare-si-microbiomul": {
+  "ro": "add9daf87d0a",
+  "titlu": "Dietary fibre, the microbiome’s forgotten food",
+  "rezumat": "In large studies, fibre is associated with a lower risk of cardiovascular disease, type 2 diabetes and colorectal cancer. Most Europeans, however, do not eat the recommended amount.",
+  "descriere_seo": "In large studies, fibre is associated with a lower risk of cardiovascular disease, type 2 diabetes and colorectal cancer, but most people eat too little.",
+  "coperta": {
+   "mare": "25 g",
+   "text": "of fibre a day, the recommendation for adults"
+  },
+  "corp": "<p>Few nutrients have as consistent an association with long-term health as dietary fibre. Large studies link it to less cardiovascular disease, fewer cases of type 2 diabetes and fewer cases of colorectal cancer. Even so, most people eat much less than they need.</p><h2>What fibre does in the body</h2><p>The human body cannot digest fibre, but the bacteria in the gut can. By fermenting it, the bacteria produce butyrate, the main source of energy for the cells of the colon. Butyrate helps maintain the gut barrier and has an anti-inflammatory effect.</p><p>Soluble fibre, found in oats, barley, apples and pulses, slows the rise in blood sugar after a meal and helps lower LDL cholesterol.</p><h2>What the studies show</h2><ul><li>A large analysis published in The Lancet in 2019 showed that people with the highest fibre intake have 15–30% fewer deaths and cases of cardiovascular disease, type 2 diabetes and colorectal cancer than those with the lowest intake.</li><li>Every additional 10 g of fibre a day is associated with a risk of colorectal cancer about 10% lower.</li><li>People who eat more than 30 different plants a week have a more diverse gut microbiome.</li></ul><h2>The situation in Romania</h2><p>The European Food Safety Authority (EFSA) considers an intake of 25 g of fibre a day adequate for adults. A study carried out in Romania showed that the population’s average fibre intake is below the recommended value.</p><h2>When medical advice is needed</h2><p>The recommendations below are for healthy people. People undergoing cancer treatment, those who have had bowel surgery and those with narrowing or a risk of blockage of the bowel may, on the contrary, need a low-fibre diet. They should ask their medical team before changing their diet.</p><h2>Sources of fibre in everyday food</h2><ul><li>Pulses (lentils, chickpeas, beans, peas) can be eaten as often as possible.</li><li>Whole grains are preferable to refined ones: oats, barley, buckwheat, rye bread.</li><li>Whole fruit, eaten with the skin, is preferable to juice.</li><li>A useful target is 30 different plants a week, including herbs and spices, seeds and nuts.</li><li>Potatoes, rice and pasta that have been cooked and then cooled contain more resistant starch.</li><li>Fibre intake should be increased gradually, together with drinking more water, to avoid bloating.</li></ul><h2>Conclusion</h2><p>The role of fibre is not limited to good digestion. It is the food of the gut bacteria that, in turn, help maintain health.</p>",
+  "surse": [
+   "Reynolds A et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. The Lancet, 2019;393:434–445",
+   "Aune D et al. Dietary fibre, whole grains, and risk of colorectal cancer: systematic review and dose-response meta-analysis. BMJ, 2011;343:d6617",
+   "McDonald D et al. American Gut: an open platform for citizen science microbiome research. mSystems, 2018;3:e00031-18",
+   "EFSA. Scientific opinion on dietary reference values for carbohydrates and dietary fibre. EFSA Journal, 2010;8(3):1462",
+   "Tarcea M et al. Romanian knowledge and attitudes regarding dietary fibers. Bulletin UASVM Food Science and Technology, 2016;73(1)",
+   "NHS, Harrogate and District. Low fibre guidance for colorectal cancer patients (the situations in which low fibre is recommended)",
+   "Cancer Research UK. Managing diet problems in cancer"
+  ]
+ },
+ "screeningul-cand-salveaza-vieti-si-cand-poate-face-rau": {
+  "ro": "459c60273620",
+  "titlu": "Cancer screening: when it saves lives and when it can do harm",
+  "titlu_seo": "Screening: when it helps and when it can harm",
+  "rezumat": "Early detection saves lives, but not with every test, at every age or for everyone. On overdiagnosis, misleading statistics and the tests with proven benefits.",
+  "coperta": {
+   "mare": "When does it help?",
+   "text": "Screening saves lives, but not with every test"
+  },
+  "corp": "<p>The statement that early detection saves lives is correct, but it does not apply to every test, every age and every person. For an informed decision, it is useful to know the limits of screening too.</p><h2>Overdiagnosis</h2><p>Sometimes screening identifies a real cancer that would never have caused symptoms during that person’s lifetime. Medicine cannot yet tell these forms apart from aggressive ones with certainty, so many of them are treated, with real side effects.</p><h2>How statistics can mislead</h2><ul><li>An earlier diagnosis automatically produces a longer “survival”, measured from diagnosis, even if the person does not live a single day longer.</li><li>A phrase such as “reduces the risk by 20%” sounds impressive. What matters, however, is how many people out of 1,000 actually benefit.</li></ul><h2>What the studies show</h2><ul><li>Mammography (the independent UK review, 2012): one death prevented for every 235 women invited to screening for 20 years, with about three overdiagnosed cases for each death prevented. The authors conclude that screening reduces mortality, but call these figures a rough guide, because they come from old studies.</li><li>The PSA test for prostate cancer (the ERSPC study): after 23 years of follow-up, one death prevented for every 456 men invited to screening and for every 12 men diagnosed. The benefit grew over time: at 16 years, the ratio was one in 628.</li><li>Thyroid cancer in South Korea: after screening was expanded, the number of cases rose 15-fold, while mortality stayed the same.</li></ul><h2>Where the evidence is solid</h2><ul><li>Cervical cancer: the Pap test and the HPV test.</li><li>Colorectal cancer: the faecal immunochemical test (FIT) and colonoscopy, which allow polyps to be removed before they become cancer.</li><li>Lung cancer: low-dose computed tomography, in high-risk smokers, with 20–24% fewer deaths.</li></ul><h2>The situation in Romania (2019)</h2><ul><li>9% of women aged 50–69 had a mammogram, the lowest percentage in the European Union.</li><li>39% of women aged 25–69 had a cervical cancer test.</li><li>3% of people aged 50–74 had a colorectal cancer test.</li></ul><p>Cervical cancer mortality in Romania is about three times the European average.</p><h2>Key points</h2><ul><li>What matters is which test is done, at what age and whether it suits the person.</li><li>Absolute figures are more informative than relative percentages.</li><li>Personal risk, for example family history or BRCA mutations, can change the recommendation.</li></ul><p>The decision to have a screening test should be an informed one, not driven by fear or by convenience. The family doctor can recommend the right tests for each person.</p>",
+  "surse": [
+   "Independent UK Panel on Breast Cancer Screening. The benefits and harms of breast cancer screening: an independent review. The Lancet, 2012;380:1778–1786",
+   "Roobol MJ et al. European Study of Prostate Cancer Screening – 23-Year Follow-up. New England Journal of Medicine, 2025;393:1669–1680",
+   "Ahn HS, Kim HJ, Welch HG. Korea’s thyroid-cancer “epidemic” – screening and overdiagnosis. New England Journal of Medicine, 2014;371:1765–1767",
+   "National Lung Screening Trial Research Team. Reduced lung-cancer mortality with low-dose CT screening. New England Journal of Medicine, 2011;365:395–409",
+   "de Koning HJ et al. Reduced lung-cancer mortality with volume CT screening in a randomized trial (NELSON). New England Journal of Medicine, 2020;382:503–513",
+   "OECD and European Commission. Country Cancer Profile – Romania, 2025 (screening in 2019, cervical cancer mortality; in Romanian)"
+  ]
+ },
+ "screeningul-analizele-care-depisteaza-cancerul-la-timp": {
+  "ro": "7130cfaad5ab",
+  "titlu": "Screening: the tests that can detect cancer in time",
+  "titlu_seo": "Screening: tests that can detect cancer early",
+  "rezumat": "After prevention, the second means of protection is detecting cancer in time. Which tests the European Union recommends, where Romania stands and which symptoms should not be ignored.",
+  "descriere_seo": "Which cancer detection tests the European Union recommends, where Romania stands and which symptoms should not be ignored.",
+  "coperta": {
+   "mare": "In time",
+   "text": "Which tests can detect cancer early"
+  },
+  "corp": "<p>Prevention reduces the risk of cancer. The second means of protection is detecting it in time, through screening.</p><p>Screening means testing people who feel well and have no symptoms. The aim is to detect cancer at an early stage, when treatment is simpler and more effective, or even precancerous lesions, which can be removed.</p><h2>What the European Union recommends</h2><ul><li>Cervical cancer: an HPV test every 5 years, between ages 30 and 65.</li><li>Breast cancer: a mammogram every 2 years, between ages 50 and 69.</li><li>Colorectal cancer: a test for hidden blood in the stool every 2 years, between ages 50 and 74, or a colonoscopy.</li><li>Lung cancer: low-dose computed tomography, for current and former smokers at high risk, where a programme exists.</li></ul><h2>The situation in Romania</h2><ul><li>In 2019 only 9% of women aged 50–69 had had a mammogram in the previous two years, the lowest percentage in the European Union. On average, about 54% of eligible women in the European Union take part in breast screening.</li><li>Only 3% of Romanians said, in 2019, that they had had a test to detect colorectal cancer.</li></ul><h2>When not to wait for screening</h2><p>Any new and unusual sign justifies seeing a doctor: a lump, blood in the stool, in the urine or when coughing, a cough or hoarseness lasting more than three weeks, weight loss without a known cause, a mole that changes its appearance or a wound that does not heal. Most of the time these signs have other causes, but they need to be checked.</p><h2>Key points</h2><ul><li>Screening is for people without symptoms. If there are symptoms, seeing a doctor is the first step.</li><li>A normal result is not valid indefinitely. The test is repeated at the recommended interval.</li><li>Romania has free screening programmes for cervical, breast and colorectal cancer, for eligible people. The family doctor can say where the tests can be done.</li></ul><h2>Looking ahead</h2><p>Through vaccination and screening, cervical cancer can be eliminated as a public health problem, and polyps in the colon can be removed before they become cancer. Romania’s Ministry of Health is preparing national screening registries for cervical, breast and colorectal cancer and a national screening and prevention strategy. When you receive a recommendation or an invitation to screening, it is worth not ignoring it.</p>",
+  "surse": [
+   "Council of the EU Recommendation of 9 December 2022 on cancer screening (2022/C 473/01)",
+   "European Code Against Cancer, 5th edition, IARC, 2025",
+   "OECD and European Commission. Country Cancer Profile – Romania, 2025 (in Romanian)",
+   "OECD. Health at a Glance: Europe 2026, cancer care quality (average participation in breast screening in the EU)",
+   "Agerpres. The Ministry of Health announces national screening registries (28 November 2025; in Romanian)",
+   "Agerpres. Rogobete: in 2026, Romania does not yet have a national screening and prevention strategy (27 February 2026; in Romanian)"
+  ]
+ },
+ "cat-din-cancer-putem-preveni": {
+  "ro": "bb3c2b290ee2",
+  "titlu": "How much cancer can we prevent",
+  "rezumat": "Almost 42% of cancer deaths worldwide are linked to modifiable risk factors. What the 5th edition of the European Code Against Cancer recommends.",
+  "coperta": {
+   "mare": "4 in 10",
+   "text": "cancer deaths are linked to risks we can reduce"
+  },
+  "corp": "<p>Prevention does not offer a guarantee. It means reducing the chances of the disease developing, by avoiding the factors that favour it and keeping those that protect.</p><h2>The relevant data</h2><ul><li>Worldwide, 41.7% of cancer deaths in 2023 are linked to modifiable risk factors.</li><li>In the European Union, about one in four cancer deaths is linked to smoking.</li><li>In Romania, 31% of men smoke daily, compared with 23% in the European Union.</li><li>Alcohol consumption in Romania was 12 litres of pure alcohol per adult in 2022, compared with 10 litres in the European Union, and in 2023 it exceeded 11.5 litres, among the highest values in the OECD.</li><li>Infections with HPV, hepatitis B and C viruses, Helicobacter pylori and HIV are the cause of at least 5% of cancers in the European Union.</li></ul><h2>The recommendations of the European Code Against Cancer (5th edition)</h2><ul><li>Stopping smoking and avoiding electronic cigarettes and other nicotine products. The home and the car should be kept smoke-free.</li><li>Daily physical activity and as little time as possible spent sitting.</li><li>A diet based on vegetables, fruit, pulses and whole grains, limiting red meat and avoiding processed meat.</li><li>Avoiding alcohol and limiting ultra-processed foods and sweetened drinks.</li><li>Protection from the sun and avoiding sunbeds.</li><li>Vaccinating children against HPV and hepatitis B.</li></ul><h2>Key points</h2><ul><li>Prevention reduces the risk but does not remove it. People who become ill are not to blame for the disease.</li><li>Stopping smoking brings benefits at any age.</li><li>Where cancer is concerned, there is no risk-free amount of alcohol.</li></ul><p>Every change counts, and most of these habits also benefit cardiovascular and mental health.</p>",
+  "surse": [
+   "GBD 2023 Cancer Collaborators. The global, regional, and national burden of cancer, 1990–2023, with forecasts to 2050. The Lancet, 2025;406:1565–1586",
+   "Erratum to the GBD 2023 study above. The Lancet, 2026;408(10552):324",
+   "Council of the EU. Smoke-free environments: one in four cancer deaths in the EU is linked to smoking",
+   "OECD and European Commission. Country Cancer Profile – Romania, 2025 (smoking and alcohol; in Romanian)",
+   "OECD. Health at a Glance 2025, alcohol consumption",
+   "European Code Against Cancer, 5th edition: infections that cause cancer (factsheet in Romanian)",
+   "European Code Against Cancer, 5th edition: the 14 recommendations, IARC, 2025"
+  ]
+ },
+ "cancerul-in-romania": {
+  "ro": "b0f2e2838232",
+  "titlu": "Cancer in Romania: what the data show and what can change",
+  "titlu_seo": "Cancer in Romania: what the data show",
+  "rezumat": "About 100,000 new diagnoses a year, with mortality falling, but more slowly than in the European Union. Where Romania stands and which tools can change the situation.",
+  "descriere_seo": "About 100,000 new diagnoses a year and mortality that is falling more slowly than in the European Union. What can change the situation.",
+  "coperta": {
+   "mare": "~100,000",
+   "text": "new diagnoses a year in Romania"
+  },
+  "corp": "<p>After the global picture, the data for Romania show both progress and important differences from the rest of the European Union.</p><h2>The current situation</h2><ul><li>There are an estimated 100,000 or so new cancer diagnoses a year, around 275 every day.</li><li>Officially, more than 45,000 people die of cancer each year. It is the second leading cause of death, after cardiovascular disease.</li><li>The most common sites are colorectal, lung, breast, prostate and bladder.</li></ul><h2>Recent trends</h2><p>Between 2011 and 2021, cancer mortality fell in Romania too: by 8% in men and by 7% in women. In men, however, the fall in the European Union was twice as fast. At present, men in Romania die of cancer 10% more often than the European average, and cervical cancer, which is largely preventable, is almost three times more common than in the European Union.</p><h2>Looking ahead</h2><ul><li>Because of population ageing, 8% more new cases are expected by 2040.</li><li>Since October 2025 the HPV vaccine has been free for girls and boys aged between 11 and 26. Until then, vaccination coverage was very low: around 10% of girls, according to preliminary data for 2024.</li><li>The first national screening registries, for breast, cervical and colorectal cancer, are being prepared.</li></ul><h2>Key points</h2><ul><li>Cancer is not anyone’s fault. Many cases occur without a cause that can be controlled.</li><li>For breast, cervical and colorectal cancer, regular check-ups save lives. The family doctor can recommend the right tests.</li><li>The gap with the rest of Europe is mainly about prevention, detection and access to treatment.</li></ul><p>Mortality is falling in Romania too, and the tools that can speed up this trend already exist: the free HPV vaccine, screening and increasingly effective treatments.</p>",
+  "surse": [
+   "OECD and European Commission. Country Cancer Profile – Romania, 2025 (new cases, deaths, mortality trends, projection for 2040, HPV vaccination; in Romanian)",
+   "Digi24. Free HPV vaccination extended to ages 11–26 from 1 October 2025 (in Romanian)",
+   "Agerpres. The Ministry of Health announces national screening registries (28 November 2025; in Romanian)"
+  ]
+ },
+ "cancerul-in-lume": {
+  "ro": "b916d6541f03",
+  "titlu": "Cancer worldwide: what has changed and what comes next",
+  "titlu_seo": "Cancer worldwide: what has changed",
+  "rezumat": "20.6 million new diagnoses and 9.8 million deaths in a year. Why the absolute figures are rising, although the risk of death at the same age has fallen by 24% since 1990.",
+  "descriere_seo": "20.6 million new diagnoses and 9.8 million deaths in a year. Why the figures are rising, although the risk of death at the same age has fallen.",
+  "coperta": {
+   "mare": "−24%",
+   "text": "risk of dying of cancer at the same age, compared with 1990"
+  },
+  "corp": "<p>Almost everyone has someone close who has been through cancer. Even so, few people know what this disease actually is and why it seems ever more present.</p><p>Cancer is not a single disease but a large group of diseases. The process starts from a cell in which changes to its DNA build up over time. The cell begins to multiply uncontrollably, can invade the surrounding tissue and can spread to other organs.</p><h2>Cancer worldwide in 2024</h2><ul><li>20.6 million new diagnoses and 9.8 million deaths.</li><li>One in five people will develop cancer during their lifetime.</li><li>The most common sites: lung, breast, colorectal, prostate, stomach.</li><li>The most deaths: lung cancer (almost one in five cancer deaths), followed by colorectal, liver, breast and stomach cancer.</li></ul><h2>What has changed since 1990</h2><p>The number of new cases has doubled, and the number of deaths has risen by three quarters. The main explanation is not a more aggressive disease but the growth and ageing of the population, because the risk of cancer rises with age. Smoking, obesity, alcohol consumption, physical inactivity and the fact that more cancers are being detected also contribute.</p><h2>Looking ahead</h2><ul><li>If risk factors stay at their current level, in 2050 there will be 34 million new cases a year, 67% more than in 2024.</li><li>About four in ten cancer deaths are linked to risk factors that can be changed, especially smoking; vaccination (HPV, hepatitis B) prevents some of the cancers caused by infections.</li></ul><h2>Key points</h2><ul><li>A higher number of cases does not necessarily mean a higher risk at the same age.</li><li>Cancer is not anyone’s fault. Many cases occur without a cause that can be controlled.</li><li>Prevention and early detection remain the most effective tools.</li></ul><h2>An encouraging sign</h2><p>Worldwide, the risk of dying of cancer at the same age has fallen by 24% since 1990. Cervical cancer could become the first cancer eliminated as a public health problem, through HPV vaccination and screening.</p>",
+  "surse": [
+   "Sung H et al. Global cancer statistics 2024: GLOBOCAN estimates of incidence and mortality worldwide for 34 cancers in 186 countries. CA: A Cancer Journal for Clinicians, 2026",
+   "GBD 2023 Cancer Collaborators. The global, regional, and national burden of cancer, 1990–2023, with forecasts to 2050. The Lancet, 2025;406:1565–1586",
+   "Erratum to the GBD 2023 study above. The Lancet, 2026;408(10552):324",
+   "World Health Organization. Global strategy for the elimination of cervical cancer as a public health problem"
+  ]
+ }
+}

@@ -17,6 +17,7 @@ REPERE = {
     '/cere-sprijin': ['nu primim documente medicale'],
     '/acc': ['nu a fost revizuit de un medic'],
     '/en/acc': ['has not been reviewed by a doctor'],
+    '/en/articole/cancerul-in-lume': ['Cancer worldwide: what has changed', 'has not been reviewed by a doctor'],
 }
 INTERZISE = ['verificat de Gemini', 'Andrei (16', 'cloudflareinsights', 'googletagmanager', 'google-analytics', 'facebook.net/en_US/fbevents']
 

@@ -13,6 +13,24 @@
   let timer = null;
 
   const t = (k, implicit) => (window.I18N && window.I18N.t(k)) || implicit;
+  // În engleză: titlul și coperta traduse; un articol fără traducere nu apare (la fel face tools/limbi.py pentru /en/)
+  const carduri = [...track.querySelectorAll('li')].map((li) => {
+    const titlu = li.querySelector('.art-card-title'), img = li.querySelector('img');
+    return { li, titlu, img, ro: titlu.textContent, src: img && img.getAttribute('src') };
+  });
+  function limbaCardurilor() {
+    const en = !!window.I18N && window.I18N.lang === 'en';
+    if (!en && track.lang === 'en') return; // pagina /en/ e deja tradusă
+    if (!en && track.dataset.limba !== 'en') return;
+    track.dataset.limba = track.lang = en ? 'en' : 'ro';
+    carduri.forEach(({ li, titlu, img, ro, src }) => {
+      li.hidden = en && !li.dataset.en;
+      titlu.textContent = (en && li.dataset.en) || ro;
+      if (img) img.setAttribute('src', en && li.dataset.en ? src.replace(/-(card|640)\.webp$/, '-card-en.webp') : src);
+    });
+  }
+  limbaCardurilor();
+  if (window.I18N) window.I18N.onChange(limbaCardurilor);
   const pas = () => {
     const card = track.querySelector('li');
     if (!card) return track.clientWidth;

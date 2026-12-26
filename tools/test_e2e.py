@@ -14,6 +14,7 @@ Nu trimite nimic în afara calculatorului: requesturile către alte domenii sunt
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -205,11 +206,42 @@ def hreflang(b):
 
 @test
 def articole_limbi(b):
-    """Articolele (doar în română) păstrează descrierea lor și în EN; /proiect fără ?p= are H1 și titlu tradus"""
+    """Articolele în engleză (/en/articole/): text, titlu, date structurate, căutare, schimbarea limbii; /proiect fără ?p= are H1 și titlu tradus"""
     ctx, p, erori, externe = pagina_noua(b)
-    p.goto(BAZA + '/articole/cancerul-in-romania?lang=en'); gata(p)
+    ro_ = re.compile('[ăâîșțĂÂÎȘȚ]')
+    p.goto(BAZA + '/articole/cancerul-in-romania?lang=en'); p.wait_for_url('**/en/articole/cancerul-in-romania'); gata(p)
     d = p.evaluate("document.querySelector('meta[name=description]').content")
-    ok('EN articol: descrierea articolului, nu cea generală', 'No one should fight' not in d and len(d) > 40, d[:60])
+    ok('EN articol: ?lang=en duce la versiunea engleză, cu descrierea ei', d.startswith('About 100,000 new diagnoses') and p.title().startswith('Cancer in Romania'), d[:60])
+    cap = p.evaluate("""() => ({lang: document.documentElement.lang, can: document.querySelector('link[rel=canonical]').href,
+        hl: [...document.querySelectorAll('link[hreflang]')].map((l) => l.hreflang + ' ' + l.getAttribute('href')).join(','), og: document.querySelector('meta[property="og:image"]').content,
+        ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent))})""")
+    ok('EN articol: limba, adresa canonică, hreflang, imaginea și datele structurate', cap['lang'] == 'en' and cap['can'] == 'https://brateprietene.ro/en/articole/cancerul-in-romania'
+       and 'ro https://brateprietene.ro/articole/cancerul-in-romania' in cap['hl'] and cap['og'].endswith('-en.jpg')
+       and cap['ld'][0]['inLanguage'] == 'en' and cap['ld'][0]['headline'].startswith('Cancer in Romania'), str(cap)[:300])
+    en_ = json.load(open(os.path.join(RAD, 'content/articole-en.json'), encoding='utf-8'))
+    rele = []
+    for s in en_:
+        p.goto(f'{BAZA}/en/articole/{s}'); gata(p)
+        t = p.evaluate("(() => { const c = document.querySelector('main').cloneNode(true); c.querySelectorAll('.art-sources li').forEach((e) => e.remove()); return c.textContent; })()")
+        t = re.sub('Brațe Prietene|Restart la Viață', '', t)
+        if ro_.search(t) or p.locator('.art-foto img').evaluate('(i) => i.naturalWidth') < 640 or p.locator('main a[href^="/articole/"], main a[href*="lang=en"]').count():
+            rele.append(s)
+    ok(f'EN: {len(en_)} articole fără text rămas în română, cu coperta englezească și linkuri spre engleză', not rele, ', '.join(rele))
+    p.goto(BAZA + '/en/articole/'); gata(p)
+    ok('EN lista: toate articolele traduse', p.locator('.at-item').count() == len(en_) and not ro_.search(p.locator('main').text_content().replace('Brațe', '').replace('Viață', '')))
+    p.fill('#at-q', 'smoking'); p.wait_for_timeout(300)
+    ok('EN lista: căutarea merge în engleză', 'Quitting smoking' in p.locator('.at-item:visible .at-title').first.inner_text())
+    p.goto(BAZA + '/en/articole/cancerul-in-lume'); gata(p)
+    p.evaluate("window.I18N.seteaza('ro')"); p.wait_for_url(BAZA + '/articole/cancerul-in-lume'); gata(p)
+    ok('EN articol → RO: aceeași pagină, în română', p.locator('h1').inner_text().startswith('Cancerul în lume') and not p.locator('.art-lang').is_visible())
+    p.evaluate("window.I18N.seteaza('en')"); p.wait_for_url('**/en/articole/cancerul-in-lume'); gata(p)
+    ok('RO articol → EN: aceeași pagină, în engleză', p.locator('h1').inner_text().startswith('Cancer worldwide'))
+    p.goto(BAZA + '/articole/cancerul-in-lume'); gata(p)
+    ok('articol în română, cu meniul în engleză: link spre versiunea engleză', p.locator('a.art-lang').is_visible() and p.locator('a.art-lang').get_attribute('href') == '/en/articole/cancerul-in-lume')
+    p.goto(BAZA + '/?lang=en'); gata(p)
+    ok('/?lang=en: cardurile articolelor, în engleză', p.locator('#art-track li:not([hidden])').count() > 0 and not ro_.search(p.locator('#art-track').inner_text())
+       and p.locator('#art-track img').first.get_attribute('src').endswith('-card-en.webp'))
+    ok('articole EN: fără erori JS', not erori, '; '.join(erori))
     p.goto(BAZA + '/proiect?lang=de'); gata(p)
     ok('DE /proiect fără proiect: H1 și titlu în germană', p.locator('#proiect h1').inner_text() == 'Projekt nicht gefunden'
        and p.title().startswith('Projekt nicht gefunden'), p.title())
@@ -305,7 +337,7 @@ def text_minim(b):
 
 @test
 def traduceri(b):
-    """Traducerile: se descarcă doar limba afișată; schimbarea limbii pe loc funcționează (articolele nu au versiuni statice)"""
+    """Traducerile: se descarcă doar limba afișată; schimbarea limbii pe loc funcționează (politicile nu au versiuni statice)"""
     for u, vrute in (('/?lang=ro', set()), ('/?lang=en', {'en'}), ('/articole/?lang=de', {'de'}), ('/en/', {'en'})):
         if u == '/en/' and not os.path.exists('en/index.html'):
             continue
@@ -315,7 +347,7 @@ def traduceri(b):
         ok(f'{u}: se descarcă doar traducerea necesară', set(luate) == vrute and len(luate) == len(vrute) and not er2, f'{luate} {er2}')
         ctx2.close()
     ctx2, p2, er2, _ = pagina_noua(b)
-    p2.goto(BAZA + '/articole/cancerul-in-lume?lang=ro'); gata(p2)
+    p2.goto(BAZA + '/disclaimer?lang=ro'); gata(p2)
     p2.evaluate("window.I18N.seteaza('en')"); gata(p2); p2.wait_for_timeout(300)
     ok('schimbarea limbii pe loc: meniul devine englez', p2.locator('#main-nav a').first.inner_text().strip() == 'For patients' and not er2, str(er2))
     p2.evaluate("window.I18N.seteaza('ro')"); p2.wait_for_timeout(200)
@@ -465,11 +497,12 @@ def audit_final(b):
         _d = json.loads(p.locator('script[type="application/ld+json"]').first.text_content())
         ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/de/'); gata(p)
-    ok('DE: articolele (în română) nu apar', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0)
+    ok('DE: articolele (română și engleză) nu apar', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0)
     p.goto(BAZA + '/en/'); gata(p)
     _tb = p.locator('.trs-table').inner_text()
-    ok('EN: articolele apar, cu nota că sunt în română; newsletterul spune și el limba',
-       p.locator('.home-art:visible').count() == 1 and 'Romanian only' in p.locator('.home-art .art-lang').inner_text()
+    ok('EN: articolele apar în engleză, cu linkuri spre /en/articole/; newsletterul spune că e în română',
+       p.locator('.home-art:visible').count() == 1 and p.locator('#art-track li').count() > 0
+       and p.locator('#art-track li a:not([href^="/en/articole/"])').count() == 0 and not re.search('[ăâîșț]', p.locator('#art-track').inner_text())
        and p.locator('footer [data-i18n="nav.articles"]').is_visible() and 'in Romanian' in p.locator('[data-i18n="nl.text"]').inner_text())
     ok('EN: sumarul pe proiecte (Alex, alți beneficiari, total)', all(x in _tb for x in ('Alex', 'Others', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())

@@ -22,6 +22,16 @@ Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene d
 6. Verifică local (`python3 tools/server.py 8767`): pagina se deschide, fără erori, fără depășire orizontală la 390 px.
 7. `git add assets/articole articole content sitemap.xml index.html`, apoi commit și push pe `main` (și imaginile noi, .jpg și .webp).
 
+## Traducerea în engleză (cerută de Alex, 26 dec 2026)
+Fiecare articol nou se publică împreună cu versiunea lui engleză, la `/en/articole/<slug>`. Fără traducere, articolul rămâne doar în română și `validate.py` dă un avertisment.
+
+1. În `content/articole-en.json` adaugă sub același `slug`: `titlu`, `rezumat`, `corp`, `surse` (doar textele, în aceeași ordine; linkurile vin din română), `coperta` (`{"mare", "text"}`, obligatorie: imaginea postării are textul în română), plus `titlu_seo` (titlu peste 49 de caractere) și `descriere_seo` (rezumat peste 160).
+2. Traducere fidelă, în engleză britanică (*fibre*, *tumour*): aceleași cifre, aceeași structură HTML, aceleași nuanțe („poate”, „aproximativ”, „nu se știe”). Nimic adăugat, nimic întărit. Titlurile studiilor rămân în original; la sursele în română se scrie „in Romanian”.
+3. `"ro"`: amprenta textului românesc, pe care o dă `validate.py` în mesajul de eroare. Când schimbi articolul românesc, actualizezi și engleza, apoi amprenta.
+4. `python3 tools/coperte.py --en` (cu serverul pornit) face coperta englezească; adaugă în commit și `*-en.jpg`, `*-card-en.webp`.
+
+`validate.py` compară cifrele, structura și numărul surselor. Sensul îl verifici tu, frază cu frază.
+
 ## Cum se rescrie o postare
 - Ton profesional, de articol, nu de social media: fără emoticoane, fără titluri cu litere Unicode bold, fără hashtaguri, fără „dă share”, „urmărește-ne”, „link în bio”.
 - Fără persoana a doua familiară („tu”); formulări impersonale sau „dumneavoastră” doar unde e nevoie.
