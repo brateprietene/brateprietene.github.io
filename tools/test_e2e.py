@@ -486,6 +486,10 @@ with sync_playwright() as pw:
         ok(f'{limba.upper()} transparența: același nume pentru banii rămași, cu împărțirea bancă și Stripe',
            av in p.locator('#tr-w-list').inner_text() and 'Stripe' in p.locator('#tr-k-split').inner_text() and '{' not in p.locator('main').inner_text(), av)
         ctx.close()
+    # 13. Panoul de administrare a fost scos (cerut de Alex, 25.12.2026)
+    ctx, p, erori, _ = pagina_noua(b)
+    ok('/admin/ nu mai există', p.request.get(BAZA + '/admin/index.html').status == 404 and p.request.get(BAZA + '/admin/config.yml').status == 404)
+    ctx.close()
     b.close()
 
 esec = [r for r in rezultate if not r[1]]

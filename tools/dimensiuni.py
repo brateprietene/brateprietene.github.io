@@ -2,7 +2,7 @@
 """Regenerează assets/dimensiuni.json: lățimea și înălțimea fiecărei imagini din assets/.
 Site-ul le pune ca width/height pe imagini, ca pagina să nu „sară” când se încarcă pozele.
 
-Pentru pozele proiectelor (assets/proiecte/, inclusiv cele urcate din /admin) mai lățime de 600 px
+Pentru pozele proiectelor (assets/proiecte/, inclusiv cele noi) mai lățime de 600 px
 creează și variante mai mici, <nume>-480.webp și <nume>-960.webp, pe care site-ul le oferă prin srcset:
 telefonul descarcă varianta mică, ecranele mari pe cea potrivită. Originalul rămâne neschimbat
 și se deschide la clic pe poză. Variantele existente nu se refac.

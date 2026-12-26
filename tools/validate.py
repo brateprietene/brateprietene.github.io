@@ -9,7 +9,7 @@ Ce verifică:
     cursuri BNR plauzibile, reconcilierea pe trimestre (fiecare perioadă se închide, soldul final = disponibil = soldurile pe conturi),
     sursele = totalurile din reconciliere, istoricul modificărilor în ro/en/de;
   - copiile statice din index.html și transparenta.html au aceleași cifre ca JSON-ul
-    (după o editare în /admin trebuie rulat tools/date_statice.py);
+    (după o editare în content/ trebuie rulat tools/date_statice.py);
   - content/articole.json: câmpuri obligatorii, slug-uri unice, fiecare articol are pagina generată;
   - assets/i18n.js: fiecare cheie din en există și în de (și invers).
 """
@@ -251,7 +251,7 @@ if per and sf:
                 e(f'transparenta.html: #{id_} arată {x} lei, sumă care nu rezultă din transparenta.json; rulați python3 tools/date_statice.py')
 
 # Zelle nu mai e o modalitate de donație: cuvântul poate rămâne doar în istoricul modificărilor (care nu se rescrie)
-for f in [*R.glob('*.html'), *R.glob('articole/*.html'), *R.glob('assets/*.js'), *R.glob('content/*.json'), R / 'admin/config.yml']:
+for f in [*R.glob('*.html'), *R.glob('articole/*.html'), *R.glob('assets/*.js'), *R.glob('content/*.json')]:
     if f.name.endswith('.min.js'):
         continue
     t = f.read_text(encoding='utf-8')

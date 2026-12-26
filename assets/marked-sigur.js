@@ -1,4 +1,4 @@
-/* Curăță HTML-ul produs de marked din textele scrise în /admin (markdown).
+/* Curăță HTML-ul produs de marked din textele din content/ (markdown).
    marked lasă să treacă HTML brut; aici păstrăm doar etichetele și atributele de care are nevoie
    conținutul site-ului (text, liste, tabele, imagini, figuri) și scoatem orice script, iframe,
    formular, stil sau atribut on…=, precum și linkurile javascript:/data:.
