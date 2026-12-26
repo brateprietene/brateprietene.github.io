@@ -1,4 +1,37 @@
 {
+ "de-la-nu-exista-tratament-la-medicina-moderna": {
+  "ro": "ef6b15e61826",
+  "titlu": "How did we get from “there is no treatment” to modern medicine?",
+  "titlu_seo": "From “there is no treatment” to modern medicine",
+  "rezumat": "An Egyptian papyrus copied around 1600 BC describes tumours of the breast, and for one of them the physician had no treatment. From 28 December, a series in episodes about the past, present and future of cancer treatments.",
+  "descriere_seo": "An Egyptian papyrus from around 1600 BC describes breast tumours with no treatment. From 28 December, a series on the history of cancer treatments.",
+  "coperta": {
+   "mare": "1600 BC",
+   "text": "“There is no treatment.” How did we get to modern medicine?"
+  },
+  "corp": "<p>An Egyptian papyrus copied around 1600 BC from even older texts, known today as the Edwin Smith Papyrus, describes several tumours of the breast. The physician tried to treat some of them, including by cauterisation, that is, burning the diseased tissue. For one of them, however, he had nothing left to offer: the text prescribes no treatment.</p><p>Today there are many treatment options for many types of cancer: surgery, radiotherapy, chemotherapy, immunotherapy, targeted therapies, hormone therapy and others. Some are well established, others are still being evaluated in clinical trials. For some forms of the disease, the options remain few.</p><p>What happened in between? Starting on Monday, 28 December 2026, the series “The history of treatments” presents, in episodes, what worked, what did not work and how doctors learned to tell the difference.</p><h2>The past</h2><p>From the physicians of Antiquity to today’s operations, rays and medicines. Every specialist term is explained at the right moment.</p><h2>The present</h2><p>What is being tested now in clinical trials, that is, on volunteers, under strict rules. A treatment in a trial is not an approved treatment.</p><h2>The future</h2><p>Ideas tried so far only on cells or on animals. Many of them will not reach patients, and the series will say so openly.</p><h2>What the reader gains</h2><p>At the end of the series, the reader will know what questions to ask when hearing about a “new treatment”: is it approved, is it in a trial or is it only a laboratory idea?</p><p>The Brațe Prietene Association is not a medical institution. The sources of each episode are published in plain view, and the articles do not promise cures.</p>",
+  "surse": [
+   "Hajdu SI. A note from history: landmarks in history of cancer, part 1. Cancer, 2011; 117(5): 1097–1102. doi:10.1002/cncr.25553",
+   "The Cancer Letter. How the ancient Egyptians treated cancer, April 2023 (the breast tumours in the Edwin Smith Papyrus, cauterisation, the case with no treatment)",
+   "National Cancer Institute, SEER Training Modules. Cancer: A Historic Perspective (the papyrus written around 1600 BC, from older sources)",
+   "National Cancer Institute. Types of Cancer Treatment (today’s types of treatment)"
+  ]
+ },
+ "de-craciun-nu-trebuie-sa-zambesti-daca-nu-poti": {
+  "ro": "6cd4f622f977",
+  "titlu": "At Christmas, you don’t have to smile if you can’t",
+  "rezumat": "For many, Christmas Eve means a full table and a noisy house. For others, it means a hospital ward, a long journey to treatment or an empty place at the table. A few thoughts for patients, for those who care for them and for those who miss someone.",
+  "descriere_seo": "For some, Christmas Eve means a hospital ward or an empty place at the table. A few thoughts for patients, carers and those who miss someone.",
+  "coperta": {
+   "mare": "At Christmas",
+   "text": "you don’t have to smile if you can’t"
+  },
+  "corp": "<p>For many, Christmas Eve means a full table and a noisy house. For others, it means a hospital ward, a long journey to treatment or an empty place at the table. The holidays are for them too.</p><h2>For those going through treatment now</h2><p>No one has to be “strong” all the time. Tiredness, sadness or the need for quiet are natural.</p><h2>For carers</h2><p>The journeys to treatment, the meals cooked, the hand held and the nights spent awake are rarely seen, but they matter enormously. Carers need care too.</p><h2>For those who miss someone</h2><p>The holidays can make the absence of a loved one harder to bear. No words fill the emptiness. Crying, sharing memories or staying silent are all equally natural.</p><h2>For those on duty</h2><p>To the doctors, nurses and everyone working on Christmas night: thank you.</p><h2>A simple gesture</h2><p>A short message to someone you are thinking of can mean a lot. “I thought of you today” is enough.</p><p>The Brațe Prietene Association wishes you a peaceful Christmas, with loved ones close by.</p>",
+  "surse": [
+   "CancerCare. Coping With Cancer During the Holidays, fact sheet",
+   "CancerCare. Caregiving During the Holidays, fact sheet for carers"
+  ]
+ },
  "galleri-testul-de-sange-pentru-mai-multe-cancere": {
   "ro": "51fe2fe2b423",
   "titlu": "Galleri: one blood test can detect several cancers. Can it also save lives?",
