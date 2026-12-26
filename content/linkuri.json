@@ -1,24 +1,71 @@
 {
   "ro": {
+    "grupuri": {
+      "acc": "ACC, studii clinice și tratament",
+      "ro": "Sprijin pentru pacienți în România"
+    },
     "linkuri": [
       {
         "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
         "url": "https://accrf.org/",
-        "descriere": "Fundația din SUA dedicată cercetării carcinomului adenoid chistic (ACC): finanțează cercetare, are informații pentru pacienți, o listă a studiilor clinice pentru ACC și ajută la găsirea medicilor cu experiență în această boală. Site în engleză."
+        "descriere": "Fundația din SUA dedicată cercetării carcinomului adenoid chistic (ACC): finanțează cercetare, are informații pentru pacienți, o listă a studiilor clinice pentru ACC și ajută la găsirea medicilor cu experiență în această boală. Site în engleză.",
+        "grup": "acc"
       },
       {
         "titlu": "ClinicalTrials.gov – studii clinice pentru ACC",
         "url": "https://clinicaltrials.gov/search?cond=Adenoid%20Cystic%20Carcinoma",
-        "descriere": "Registrul american al studiilor clinice, cu studii din toată lumea. Linkul deschide direct studiile pentru carcinomul adenoid chistic; alegeți „Recruiting” ca să vedeți doar studiile care încă înscriu pacienți. Site în engleză."
+        "descriere": "Registrul american al studiilor clinice, cu studii din toată lumea. Linkul deschide direct studiile pentru carcinomul adenoid chistic; alegeți „Recruiting” ca să vedeți doar studiile care încă înscriu pacienți. Site în engleză.",
+        "grup": "acc"
       },
       {
         "titlu": "Portalul european al studiilor clinice (CTIS)",
         "url": "https://euclinicaltrials.eu/",
-        "descriere": "Baza de date a Agenției Europene a Medicamentului cu studiile clinice aprobate în Uniunea Europeană, cu hartă și căutare în limba română. Căutați „adenoid cystic carcinoma” sau „carcinom adenoid chistic”."
+        "descriere": "Baza de date a Agenției Europene a Medicamentului cu studiile clinice aprobate în Uniunea Europeană, cu hartă și căutare în limba română. Căutați „adenoid cystic carcinoma” sau „carcinom adenoid chistic”.",
+        "grup": "acc"
+      },
+      {
+        "titlu": "EURACAN – rețeaua europeană pentru cancere rare",
+        "url": "https://www.euracan.eu/find-an-expert-centre",
+        "descriere": "Rețeaua europeană pentru cancerele rare ale adulților, inclusiv cele ale glandelor salivare. Listează centre specializate pe țări; din România apare Institutul Oncologic „Prof. Dr. Ion Chiricuță” din Cluj-Napoca. Întrebați centrul dacă tratează tipul dumneavoastră de cancer. Site în engleză.",
+        "grup": "acc"
+      },
+      {
+        "titlu": "Tratament planificat în altă țară din UE",
+        "url": "https://europa.eu/youreurope/citizens/health/planned-healthcare/right-to-treatment/index_ro.htm",
+        "descriere": "Ghidul Uniunii Europene, în română: când casa de asigurări poate acoperi tratamentul în altă țară din UE (formularul S2) sau poate rambursa o parte din cheltuieli și cum se cere aprobarea.",
+        "grup": "acc"
+      },
+      {
+        "titlu": "Restart la Viață – grupuri de sprijin",
+        "url": "https://restartlaviata.ro/sanatate/",
+        "descriere": "Grupuri gratuite de sprijin psihologic pentru pacienți oncologici și pentru cei care îi îngrijesc, în mai multe orașe, inclusiv Cluj-Napoca. Programul și persoanele de contact sunt pe site.",
+        "grup": "ro"
+      },
+      {
+        "titlu": "Sus Inima – centre de sprijin la Sibiu și București",
+        "url": "https://susinima.eu/",
+        "descriere": "Consiliere psihologică și nutrițională, grupuri de sprijin, ajutor pentru a doua opinie și cazare gratuită pentru pacienți oncologici.",
+        "grup": "ro"
+      },
+      {
+        "titlu": "Asociația Oameni Buni",
+        "url": "https://asociatiaoamenibuni.ro/",
+        "descriere": "Informații, îndrumare și sprijin emoțional gratuit pentru pacienții oncologici, la Cluj-Napoca și în alte orașe.",
+        "grup": "ro"
+      },
+      {
+        "titlu": "DepreHUB – sprijin emoțional la telefon",
+        "url": "https://deprehub.ro/obtine-suport/helpline/",
+        "descriere": "0374 456 420: linie gratuită, confidențială și non-stop pentru adulți. Pentru urgențe, sunați la 112.",
+        "grup": "ro"
       }
     ]
   },
   "en": {
+    "grupuri": {
+      "acc": "ACC, clinical trials and treatment",
+      "ro": "Support for patients in Romania"
+    },
     "linkuri": [
       {
         "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
@@ -34,10 +81,44 @@
         "titlu": "EU Clinical Trials portal (CTIS)",
         "url": "https://euclinicaltrials.eu/",
         "descriere": "The European Medicines Agency database of clinical trials authorised in the European Union, with a map and search in all EU languages. Search for “adenoid cystic carcinoma”."
+      },
+      {
+        "titlu": "EURACAN – European network for rare cancers",
+        "url": "https://www.euracan.eu/find-an-expert-centre",
+        "descriere": "The European network for rare adult cancers, including salivary gland cancers. It lists specialised centres by country; for Romania, the “Prof. Dr. Ion Chiricuță” Oncology Institute in Cluj-Napoca. Ask the centre whether it treats your type of cancer."
+      },
+      {
+        "titlu": "Planned treatment in another EU country",
+        "url": "https://europa.eu/youreurope/citizens/health/planned-healthcare/right-to-treatment/index_en.htm",
+        "descriere": "The EU guide to planned care abroad: when your health insurer can cover treatment in another EU country (form S2) or reimburse part of the costs, and how to ask for approval."
+      },
+      {
+        "titlu": "Restart la Viață – support groups",
+        "url": "https://restartlaviata.ro/sanatate/",
+        "descriere": "Free psychological support groups for cancer patients and their caregivers in several Romanian cities, including Cluj-Napoca. The website, in Romanian, lists times and contacts."
+      },
+      {
+        "titlu": "Sus Inima – support centres in Sibiu and Bucharest",
+        "url": "https://susinima.eu/",
+        "descriere": "Psychological and nutrition counselling, support groups, help with a second opinion and free accommodation for cancer patients. Website in Romanian."
+      },
+      {
+        "titlu": "Oameni Buni Association",
+        "url": "https://asociatiaoamenibuni.ro/",
+        "descriere": "Free information, guidance and emotional support for cancer patients in Cluj-Napoca and other Romanian cities. Website in Romanian."
+      },
+      {
+        "titlu": "DepreHUB – emotional support by phone",
+        "url": "https://deprehub.ro/obtine-suport/helpline/",
+        "descriere": "0374 456 420: a free, confidential, 24/7 line for adults in Romania. In an emergency, call 112."
       }
     ]
   },
   "de": {
+    "grupuri": {
+      "acc": "ACC, klinische Studien und Behandlung",
+      "ro": "Unterstützung für Patienten in Rumänien"
+    },
     "linkuri": [
       {
         "titlu": "Adenoid Cystic Carcinoma Research Foundation (ACCRF)",
@@ -53,6 +134,36 @@
         "titlu": "EU-Portal für klinische Studien (CTIS)",
         "url": "https://euclinicaltrials.eu/",
         "descriere": "Die Datenbank der Europäischen Arzneimittel-Agentur mit den in der EU genehmigten klinischen Studien, mit Karte und Suche auf Deutsch. Suchen Sie nach „adenoid cystic carcinoma“ oder „adenoid-zystisches Karzinom“."
+      },
+      {
+        "titlu": "EURACAN – europäisches Netzwerk für seltene Krebsarten",
+        "url": "https://www.euracan.eu/find-an-expert-centre",
+        "descriere": "Das europäische Netzwerk für seltene Krebsarten bei Erwachsenen, auch der Speicheldrüsen. Es listet spezialisierte Zentren nach Ländern. Fragen Sie das Zentrum, ob es Ihre Krebsart behandelt. Website auf Englisch."
+      },
+      {
+        "titlu": "Geplante Behandlung in einem anderen EU-Land",
+        "url": "https://europa.eu/youreurope/citizens/health/planned-healthcare/right-to-treatment/index_de.htm",
+        "descriere": "Der Leitfaden der EU: wann die Krankenversicherung eine Behandlung in einem anderen EU-Land übernimmt (Formular S2) oder einen Teil der Kosten erstattet und wie man die Genehmigung beantragt."
+      },
+      {
+        "titlu": "Restart la Viață – Selbsthilfegruppen",
+        "url": "https://restartlaviata.ro/sanatate/",
+        "descriere": "Kostenlose psychologische Unterstützungsgruppen für Krebspatienten und Angehörige in mehreren rumänischen Städten, auch in Cluj-Napoca. Zeiten und Kontakte stehen auf der Website (auf Rumänisch)."
+      },
+      {
+        "titlu": "Sus Inima – Zentren in Sibiu und Bukarest",
+        "url": "https://susinima.eu/",
+        "descriere": "Psychologische Beratung und Ernährungsberatung, Unterstützungsgruppen, Hilfe bei der Zweitmeinung und kostenlose Unterkunft für Krebspatienten. Website auf Rumänisch."
+      },
+      {
+        "titlu": "Verein Oameni Buni",
+        "url": "https://asociatiaoamenibuni.ro/",
+        "descriere": "Kostenlose Informationen, Orientierung und emotionale Unterstützung für Krebspatienten in Cluj-Napoca und anderen rumänischen Städten. Website auf Rumänisch."
+      },
+      {
+        "titlu": "DepreHUB – emotionale Unterstützung am Telefon",
+        "url": "https://deprehub.ro/obtine-suport/helpline/",
+        "descriere": "0374 456 420: kostenlose, vertrauliche Leitung rund um die Uhr für Erwachsene in Rumänien. Im Notfall wählen Sie 112."
       }
     ]
   }

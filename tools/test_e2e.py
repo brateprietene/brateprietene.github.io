@@ -182,6 +182,37 @@ with sync_playwright() as pw:
     }"""))
     ctx2.close()
 
+    # 7b3. Sponsorizare: erorile apar lângă câmpuri, în limba paginii, legate de câmp; dispar când câmpul e corectat
+    ctx2, p2, _, _ = pagina_noua(b)
+    for limba, gol in (('ro', 'Completați acest câmp.'), ('en', 'Please fill in this field.'), ('de', 'Bitte füllen Sie dieses Feld aus.')):
+        p2.goto(f'{BAZA}/sponsorizare-firme?lang={limba}'); p2.wait_for_load_state('networkidle')
+        p2.check('input[name="co-varianta"][value="transfer"]')
+        p2.fill('input[name="cui"]', 'RO12345678'); p2.fill('input[name="email"]', 'nume@')
+        p2.click('#gen-contract')
+        r = p2.evaluate("""() => ['firma', 'cui', 'email', 'suma'].map((n) => { const i = document.querySelector(`[name=${n}]`);
+            return [i.getAttribute('aria-invalid'), (document.getElementById(i.getAttribute('aria-describedby')) || {}).textContent || '']; })""")
+        ok(f'{limba.upper()} /sponsorizare-firme: erori lângă câmp, în limba paginii', all(x[0] == 'true' and x[1] for x in r) and r[0][1] == gol and r[1][1] != gol and r[2][1] != gol, str(r))
+        ok(f'{limba.upper()} /sponsorizare-firme: cursorul merge la primul câmp greșit', p2.evaluate('document.activeElement.name') == 'firma')
+        p2.fill('input[name="firma"]', 'Test SRL')
+        ok(f'{limba.upper()} /sponsorizare-firme: eroarea dispare după corectare', p2.locator('#err-firma').count() == 0)
+
+    # 7b4. „Sari la conținut” e primul la Tab și duce la conținut
+    for u in ('/?lang=ro', '/transparenta?lang=ro', '/articole/cancerul-in-lume?lang=ro'):
+        p2.goto(BAZA + u); p2.wait_for_load_state('networkidle'); p2.keyboard.press('Tab')
+        intai = p2.evaluate("document.activeElement.className"); p2.keyboard.press('Enter')
+        ok(f'{u}: „Sari la conținut” funcționează', intai == 'skip' and p2.evaluate('document.activeElement.id') == 'continut')
+
+    # 7b5. Resurse: două grupuri, în fiecare limbă
+    for limba in ('ro', 'en', 'de'):
+        p2.goto(f'{BAZA}/resurse?lang={limba}'); p2.wait_for_load_state('networkidle')
+        ok(f'{limba.upper()} /resurse: două grupuri, 9 resurse', p2.locator('#linkuri-lista h2').count() == 2 and p2.locator('#linkuri-lista li').count() == 9)
+
+    # 7b6. Pe telefon, textul din Transparență are cel puțin 14 px și pagina nu iese din ecran
+    p2.set_viewport_size({'width': 320, 'height': 700}); p2.goto(BAZA + '/transparenta?lang=ro'); p2.wait_for_load_state('networkidle')
+    ok('/transparenta la 320 px: text de minimum 14 px, fără depășire', p2.evaluate("""() => document.documentElement.scrollWidth <= 320 &&
+        [...document.querySelectorAll('main *')].every((e) => !e.offsetParent || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || parseFloat(getComputedStyle(e).fontSize) >= 14)"""))
+    ctx2.close()
+
     # 7c. Versiunile statice /en/ și /de/ (generate de tools/limbi.py), dacă există
     if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'en', 'acc.html')):
         erori_l = []
@@ -254,7 +285,7 @@ with sync_playwright() as pw:
             _s = _re2.sub(r'<script.*?</script>|<style.*?</style>|<ul class="art-list art-track"[^>]*lang="ro">.*?</ul>', '', _s, flags=_re2.S)
             _m = _s[_s.find('<main'):_s.find('</main>')]
             _t = _re2.sub(r'<[^>]+>', ' ', _m)
-            for _x in ('Brațe Prietene', 'Mâță', 'Asociația', 'Tarniței', 'România', 'Registrul entităților'):
+            for _x in ('Brațe Prietene', 'Mâță', 'Asociația', 'Tarniței', 'România', 'Registrul entităților', 'Restart la Viață', 'Chiricuță'):
                 _t = _t.replace(_x, '')
             _og = ' '.join(_re2.findall(r'<meta property="og:(?:title|description)" content="([^"]*)"', open(_f, encoding='utf-8').read()))
             for _x in ('Brațe Prietene', 'Mâță'):
