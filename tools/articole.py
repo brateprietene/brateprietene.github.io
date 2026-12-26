@@ -145,11 +145,12 @@ def main():
         'text': re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', a['corp']))).strip(),
     } for a in articole], ensure_ascii=False).replace('</', '<\\/')
 
-    def element_timeline(a):
+    def element_timeline(a, prima=False):
         # poza, ca pe prima pagină (cerut de Alex, 24 dec 2026); alt gol: titlul de lângă ea spune despre ce e articolul
         b = f'assets/articole/{a["slug"]}'
         are_poza = (ROOT / f'{b}.jpg').exists()
-        poza = f'<img class="at-foto" src="../{b}-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">' if are_poza else ''
+        incarcare = 'fetchpriority="high"' if prima else 'loading="lazy"'  # prima poză se vede fără derulare
+        poza = f'<img class="at-foto" src="../{b}-640.webp" width="640" height="640" alt="" {incarcare} decoding="async">' if are_poza else ''
         return (f'<li class="at-item" data-slug="{a["slug"]}" data-cat="{esc(a["categorie"])}">'
                 f'<div class="at-date"><time datetime="{a["data"]}">{data_ro(a["data"])}</time></div>'
                 f'<div class="at-dot" aria-hidden="true"></div>'
@@ -178,7 +179,7 @@ def main():
                 f'<button type="button" class="at-topic" data-cat="" aria-pressed="true" data-i18n="art.allTopics">Toate</button>{subiecte}</div>\n'
                 f'      <p class="at-status" id="at-status" aria-live="polite"></p>\n'
                 f'    </div>\n'
-                f'    <ol class="at-timeline" id="at-timeline">\n      ' + '\n      '.join(element_timeline(a) for a in articole) +
+                f'    <ol class="at-timeline" id="at-timeline">\n      ' + '\n      '.join(element_timeline(a, i == 0) for i, a in enumerate(articole)) +
                 '\n    </ol>\n'
                 '    <button type="button" class="btn outline at-more" id="at-more" hidden data-i18n="art.older">Arată articole mai vechi</button>\n'
                 f'    <script type="application/json" id="art-index">{index_json}</script>\n'

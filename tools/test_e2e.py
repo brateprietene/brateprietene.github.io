@@ -490,6 +490,33 @@ with sync_playwright() as pw:
     ctx, p, erori, _ = pagina_noua(b)
     ok('/admin/ nu mai există', p.request.get(BAZA + '/admin/index.html').status == 404 and p.request.get(BAZA + '/admin/config.yml').status == 404)
     ctx.close()
+    # 14. Reparațiile tehnice din 25.12.2026: formular230.ro doar la clic, focus vizibil, fonturi mici pentru ă, ș, ț
+    for limba in ('ro', 'en', 'de'):
+        ctx, p, erori, ext = pagina_noua(b, viewport={'width': 390, 'height': 844})
+        p.goto(f'{BAZA}/redirectioneaza-3-5?lang={limba}'); p.wait_for_load_state('networkidle'); p.wait_for_timeout(300)
+        inainte = [u for u in ext if 'formular230' in u]
+        p.click('.f230ro-lansare'); p.wait_for_timeout(500)
+        ok(f'{limba.upper()} 3,5%: formular230.ro e contactat doar la clic, iar eșecul se spune', not inainte and any('formular230' in u for u in ext)
+           and 'contact@brateprietene.ro' in p.locator('#f230-stare').inner_text(), str(inainte))
+        ctx.close()
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    fonturi = []
+    p.on('request', lambda r: fonturi.append(r.url) if r.resource_type == 'font' else None)
+    for pag in ('', 'transparenta', 'povestea-lui-alex'):
+        p.goto(f'{BAZA}/{pag}?lang=ro'); p.wait_for_load_state('networkidle')
+        ascunse = []
+        for tasta in ('Tab', 'Shift+Tab'):
+            for _i in range(60):
+                p.keyboard.press(tasta); p.wait_for_timeout(10)
+                x = p.evaluate('''() => { const e = document.activeElement; if (!e || e === document.body) return '';
+                  const r = e.getBoundingClientRect(); let v = 0;
+                  for (let i = 1; i < 6; i++) for (let j = 1; j < 4; j++) { const t = document.elementFromPoint(r.left + r.width * i / 6, r.top + r.height * j / 4); if (t && (e.contains(t) || t.contains(e))) v++; }
+                  return v ? '' : (e.textContent.trim() || e.className).slice(0, 30); }''')
+                if x:
+                    ascunse.append(x)
+        ok(f'/{pag}: elementul focalizat nu e ascuns, înainte și înapoi cu Tab', not ascunse, str(ascunse[:4]))
+    ok('fonturile mari latin-ext nu se descarcă pentru română', any('-ro-' in u for u in fonturi) and not any('latin-ext' in u for u in fonturi), str([u.split('/')[-1] for u in fonturi if 'ext' in u][:3]))
+    ctx.close()
     b.close()
 
 esec = [r for r in rezultate if not r[1]]
