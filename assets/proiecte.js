@@ -445,15 +445,21 @@
       const tr = (linkuriDate[I.lang] && linkuriDate[I.lang].linkuri) || [];
       const lst = baza.map((x, i) => {
         const t = tr[i] || {};
-        const url = (x && x.url) || t.url || '';
+        // unele ghiduri au pagini diferite pe limbi: adresa din traducere are prioritate
+        const url = t.url || (x && x.url) || '';
         if (!/^https?:\/\//.test(url) || !plin(x.titlu)) return null;
-        return { titlu: plin(t.titlu) ? t.titlu : x.titlu, descriere: plin(t.descriere) ? t.descriere : (x.descriere || ''), url };
+        return { titlu: plin(t.titlu) ? t.titlu : x.titlu, descriere: plin(t.descriere) ? t.descriere : (x.descriere || ''), url, grup: x.grup || 'acc' };
       }).filter(Boolean);
       if (!lst.length) { section.hidden = true; return; }
-      ul.innerHTML = lst.map((x) => {
+      const rand = (x) => {
         let gazda = '';
         try { gazda = new URL(x.url).hostname.replace(/^www\./, ''); } catch (e) { /* adresă invalidă */ }
         return `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="lk-title">${esc(x.titlu)}</span>${plin(x.descriere) ? `<span class="lk-desc">${esc(x.descriere)}</span>` : ''}<span class="lk-host">${esc(gazda)} ↗</span></a></li>`;
+      };
+      const gr = { ...((linkuriDate.ro || {}).grupuri || {}), ...((linkuriDate[I.lang] || {}).grupuri || {}) };
+      ul.innerHTML = Object.keys(gr).map((g) => {
+        const x = lst.filter((y) => y.grup === g);
+        return x.length ? `<h2>${esc(gr[g])}</h2><ul class="link-list">${x.map(rand).join('')}</ul>` : '';
       }).join('');
       section.hidden = false;
     } catch (e) { console.error(e); }

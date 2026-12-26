@@ -51,9 +51,10 @@ def relativ(fragment):
     return re.sub(r'\b(href|src|data-i18n-link)="([^"]*)"', rep, fragment)
 
 
-def construieste_head(head, titlu, desc, url, og_type, extra=''):
-    head = re.sub(r'<title>.*?</title>', f'<title>{esc(titlu)} | Asociația Brațe Prietene</title>', head)
-    head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', head)
+def construieste_head(head, titlu, desc, url, og_type, extra='', titlu_seo='', desc_seo=''):
+    # titlu_seo și desc_seo: variantele scurte pentru Google (câmpurile „titlu_seo” și „descriere_seo”); pagina și distribuirile le folosesc pe cele întregi
+    head = re.sub(r'<title>.*?</title>', lambda m: f'<title>{esc(titlu_seo or titlu)} | Brațe Prietene</title>', head)
+    head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{esc(desc_seo or desc)}">', head)
     head = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(titlu)}">', head)
     head = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', head)
     head = re.sub(r'<meta property="og:type" content="[^"]*">', f'<meta property="og:type" content="{og_type}">', head)
@@ -203,7 +204,12 @@ def main():
             'publisher': {'@type': 'Organization', 'name': 'Asociația Brațe Prietene',
                           'logo': {'@type': 'ImageObject', 'url': f'{SITE}/logo.png'}},
         }
+        firimituri = {
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': n, 'name': nume, **({'item': adresa} if adresa else {})}
+                for n, (nume, adresa) in enumerate([('Acasă', SITE + '/'), ('Articole', SITE + '/articole/'), (a['titlu'], '')], 1)]}
         extra = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
+                 '<script type="application/ld+json">' + json.dumps(firimituri, ensure_ascii=False) + '</script>\n'
                  f'<meta property="article:published_time" content="{a["data"]}">\n')
         # o sursă poate fi text sau {"text": ..., "url": ...} (link la articolul, ghidul sau pagina exactă)
         def sursa(x):
@@ -219,8 +225,9 @@ def main():
                 verif += f' Text actualizat la <time datetime="{a["actualizat"]}">{data_ro(a["actualizat"])}</time>.'
             verif += '</p>'
         altele = similare(a, articole, folosit)
-        corp = (f'<main class="article">\n  <div class="wrap">\n    <article class="art">\n'
-                f'      <p class="art-back"><a href="./" data-i18n="art.back">Toate articolele</a></p>\n'
+        corp = (f'<main id="continut" class="article" tabindex="-1">\n  <div class="wrap">\n    <article class="art">\n'
+                '      <nav class="crumbs" aria-label="Ești aici" data-i18n-attr="aria-label:art.crumbs"><ol><li><a href="../" data-i18n-link="../" data-i18n="art.home">Acasă</a></li>'
+                '<li><a href="./" data-i18n="nav.articles">Articole</a></li></ol></nav>\n'
                 f'      <p class="art-cat">{esc(a["categorie"])}</p>\n'
                 f'      <h1>{esc(a["titlu"])}</h1>\n'
                 f'      <p class="art-meta"><time datetime="{a["data"]}">{data_ro(a["data"])}</time> · '
@@ -233,7 +240,7 @@ def main():
                 f'    <section class="art-more" aria-labelledby="altele"><h2 id="altele" data-i18n="art.more">Alte articole</h2>\n'
                 f'      <ul class="art-list">' + ''.join(card(x, '') for x in altele) + '</ul>\n    </section>\n'
                 '  </div>\n</main>')
-        cap = construieste_head(head, a['titlu'], a['rezumat'], url, 'article', extra)
+        cap = construieste_head(head, a['titlu'], a['rezumat'], url, 'article', extra, a.get('titlu_seo', ''), a.get('descriere_seo', ''))
         cap = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', lambda m: m.group(1) + poza, cap)
         cap = re.sub(r'<meta property="og:image:(?:width|height|alt)"[^>]*>\n?', '', cap)
         pag = (cap +

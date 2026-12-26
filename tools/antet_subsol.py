@@ -38,7 +38,7 @@ def absolut(fragment):
     return re.sub(r'\b(href|src|data-i18n-link)="([^"]*)"', rep, fragment)
 
 
-PRINCIPAL_404 = '''<main class="article">
+PRINCIPAL_404 = '''<main id="continut" class="article" tabindex="-1">
   <div class="wrap">
     <article class="privacy">
       <h1 data-i18n="nf.title">Pagina nu există</h1>

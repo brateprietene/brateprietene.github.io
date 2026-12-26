@@ -73,16 +73,49 @@
   }
   campuri.forEach((el) => { if (CONTROL[el.name]) el.addEventListener('input', () => control(el)); });
 
-  function valid() {
-    for (const el of campuri) {
-      control(el);
-      if (!el.checkValidity()) { el.reportValidity(); el.focus(); return false; }
+  // Erorile apar lângă câmp, în limba paginii (nu doar în balonul browserului, care dispare)
+  form.noValidate = true;
+  function mesaj(el) {
+    control(el);
+    const v = el.validity;
+    if (v.valid) return '';
+    if (v.valueMissing) return I.t('js.req');
+    return I.t({ iban: 'js.badIban', cui: 'js.badCui', email: 'js.badEmail', suma: 'js.badSum', data_plata: 'js.badDate' }[el.name] || 'js.req');
+  }
+  function arataEroare(el) {
+    const id = `err-${el.name}`;
+    const text = mesaj(el);
+    let e = document.getElementById(id);
+    if (!text) {
+      if (e) e.remove();
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+      return true;
     }
-    return true;
+    if (!e) {
+      e = document.createElement('span');
+      e.id = id;
+      e.className = 'err';
+      e.setAttribute('aria-hidden', 'true'); // se citește prin aria-describedby, nu și ca parte din eticheta câmpului
+      el.after(e);
+    }
+    e.textContent = text;
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', id);
+    return false;
+  }
+  campuri.forEach((el) => el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) arataEroare(el); }));
+  I.onChange(() => campuri.forEach((el) => { if (el.hasAttribute('aria-invalid')) arataEroare(el); }));
+
+  function valid(status) {
+    const gresite = [...campuri].filter((el) => !arataEroare(el));
+    status.textContent = gresite.length ? I.t('js.fixFields') + gresite.length : '';
+    if (gresite.length) gresite[0].focus();
+    return !gresite.length;
   }
 
   genBtn.addEventListener('click', async () => {
-    if (!valid()) return;
+    if (!valid(genStatus)) return;
     genBtn.disabled = true;
     genStatus.textContent = I.t('js.generating');
     try {
@@ -111,7 +144,7 @@
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!valid()) return;
+    if (!valid(sendStatus)) return;
     const f = date();
     const corp = 'Bună ziua,\n\nVă trimit atașat contractul de sponsorizare semnat de firma noastră.\n\n' +
       Object.entries(ETICHETE).map(([k, l]) => `${l}: ${f[k] || '-'}`).join('\n') +
