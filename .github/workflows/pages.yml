@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -49,7 +49,7 @@ jobs:
           test ! -e _site/tools && test ! -e _site/README.md && test ! -e _site/CLAUDE.md && test ! -e _site/.claude
           echo "Fișiere publicate: $(find _site -type f | wc -l)"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -61,7 +61,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   verifica-anteturi:
     needs: publica
@@ -80,7 +80,7 @@ jobs:
           exit $lipsa
 
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Site-ul live are conținutul din repository și nimic injectat
         run: python3 tools/verifica_live.py https://brateprietene.ro
