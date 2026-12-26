@@ -474,6 +474,8 @@ with sync_playwright() as pw:
            p.locator('.pe-scurt h2').inner_text() == short and cap.count() == 4 and p.locator('.tl-cap[open]').count() == 1
            and cap.nth(3).get_attribute('open') is not None and p.locator('.tl-item').count() == 20)
         ok(f'{limba.upper()} povestea: cheltuit, depozit și estimat, separat', p.locator('.cost-tag').all_inner_texts() == tag, str(p.locator('.cost-tag').all_inner_texts()))
+        med = {'ro': 'Plăți medicale înainte', 'en': 'Medical payments before', 'de': 'Medizinische Zahlungen vor'}[limba]
+        ok(f'{limba.upper()} povestea: suma dinaintea tratamentului e doar pentru plățile medicale', p.locator('.prose').inner_text().count(med) == 2)
         cap.nth(0).locator('> summary').click(); cap.nth(0).locator('.tl-item').nth(3).locator('summary').click()
         ok(f'{limba.upper()} povestea: un capitol și o etapă se deschid', cap.nth(0).locator('.tl-more').first.is_hidden() and cap.nth(0).locator('.tl-item').nth(3).locator('.tl-more').is_visible())
         t = p.locator('#proiect').text_content()
