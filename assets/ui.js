@@ -246,6 +246,11 @@
     d.querySelector('.nl-note').textContent = t('nl.note', '');
     d.querySelector('.nl-frame').title = t('nl.frame', 'Formular de abonare la newsletter');
   }
+  // Focusul trebuie să ajungă în fereastră și când pagina s-a deschis direct cu #newsletter (adresa scurtă):
+  // atunci browserul mută focusul înapoi pe pagină, după ce fereastra e deja deschisă.
+  function laFereastra() {
+    if (dlg && dlg.open && !dlg.contains(document.activeElement)) dlg.querySelector('.nl-close').focus();
+  }
   function deschide(e) {
     if (e) e.preventDefault();
     const d = fereastra();
@@ -253,6 +258,7 @@
     const f = d.querySelector('.nl-frame');
     if (!f.getAttribute('src')) f.src = FORMULAR;
     if (!d.open) d.showModal();
+    laFereastra();
     ascundeInvitatia();
   }
   document.addEventListener('click', (e) => {
@@ -306,7 +312,10 @@
   if (window.I18N && window.I18N.onChange) window.I18N.onChange(texteInvitatie);
   if (CU_INVITATIE.test(location.pathname) && !vazuta()) setTimeout(invita, INTARZIERE);
 
-  if (location.hash === '#newsletter') deschide();
+  if (location.hash === '#newsletter') {
+    deschide();
+    window.addEventListener('load', () => { laFereastra(); setTimeout(laFereastra, 600); });
+  }
   window.addEventListener('hashchange', () => { if (location.hash === '#newsletter') deschide(); });
 })();
 

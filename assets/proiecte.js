@@ -180,7 +180,7 @@
     if (!grid) return;
     try {
       const toate = proiecte(await incarca());
-      grid.innerHTML = toate.map((p) => `
+      const html = toate.map((p) => `
         <a class="project-card" href="${esc(I.link(urlProiect(p.slug)))}"${p._tradus ? '' : ' lang="ro"'}>
           ${p.imagine ? `<img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 760px) 100vw, 400px')}${wh(p.imagine)} alt="${esc(p.imagine_descriere || p.titlu)}" loading="lazy">` : ''}
           <div class="pc-body">
@@ -189,6 +189,11 @@
             <span class="more" lang="${esc(I.lang)}">${esc(I.t('js.readStory'))}</span>
           </div>
         </a>`).join('');
+      // Cardurile sunt deja în HTML, în română: se rescriu doar când diferă (altă limbă)
+      const nou = document.createElement('template');
+      nou.innerHTML = html;
+      const simplu = (x) => x.replace(/\s+/g, ' ').trim();
+      if (simplu(grid.innerHTML) !== simplu(nou.innerHTML)) grid.replaceChildren(nou.content);
       const sec = document.getElementById('proiecte-sectiune');
       if (sec) sec.hidden = !toate.length;
     } catch (e) { console.error(e); }

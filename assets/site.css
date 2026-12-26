@@ -1190,3 +1190,18 @@ main:focus { outline: none; }
 .acc-nr { font: 400 16px/1 "Source Sans 3", "SS3 Arial", "SS3 Roboto", system-ui, sans-serif; color: var(--muted); }
 
 .art-nl { margin: 36px 0 0; }
+
+/* Ecrane foarte înguste (320 px), inclusiv cu spațierea textului mărită de cititor (WCAG 1.4.12): nimic nu iese din ecran */
+@media (max-width: 360px) {
+  header .wrap { gap: 5px; }
+  .brand { flex: 0 1 auto; gap: 6px; }
+  .brand img { height: 34px; }
+  .brand span { min-width: 0; overflow-wrap: anywhere; }
+  header .nav-donate { padding: 8px 9px; }
+  .ibans code { white-space: normal; }
+  .ibans dd { min-width: 0; }
+  .trs-card { overflow-x: auto; }
+  .steps-simple { grid-template-columns: minmax(0, 1fr); }
+  h1, .steps-simple li, .cost-g { overflow-wrap: anywhere; }
+  .cost-g { min-width: 0; }
+}

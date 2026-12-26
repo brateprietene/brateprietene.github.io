@@ -171,7 +171,7 @@ def main():
     subiecte = ''.join(
         f'<button type="button" class="at-topic" data-cat="{esc(c)}" aria-pressed="false">{esc(c)}</button>'
         for c in categorii)
-    corp_idx = (f'<main class="article articles">\n  <div class="wrap">\n'
+    corp_idx = (f'<main id="continut" class="article articles" tabindex="-1">\n  <div class="wrap">\n'
                 f'    <h1 data-i18n="art.title">Articole</h1>\n'
                 f'    <p class="lead" data-i18n="art.lead">Informații despre sănătate pe înțelesul tuturor: '
                 f'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n    {nota_lb}\n'

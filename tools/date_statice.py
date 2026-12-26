@@ -16,6 +16,7 @@ PAGINI = [
     ('index.html', '/', ['proiect-curent', 'trs-total', 'trs-updated', 'trs-bar', 'trs-tab', 'trs-note', 'sponsori-lista'], ['transparenta', 'acum', 'sponsori']),
     ('transparenta.html', '/transparenta', ['tr-updated', 'tr-total', 'tr-k-out', 'tr-k-out-note', 'tr-k-fee', 'tr-k-av', 'tr-k-split', 'tr-w-bar', 'tr-w-list', 'tr-w-note', 'tr-per-in', 'tr-per-out', 'tr-per-fee', 'tr-per-av', 'trp-in', 'trp-out', 'trp-bal', 'trp-sp', 'trp-sp-out', 'trp-sp-bal', 'trp-note', 'trp-per', 'tr-bar', 'tr-src', 'tr-table', 'tr-rates', 'tr-bridge', 'rc-table', 'rc-bal', 'rc-bal-title', 'rc-log', 'rc-log-n'], ['transparenta']),
     ('resurse.html', '/resurse', ['linkuri-lista'], ['linkuri']),
+    ('despre-noi.html', '/despre-noi', ['proiecte-toate'], ['proiecte-sectiune']),
 ]
 
 def inlocuieste(s, id_, inner, stil):

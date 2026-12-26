@@ -252,7 +252,7 @@ def erori_formular(b):
 def sari_la_continut(b):
     """„Sari la conținut” e primul la Tab și duce la conținut"""
     ctx2, p2, er2, _ = pagina_noua(b)
-    for u in ('/?lang=ro', '/transparenta?lang=ro', '/articole/cancerul-in-lume?lang=ro'):
+    for u in ('/?lang=ro', '/transparenta?lang=ro', '/articole/?lang=ro', '/articole/cancerul-in-lume?lang=ro'):
         p2.goto(BAZA + u); gata(p2); p2.keyboard.press('Tab')
         intai = p2.evaluate("document.activeElement.className"); p2.keyboard.press('Enter')
         ok(f'{u}: „Sari la conținut” funcționează', intai == 'skip' and p2.evaluate('document.activeElement.id') == 'continut')
@@ -265,6 +265,32 @@ def resurse(b):
     for limba in ('ro', 'en', 'de'):
         p2.goto(f'{BAZA}/resurse?lang={limba}'); gata(p2)
         ok(f'{limba.upper()} /resurse: două grupuri, 9 resurse', p2.locator('#linkuri-lista h2').count() == 2 and p2.locator('#linkuri-lista li').count() == 9)
+
+
+@test
+def spatiere_320(b):
+    """320 px, cu spațierea textului mărită de cititor (WCAG 1.4.12): nimic nu iese din ecran"""
+    ctx2, p2, _, _ = pagina_noua(b, viewport={'width': 320, 'height': 800}, bypass_csp=True)
+    rele = []
+    for limba in ('ro', 'en', 'de'):
+        for u in ('/', '/confidentialitate', '/povestea-lui-alex', '/redirectioneaza-3-5', '/articole/'):
+            p2.goto(f'{BAZA}{u}?lang={limba}'); gata(p2)
+            p2.add_style_tag(content='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}')
+            w = p2.evaluate("Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)))")
+            if w > 320:
+                rele.append(f'{limba} {u}: {w}px')
+    ok('320 px, cu spațiere mărită: nimic nu iese din ecran', not rele, '; '.join(rele))
+
+
+@test
+def proiecte_in_html(b):
+    """„Despre noi”: cardul proiectului e în HTML (se citește și fără JavaScript) și se traduce"""
+    ctx2, p2, _, _ = pagina_noua(b, java_script_enabled=False)
+    p2.goto(BAZA + '/despre-noi')
+    ok('Despre noi, fără JavaScript: cardul proiectului se vede', p2.locator('#proiecte-toate .project-card h3').first.is_visible())
+    ctx3, p3, _, _ = pagina_noua(b)
+    p3.goto(BAZA + '/despre-noi?lang=en'); gata(p3)
+    ok('Despre noi, EN: cardul proiectului e tradus', 'Alex' in p3.locator('#proiecte-toate h3').first.inner_text() and p3.locator('#proiecte-toate [lang="ro"]').count() == 0)
 
 
 @test
@@ -460,6 +486,8 @@ def adresa_newsletter(b):
     p.wait_for_selector('dialog[open] .nl-frame')
     ok('/newsletter deschide formularul de abonare, în română',
        p.locator('#nl-dialog-title').inner_text() == 'Abonează-te la newsletter' and p.evaluate('document.documentElement.lang') == 'ro')
+    p.wait_for_timeout(900)
+    ok('/newsletter: tastatura și cititorul de ecran ajung în fereastră', p.evaluate("!!document.activeElement.closest('dialog[open]')"))
     p.goto(BAZA + '/?lang=ro'); gata(p)
 
 
