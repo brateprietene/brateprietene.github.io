@@ -12,7 +12,7 @@ Pe Mac, Python-ul proiectului e în afara repository-ului: `PY=../python/bin/pyt
 
 1. **Început:** `git fetch`, apoi o ramură nouă din `origin/main`. În `main` publică și sarcinile automate, deci nu porni de la o versiune veche. Dacă există modificări nesalvate, întreabă-l pe Alex; nu le șterge.
 2. **Vezi local:** `$PY tools/server.py 8767`, apoi http://127.0.0.1:8767
-3. **Pregătește:** `$PY tools/pregateste.py --teste` regenerează articolele, cifrele statice, CSP-ul, `/en/` și `/de/`, apoi validează și testează. Trebuie 0 erori și toate testele trecute. Durează cam un minut; testele rulează în paralel.
+3. **Pregătește:** `$PY tools/pregateste.py --teste` regenerează articolele, cifrele statice, CSP-ul, `/en/`, `/de/` și `/zh/`, apoi validează și testează. Trebuie 0 erori și toate testele trecute. Durează cam un minut; testele rulează în paralel.
    Cât lucrezi, rulează doar testele atinse: `$PY tools/test_e2e.py --doar acc,resurse` (numele: `--lista`). Cele complete, o singură dată, la final.
 4. **Review Codex, la orice modificare:** `$PY tools/review_codex.py`, apoi urmează [tools/REVIEW-CODEX.md](tools/REVIEW-CODEX.md): verifici fiecare observație, corectezi ce se confirmă și ține de cerere, reiei pasul 3 dacă ai schimbat ceva. Dacă nu poate rula, îi spui lui Alex; nu îl sari în tăcere.
 5. **Arată-i lui Alex** ce s-a schimbat, rezultatul review-ului (acceptat, respins și de ce) și linia de audit (mai jos).
@@ -41,7 +41,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 
 Meniul și subsolul se schimbă numai în `index.html`; `tools/antet_subsol.py` (pornit de `pregateste.py`) le copiază în toate paginile și reface `404.html`.
 
-Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets/i18n-de.js` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/` și `/de/` se generează (`tools/limbi.py`) și nu se editează. Elementele cu clasa `fara-de` nu apar în germană. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană.
+Româna e în HTML. Engleza, germana și chineza simplificată sunt în `assets/i18n-en.js`, `assets/i18n-de.js` și `assets/i18n-zh.js`, iar conținutul din `content/` are câte o secțiune `en`, `de`, `zh` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/`, `/de/` și `/zh/` se generează (`tools/limbi.py`) și nu se editează. Elementele cu clasa `fara-de` nu apar în germană și chineză. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană sau chineză. Chineza e tradusă automat și nu a fost verificată de un vorbitor nativ.
 
 ## Ghiduri
 

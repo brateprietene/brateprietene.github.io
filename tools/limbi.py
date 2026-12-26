@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generează versiunile statice în engleză și germană ale paginilor traduse: /en/<pagină> și /de/<pagină>.
+"""Generează versiunile statice în engleză, germană și chineză ale paginilor traduse: /en/, /de/ și /zh/<pagină>.
 
 Rulează la fiecare publicare (.github/workflows/pages.yml), cu site-ul servit local:
     python3 tools/server.py 8767 &
     python3 tools/limbi.py            # scrie en/ și de/ (ignorate de git)
 
 Pentru fiecare pagină: pornește de la HTML-ul static în română și înlocuiește doar textele marcate cu
-data-i18n / data-i18n-attr cu traducerile din assets/i18n-en.js și i18n-de.js (luate din pagina randată în limba respectivă),
+data-i18n / data-i18n-attr cu traducerile din assets/i18n-en.js, i18n-de.js și i18n-zh.js (luate din pagina randată în limba respectivă),
 plus titlul, descrierea, limba documentului, adresa canonică și conținutul precompletat al poveștii și al
 paginii despre ACC. Scripturile din pagină rămân aceleași, deci CSP-ul paginii în română rămâne valabil.
 Articolele în engleză (content/articole-en.json) vin gata scrise din tools/articole.py; aici se traduc meniul, subsolul și butoanele.
@@ -21,7 +21,7 @@ from comun import NUMARA, gata_async, lansare
 RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAZA = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].startswith('http') else 'http://localhost:8767'
 SITE = 'https://brateprietene.ro'
-LIMBI = ('en', 'de')
+LIMBI = ('en', 'de', 'zh')
 STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'faq',
            'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback']
 PRERENDER = {'povestea-lui-alex': ['#proiect'], 'acc': ['#acc-titlu', '#acc-rezumat', '#acc-actualizat', '#acc-text']}
@@ -70,7 +70,7 @@ JS = r"""
     });
     doc.querySelector(s).innerHTML = h;
   });
-  if (l === 'de') doc.querySelectorAll('.fara-de').forEach((el) => el.remove()); // articolele (română și engleză) nu apar în germană
+  if (l !== 'en') doc.querySelectorAll('.fara-de').forEach((el) => el.remove()); // articolele (română și engleză) nu apar în germană și chineză
   // cardurile cu articole de pe prima pagină, ca în assets/carusel.js: titlul și coperta în engleză; fără traducere, cardul lipsește
   if (l === 'en') doc.querySelectorAll('.art-track').forEach((ul) => {
     ul.setAttribute('lang', 'en');
@@ -83,8 +83,9 @@ JS = r"""
   const an = live.querySelector('#anaf-status'), ad = doc.querySelector('#anaf-status');
   if (an && ad && !an.hidden) ad.textContent = an.textContent; // verificarea ANAF din subsol
   // 3. titlu, descriere, limbă, adresă canonică
-  doc.documentElement.lang = l;
-  const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', l === 'en' ? 'en_US' : 'de_DE');
+  const htmlLang = { zh: 'zh-CN' }[l] || l;
+  doc.documentElement.lang = htmlLang;
+  const ogl = doc.querySelector('meta[property="og:locale"]'); if (ogl) ogl.setAttribute('content', { en: 'en_US', de: 'de_DE', zh: 'zh_CN' }[l]);
   if (!articol) {  // articolele au deja titlul, descrierea, adresa și datele structurate în engleză
   doc.title = live.title;
   const d = doc.querySelector('meta[name="description"]'), dl = live.querySelector('meta[name="description"]');
@@ -98,7 +99,7 @@ JS = r"""
   const og = doc.querySelector('meta[property="og:url"]'); if (og) og.setAttribute('content', 'https://brateprietene.ro/' + l + '/' + p);
   // datele structurate (JSON-LD) în limba paginii: titlu, descriere, adresă, limbă
   const h1 = (live.querySelector('main h1') || {}).textContent, url = 'https://brateprietene.ro/' + l + '/' + p;
-  const BOALA = { en: ['Adenoid cystic carcinoma', 'Salivary glands'], de: ['Adenoid-zystisches Karzinom', 'Speicheldrüsen'] }[l];
+  const BOALA = { en: ['Adenoid cystic carcinoma', 'Salivary glands'], de: ['Adenoid-zystisches Karzinom', 'Speicheldrüsen'], zh: ['腺样囊性癌', '唾液腺'] }[l];
   doc.querySelectorAll('script[type="application/ld+json"]').forEach((sc) => {
     const o = JSON.parse(sc.textContent);
     if (dv) o.description = dv;
@@ -107,13 +108,13 @@ JS = r"""
       if ('headline' in o) o.headline = live.title.split(' | ')[0];
       if ('url' in o) o.url = url;
       if ('mainEntityOfPage' in o) o.mainEntityOfPage = url;
-      o.inLanguage = l;
+      o.inLanguage = htmlLang;
       [].concat(o.about || []).forEach((x) => {
         if (x['@type'] !== 'MedicalCondition') return;
         x.name = BOALA[0]; x.alternateName = 'ACC';
         if (x.associatedAnatomy) x.associatedAnatomy.name = BOALA[1];
       });
-    } else o.knowsAbout = l === 'en' ? ['cancer', 'adenoid cystic carcinoma', 'clinical trials', 'support for cancer patients'] : ['Krebs', 'adenoid-zystisches Karzinom', 'klinische Studien', 'Unterstützung für Krebspatienten'];
+    } else o.knowsAbout = { en: ['cancer', 'adenoid cystic carcinoma', 'clinical trials', 'support for cancer patients'], de: ['Krebs', 'adenoid-zystisches Karzinom', 'klinische Studien', 'Unterstützung für Krebspatienten'], zh: ['癌症', '腺样囊性癌', '临床试验', '癌症患者支持'] }[l];
     sc.textContent = JSON.stringify(o);
   });
   }
@@ -205,7 +206,7 @@ async def main():
                 open(os.path.join(RAD, l, 'articole', nume + '.html'), 'w', encoding='utf-8').write(
                     STUB.format(l=l, site=SITE, tinta=tinta))
         await b.close()
-    print(f'{len(STATICE) * len(LIMBI)} pagini traduse în en/ și de/, {len(articole.pagini_en())} pagini cu articole în en/, plus redirecționări pentru paginile netraduse')
+    print(f'{len(STATICE) * len(LIMBI)} pagini traduse în en/, de/ și zh/, {len(articole.pagini_en())} pagini cu articole în en/, plus redirecționări pentru paginile netraduse')
 
 
 if __name__ == '__main__':
