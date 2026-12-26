@@ -9,6 +9,8 @@ Rulează după orice modificare a content/transparenta.json sau content/linkuri.
 import asyncio, re, sys
 from playwright.async_api import async_playwright
 
+from comun import NUMARA, gata_async, lansare
+
 BAZA = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767'
 PAGINI = [
     ('index.html', '/', ['proiect-curent', 'trs-total', 'trs-updated', 'trs-bar', 'trs-tab', 'trs-note', 'sponsori-lista'], ['transparenta', 'acum', 'sponsori']),
@@ -38,12 +40,13 @@ def inlocuieste(s, id_, inner, stil):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(**lansare())
         for fis, url, ids, sectiuni in PAGINI:
             pg = await b.new_page()
+            await pg.add_init_script(NUMARA)
             await pg.add_init_script("try{localStorage.setItem('lang','ro')}catch(e){}")
-            await pg.goto(BAZA + url + '?lang=ro', wait_until='networkidle')
-            await pg.wait_for_timeout(800)
+            await pg.goto(BAZA + url + '?lang=ro')
+            await gata_async(pg)
             s = open(fis, encoding='utf-8').read()
             for id_ in ids:
                 el = pg.locator(f'#{id_}')

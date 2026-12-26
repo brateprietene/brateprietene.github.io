@@ -22,16 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
           python-version: '3.12'
 
       - name: Playwright (Chromium)
         run: |
           pip install playwright pillow
-          python -m playwright install --with-deps chromium
+          # Chrome e de obicei deja instalat pe mașinile GitHub; altfel se descarcă browserul (vezi tools/comun.py)
+          if command -v google-chrome > /dev/null; then export PW_CANAL=chrome; echo PW_CANAL=chrome >> "$GITHUB_ENV"; else python -m playwright install --with-deps chromium; fi
 
       - name: Cifre statice, CSP, verificare
         run: |

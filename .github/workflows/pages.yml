@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
           python-version: '3.12'
 
@@ -35,7 +35,8 @@ jobs:
       - name: Versiunile în engleză și germană (/en/, /de/)
         run: |
           pip install playwright
-          python -m playwright install --with-deps chromium
+          # Chrome e de obicei deja instalat pe mașinile GitHub; altfel se descarcă browserul (vezi tools/comun.py)
+          if command -v google-chrome > /dev/null; then export PW_CANAL=chrome; echo PW_CANAL=chrome >> "$GITHUB_ENV"; else python -m playwright install --with-deps chromium; fi
           python3 tools/server.py 8767 > /tmp/server.log 2>&1 &
           for i in $(seq 1 20); do curl -sf http://localhost:8767/ > /dev/null && break; sleep 0.5; done
           python3 tools/limbi.py
@@ -47,9 +48,11 @@ jobs:
                 --exclude='*.md' --exclude='__pycache__/' --exclude='.gitignore' ./ _site/
           test -f _site/index.html && test -f _site/CNAME && test -f _site/content/transparenta.json && test -f _site/en/index.html && test -f _site/de/acc.html
           test ! -e _site/tools && test ! -e _site/README.md && test ! -e _site/CLAUDE.md && test ! -e _site/.claude
+          pip install --no-deps rjsmin==1.2.4 rcssmin==1.2.1
+          python3 tools/minifica.py _site
           echo "Fișiere publicate: $(find _site -type f | wc -l)"
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5
         with:
           path: _site
 
@@ -61,7 +64,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5
 
   verifica-anteturi:
     needs: publica
@@ -70,7 +73,7 @@ jobs:
     steps:
       - name: Anteturile de securitate (Cloudflare) sunt prezente
         run: |
-          sleep 20
+          sleep 5
           H=$(curl -sSI https://brateprietene.ro/ | tr -d '\r' | tr 'A-Z' 'a-z')
           echo "$H"
           lipsa=0
@@ -80,7 +83,7 @@ jobs:
           exit $lipsa
 
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       - name: Site-ul live are conținutul din repository și nimic injectat
         run: python3 tools/verifica_live.py https://brateprietene.ro

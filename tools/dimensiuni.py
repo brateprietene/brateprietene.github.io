@@ -8,12 +8,13 @@ telefonul descarcă varianta mică, ecranele mari pe cea potrivită. Originalul 
 și se deschide la clic pe poză. Variantele existente nu se refac.
 Rulează după ce adaugi poze noi:  python3 tools/dimensiuni.py   (cere Pillow)
 Rulează și automat, după fiecare modificare de conținut (workflow-ul „Cifre statice și verificări”)."""
-import json, pathlib, re
+import json, pathlib, re, sys
 from PIL import Image
 
 rad = pathlib.Path(__file__).resolve().parent.parent
 VARIANTA = re.compile(r'-(480|960)\.webp$')
 LATIMI = (480, 960)
+REFA = '--refa' in sys.argv  # după ce înlocuiești o poză cu alta, sub același nume
 EXT = ('.webp', '.jpg', '.jpeg', '.png', '.gif', '.avif')
 
 noi = 0
@@ -27,8 +28,10 @@ for f in sorted((rad / 'assets' / 'proiecte').rglob('*')):
                 if w <= lw * 1.1:
                     continue
                 dest = f.with_name(f'{f.stem}-{lw}.webp')
-                if dest.exists() and dest.stat().st_mtime >= f.stat().st_mtime:
-                    continue
+                if dest.exists() and not REFA:
+                    with Image.open(dest) as v:
+                        if v.size == (lw, round(h * lw / w)):
+                            continue
                 mic = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB').resize((lw, round(h * lw / w)), Image.LANCZOS)
                 mic.save(dest, 'WEBP', quality=78, method=6)
                 noi += 1

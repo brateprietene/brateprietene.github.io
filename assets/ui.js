@@ -297,6 +297,12 @@
     invitatie.querySelector('.nl-invite-x').addEventListener('click', ascundeInvitatia);
     document.body.appendChild(invitatie);
   }
+  // La navigarea cu tastatura, invitația se dă la o parte când ar acoperi elementul pe care se află cursorul
+  document.addEventListener('focusin', (e) => {
+    if (!invitatie || invitatie.contains(e.target)) return;
+    const a = invitatie.getBoundingClientRect(), r = e.target.getBoundingClientRect();
+    invitatie.classList.toggle('la-o-parte', r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top);
+  });
   if (window.I18N && window.I18N.onChange) window.I18N.onChange(texteInvitatie);
   if (CU_INVITATIE.test(location.pathname) && !vazuta()) setTimeout(invita, INTARZIERE);
 

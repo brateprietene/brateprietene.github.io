@@ -6,13 +6,15 @@ Rulează la fiecare publicare (.github/workflows/pages.yml), cu site-ul servit l
     python3 tools/limbi.py            # scrie en/ și de/ (ignorate de git)
 
 Pentru fiecare pagină: pornește de la HTML-ul static în română și înlocuiește doar textele marcate cu
-data-i18n / data-i18n-attr cu traducerile din assets/i18n.js (luate din pagina randată în limba respectivă),
+data-i18n / data-i18n-attr cu traducerile din assets/i18n-en.js și i18n-de.js (luate din pagina randată în limba respectivă),
 plus titlul, descrierea, limba documentului, adresa canonică și conținutul precompletat al poveștii și al
 paginii despre ACC. Scripturile din pagină rămân aceleași, deci CSP-ul paginii în română rămâne valabil.
 Pentru paginile netraduse (politici, articole) scrie redirecționări către versiunea în română cu ?lang=.
 """
 import glob, os, re, sys, asyncio
 from playwright.async_api import async_playwright
+
+from comun import NUMARA, gata_async, lansare
 
 RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAZA = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].startswith('http') else 'http://localhost:8767'
@@ -117,6 +119,11 @@ JS = r"""
   doc.querySelectorAll('[href]').forEach((el) => { if (el.tagName !== 'LINK' || el.rel !== 'alternate') el.setAttribute('href', fix(el.getAttribute('href'))); });
   doc.querySelectorAll('[src]').forEach((el) => el.setAttribute('src', fix(el.getAttribute('src'))));
   doc.querySelectorAll('[srcset]').forEach((el) => el.setAttribute('srcset', el.getAttribute('srcset').split(',').map((s) => { const [a, ...b] = s.trim().split(/\s+/); return [fix(a), ...b].join(' '); }).join(', ')));
+  // 5. textele limbii, înaintea lui i18n.js: pagina e gata tradusă de la început
+  const i18 = doc.querySelector('script[src^="/assets/i18n.js"]');
+  if (!i18) throw new Error('lipsește assets/i18n.js');
+  const ds = doc.createElement('script'); ds.setAttribute('src', i18.getAttribute('src').replace('i18n.js', `i18n-${l}.js`));
+  i18.before(ds, '\n');
   return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML + '\n';
 }
 """
@@ -139,23 +146,28 @@ STUB = '''<!DOCTYPE html>
 
 async def main():
     async with async_playwright() as pw:
-        b = await pw.chromium.launch()
+        b = await pw.chromium.launch(**lansare())
+        rand = asyncio.Semaphore(5)  # câte pagini deodată
         for l in LIMBI:
             ctx = await b.new_context()
             await ctx.add_init_script(f"try{{localStorage.setItem('lang','{l}')}}catch(e){{}}")
             await ctx.route('**/sibforms.com/**', lambda r: r.abort())
             await ctx.route('**/formular230.ro/**', lambda r: r.abort())
-            for p in STATICE:
-                fis = 'index.html' if p == '' else p + '.html'
-                raw = open(os.path.join(RAD, fis), encoding='utf-8').read()
-                pg = await ctx.new_page()
-                await pg.goto(f"{BAZA}/{p}?lang={l}", wait_until='networkidle')
-                await pg.wait_for_timeout(600)
-                html = await pg.evaluate(JS, [raw, l, p, STATICE, PRERENDER.get(p)])
-                await pg.close()
-                tinta = os.path.join(RAD, l, fis)
-                os.makedirs(os.path.dirname(tinta), exist_ok=True)
-                open(tinta, 'w', encoding='utf-8').write(html)
+            await ctx.add_init_script(NUMARA)
+
+            async def pagina(p, l=l, ctx=ctx):
+                async with rand:
+                    fis = 'index.html' if p == '' else p + '.html'
+                    raw = open(os.path.join(RAD, fis), encoding='utf-8').read()
+                    pg = await ctx.new_page()
+                    await pg.goto(f"{BAZA}/{p}?lang={l}")
+                    await gata_async(pg)
+                    html = await pg.evaluate(JS, [raw, l, p, STATICE, PRERENDER.get(p)])
+                    await pg.close()
+                    tinta = os.path.join(RAD, l, fis)
+                    os.makedirs(os.path.dirname(tinta), exist_ok=True)
+                    open(tinta, 'w', encoding='utf-8').write(html)
+            await asyncio.gather(*(pagina(p) for p in STATICE))
             await ctx.close()
             # redirecționări pentru paginile fără versiune statică tradusă
             netraduse = [f for f in glob.glob(os.path.join(RAD, '*.html'))

@@ -7,6 +7,21 @@
     const w = document.createElement('div'); w.className = 'table-wrap';
     t.parentNode.insertBefore(w, t); w.appendChild(t);
   });
+  const pliaza = (t, titlu, id) => {
+    const h = [...t.querySelectorAll('h2')].find((x) => titlu.test(x.textContent.trim()));
+    const l = h && h.nextElementSibling;
+    if (!l || l.tagName !== 'UL') return;
+    const d = document.createElement('details'); d.className = 'acc-pliat'; d.id = id;
+    const s = document.createElement('summary');
+    h.removeAttribute('id'); h.before(d); s.append(h); d.append(s, l);
+    h.insertAdjacentHTML('beforeend', ` <span class="acc-nr">(${l.children.length})</span>`);
+    if (location.hash === '#' + id) d.open = true;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="#surse"], a[href="#glosar"]');
+    const d = a && document.getElementById(a.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  });
   async function arata() {
     try {
       if (!date) { const r = await fetch('/content/acc.json', { cache: 'no-cache' }); if (!r.ok) return; date = await r.json(); }
@@ -23,9 +38,9 @@
       t.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
       t.querySelectorAll('a[href^="./"]').forEach((a) => { if (I.link) a.href = I.link(a.getAttribute('href')); });
       wrapTabele(t);
-      // ancora pentru „Surse” din blocul de informații de sus
-      const hs = [...t.querySelectorAll('h2')].find((h) => /^(Surse|Sources|Quellen)$/i.test(h.textContent.trim()));
-      if (hs) hs.id = 'surse';
+      // Glosarul și sursele stau în secțiuni care se deschid; #surse rămâne ancora blocului de informații de sus
+      pliaza(t, /^(Glosar|Glossary|Glossar)$/i, 'glosar');
+      pliaza(t, /^(Surse|Sources|Quellen)$/i, 'surse');
       const act = document.getElementById('acc-actualizat');
       if (act && v.actualizat) { act.setAttribute('datetime', v.actualizat); act.textContent = new Date(v.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang] || 'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }); }
       if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
