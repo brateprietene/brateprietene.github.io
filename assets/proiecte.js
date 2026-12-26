@@ -1,7 +1,7 @@
 /*
  * Afișează proiectele asociației din content/proiecte.json (texte în content/).
  *
- * Fișierul are câte o secțiune pentru fiecare limbă: { "ro": { "proiecte": [...] }, "en": {...}, "de": {...} }.
+ * Fișierul are câte o secțiune pentru fiecare limbă: { "ro": { "proiecte": [...] }, "en": {...}, "de": {...}, "zh": {...} }.
  * Româna e versiunea de bază: de acolo se iau proiectele publicate, adresele, imaginile și tipurile.
  * Pentru engleză și germană se iau textele traduse, iar ce lipsește se afișează în română.
  */
@@ -357,7 +357,7 @@
         ${p.pe_scurt ? `<section class="pe-scurt" aria-label="${esc(I.t('js.short'))}"><h2>${esc(I.t('js.short'))}</h2>${window.marked.parse(p.pe_scurt)}</section>` : (p.rezumat ? `<p class="lead">${inline(p.rezumat)}</p>` : '')}
         ${p.imagine ? `<figure class="cover"><img src="${img(p.imagine)}"${srcset(p.imagine, '(max-width: 800px) 100vw, 800px')}${wh(p.imagine)}${coperta(p.imagine)} fetchpriority="high" alt="${esc(p.imagine_descriere || p.titlu)}">${p.imagine_descriere ? `<figcaption>${esc(p.imagine_descriere)}</figcaption>` : ''}</figure>` : ''}
         <aside class="page-meta" aria-label="${esc(I.t('meta.about'))}">
-          ${/^\d{4}-\d{2}-\d{2}$/.test(p.actualizat || '') ? `<dl><div><dt>${esc(I.t('meta.updated'))}</dt><dd><time datetime="${p.actualizat}">${esc(new Date(p.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</time></dd></div></dl>` : ''}
+          ${/^\d{4}-\d{2}-\d{2}$/.test(p.actualizat || '') ? `<dl><div><dt>${esc(I.t('meta.updated'))}</dt><dd><time datetime="${p.actualizat}">${esc(new Date(p.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE', zh: 'zh-CN' }[I.lang], { day: 'numeric', month: 'long', year: 'numeric' }))}</time></dd></div></dl>` : ''}
           <p>${esc(I.t('meta.discPoveste'))}</p>
         </aside>
         <div class="prose">${window.marked.parse(p.text || '')
@@ -618,12 +618,12 @@
         if (!r.ok) return;
         trDate = await r.json();
       }
-      // Moneda după limbă: română → lei, engleză → dolari, germană → euro; la lei și euro, și echivalentul în dolari
+      // Moneda după limbă: română → lei, engleză și chineză → dolari, germană → euro; la lei și euro, și echivalentul în dolari
       // (moneda în care se plătește tratamentul). Sumele sunt păstrate în lei; cursurile sunt cele BNR din fișier.
-      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE' }[I.lang] || 'ro-RO';
+      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE', zh: 'zh-CN' }[I.lang] || 'ro-RO';
       const cursUsd = Number(trDate.curs_usd) || 0;
       const cursEur = Number(trDate.curs_eur) || 0;
-      const moneda = I.lang === 'en' && cursUsd ? 'USD' : (I.lang === 'de' && cursEur ? 'EUR' : 'RON');
+      const moneda = (I.lang === 'en' || I.lang === 'zh') && cursUsd ? 'USD' : (I.lang === 'de' && cursEur ? 'EUR' : 'RON');
       const nr = (v) => Math.round(v).toLocaleString(loc);
       const inUsd = (lei) => Math.round(lei / cursUsd).toLocaleString(loc, { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
       const suma = (lei) => {
@@ -771,7 +771,7 @@
         const perR = ((trDate.reconciliere || {}).perioade) || [];
         const sumR = (f) => perR.reduce((s, x) => s + (Number(f(x)) || 0), 0);
         const difEx = perR.length ? sumR((x) => x.comisioane) - sumR((x) => (x.intrari || {}).dobanda) - sumR((x) => x.diferente_curs) : dif;
-        const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
+        const lei2 = (v) => `${Number(v).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
         // în EN/DE, lângă lei și echivalentul în moneda în care sunt afișate celelalte sume
         const difTxt = I.lang === 'ro' ? lei2(difEx) : `${lei2(difEx)} (≈ ${suma(difEx)})`;
         set('trs-note', Math.round(dif) > 0 ? componente(I.t('trs.diff').replace('{x}', difTxt), sumR((x) => x.comisioane), sumR((x) => (x.intrari || {}).dobanda), sumR((x) => x.diferente_curs)) : '');

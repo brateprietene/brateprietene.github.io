@@ -40,10 +40,10 @@
     b._t = setTimeout(() => { b.textContent = I.t(b.dataset.i18n || 'bank.copy'); b.classList.remove('done'); }, 1800);
   });
 
-  // Donația cu cardul: moneda evidențiată după limba paginii (română → lei, engleză → dolari, germană → euro)
+  // Donația cu cardul: moneda evidențiată după limba paginii (română → lei, engleză și chineză → dolari, germană → euro)
   function evidentiaza() {
     const lang = (window.I18N && window.I18N.lang) || 'ro';
-    const cur = { ro: 'ron', en: 'usd', de: 'eur' }[lang] || 'ron';
+    const cur = { ro: 'ron', en: 'usd', de: 'eur', zh: 'usd' }[lang] || 'ron';
     document.querySelectorAll('.currency-pick a[data-cur]').forEach((a) => {
       a.classList.toggle('outline', a.dataset.cur !== cur);
     });

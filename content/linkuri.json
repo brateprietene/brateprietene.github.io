@@ -166,5 +166,58 @@
         "descriere": "0374 456 420: kostenlose, vertrauliche Leitung rund um die Uhr für Erwachsene in Rumänien. Im Notfall wählen Sie 112."
       }
     ]
+  },
+  "zh": {
+    "grupuri": {
+      "acc": "ACC、临床试验和治疗",
+      "ro": "面向罗马尼亚患者的支持"
+    },
+    "linkuri": [
+      {
+        "titlu": "腺样囊性癌研究基金会（ACCRF）",
+        "url": "https://accrf.org/",
+        "descriere": "专注于腺样囊性癌（ACC）研究的美国基金会：资助研究、为患者提供信息、列出 ACC 临床试验，并帮助患者寻找对这种疾病有经验的医生。"
+      },
+      {
+        "titlu": "ClinicalTrials.gov – ACC 临床试验",
+        "url": "https://clinicaltrials.gov/search?cond=Adenoid%20Cystic%20Carcinoma",
+        "descriere": "美国的临床试验登记平台，收录世界各地的研究。该链接直接打开腺样囊性癌的试验；选择“Recruiting”可只查看仍在招募患者的试验。"
+      },
+      {
+        "titlu": "欧盟临床试验门户（CTIS）",
+        "url": "https://euclinicaltrials.eu/",
+        "descriere": "欧洲药品管理局的数据库，收录在欧盟获得授权的临床试验，提供地图和所有欧盟语言的搜索。请搜索“adenoid cystic carcinoma”。"
+      },
+      {
+        "titlu": "EURACAN – 欧洲罕见癌症网络",
+        "url": "https://www.euracan.eu/find-an-expert-centre",
+        "descriere": "针对成人罕见癌症（包括唾液腺癌）的欧洲网络。它按国家列出专科中心；在罗马尼亚是位于克卢日-纳波卡的 “Prof. Dr. Ion Chiricuță” 肿瘤研究所。请向该中心询问是否治疗您所患的癌症类型。"
+      },
+      {
+        "titlu": "在另一个欧盟国家接受计划治疗",
+        "url": "https://europa.eu/youreurope/citizens/health/planned-healthcare/right-to-treatment/index_en.htm",
+        "descriere": "欧盟关于境外计划治疗的指南：您的医疗保险机构在什么情况下可以承担在另一个欧盟国家的治疗费用（S2 表）或报销部分费用，以及如何申请批准。"
+      },
+      {
+        "titlu": "Restart la Viață – 互助小组",
+        "url": "https://restartlaviata.ro/sanatate/",
+        "descriere": "在包括克卢日-纳波卡在内的多个罗马尼亚城市，为癌症患者及其照护者提供免费的心理互助小组。网站为罗马尼亚语，列有时间和联系方式。"
+      },
+      {
+        "titlu": "Sus Inima – 锡比乌和布加勒斯特的支持中心",
+        "url": "https://susinima.eu/",
+        "descriere": "为癌症患者提供心理和营养咨询、互助小组、第二诊疗意见方面的帮助以及免费住宿。网站为罗马尼亚语。"
+      },
+      {
+        "titlu": "Oameni Buni 协会",
+        "url": "https://asociatiaoamenibuni.ro/",
+        "descriere": "为克卢日-纳波卡和其他罗马尼亚城市的癌症患者提供免费的信息、指导和情感支持。网站为罗马尼亚语。"
+      },
+      {
+        "titlu": "DepreHUB – 电话情感支持",
+        "url": "https://deprehub.ro/obtine-suport/helpline/",
+        "descriere": "0374 456 420：面向罗马尼亚成年人的免费、保密、全天候热线。紧急情况请拨打 112。"
+      }
+    ]
   }
 }

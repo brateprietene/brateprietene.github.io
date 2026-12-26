@@ -110,7 +110,8 @@
   'nav.articles': 'Artikel',
   'art.title': 'Artikel',
   'art.lead': 'Verständliche Informationen über Gesundheit: Vorbeugung, Früherkennung, Behandlungen und Ernährung, mit Quellenangaben.',
-  'art.onlyRo': 'Die Artikel sind nur auf Rumänisch verfügbar.',
+  'art.onlyRo': 'Dieser Artikel ist vorerst nur auf Rumänisch verfügbar.',
+  'art.readEn': 'Auf Englisch lesen',
   'art.crumbs': 'Sie sind hier',
   'art.home': 'Startseite',
   'art.more': 'Weitere Artikel',
@@ -345,6 +346,7 @@
   'meta.title': 'Verein Brațe Prietene',
   'meta.description': 'Den Kampf gegen die Krankheit führt niemand allein. Der Verein Brațe Prietene unterstützt Krebspatienten, insbesondere Menschen mit adenoid-zystischem Karzinom (ACC), mit Informationen und bei der Suche nach passenden Behandlungsmöglichkeiten und klinischen Studien, wo es sie gibt.',
   'lang.label': 'Sprache',
+  'lang.nota': '',
 
   'hero.title': 'Den Kampf gegen die Krankheit führt niemand <em>allein</em>.',
   'hero.text': 'Wir unterstützen Krebspatienten, insbesondere Menschen mit seltenen Krebsarten wie dem adenoidzystischen Karzinom (ACC), mit Informationen, bei der Suche nach passenden Behandlungsmöglichkeiten und klinischen Studien, wo es sie gibt, und während der Krankheit.',

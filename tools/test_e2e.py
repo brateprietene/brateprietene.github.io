@@ -13,7 +13,9 @@ Nu trimite nimic în afara calculatorului: requesturile către alte domenii sunt
 """
 import json
 import os
+import glob
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -82,9 +84,9 @@ def limba(b):
     p.goto(BAZA + '/?lang=ro'); gata(p)
     titlu_ro = p.title()
     ok('RO: titlul paginii principale păstrează cuvintele-cheie', '|' in titlu_ro or '–' in titlu_ro, titlu_ro)
-    for limba in ('en', 'de'):
+    for limba in ('en', 'de', 'zh'):
         p.goto(f'{BAZA}/?lang={limba}'); gata(p)
-        ok(f'{limba.upper()}: <html lang> = {limba}', p.evaluate('document.documentElement.lang') == limba)
+        ok(f'{limba.upper()}: <html lang> = {limba}', p.evaluate('document.documentElement.lang') == {'zh': 'zh-CN'}.get(limba, limba))
         ok(f'{limba.upper()}: titlul e tradus', p.title() != titlu_ro, p.title())
     for pag in ('acc', 'cere-sprijin', 'confidentialitate', 'disclaimer', 'feedback', 'transparenta'):
         p.goto(f'{BAZA}/{pag}?lang=en'); gata(p)
@@ -200,16 +202,47 @@ def hreflang(b):
     can = p.evaluate("document.querySelector('link[rel=canonical]').href")
     ok('RO /acc: canonical fără parametru', can == 'https://brateprietene.ro/acc', can)
     hl = p.evaluate("[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang).join(',')")
-    ok('RO /acc: hreflang ro,en,de,x-default', hl == 'ro,en,de,x-default', hl)
+    ok('RO /acc: hreflang ro,en,de,zh,x-default', hl == 'ro,en,de,zh,x-default', hl)
 
 
 @test
 def articole_limbi(b):
-    """Articolele (doar în română) păstrează descrierea lor și în EN; /proiect fără ?p= are H1 și titlu tradus"""
+    """Articolele în engleză (/en/articole/): text, titlu, date structurate, căutare, schimbarea limbii; /proiect fără ?p= are H1 și titlu tradus"""
     ctx, p, erori, externe = pagina_noua(b)
-    p.goto(BAZA + '/articole/cancerul-in-romania?lang=en'); gata(p)
+    ro_ = re.compile('[ăâîșțĂÂÎȘȚ]')
+    p.goto(BAZA + '/articole/cancerul-in-romania?lang=en'); p.wait_for_url('**/en/articole/cancerul-in-romania'); gata(p)
     d = p.evaluate("document.querySelector('meta[name=description]').content")
-    ok('EN articol: descrierea articolului, nu cea generală', 'No one should fight' not in d and len(d) > 40, d[:60])
+    ok('EN articol: ?lang=en duce la versiunea engleză, cu descrierea ei', d.startswith('About 100,000 new diagnoses') and p.title().startswith('Cancer in Romania'), d[:60])
+    cap = p.evaluate("""() => ({lang: document.documentElement.lang, can: document.querySelector('link[rel=canonical]').href,
+        hl: [...document.querySelectorAll('link[hreflang]')].map((l) => l.hreflang + ' ' + l.getAttribute('href')).join(','), og: document.querySelector('meta[property="og:image"]').content,
+        ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent))})""")
+    ok('EN articol: limba, adresa canonică, hreflang, imaginea și datele structurate', cap['lang'] == 'en' and cap['can'] == 'https://brateprietene.ro/en/articole/cancerul-in-romania'
+       and 'ro https://brateprietene.ro/articole/cancerul-in-romania' in cap['hl'] and cap['og'].endswith('-en.jpg')
+       and cap['ld'][0]['inLanguage'] == 'en' and cap['ld'][0]['headline'].startswith('Cancer in Romania'), str(cap)[:300])
+    en_ = json.load(open(os.path.join(RAD, 'content/articole-en.json'), encoding='utf-8'))
+    rele = []
+    for s in en_:
+        p.goto(f'{BAZA}/en/articole/{s}'); gata(p)
+        t = p.evaluate("(() => { const c = document.querySelector('main').cloneNode(true); c.querySelectorAll('.art-sources li').forEach((e) => e.remove()); return c.textContent; })()")
+        t = re.sub('Brațe Prietene|Restart la Viață', '', t)
+        if ro_.search(t) or p.locator('.art-foto img').evaluate('(i) => i.naturalWidth') < 640 or p.locator('main a[href^="/articole/"], main a[href*="lang=en"]').count():
+            rele.append(s)
+    ok(f'EN: {len(en_)} articole fără text rămas în română, cu coperta englezească și linkuri spre engleză', not rele, ', '.join(rele))
+    p.goto(BAZA + '/en/articole/'); gata(p)
+    ok('EN lista: toate articolele traduse', p.locator('.at-item').count() == len(en_) and not ro_.search(p.locator('main').text_content().replace('Brațe', '').replace('Viață', '')))
+    p.fill('#at-q', 'smoking'); p.wait_for_timeout(300)
+    ok('EN lista: căutarea merge în engleză', 'Quitting smoking' in p.locator('.at-item:visible .at-title').first.inner_text())
+    p.goto(BAZA + '/en/articole/cancerul-in-lume'); gata(p)
+    p.evaluate("window.I18N.seteaza('ro')"); p.wait_for_url(BAZA + '/articole/cancerul-in-lume'); gata(p)
+    ok('EN articol → RO: aceeași pagină, în română', p.locator('h1').inner_text().startswith('Cancerul în lume') and not p.locator('.art-lang').is_visible())
+    p.evaluate("window.I18N.seteaza('en')"); p.wait_for_url('**/en/articole/cancerul-in-lume'); gata(p)
+    ok('RO articol → EN: aceeași pagină, în engleză', p.locator('h1').inner_text().startswith('Cancer worldwide'))
+    p.goto(BAZA + '/articole/cancerul-in-lume'); gata(p)
+    ok('articol în română, cu meniul în engleză: link spre versiunea engleză', p.locator('a.art-lang').is_visible() and p.locator('a.art-lang').get_attribute('href') == '/en/articole/cancerul-in-lume')
+    p.goto(BAZA + '/?lang=en'); gata(p)
+    ok('/?lang=en: cardurile articolelor, în engleză', p.locator('#art-track li:not([hidden])').count() > 0 and not ro_.search(p.locator('#art-track').inner_text())
+       and p.locator('#art-track img').first.get_attribute('src').endswith('-card-en.webp'))
+    ok('articole EN: fără erori JS', not erori, '; '.join(erori))
     p.goto(BAZA + '/proiect?lang=de'); gata(p)
     ok('DE /proiect fără proiect: H1 și titlu în germană', p.locator('#proiect h1').inner_text() == 'Projekt nicht gefunden'
        and p.title().startswith('Projekt nicht gefunden'), p.title())
@@ -220,7 +253,7 @@ def card_acasa(b):
     """Cardul de pe prima pagină e deja în HTML: JavaScript nu îl redesenează când e identic (altfel poza apare de două ori)"""
     ctx2, p2, _, _ = pagina_noua(b)
     p2.add_init_script("document.addEventListener('DOMContentLoaded', () => { window.__poza = document.querySelector('#proiect-curent .feat-img'); })")
-    for u in ['/?lang=ro', '/?lang=en', '/?lang=de'] + [f'/{l}/' for l in ('en', 'de') if os.path.exists(f'{l}/index.html')]:
+    for u in ['/?lang=ro', '/?lang=en', '/?lang=de', '/?lang=zh'] + [f'/{l}/' for l in ('en', 'de', 'zh') if os.path.exists(f'{l}/index.html')]:
         p2.goto(BAZA + u); gata(p2)
         ok(f'{u}: poza de pe prima pagină nu e redesenată', p2.evaluate("!!window.__poza && window.__poza === document.querySelector('#proiect-curent .feat-img')"))
     p2.goto(BAZA + '/?lang=en'); gata(p2)
@@ -235,7 +268,7 @@ def card_acasa(b):
 def erori_formular(b):
     """Sponsorizare: erorile apar lângă câmpuri, în limba paginii, legate de câmp; dispar când câmpul e corectat"""
     ctx2, p2, _, _ = pagina_noua(b)
-    for limba, gol in (('ro', 'Completați acest câmp.'), ('en', 'Please fill in this field.'), ('de', 'Bitte füllen Sie dieses Feld aus.')):
+    for limba, gol in (('ro', 'Completați acest câmp.'), ('en', 'Please fill in this field.'), ('de', 'Bitte füllen Sie dieses Feld aus.'), ('zh', '请填写此项。')):
         p2.goto(f'{BAZA}/sponsorizare-firme?lang={limba}'); gata(p2)
         p2.check('input[name="co-varianta"][value="transfer"]')
         p2.fill('input[name="cui"]', 'RO12345678'); p2.fill('input[name="email"]', 'nume@')
@@ -262,7 +295,7 @@ def sari_la_continut(b):
 def resurse(b):
     """Resurse: două grupuri, în fiecare limbă"""
     ctx2, p2, er2, _ = pagina_noua(b)
-    for limba in ('ro', 'en', 'de'):
+    for limba in ('ro', 'en', 'de', 'zh'):
         p2.goto(f'{BAZA}/resurse?lang={limba}'); gata(p2)
         ok(f'{limba.upper()} /resurse: două grupuri, 9 resurse', p2.locator('#linkuri-lista h2').count() == 2 and p2.locator('#linkuri-lista li').count() == 9)
 
@@ -272,7 +305,7 @@ def spatiere_320(b):
     """320 px, cu spațierea textului mărită de cititor (WCAG 1.4.12): nimic nu iese din ecran"""
     ctx2, p2, _, _ = pagina_noua(b, viewport={'width': 320, 'height': 800}, bypass_csp=True)
     rele = []
-    for limba in ('ro', 'en', 'de'):
+    for limba in ('ro', 'en', 'de', 'zh'):
         for u in ('/', '/confidentialitate', '/povestea-lui-alex', '/redirectioneaza-3-5', '/articole/'):
             p2.goto(f'{BAZA}{u}?lang={limba}'); gata(p2)
             p2.add_style_tag(content='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}')
@@ -305,7 +338,7 @@ def text_minim(b):
 
 @test
 def traduceri(b):
-    """Traducerile: se descarcă doar limba afișată; schimbarea limbii pe loc funcționează (articolele nu au versiuni statice)"""
+    """Traducerile: se descarcă doar limba afișată; schimbarea limbii pe loc funcționează (politicile nu au versiuni statice)"""
     for u, vrute in (('/?lang=ro', set()), ('/?lang=en', {'en'}), ('/articole/?lang=de', {'de'}), ('/en/', {'en'})):
         if u == '/en/' and not os.path.exists('en/index.html'):
             continue
@@ -315,7 +348,7 @@ def traduceri(b):
         ok(f'{u}: se descarcă doar traducerea necesară', set(luate) == vrute and len(luate) == len(vrute) and not er2, f'{luate} {er2}')
         ctx2.close()
     ctx2, p2, er2, _ = pagina_noua(b)
-    p2.goto(BAZA + '/articole/cancerul-in-lume?lang=ro'); gata(p2)
+    p2.goto(BAZA + '/disclaimer?lang=ro'); gata(p2)
     p2.evaluate("window.I18N.seteaza('en')"); gata(p2); p2.wait_for_timeout(300)
     ok('schimbarea limbii pe loc: meniul devine englez', p2.locator('#main-nav a').first.inner_text().strip() == 'For patients' and not er2, str(er2))
     p2.evaluate("window.I18N.seteaza('ro')"); p2.wait_for_timeout(200)
@@ -350,7 +383,7 @@ def pagini_en_de(b):
     ctx, p, erori, externe = pagina_noua(b)
     if os.path.exists(os.path.join(RAD, 'en', 'acc.html')):
         erori_l = []
-        for u, limba_a, h1 in (('/en/acc', 'en', 'What is adenoid cystic carcinoma'), ('/de/transparenta', 'de', 'Transparenz'), ('/en/', 'en', 'No one should')):
+        for u, limba_a, h1 in (('/en/acc', 'en', 'What is adenoid cystic carcinoma'), ('/de/transparenta', 'de', 'Transparenz'), ('/zh/acc', 'zh-CN', '什么是腺样囊性癌'), ('/zh/', 'zh-CN', '没有人应该'), ('/en/', 'en', 'No one should')):
             p.goto(BAZA + u); gata(p)
             if p.evaluate('document.documentElement.lang') != limba_a or h1 not in p.locator('h1').first.inner_text():
                 erori_l.append(u)
@@ -422,7 +455,7 @@ def text_static_en_de(b):
        'înseamnă că tratamentul funcționează' not in corp and 'îmi dă speranță' in corp)
     import re as _re2, os as _os2
     rad = RAD
-    for _l in ('en', 'de'):
+    for _l in ('en', 'de', 'zh'):
         for _pg in ('index', 'transparenta', 'resurse'):
             _f = _os2.path.join(rad, _l, _pg + '.html')
             if not _os2.path.exists(_f):
@@ -454,22 +487,34 @@ def audit_final(b):
     _pt = p.locator('#tr-bridge').inner_text()
     ok('puntea: doar banii asociației, fără Zelle',
        '454.471,21 − 226.700,00' in _pt and 'Zelle' not in _pt, _pt[-300:])
-    for _l, _g in (('ro', 'soția lui Alex'), ('en', 'the wife of Alex'), ('de', 'die Ehefrau von Alex')):
+    for _l, _g in (('ro', 'soția lui Alex'), ('en', 'the wife of Alex'), ('de', 'die Ehefrau von Alex'), ('zh', 'Alex 的妻子')):
         p.goto(BAZA + ('/transparenta?lang=ro' if _l == 'ro' else f'/{_l}/transparenta')); gata(p)
         ok(f'transparența {_l}: nota de guvernanță', _g in p.locator('#guvernanta + ul').inner_text())
     p.goto(BAZA + '/acc?lang=ro'); gata(p)
     _ld = p.locator('script[type="application/ld+json"]').first.text_content()
     ok('ACC: date structurate fără „lastReviewed” (pagina nu e revizuită medical)', 'lastReviewed' not in _ld and 'dateModified' in _ld)
-    for _l in ('en', 'de'):
+    for _l in ('en', 'de', 'zh'):
         p.goto(BAZA + f'/{_l}/acc'); gata(p)
         _d = json.loads(p.locator('script[type="application/ld+json"]').first.text_content())
-        ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
+        ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == {'zh': 'zh-CN'}.get(_l, _l) and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/de/'); gata(p)
-    ok('DE: articolele (în română) nu apar', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0)
+    ok('DE: articolele (română și engleză) nu apar', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0)
+    p.goto(BAZA + '/zh/'); gata(p)
+    ok('ZH: articolele nu apar, sumele sunt în dolari, donația evidențiată e în dolari', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0
+       and '$99,461' in p.locator('#trs-total').inner_text() and p.locator('.currency-pick a:not(.outline)').first.get_attribute('data-cur') == 'usd', p.locator('#trs-total').inner_text())
+    ok('nota „traducere automată” e în HTML-ul static /zh/ și lipsește în celelalte limbi',
+       all('class="nota-limba"' in open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(RAD, 'zh', '*.html')) if '<main' in open(f, encoding='utf-8').read())
+       and not any('class="nota-limba"' in open(os.path.join(RAD, l, 'acc.html'), encoding='utf-8').read() for l in ('en', 'de')))
+    for _pg in ('', 'acc', 'povestea-lui-alex', 'transparenta', 'cere-sprijin', 'faq'):
+        p.goto(BAZA + '/zh/' + _pg); gata(p)
+        ok(f'/zh/{_pg}: nota „traducere automată”, o singură dată, vizibilă', p.locator('.nota-limba').count() == 1 and p.locator('.nota-limba').is_visible() and '罗马尼亚语版本为准' in p.locator('.nota-limba').inner_text())
+        _z = p.locator('main').text_content()
+        ok(f'/zh/{_pg}: text în chineză, fără marcaje Markdown rămase', len(re.findall('[\u4e00-\u9fff]', _z)) > 150 and '**' not in _z and '@@' not in _z and not re.search('[ăâîșț]', re.sub('Brațe|Asociația|Mâță|Tarniței|Viață|Chiricuță|entităților', '', _z)))
     p.goto(BAZA + '/en/'); gata(p)
     _tb = p.locator('.trs-table').inner_text()
-    ok('EN: articolele apar, cu nota că sunt în română; newsletterul spune și el limba',
-       p.locator('.home-art:visible').count() == 1 and 'Romanian only' in p.locator('.home-art .art-lang').inner_text()
+    ok('EN: articolele apar în engleză, cu linkuri spre /en/articole/; newsletterul spune că e în română',
+       p.locator('.home-art:visible').count() == 1 and p.locator('#art-track li').count() > 0
+       and p.locator('#art-track li a:not([href^="/en/articole/"])').count() == 0 and not re.search('[ăâîșț]', p.locator('#art-track').inner_text())
        and p.locator('footer [data-i18n="nav.articles"]').is_visible() and 'in Romanian' in p.locator('[data-i18n="nl.text"]').inner_text())
     ok('EN: sumarul pe proiecte (Alex, alți beneficiari, total)', all(x in _tb for x in ('Alex', 'Others', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
     ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
@@ -507,7 +552,7 @@ def invitatie(b):
     ci, pi, _, ext = pagina_noua(b, locale='ro-RO', viewport={'width': 360, 'height': 740})
     pi.clock.install(); pi.goto(BAZA + '/cere-sprijin'); pi.wait_for_load_state(); pi.clock.run_for(9000)
     ok('invitația la newsletter nu apare pe Cere sprijin', pi.locator('.nl-invite').count() == 0)
-    for u in ('/en/', '/de/', '/articole/?lang=en'):
+    for u in ('/en/', '/de/', '/zh/', '/articole/?lang=en'):
         pi.goto(BAZA + u); pi.wait_for_load_state(); pi.clock.run_for(4500)
         ok(f'invitația la newsletter nu apare în altă limbă ({u})', pi.locator('.nl-invite').count() == 0)
     pi.goto(BAZA + '/?lang=ro'); pi.wait_for_load_state(); pi.clock.run_for(3000); pi.wait_for_selector('.nl-invite', timeout=5000)
@@ -524,7 +569,7 @@ def cere_sprijin(b):
     """Cere sprijin: rezumat, întrebări și canal sigur pentru documente, în toate limbile"""
     ctx, p, erori, externe = pagina_noua(b)
     # Deocamdată asociația nu primește documente medicale (decizia lui Alex, 21.12.2026)
-    for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen')):
+    for limba, cuvant in (('ro', 'nu primim documente medicale'), ('en', 'do not accept medical documents'), ('de', 'nehmen wir derzeit nicht entgegen'), ('zh', '不接收医疗文件')):
         p.goto(f'{BAZA}/cere-sprijin?lang={limba}'); gata(p)
         txt = p.inner_text('main')
         ok(f'{limba.upper()} /cere-sprijin: rezumat + 5 întrebări + fără documente medicale',
@@ -672,7 +717,8 @@ def structura(b):
     """Structura din dec. 2026: meniu cu 4 intrări, drumul pacientului, subsol, pagina 404"""
     for limba, asteptat in (('ro', ['Pentru pacienți', 'Despre noi', 'Transparență', 'Articole']),
                             ('en', ['For patients', 'About us', 'Transparency', 'Articles']),
-                            ('de', ['Für Patienten', 'Über uns', 'Transparenz'])):
+                            ('de', ['Für Patienten', 'Über uns', 'Transparenz']),
+                            ('zh', ['患者专区', '关于我们', '财务透明'])):
         ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
         p.goto(f'{BAZA}/?lang={limba}'); gata(p)
         m = [x.inner_text() for x in p.locator('.main-nav > a').all() if x.is_visible()]
@@ -688,7 +734,8 @@ def structura(b):
            legale.count() == 3 and p.locator('footer a[data-i18n="faq.title"]').is_visible() and p.locator('footer [data-newsletter]').is_visible())
         ctx.close()
     for cale, cheie in (('/adresa-care-nu-exista', 'Pagina nu există'), ('/articole/adresa-veche', 'Pagina nu există'),
-                        ('/en/adresa-care-nu-exista', 'Page not found'), ('/de/adresa-care-nu-exista', 'Seite nicht gefunden')):
+                        ('/en/adresa-care-nu-exista', 'Page not found'), ('/de/adresa-care-nu-exista', 'Seite nicht gefunden'),
+                        ('/zh/adresa-care-nu-exista', '页面不存在')):
         ctx, p, erori, _ = pagina_noua(b, locale='ro-RO')
         r = p.goto(BAZA + cale); gata(p)
         linkuri = p.evaluate("[...document.querySelectorAll('main a')].filter(a => a.offsetParent).map(a => a.href)")
@@ -703,7 +750,7 @@ def structura(b):
 def poveste(b):
     """Finisarea din dec. 2026: povestea pe capitole, costurile separate, un singur nume pentru banii rămași"""
     for limba, short, tag in (('ro', 'Pe scurt', ['Cheltuieli inițiale', 'Cheltuieli recurente']), ('en', 'In short', ['Initial costs', 'Recurring costs']),
-                              ('de', 'Kurz gesagt', ['Anfangskosten', 'Wiederkehrende Kosten'])):
+                              ('de', 'Kurz gesagt', ['Anfangskosten', 'Wiederkehrende Kosten']), ('zh', '简要介绍', ['初始费用', '经常性费用'])):
         ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 844})
         p.goto(f'{BAZA}/povestea-lui-alex?lang={limba}'); gata(p)
         cap = p.locator('.tl-cap')
@@ -718,7 +765,7 @@ def poveste(b):
         ok(f'{limba.upper()} povestea: un capitol și o etapă se deschid', cap.nth(0).locator('.tl-more').first.is_hidden() and cap.nth(0).locator('.tl-item').nth(3).locator('.tl-more').is_visible())
         t = p.locator('#proiect').text_content()
         ok(f'{limba.upper()} povestea: fără ziua primei doze și fără cine a recomandat tratamentul (decizia lui Alex, 25.12.2026)',
-           not any(x in t for x in ('6 noiembrie', 'November 6', '6. November', 'medicul de la Boston', 'doctor in Boston', 'Arzt in Boston')) and not erori, str(erori))
+           not any(x in t for x in ('6 noiembrie', 'November 6', '6. November', '11月6日', 'medicul de la Boston', 'doctor in Boston', 'Arzt in Boston')) and not erori, str(erori))
         p.goto(f'{BAZA}/transparenta?lang={limba}'); gata(p)
         av = p.locator('.trk .av > span').inner_text()
         ok(f'{limba.upper()} transparența: același nume pentru banii rămași, cu împărțirea bancă și Stripe',
@@ -737,7 +784,7 @@ def fara_admin(b):
 @test
 def reparatii(b):
     """Reparațiile tehnice din 25.12.2026: formular230.ro doar la clic, focus vizibil, fonturi mici pentru ă, ș, ț"""
-    for limba in ('ro', 'en', 'de'):
+    for limba in ('ro', 'en', 'de', 'zh'):
         ctx, p, erori, ext = pagina_noua(b, viewport={'width': 390, 'height': 844})
         p.goto(f'{BAZA}/redirectioneaza-3-5?lang={limba}'); gata(p); p.wait_for_timeout(300)
         inainte = [u for u in ext if 'formular230' in u]

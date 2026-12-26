@@ -167,7 +167,7 @@ if not log:
 elif max(str(x.get('data')) for x in log) < str(tr.get('actualizat'))[:10]:
     w('transparenta.json: ultima actualizare nu are încă o intrare în changelog')
 for x in log:
-    for l in ('ro', 'en', 'de'):
+    for l in ('ro', 'en', 'de', 'zh'):
         if not x.get(l):
             e(f'changelog {x.get("data")}: lipsește textul {l}')
 
@@ -178,11 +178,12 @@ _LUNI_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Augus
 try:
     _y, _m, _d = (int(x) for x in str(tr.get('actualizat'))[:10].split('-'))
     _tr_html = (R / 'transparenta.html').read_text(encoding='utf-8')
-    _i18n = ''.join((R / f'assets/i18n-{_l}.js').read_text(encoding='utf-8') for _l in ('en', 'de'))
+    _i18n = ''.join((R / f'assets/i18n-{_l}.js').read_text(encoding='utf-8') for _l in ('en', 'de', 'zh'))
     for _unde, _txt, _nevoie in (
         ('transparenta.html (metodologie RO)', _tr_html, f'Situația este la {_d} {_LUNI_RO[_m - 1]} {_y}'),
         ('i18n.js (rc.method EN)', _i18n, f'Figures are as of {_d} {_LUNI_EN[_m - 1]} {_y}'),
         ('i18n.js (rc.method DE)', _i18n, f'Stand: {_d}. {_LUNI_DE[_m - 1]} {_y}'),
+        ('i18n.js (rc.method ZH)', _i18n, f'数据截至{_y}年{_m}月{_d}日'),
     ):
         if _nevoie not in _txt:
             e(f'{_unde}: data situației nu e cea din transparenta.json; caut „{_nevoie}”')
@@ -263,6 +264,19 @@ for f in [*R.glob('*.html'), *R.glob('articole/*.html'), *R.glob('assets/*.js'),
     if re.search(r'\bzelle\b', t, re.I):
         e(f'{f.relative_to(R)}: menționează Zelle în afara istoricului modificărilor (decizie din 23 decembrie 2026)')
 
+# ---------- conținutul tradus: fiecare limbă are aceeași structură ca engleza ----------
+def _forma(x):
+    if isinstance(x, dict):
+        return {k: _forma(v) for k, v in x.items()}
+    return [_forma(v) for v in x] if isinstance(x, list) else bool(x)
+
+
+for _f in ('acasa', 'acc', 'linkuri', 'proiecte'):
+    _d = json.loads((R / f'content/{_f}.json').read_text(encoding='utf-8'))
+    for _l in ('de', 'zh'):
+        if _forma(_d.get(_l)) != _forma(_d['en']):
+            e(f'content/{_f}.json: secțiunea „{_l}” nu are aceleași câmpuri și liste completate ca „en”')
+
 # ---------- articole ----------
 art = json.loads((R / 'content/articole.json').read_text(encoding='utf-8'))
 slugs = set()
@@ -285,6 +299,45 @@ for i, a in enumerate(art):
     except ValueError:
         e(f'articole.json[{i}]: data invalidă {a.get("data")!r}')
 
+# traducerile în engleză: aceleași cifre, aceeași structură și aceleași surse ca în română
+sys.path.insert(0, str(R / 'tools'))
+from articole import CATEGORII_EN, amprenta  # noqa: E402
+
+
+def _cifre(t, en):
+    import html
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    t = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', t) if en else re.sub(r'(?<=\d)\.(?=\d{3}(?!\d))', '', t).replace(',', '.')
+    return sorted(re.findall(r'\d+(?:\.\d+)?', t))
+
+
+_en = json.loads((R / 'content/articole-en.json').read_text(encoding='utf-8'))
+for s in sorted(set(_en) - slugs):
+    e(f'articole-en.json: „{s}” nu există în articole.json')
+for a in art:
+    s, x = a.get('slug', ''), _en.get(a.get('slug', ''))
+    if not x:
+        w(f'articole-en.json: „{s}” nu are traducere în engleză; articolul apare doar în română')
+        continue
+    lipsa = [k for k in ('titlu', 'rezumat', 'corp', 'surse', 'coperta') if not x.get(k)]
+    if lipsa:
+        e(f'articole-en.json: „{s}”: lipsește {", ".join(lipsa)}')
+        continue
+    if a.get('categorie') not in CATEGORII_EN:
+        e(f'tools/articole.py: categoria „{a.get("categorie")}” nu are traducere în CATEGORII_EN')
+    if x.get('ro') != amprenta(a):
+        e(f'articole-en.json: „{s}”: textul românesc s-a schimbat după traducere; actualizați engleza, apoi puneți "ro": "{amprenta(a)}"')
+    for k in ('titlu', 'rezumat', 'corp'):
+        if _cifre(a[k], False) != _cifre(x[k], True):
+            e(f'articole-en.json: „{s}”: cifrele din {k} nu sunt aceleași ca în română')
+    if re.findall(r'<[^>]+>', a['corp']) != re.findall(r'<[^>]+>', x['corp']):
+        e(f'articole-en.json: „{s}”: structura textului (titluri, liste, paragrafe) diferă de română')
+    if len(a['surse']) != len(x['surse']):
+        e(f'articole-en.json: „{s}”: {len(x["surse"])} surse, în română sunt {len(a["surse"])}')
+    for f in (f'{s}-card-en.webp', f'{s}-en.jpg'):
+        if not (R / 'assets/articole' / f).exists():
+            e(f'articole-en.json: lipsește assets/articole/{f} (python3 tools/coperte.py --en)')
+
 # ---------- i18n: aceleași chei în en și de ----------
 js = (R / 'assets/i18n.js').read_text(encoding='utf-8')
 
@@ -297,7 +350,9 @@ def chei(limba):
     return set(re.findall(r"^\s*['\"]([\w.\-]+)['\"]\s*:", m.group(1), re.M))
 
 
-en, de = chei('en'), chei('de')
+en, de, zh = chei('en'), chei('de'), chei('zh')
+for k in sorted(en ^ zh):
+    e(f'i18n.js: cheia „{k}” lipsește în {"zh" if k in en else "en"}')
 for k in sorted(en - de):
     e(f'i18n.js: cheia „{k}” există în en, dar lipsește în de')
 for k in sorted(de - en):
@@ -332,7 +387,7 @@ _pl = json.loads((R / 'content' / 'plati.json').read_text(encoding='utf-8'))
 for _m, _i in _pl['iban'].items():
     if not iban_ok(_i):
         e(f'plati.json: IBAN-ul {_m} are cifra de control greșită')
-for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('content/*.json')), R / 'assets/i18n.js', R / 'assets/i18n-en.js', R / 'assets/i18n-de.js', R / 'assets/contract.js', R / 'assets/proiecte.js', R / 'assets/sponsor.js']:
+for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('content/*.json')), R / 'assets/i18n.js', R / 'assets/i18n-en.js', R / 'assets/i18n-de.js', R / 'assets/i18n-zh.js', R / 'assets/contract.js', R / 'assets/proiecte.js', R / 'assets/sponsor.js']:
     _t = _f.read_text(encoding='utf-8')
     for _x in re.findall(r'\bRO\d{2}(?:(?: |&nbsp;)?[A-Z0-9]{4}){5}\b', _t):
         # RO49AAAA1B31007593840000 e IBAN-ul-model din standard, folosit ca exemplu în formularul firmelor
@@ -354,6 +409,7 @@ for _x in (*_pl['iban'].values(), _pl['cif'], _pl['swift']):
 
 
 def exista(cale):
+    cale = re.sub(r'^/en/articole/', '/articole/', cale)  # paginile /en/ se generează la publicare
     c = (R / cale.lstrip('/')).resolve()
     if not str(c).startswith(str(R)):
         return False

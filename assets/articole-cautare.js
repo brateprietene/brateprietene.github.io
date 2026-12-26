@@ -22,8 +22,9 @@
   tools.hidden = false;
 
   // ---- Normalizare și rădăcini ----
-  const STOP = new Set('de la si in cu pe despre ce cum din pentru a al ale o un una care este sunt sau mai fi nu se sa ca prin dupa catre'.split(' '));
-  const SUFIXE = ['urilor', 'ului', 'ilor', 'elor', 'iile', 'lor', 'ele', 'ile', 'ul', 'le', 'ii', 'ea', 'a', 'e', 'i', 'u'];
+  const EN = dateEl.dataset.lang === 'en'; // pagina /en/articole/ caută în textele englezești
+  const STOP = new Set((EN ? 'the of and in on to for a an is are was were it its that this with from by as at or be can what when how about do does not' : 'de la si in cu pe despre ce cum din pentru a al ale o un una care este sunt sau mai fi nu se sa ca prin dupa catre').split(' '));
+  const SUFIXE = EN ? ['ings', 'ing', 'ies', 'ers', 'er', 'ed', 'es', 's', 'e', 'y'] : ['urilor', 'ului', 'ilor', 'elor', 'iile', 'lor', 'ele', 'ile', 'ul', 'le', 'ii', 'ea', 'a', 'e', 'i', 'u'];
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const radacina = (w) => {
     if (/^\d+$/.test(w) || w.length <= 4) return w;
@@ -35,7 +36,22 @@
   const termeniCautare = (s) => [...new Set(cuvinte(s).map(radacina))].filter((w) => w !== 'cancer');
 
   // Sinonime și termeni înrudiți (în ambele sensuri), ca o căutare să găsească și cuvintele apropiate.
-  const GRUPURI = [
+  const GRUPURI = EN ? [
+    ['screening', 'detection', 'detect', 'test', 'tests', 'checks'],
+    ['hpv', 'papilloma'],
+    ['colon', 'colorectal', 'bowel', 'polyps', 'colonoscopy'],
+    ['breast', 'mammogram', 'mammography'],
+    ['prostate', 'psa'],
+    ['lung', 'lungs', 'pulmonary'],
+    ['smoking', 'smoke', 'tobacco', 'cigarettes', 'nicotine', 'smokers'],
+    ['alcohol', 'drinking', 'drinks'],
+    ['nutrition', 'diet', 'food', 'eating'],
+    ['fibre', 'fiber', 'microbiome', 'bacteria', 'gut'],
+    ['statistics', 'figures', 'data', 'incidence', 'mortality', 'cases', 'deaths'],
+    ['prevention', 'prevent', 'risk'],
+    ['treatment', 'treatments', 'therapy', 'therapies'],
+    ['exercise', 'sport', 'activity', 'fitness'],
+  ] : [
     ['screening', 'depistare', 'depistat', 'test', 'teste', 'analize', 'controale'],
     ['hpv', 'papiloma'],
     ['colon', 'colorectal', 'intestin', 'polipi', 'colonoscopie'],

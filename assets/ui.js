@@ -212,7 +212,7 @@
 
 /* Datele din blocurile „Despre această pagină”, în limba aleasă */
 (function () {
-  const loc = () => ({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[(window.I18N && window.I18N.lang) || 'ro'] || 'ro-RO');
+  const loc = () => ({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE', zh: 'zh-CN' }[(window.I18N && window.I18N.lang) || 'ro'] || 'ro-RO');
   const aplica = () => document.querySelectorAll('time[data-loc-date]').forEach((t) => {
     const d = t.getAttribute('datetime');
     if (d) t.textContent = new Date(d + 'T12:00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -271,7 +271,7 @@
   // Invitația discretă, o singură dată, la prima vizită. Nu identificăm pe nimeni: browserul reține doar
   // „nl-invitatie=da” (localStorage), nimic nu se trimite, iar Brevo se încarcă abia la clic.
   // Apare numai pe paginile de mai jos; niciodată pe Cere sprijin, ACC, Feedback, Mulțumim, 3,5%, firme sau paginile juridice.
-  const CU_INVITATIE = /^\/((en|de)\/?)?((index|despre-noi|transparenta|povestea-lui-alex|faq|resurse)(\.html)?|articole(\/.*)?)?$/;
+  const CU_INVITATIE = /^\/((en|de|zh)\/?)?((index|despre-noi|transparenta|povestea-lui-alex|faq|resurse)(\.html)?|articole(\/.*)?)?$/;
   // Doar în română, pentru că newsletterul e scris în română.
   const inRomana = () => !window.I18N || window.I18N.lang === 'ro';
   const INTARZIERE = 2000;
@@ -335,7 +335,7 @@
         date = await r.json();
       }
       if (!date || date.in_registru !== true || !date.verificat) { el.hidden = true; return; }
-      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE' }[I.lang] || 'ro-RO';
+      const loc = { ro: 'ro-RO', en: 'en-US', de: 'de-DE', zh: 'zh-CN' }[I.lang] || 'ro-RO';
       const zi = (x) => new Date(x + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
       const text = I.t('anaf.ok');
       if (!text) return;
