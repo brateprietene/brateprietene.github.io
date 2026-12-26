@@ -17,7 +17,6 @@ REPERE = {
     '/cere-sprijin': ['nu primim documente medicale'],
     '/acc': ['nu a fost revizuit de un medic'],
     '/en/acc': ['has not been reviewed by a doctor'],
-    '/zh/acc': ['什么是腺样囊性癌', '未经医生审阅', '本页中文为自动翻译'],
     '/en/articole/cancerul-in-lume': ['Cancer worldwide: what has changed', 'has not been reviewed by a doctor'],
 }
 INTERZISE = ['verificat de Gemini', 'Andrei (16', 'cloudflareinsights', 'googletagmanager', 'google-analytics', 'facebook.net/en_US/fbevents']

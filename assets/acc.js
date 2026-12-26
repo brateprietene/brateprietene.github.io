@@ -42,7 +42,7 @@
       pliaza(t, /^(Glosar|Glossary|Glossar)$/i, 'glosar');
       pliaza(t, /^(Surse|Sources|Quellen)$/i, 'surse');
       const act = document.getElementById('acc-actualizat');
-      if (act && v.actualizat) { act.setAttribute('datetime', v.actualizat); act.textContent = new Date(v.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE', zh: 'zh-CN' }[I.lang] || 'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      if (act && v.actualizat) { act.setAttribute('datetime', v.actualizat); act.textContent = new Date(v.actualizat + 'T12:00:00').toLocaleDateString({ ro: 'ro-RO', en: 'en-GB', de: 'de-DE' }[I.lang] || 'ro-RO', { day: 'numeric', month: 'long', year: 'numeric' }); }
       if (!document.body.dataset.titluRo) document.body.dataset.titluRo = document.title;
       document.title = I.lang === 'ro' ? document.body.dataset.titluRo : (v.titlu || '') + ' | ' + (I.t ? I.t('meta.title') : 'Asociația Brațe Prietene');
       const desc = document.querySelector('meta[name="description"]');

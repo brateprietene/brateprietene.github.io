@@ -1055,11 +1055,7 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .art-card-foto img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-bottom: 1px solid var(--line); }
 .art-card-foto .art-card-title { padding: 0 18px; font-size: 19px; }
 /* Articolele sunt în română: apar și în engleză (pentru românii din străinătate), dar nu în germană (cerut de Alex, 23 dec 2026) */
-html:is([lang="de"], [lang="zh-CN"]) .fara-de { display: none !important; }
-/* chineză: fonturile sistemului, fără litere cu serife și fără cursiv, care nu există în scrierea chineză */
-html[lang="zh-CN"] body, html[lang="zh-CN"] body :not(code, .brand span) { font-family: "Source Sans 3", "SS3 Arial", "SS3 Roboto", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
-html[lang="zh-CN"] :is(em, i) { font-style: normal; }
-.nota-limba { padding: 10px 20px; background: #f3e7d6; color: #4a3414; font-size: 15px; line-height: 1.5; text-align: center; }
+html[lang="de"] .fara-de { display: none !important; }
 
 /* ===================== Transparență: cifre pe scurt sus, detalii pliate (dec. 2026) ===================== */
 .trk-lead { max-width: 44em; margin: 0 0 6px; font-size: 18px; line-height: 1.55; color: var(--ink); }

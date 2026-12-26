@@ -1,19 +1,18 @@
 /*
- * Traducerea site-ului: română (implicit), engleză, germană, chineză simplificată.
+ * Traducerea site-ului: română (implicit), engleză, germană.
  *
  * Textul românesc stă direct în HTML. Elementele traductibile au:
  *   data-i18n="cheie"                    → conținutul (HTML) e înlocuit cu traducerea
  *   data-i18n-attr="placeholder:cheie"   → atribute (mai multe, separate prin virgulă)
  * Pentru română se refolosește conținutul original din HTML.
  * Textele din JavaScript se iau cu window.I18N.t('cheie').
- * Traducerile stau în assets/i18n-en.js, i18n-de.js și i18n-zh.js: se descarcă doar limba afișată.
- * În /en/, /de/ și /zh/, tools/limbi.py pune fișierul limbii înaintea acestuia.
+ * Textele în engleză și germană stau în assets/i18n-en.js și assets/i18n-de.js: se descarcă doar limba afișată.
+ * În /en/ și /de/, tools/limbi.py pune fișierul limbii înaintea acestuia.
  */
 (function () {
   'use strict';
 
-  const LIMBI = ['ro', 'en', 'de', 'zh'];
-  const HTML_LANG = { zh: 'zh-CN' }; // <html lang>, când diferă de codul din adresă (chineză simplificată)
+  const LIMBI = ['ro', 'en', 'de'];
 
   // versiunea din adresa acestui fișier (?v=…), aceeași pentru fișierele cu traduceri
   const VERSIUNE = ((document.currentScript && document.currentScript.src) || '').split('?')[1] || '';
@@ -164,7 +163,6 @@
       'newsok.title': 'Abonare confirmată',
       'meta.title': 'Asociația Brațe Prietene',
       'lang.label': 'Limba',
-      'lang.nota': '', // nota de sub meniu, pentru o limbă cu traducere neverificată (acum: chineza)
       'firms.show': 'Sponsorizare pentru firme',
       'firms.hide': 'Ascunde sponsorizarea pentru firme',
       'js.readStory': 'Citește povestea →',
@@ -202,14 +200,12 @@
     }
   };
 
-  const NUME = { ro: 'Română', en: 'English', de: 'Deutsch', zh: '中文' };
-  const COD = { zh: '中文' }; // pe buton; pentru celelalte limbi, codul din două litere
+  const NUME = { ro: 'Română', en: 'English', de: 'Deutsch' };
   // Steaguri desenate (emoji-urile cu steaguri nu apar pe Windows)
   const STEAG = {
     ro: '<svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
     en: '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fuk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fuk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fuk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
-    de: '<svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>',
-    zh: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#EE1C25"/><g fill="#FFFF00"><path d="M5 2l.67 2.07h2.18L6.09 5.35l.67 2.08L5 6.15 3.24 7.43l.67-2.08L2.15 4.07h2.18z"/><circle cx="10" cy="2" r=".8"/><circle cx="12" cy="4" r=".8"/><circle cx="12" cy="7" r=".8"/><circle cx="10" cy="9" r=".8"/></g></svg>'
+    de: '<svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>'
   };
   const original = new Map(); // element → { html, attrs }
   const ascultatori = [];
@@ -222,14 +218,14 @@
     return null;
   }
 
-  // Paginile traduse au și versiuni statice la /en/, /de/ și /zh/<pagină> (generate de tools/limbi.py la publicare)
+  // Paginile traduse au și versiuni statice la /en/<pagină> și /de/<pagină> (generate de tools/limbi.py la publicare)
   const STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'faq',
     'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback'];
-  const pagina = (p) => String(p || '/').replace(/^\/(en|de|zh)(?=\/|$)/, '').replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
+  const pagina = (p) => String(p || '/').replace(/^\/(en|de)(?=\/|$)/, '').replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
   // Articolele au versiune statică doar în engleză (/en/articole/…); cele netraduse sunt redirecționate de acolo la română
   const eArticol = (p) => /^articole(\/|$)/.test(p);
   const arEn = () => document.querySelector('head link[rel="alternate"][hreflang="en"]');
-  const dinCale = (location.pathname.match(/^\/(en|de|zh)(?:\/|$)/) || [])[1];
+  const dinCale = (location.pathname.match(/^\/(en|de)(?:\/|$)/) || [])[1];
 
   // Ordinea: /en/ sau /de/ din cale → ?lang= din adresă → alegerea salvată → limba browserului → română
   function detecteaza() {
@@ -244,7 +240,6 @@
     const pref = (navigator.languages || [navigator.language || 'ro']).map((l) => String(l).slice(0, 2).toLowerCase());
     if (pref.includes('ro')) return 'ro'; // românii din diaspora au adesea browserul în altă limbă
     if (pref[0] === 'de') return 'de';
-    if (pref[0] === 'zh') return 'zh';
     if (pref[0] === 'en') return 'en';
     return 'ro';
   }
@@ -284,20 +279,6 @@
     original.set(el, { html: el.innerHTML, attrs });
   }
 
-  function notaLimba() {
-    const text = limba === 'ro' || eArticol(pagina(location.pathname)) ? '' : dict(limba)['lang.nota'];
-    const main = document.querySelector('main');
-    let nota = document.querySelector('.nota-limba');
-    if (!text || !main) { if (nota) nota.remove(); return; }
-    if (!nota) {
-      nota = document.createElement('aside');
-      nota.className = 'nota-limba';
-      nota.setAttribute('aria-label', dict(limba)['lang.label']);
-      main.before(nota);
-    }
-    if (nota.textContent !== text) nota.textContent = text;
-  }
-
   function aplica(radacina) {
     const root = radacina || document;
     root.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach((el) => {
@@ -317,8 +298,7 @@
     });
 
     if (!radacina) {
-      document.documentElement.lang = HTML_LANG[limba] || limba;
-      notaLimba();
+      document.documentElement.lang = limba;
       // Pe paginile traduse, adresa canonică pentru ?lang=en/de este versiunea statică /en/ sau /de/ (din hreflang)
       const can = document.querySelector('link[rel="canonical"]');
       const alt = document.querySelector(`link[rel="alternate"][hreflang="${limba}"]`);
@@ -387,7 +367,7 @@
     if (!loc || loc.querySelector('.lang-switch')) return;
     const nav = document.createElement('nav');
     nav.className = 'lang-switch';
-    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${HTML_LANG[l] || l}" title="${NUME[l]}" aria-label="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${COD[l] || l.toUpperCase()}</span></button>`).join('');
+    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-label="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${l.toUpperCase()}</span></button>`).join('');
     nav.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-lang]');
       if (b) seteaza(b.dataset.lang);
