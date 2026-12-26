@@ -1180,20 +1180,33 @@ html[lang="de"] .fara-de { display: none !important; }
 .tl-cap > summary::-webkit-details-marker { display: none; }
 .tl-cap > summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font: 400 28px/1 system-ui, sans-serif; color: var(--copper); }
 .tl-cap[open] > summary::after { content: "−"; }
-.tl-cap > summary:focus-visible, .cost-c summary:focus-visible, .cost-luni > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.tl-cap > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .prose .tl-cap > summary h3 { margin: 0; font: 600 21px/1.3 "Lora", "Lora Georgia", Georgia, serif; color: var(--accent); }
 .tl-cap > summary span { display: block; margin-top: 2px; font-size: 16px; color: var(--muted); }
-.cost-carduri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
-.cost-c { --c: #8a4b12; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; }
-.cost-c.dep { --c: var(--accent); } .cost-c.est { --c: #5b6168; border-style: solid dashed dashed; }
-.prose .cost-c .cost-tag { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border: 1px solid var(--c); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--c); }
-.prose .cost-c h3 { margin: 0; font: 600 19px/1.3 "Lora", "Lora Georgia", Georgia, serif; color: var(--accent); }
-.prose .cost-c .cost-sum { margin: 4px 0 8px; font: 600 25px/1.25 "Lora", "Lora Georgia", Georgia, serif; color: var(--c); }
-.prose .cost-c p, .prose .cost-c li { font-size: 16.5px; line-height: 1.5; } .prose .cost-c p { margin: 0 0 8px; } .prose .cost-c ul { margin: 0 0 8px; padding-left: 20px; }
-.cost-c summary, .cost-luni > summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
-.cost-luni { margin: 0 0 20px; }
 .trk-split { margin: -6px 0 20px; font-size: 16.5px; line-height: 1.5; color: var(--muted); }
 .foot-grid li a, .foot-legal a { display: inline-block; min-height: 24px; line-height: 24px; }
-.cost-c.dep, .cost-c.est { grid-column: 1 / -1; }
-@media (max-width: 700px) { .cost-carduri { grid-template-columns: 1fr; } }
-@media print { .tl-cap::details-content, .cost-luni::details-content { content-visibility: visible; } }
+@media print { .tl-cap::details-content { content-visibility: visible; } }
+/* Costurile din poveste: trei grupe (medical, logistică, trai) și un singur tabel pe luni */
+.cost-grupe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 28px; }
+.cost-g { padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.cost-g:first-child { grid-column: 1 / -1; }
+.prose .cost-g h3 { margin: 0 0 6px; font: 600 20px/1.3 "Lora", "Lora Georgia", Georgia, serif; color: var(--accent); }
+.prose .cost-g ul { list-style: none; margin: 0; padding: 0; }
+.prose .cost-g li { display: flex; justify-content: space-between; gap: 14px; margin: 0; padding: 7px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.4; }
+.prose .cost-g li:first-child { border-top: 0; }
+.cost-g li b { white-space: nowrap; }
+.prose .cost-g p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.cost-cadru { margin: 12px 0 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.prose .cost-tabel { width: 100%; margin: 0; border-collapse: collapse; font-size: 17px; }
+.prose .cost-tabel th, .prose .cost-tabel td { padding: 10px 14px; border: 0; border-top: 1px solid var(--line); background: none; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose .cost-tabel th:first-child { text-align: left; font-weight: 600; }
+.prose .cost-tabel thead th { border-top: 0; font-size: 15px; color: var(--muted); }
+.prose .cost-tabel small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.prose .cost-tabel .est td { color: var(--muted); }
+.prose .cost-tabel tbody tr:last-child td { border-top: 1px solid var(--line); background: none; font-weight: 400; }
+.prose .cost-cadru + ul { font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 20px; }
+.prose .cost-cadru + ul li { margin: 4px 0; }
+.prose .cost-tabel tfoot th, .prose .cost-tabel tfoot td { border-top: 2px solid var(--accent); font-weight: 700; }
+@media (max-width: 700px) { .cost-grupe { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .prose .cost-tabel { font-size: 14px; } .prose .cost-tabel th, .prose .cost-tabel td { padding: 9px 5px; } .prose .cost-tabel th:first-child { padding-left: 10px; } .prose .cost-tabel td:last-child, .prose .cost-tabel th:last-child:not(:first-child) { padding-right: 10px; } .prose .cost-tabel thead th { font-size: 13px; } }
+@media (max-width: 350px) { .prose .cost-tabel { font-size: 12.5px; } .prose .cost-tabel th, .prose .cost-tabel td { padding: 9px 3px; } }
