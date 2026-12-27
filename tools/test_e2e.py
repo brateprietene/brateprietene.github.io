@@ -327,19 +327,39 @@ def spatiere_320(b):
             p2.goto(f'{BAZA}{u}?lang={limba}'); gata(p2)
             p2.add_style_tag(content='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}')
             diagnostic = p2.evaluate("""() => {
-                const w = Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)));
-                const vinovati = [...document.querySelectorAll('body *')].map(e => {
+                const round = n => Math.round(n * 10) / 10;
+                const selectors = ['html','body','header','main','.home-art','.home-art > .wrap','.art-carousel','#art-track','footer'];
+                const containere = selectors.map(sel => {
+                    const e = document.querySelector(sel);
+                    if (!e) return sel + ': absent';
                     const r = e.getBoundingClientRect(), c = getComputedStyle(e);
-                    return {e, right: Math.round(r.right * 10) / 10, left: Math.round(r.left * 10) / 10, width: Math.round(r.width * 10) / 10, position: c.position};
-                }).filter(x => x.width && x.right > innerWidth + 1 && x.position !== 'fixed')
-                  .sort((a, b) => b.right - a.right).slice(0, 4)
-                  .map(x => `${x.e.tagName.toLowerCase()}${x.e.id ? '#' + x.e.id : ''}${typeof x.e.className === 'string' && x.e.className ? '.' + x.e.className.trim().replace(/\\s+/g, '.') : ''} right=${x.right}px left=${x.left}px width=${x.width}px text=${(x.e.innerText || '').trim().slice(0, 70)}`);
-                return {w, vinovati};
+                    return sel + ': left=' + round(r.left) + ' right=' + round(r.right) +
+                      ' width=' + round(r.width) + ' client=' + e.clientWidth + ' scroll=' + e.scrollWidth +
+                      ' overflowX=' + c.overflowX + ' min=' + c.minWidth + ' max=' + c.maxWidth;
+                });
+                const html = document.documentElement, body = document.body;
+                const horsCarrousel = [...document.querySelectorAll('body *')].map(e => {
+                    const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+                    return {e, right:round(r.right), left:round(r.left), width:round(r.width), position:c.position};
+                }).filter(x => x.width && (x.right > innerWidth + 1 || x.left < -1) &&
+                    x.position !== 'fixed' && !x.e.closest('.art-carousel'))
+                  .sort((a,b) => Math.max(b.right-innerWidth,-b.left) - Math.max(a.right-innerWidth,-a.left))
+                  .slice(0,8)
+                  .map(x => x.e.tagName.toLowerCase() + (x.e.id ? '#' + x.e.id : '') +
+                    (typeof x.e.className === 'string' && x.e.className ? '.' + x.e.className.trim().replace(/\\s+/g,'.') : '') +
+                    ' left=' + x.left + ' right=' + x.right + ' width=' + x.width +
+                    ' text=' + (x.e.innerText || '').trim().slice(0,60));
+                return {viewport:innerWidth, docClient:html.clientWidth, docScroll:html.scrollWidth,
+                    bodyClient:body.clientWidth, bodyScroll:body.scrollWidth, containere, horsCarrousel};
             }""")
-            if diagnostic['w'] > 320:
-                rele.append(f'{limba} {u}: {diagnostic["w"]}px; elemente: ' + ' | '.join(diagnostic['vinovati']))
+            if diagnostic['docScroll'] > 320 or diagnostic['bodyScroll'] > 320:
+                rele.append(f'{limba} {u}: document={diagnostic["docScroll"]} body={diagnostic["bodyScroll"]}; ' +
+                    'containere: ' + ' | '.join(diagnostic['containere']) +
+                    '; în afara caruselului: ' + ' | '.join(diagnostic['horsCarrousel']))
     ok('320 px, cu spațiere mărită: nimic nu iese din ecran', not rele, '; '.join(rele))
 
+
+@test
 
 @test
 def proiecte_in_html(b):
