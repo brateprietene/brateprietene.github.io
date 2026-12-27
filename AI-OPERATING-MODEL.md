@@ -88,7 +88,7 @@ Buffer este fluxul principal pentru calendar și publicare pe mai multe rețele.
 5. Codex face review independent când este disponibil; observațiile se verifică, nu se acceptă automat.
 6. Claude corectează problemele confirmate și reia testele.
 7. Se verifică dacă schimbarea afectează date, plăți, securitate, confidențialitate, conținut medical/juridic sau funcționarea donațiilor.
-8. Alex este informat despre schimbări, teste, review, limitări și riscuri. Publicarea în `main) urmează politica de merge aprobată în repository.
+8. Alex este informat despre schimbări, teste, review, limitări și riscuri. Publicarea în `main` urmează politica de merge aprobată în repository.
 
 Nu se pretinde că există protecție de branch, verificări obligatorii sau auto-merge până când setările GitHub și workflow-urile nu au fost configurate și testate efectiv. Un PR deschis nu înseamnă că modificarea este publicată.
 
