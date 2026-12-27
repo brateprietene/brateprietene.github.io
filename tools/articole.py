@@ -190,10 +190,10 @@ def pagini(articole, l, traduse):
 
     def nota_lb(cale, tradus):
         # se vede doar când meniul e în altă limbă decât articolul (în română, textul e gol)
-        if l == 'en':
-            return ''
+        if l == 'en':  # se vede doar în /de/articole/, unde textul articolelor e în engleză
+            return '<p class="art-lang" data-i18n="art.deNote"></p>'
         if tradus:
-            return f'<a class="art-lang" href="/en/articole/{cale}" hreflang="en" data-i18n="art.readEn"></a>'
+            return f'<a class="art-lang" href="/en/articole/{cale}" data-i18n-link="/articole/{cale}" hreflang="en" data-i18n="art.readEn"></a>'
         return '<p class="art-lang" data-i18n="art.onlyRo"></p>'
 
     disclaimer = ('<p class="fine art-disclaimer" data-i18n="art.disclaimer">Articol cu rol informativ și educativ, '
@@ -322,7 +322,8 @@ def pagini(articole, l, traduse):
 
 
 def pagini_en():
-    """Paginile din /en/articole/, cu articolele în engleză; tools/limbi.py traduce și meniul, apoi le scrie."""
+    """Paginile din /en/articole/ și /de/articole/, cu articolele în engleză; tools/limbi.py traduce și meniul, apoi le scrie.
+    Cele din /de/ au adresa canonică în /en/ și o notă: articolele există doar în română și engleză (Alex, 27 dec 2026)."""
     _, en = incarca()
     return pagini(en, 'en', {a['slug'] for a in en}) if en else {}
 
@@ -342,13 +343,14 @@ def main():
     carduri = '\n        '.join(card_poza(a, 'articole/', traduse.get(a['slug'])) for a in articole[:8])
     sectiune = (
         '  <!--ARTICOLE-START-->\n'
-        '  <section class="home-art fara-de" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
+        '  <section class="home-art" id="articole" aria-labelledby="home-art-title">\n    <div class="wrap">\n'
         '      <div class="home-art-head">\n'
         '        <h2 id="home-art-title" data-i18n="art.homeTitle">Articole recente</h2>\n'
         '        <a class="home-art-all" href="articole/" data-i18n-link="articole/" data-i18n="art.all">Toate articolele</a>\n'
         '      </div>\n'
         '      <p class="home-art-lead" data-i18n="art.lead">Informații despre sănătate pe înțelesul tuturor: '
         'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n'
+        '      <p class="art-lang" data-i18n="art.deNote"></p>\n'
         '      <div class="art-carousel" aria-roledescription="carusel" data-i18n-attr="aria-roledescription:art.carousel">\n'
         '        <ul class="art-list art-track" id="art-track" lang="ro">\n        ' + carduri + '\n        </ul>\n'
         '        <div class="art-controls" hidden>\n'

@@ -42,7 +42,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 
 Meniul și subsolul se schimbă numai în `index.html`; `tools/antet_subsol.py` (pornit de `pregateste.py`) le copiază în toate paginile și reface `404.html`.
 
-Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets/i18n-de.js` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/` și `/de/` se generează (`tools/limbi.py`) și nu se editează. Elementele cu clasa `fara-de` nu apar în germană. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană.
+Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets/i18n-de.js` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/` și `/de/` se generează (`tools/limbi.py`) și nu se editează. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană: `/de/articole/` arată textul englezesc, cu o notă.
 
 ## Ghiduri
 

@@ -222,7 +222,8 @@
   const STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'faq',
     'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback'];
   const pagina = (p) => String(p || '/').replace(/^\/(en|de)(?=\/|$)/, '').replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
-  // Articolele au versiune statică doar în engleză (/en/articole/…); cele netraduse sunt redirecționate de acolo la română
+  // Articolele sunt scrise în română și engleză: /en/articole/… și /de/articole/… (meniul în germană, articolul în engleză);
+  // cele netraduse sunt redirecționate de acolo la română
   const eArticol = (p) => /^articole(\/|$)/.test(p);
   const arEn = () => document.querySelector('head link[rel="alternate"][hreflang="en"]');
   const dinCale = (location.pathname.match(/^\/(en|de)(?:\/|$)/) || [])[1];
@@ -337,8 +338,8 @@
         u.pathname = (limba === 'ro' ? '/' : `/${limba}/`) + p;
         return u.pathname + u.search + u.hash;
       }
-      u.pathname = (limba === 'en' && eArticol(p) ? '/en/' : '/') + p + (p === 'articole' ? '/' : '');
-      if (u.pathname.startsWith('/en/')) return u.pathname + u.search + u.hash;
+      u.pathname = (limba !== 'ro' && eArticol(p) ? `/${limba}/` : '/') + p + (p === 'articole' ? '/' : '');
+      if (limba !== 'ro' && eArticol(p)) return u.pathname + u.search + u.hash;
     }
     if (limba === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', limba);
     // cale absolută, ca linkurile să funcționeze și din subfoldere (de ex. /articole/)
@@ -355,7 +356,7 @@
       return;
     }
     limba = noua;
-    if (eArticol(p) && (dinCale || (noua === 'en' && arEn()))) { location.assign(link(location.pathname + location.hash)); return; }
+    if (eArticol(p) && (dinCale || (noua !== 'ro' && arEn()))) { location.assign(link(location.pathname + location.hash)); return; }
     const u = new URL(location.href);
     if (noua === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', noua);
     history.replaceState(null, '', u.pathname + u.search + u.hash);
@@ -385,8 +386,8 @@
     onChange(fn) { ascultatori.push(fn); }
   };
 
-  // ?lang=en pe un articol tradus duce la versiunea lui în engleză
-  if (!dinCale && limba === 'en' && eArticol(pagina(location.pathname)) && arEn() && new URLSearchParams(location.search).get('lang') === 'en') {
+  // ?lang=en sau ?lang=de pe un articol tradus duce la versiunea lui din /en/ sau /de/
+  if (!dinCale && limba !== 'ro' && eArticol(pagina(location.pathname)) && arEn() && new URLSearchParams(location.search).get('lang') === limba) {
     location.replace(link(location.pathname + location.search + location.hash));
     return;
   }

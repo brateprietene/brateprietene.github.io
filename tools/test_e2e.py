@@ -241,7 +241,19 @@ def articole_limbi(b):
     p.goto(BAZA + '/?lang=en'); gata(p)
     ok('/?lang=en: cardurile articolelor, în engleză', p.locator('#art-track li:not([hidden])').count() > 0 and not ro_.search(p.locator('#art-track').inner_text())
        and p.locator('#art-track img').first.get_attribute('src').endswith('-card-en.webp'))
-    ok('articole EN: fără erori JS', not erori, '; '.join(erori))
+    # germana: meniul în germană, articolul în engleză, cu notă; în Google contează doar adresa din /en/
+    p.goto(BAZA + '/articole/cancerul-in-lume?lang=de'); p.wait_for_url('**/de/articole/cancerul-in-lume'); gata(p)
+    d = p.evaluate("""() => ({l: document.documentElement.lang, m: document.querySelector('main').lang, n: document.querySelector('.art-lang').lang, h: document.querySelector('h1').textContent,
+        nota: document.querySelector('.art-lang').textContent, can: document.querySelector('link[rel=canonical]').href, meniu: document.querySelector('.main-nav [data-i18n="nav.articles"]').textContent})""")
+    ok('DE articol: meniu în germană, text în engleză marcat ca atare, notă, adresa canonică în /en/', d['l'] == 'de' and d['m'] == 'en' and d['n'] == 'de' and d['h'].startswith('Cancer worldwide')
+       and 'nur auf Rumänisch und Englisch' in d['nota'] and d['can'] == 'https://brateprietene.ro/en/articole/cancerul-in-lume' and d['meniu'] == 'Artikel', str(d))
+    ok('DE articol: linkurile spre alte articole rămân în /de/', p.locator('.art-more a:not([href^="/de/articole/"])').count() == 0 and p.locator('.art-more a').count() == 3)
+    p.goto(BAZA + '/de/articole/'); gata(p); p.fill('#at-q', 'smoking'); p.wait_for_timeout(300)
+    ok('DE lista: nota și căutarea în engleză', p.locator('.art-lang').is_visible() and 'Quitting smoking' in p.locator('.at-item:visible .at-title').first.inner_text())
+    p.goto(BAZA + '/de/articole/cancerul-in-lume'); gata(p)
+    p.click('.lang-switch button[data-lang="ro"]'); p.wait_for_url(BAZA + '/articole/cancerul-in-lume'); gata(p)
+    ok('DE articol → RO: aceeași pagină, în română, fără notă', p.locator('h1').inner_text().startswith('Cancerul în lume') and not p.locator('.art-lang').is_visible())
+    ok('articole EN și DE: fără erori JS', not erori, '; '.join(erori))
     p.goto(BAZA + '/proiect?lang=de'); gata(p)
     ok('DE /proiect fără proiect: H1 și titlu în germană', p.locator('#proiect h1').inner_text() == 'Projekt nicht gefunden'
        and p.title().startswith('Projekt nicht gefunden'), p.title())
@@ -497,7 +509,10 @@ def audit_final(b):
         _d = json.loads(p.locator('script[type="application/ld+json"]').first.text_content())
         ok(f'/{_l}/acc: date structurate în limba paginii', _d['inLanguage'] == _l and _d['url'].endswith(f'/{_l}/acc') and 'Ce este' not in _d['name'] and 'glande' not in json.dumps(_d).lower(), str(_d)[:200])
     p.goto(BAZA + '/de/'); gata(p)
-    ok('DE: articolele (română și engleză) nu apar', p.locator('.home-art:visible').count() == 0 and p.locator('[data-i18n="nav.articles"]:visible').count() == 0)
+    ok('DE: articolele apar în engleză, cu nota că există doar în română și engleză și linkuri spre /de/articole/',
+       p.locator('#art-track li:not([hidden])').count() > 0 and p.locator('#art-track li a:not([href^="/de/articole/"])').count() == 0
+       and not re.search('[ăâîșț]', p.locator('#art-track').inner_text()) and 'nur auf Rumänisch und Englisch' in p.locator('.home-art .art-lang').inner_text()
+       and p.locator('footer [data-i18n="nav.articles"]').is_visible())
     p.goto(BAZA + '/en/'); gata(p)
     _tb = p.locator('.trs-table').inner_text()
     ok('EN: articolele apar în engleză, cu linkuri spre /en/articole/; newsletterul spune că e în română',
@@ -687,6 +702,27 @@ def navigare(b):
 
 
 @test
+def limbi_in_antet(b):
+    """Pe telefon limbile se văd în antet, fără să deschizi meniul; la derulare se ascund și reapar cu meniul deschis"""
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 740})
+    rele = []
+    for l in ('ro', 'en', 'de'):
+        for w in (320, 360, 390, 560, 768, 1220):
+            p.set_viewport_size({'width': w, 'height': 740}); p.goto(f'{BAZA}/?lang={l}'); gata(p)
+            r = p.evaluate("""() => { const c = (s) => document.querySelector('header ' + s).getBoundingClientRect(), L = c('.lang-switch');
+                const lovit = ['.brand', '.nav-donate', '.menu-toggle'].filter((s) => { const x = c(s); return x.left < L.right - 1 && x.right > L.left + 1 && x.top < L.bottom - 1 && x.bottom > L.top + 1; });
+                const mici = [...document.querySelectorAll('.lang-switch button')].filter((b) => { const x = b.getBoundingClientRect(); return x.width < 24 || x.height < 24; }).length;
+                return { ok: L.width > 0 && L.right <= innerWidth && !lovit.length && !mici, h: c('.wrap').height, lovit, mici, d: document.documentElement.scrollWidth - innerWidth }; }""")
+            if not r['ok'] or r['d'] > 0: rele.append(f'{l} {w}: {r}')
+    ok('limbile sunt vizibile în antet, fără suprapuneri, de la 320 la 1220 px (RO/EN/DE)', not rele, '; '.join(rele))
+    p.set_viewport_size({'width': 390, 'height': 740}); p.goto(BAZA + '/?lang=ro'); gata(p)
+    p.evaluate('window.scrollTo(0, 900)'); p.wait_for_timeout(500)
+    a = p.locator('.lang-switch').is_visible(); p.click('.menu-toggle'); p.wait_for_timeout(200)
+    ok('telefon, la derulare: limbile se ascund și reapar cu meniul deschis', not a and p.locator('.lang-switch').is_visible() and not erori, str(erori))
+    ctx.close()
+
+
+@test
 def tabele_intregi(b):
     """360 px: tabelele se văd întregi, în toate limbile"""
     ctx, p, erori, _ = pagina_noua(b, viewport={'width': 360, 'height': 740})
@@ -705,7 +741,7 @@ def structura(b):
     """Structura din dec. 2026: meniu cu 4 intrări, drumul pacientului, subsol, pagina 404"""
     for limba, asteptat in (('ro', ['Pentru pacienți', 'Despre noi', 'Transparență', 'Articole']),
                             ('en', ['For patients', 'About us', 'Transparency', 'Articles']),
-                            ('de', ['Für Patienten', 'Über uns', 'Transparenz'])):
+                            ('de', ['Für Patienten', 'Über uns', 'Transparenz', 'Artikel'])):
         ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
         p.goto(f'{BAZA}/?lang={limba}'); gata(p)
         m = [x.inner_text() for x in p.locator('.main-nav > a').all() if x.is_visible()]
