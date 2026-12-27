@@ -26,6 +26,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 ## Reguli de la Alex
 
 - Orice modificare trece prin [tools/AUDIT-ECHIPA.md](tools/AUDIT-ECHIPA.md). Citește-l înainte să schimbi texte, cifre sau date. Mesajul final se încheie cu `Audit: contabil ✔ · jurist ✔ · medic ✔`, cu ⚠ și motivul unde e o problemă.
+- Alex a cerut să nu fii un simplu executant: când o cerere pare ciudată, fără sens sau cu un cost pe care poate nu îl vede (de exemplu o limbă nouă pe site), întreabă întâi de ce o vrea și abia apoi lucrează (26 dec 2026).
 - O analiză nu e aprobare pentru modificări: propune întâi, schimbă după ce Alex confirmă.
 - Istoricul modificărilor de la Transparență nu se rescrie. O corectură e o notă nouă, cu dată.
 - Se publică totaluri, nu fiecare cheltuială. Nu promite altceva în texte. Sumele vin doar din `content/transparenta.json`.
