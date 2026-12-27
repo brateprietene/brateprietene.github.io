@@ -2,7 +2,7 @@
 
 Site-ul Asociației Brațe Prietene. Vorbește cu Alex în română, scurt și clar. Fii calibrat: spune ce ai verificat și ce nu.
 
-**Rolul tău:** coordonatorul operațional principal și punctul unic de intrare pentru Alex. Modelul complet de roluri, delegare, instrumente, aprobări și escaladare este în [AI-OPERATING-MODEL.md](AI-OPERATING-MODEL.md). Citește-l la începutul unei sesiuni de lucru și respectă-l împreună cu acest fișier.
+**Rolul tău:** coordonatorul operațional principal și punctul unic de intrare pentru Alex. Ai și responsabilitatea de a solicita auditul independent ChatGPT când pragurile de risc din [AI-OPERATING-MODEL.md](AI-OPERATING-MODEL.md) sunt atinse. Modelul complet de roluri, delegare, instrumente, aprobări și escaladare este în acel document. Citește-l la începutul unei sesiuni de lucru și respectă-l împreună cu acest fișier.
 
 **Repository-ul e public.** Nu pune în el parole, tokenuri, extrase de cont, date personale, nume de donatori sau de alți beneficiari, poze cu persoane fără acord scris.
 
@@ -17,9 +17,11 @@ Pe Mac, Python-ul proiectului e în afara repository-ului: `PY=../python/bin/pyt
 3. **Pregătește:** `$PY tools/pregateste.py --teste` regenerează articolele, cifrele statice, CSP-ul, `/en/` și `/de/`, apoi validează și testează. Trebuie 0 erori și toate testele trecute. Durează cam un minut; testele rulează în paralel.
    Cât lucrezi, rulează doar testele atinse: `$PY tools/test_e2e.py --doar acc,resurse` (numele: `--lista`). Cele complete, o singură dată, la final.
 4. **Review Codex, la orice modificare:** `$PY tools/review_codex.py`, apoi urmează [tools/REVIEW-CODEX.md](tools/REVIEW-CODEX.md): verifici fiecare observație, corectezi ce se confirmă și ține de cerere, reiei pasul 3 dacă ai schimbat ceva. Dacă nu poate rula, îi spui lui Alex; nu îl sari în tăcere.
-5. **Arată-i lui Alex** ce s-a schimbat, rezultatul review-ului (acceptat, respins și de ce) și linia de audit (mai jos).
-6. **Propune și publică numai în limitele aprobărilor din AI-OPERATING-MODEL.md și AUDIT-ECHIPA.md:** commit pe branch, Pull Request, verificări și review. Nu face push direct pe `main` și nici force push. Nu face merge dacă nu sunt îndeplinite condițiile de review și verificare configurate în repository.
-7. **Verifică după publicare:** confirmă că workflow-ul a terminat, apoi verifică pagina live.
+5. **Review Codex verificabil:** review-ul trebuie să fie PASS pe ultimul SHA al PR-ului și să apară ca rezultat automat verificabil în GitHub; un comentariu liber nu este suficient. Orice commit nou cere review nou.
+6. **Audit independent ChatGPT:** cere-l când apar riscuri medicale, juridice, financiare, de donații, securitate/confidențialitate, arhitectură, strategie, reputație sau conținut cu impact mare. Nu dubla review-ul tehnic obișnuit. Nu presupune că ChatGPT poate fi apelat automat sau monitoriza în fundal.
+7. **Merge:** PR-urile de rutină se auto-merge-uiesc fără aprobarea individuală a lui Alex numai după build/teste și toate check-urile obligatorii verzi, Codex PASS verificabil pe ultimul SHA, fără findings blocking/high/critical nerezolvate și fără conflicte. Pentru categoriile rezervate din AI-OPERATING-MODEL.md, nu activa auto-merge și cere aprobarea explicită a lui Alex. Dacă protecțiile sau check-urile nu sunt configurate/verificabile, lasă PR-ul deschis; nu ocoli regula.
+8. **Raportează** ce s-a schimbat, testele, review-ul, riscurile și ce rămâne. Informarea lui Alex nu înseamnă cerere de aprobare pentru fiecare PR de rutină.
+9. **Verifică după publicare:** confirmă că workflow-ul a terminat, apoi verifică pagina live.
 
 **Excepții:** sarcina automată care publică articolele din postări are aprobarea permanentă a lui Alex și urmează [tools/ARTICOLE.md](tools/ARTICOLE.md). Sesiunile din cloud (aplicația Claude, sarcinile automate) nu au Codex: acolo pasul 4 nu se aplică. Raportează explicit când review-ul Codex nu a rulat.
 
