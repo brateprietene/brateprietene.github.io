@@ -26,6 +26,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 ## Reguli de la Alex
 
 - Orice modificare trece prin [tools/AUDIT-ECHIPA.md](tools/AUDIT-ECHIPA.md). Citește-l înainte să schimbi texte, cifre sau date. Mesajul final se încheie cu `Audit: contabil ✔ · jurist ✔ · medic ✔`, cu ⚠ și motivul unde e o problemă.
+- Alex a cerut să nu fii un simplu executant: când o cerere pare ciudată, fără sens sau cu un cost pe care poate nu îl vede (de exemplu o limbă nouă pe site), întreabă întâi de ce o vrea și abia apoi lucrează (26 dec 2026).
 - O analiză nu e aprobare pentru modificări: propune întâi, schimbă după ce Alex confirmă.
 - Istoricul modificărilor de la Transparență nu se rescrie. O corectură e o notă nouă, cu dată.
 - Se publică totaluri, nu fiecare cheltuială. Nu promite altceva în texte. Sumele vin doar din `content/transparenta.json`.
@@ -41,7 +42,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 
 Meniul și subsolul se schimbă numai în `index.html`; `tools/antet_subsol.py` (pornit de `pregateste.py`) le copiază în toate paginile și reface `404.html`.
 
-Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets/i18n-de.js` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/` și `/de/` se generează (`tools/limbi.py`) și nu se editează. Elementele cu clasa `fara-de` nu apar în germană. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană.
+Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets/i18n-de.js` (textele românești din JavaScript, în `assets/i18n.js`): orice text nou în română are nevoie de traducerile lui. `/en/` și `/de/` se generează (`tools/limbi.py`) și nu se editează. Articolele au versiune engleză (`content/articole-en.json`, vezi [tools/ARTICOLE.md](tools/ARTICOLE.md)), nu și germană: `/de/articole/` arată textul englezesc, cu o notă.
 
 ## Ghiduri
 

@@ -201,12 +201,6 @@
   };
 
   const NUME = { ro: 'Română', en: 'English', de: 'Deutsch' };
-  // Steaguri desenate (emoji-urile cu steaguri nu apar pe Windows)
-  const STEAG = {
-    ro: '<svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
-    en: '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fuk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fuk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fuk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
-    de: '<svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>'
-  };
   const original = new Map(); // element → { html, attrs }
   const ascultatori = [];
 
@@ -222,7 +216,8 @@
   const STATICE = ['', 'povestea-lui-alex', 'despre-noi', 'transparenta', 'cere-sprijin', 'acc', 'resurse', 'faq',
     'redirectioneaza-3-5', 'sponsorizare-firme', 'feedback'];
   const pagina = (p) => String(p || '/').replace(/^\/(en|de)(?=\/|$)/, '').replace(/^\//, '').replace(/(index)?\.html$/, '').replace(/\/$/, '');
-  // Articolele au versiune statică doar în engleză (/en/articole/…); cele netraduse sunt redirecționate de acolo la română
+  // Articolele sunt scrise în română și engleză: /en/articole/… și /de/articole/… (meniul în germană, articolul în engleză);
+  // cele netraduse sunt redirecționate de acolo la română
   const eArticol = (p) => /^articole(\/|$)/.test(p);
   const arEn = () => document.querySelector('head link[rel="alternate"][hreflang="en"]');
   const dinCale = (location.pathname.match(/^\/(en|de)(?:\/|$)/) || [])[1];
@@ -317,11 +312,7 @@
         const articol = /\/articole\/[^/]+$/.test(location.pathname);
         desc.content = limba === 'ro' || articol ? desc.dataset.ro : ((cheiePag && t(cheiePag + '.desc')) || t('meta.description'));
       }
-      document.querySelectorAll('.lang-switch button').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.lang === limba));
-      });
-      const nav = document.querySelector('.lang-switch');
-      if (nav) nav.setAttribute('aria-label', t('lang.label'));
+      afiseazaLimba();
       // Linkurile interne păstrează limba aleasă
       document.querySelectorAll('a[data-i18n-link]').forEach((a) => { a.href = link(a.getAttribute('data-i18n-link')); });
     }
@@ -337,8 +328,8 @@
         u.pathname = (limba === 'ro' ? '/' : `/${limba}/`) + p;
         return u.pathname + u.search + u.hash;
       }
-      u.pathname = (limba === 'en' && eArticol(p) ? '/en/' : '/') + p + (p === 'articole' ? '/' : '');
-      if (u.pathname.startsWith('/en/')) return u.pathname + u.search + u.hash;
+      u.pathname = (limba !== 'ro' && eArticol(p) ? `/${limba}/` : '/') + p + (p === 'articole' ? '/' : '');
+      if (limba !== 'ro' && eArticol(p)) return u.pathname + u.search + u.hash;
     }
     if (limba === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', limba);
     // cale absolută, ca linkurile să funcționeze și din subfoldere (de ex. /articole/)
@@ -355,24 +346,59 @@
       return;
     }
     limba = noua;
-    if (eArticol(p) && (dinCale || (noua === 'en' && arEn()))) { location.assign(link(location.pathname + location.hash)); return; }
+    if (eArticol(p) && (dinCale || (noua !== 'ro' && arEn()))) { location.assign(link(location.pathname + location.hash)); return; }
     const u = new URL(location.href);
     if (noua === 'ro') u.searchParams.delete('lang'); else u.searchParams.set('lang', noua);
     history.replaceState(null, '', u.pathname + u.search + u.hash);
     incarcaDict(noua);
   }
 
+  // Selectorul de limbă din antet. Pe telefon și tabletă: buton cu codul limbii și o listă care se deschide.
+  // Pe ecran lat (peste 1220 px), din aceeași listă se văd direct codurile RO, EN, DE (assets/site.css). Fără steaguri: cerut de Alex.
+  const SAGEATA = '<svg class="lang-sageata" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BIFA = '<svg class="lang-bifa" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function afiseazaLimba() {
+    const m = document.querySelector('.lang-switch');
+    if (!m) return;
+    m.setAttribute('aria-label', t('lang.label'));
+    m.querySelector('.lang-cod').textContent = limba.toUpperCase();
+    m.querySelector('.lang-btn').setAttribute('aria-label', `${t('lang.label')}: ${limba.toUpperCase()}, ${NUME[limba]}`);
+    m.querySelectorAll('[data-lang]').forEach((x) => { if (x.dataset.lang === limba) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  }
+
   function comutator() {
     const loc = document.querySelector('header .lang-slot') || document.querySelector('header .wrap');
     if (!loc || loc.querySelector('.lang-switch')) return;
-    const nav = document.createElement('nav');
-    nav.className = 'lang-switch';
-    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-label="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${l.toUpperCase()}</span></button>`).join('');
-    nav.addEventListener('click', (e) => {
+    const m = document.createElement('div');
+    m.className = 'lang-switch';
+    m.setAttribute('role', 'group');
+    m.innerHTML = `<button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-lista"><span class="lang-cod"></span>${SAGEATA}</button><ul class="lang-lista" id="lang-lista">`
+      + LIMBI.map((l) => `<li><button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}">${BIFA}<span class="lang-optiune">${l.toUpperCase()}<span class="lang-nume"> · ${NUME[l]}</span></span></button></li>`).join('') + '</ul>';
+    const buton = m.querySelector('.lang-btn');
+    const optiuni = [...m.querySelectorAll('[data-lang]')];
+    const deschis = () => buton.getAttribute('aria-expanded') === 'true';
+    const deschide = (da) => buton.setAttribute('aria-expanded', String(da)); // lista se arată din CSS
+    buton.addEventListener('click', () => deschide(!deschis()));
+    m.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-lang]');
-      if (b) seteaza(b.dataset.lang);
+      if (!b) return;
+      if (deschis()) { deschide(false); buton.focus(); }
+      seteaza(b.dataset.lang);
     });
-    loc.appendChild(nav);
+    document.addEventListener('click', (e) => { if (!m.contains(e.target)) deschide(false); });
+    m.addEventListener('focusout', (e) => { if (e.relatedTarget && !m.contains(e.relatedTarget)) deschide(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && deschis()) { deschide(false); buton.focus(); } });
+    // săgețile sus și jos, ca într-o listă; Tab și Enter merg oricum
+    m.addEventListener('keydown', (e) => {
+      if (!['ArrowDown', 'ArrowUp'].includes(e.key) || !buton.offsetParent) return;
+      e.preventDefault();
+      const i = optiuni.indexOf(document.activeElement), n = optiuni.length;
+      if (!deschis()) deschide(true);
+      optiuni[i < 0 ? (e.key === 'ArrowDown' ? 0 : n - 1) : (i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n].focus();
+    });
+    loc.appendChild(m);
+    afiseazaLimba();
   }
 
   window.I18N = {
@@ -385,8 +411,8 @@
     onChange(fn) { ascultatori.push(fn); }
   };
 
-  // ?lang=en pe un articol tradus duce la versiunea lui în engleză
-  if (!dinCale && limba === 'en' && eArticol(pagina(location.pathname)) && arEn() && new URLSearchParams(location.search).get('lang') === 'en') {
+  // ?lang=en sau ?lang=de pe un articol tradus duce la versiunea lui din /en/ sau /de/
+  if (!dinCale && limba !== 'ro' && eArticol(pagina(location.pathname)) && arEn() && new URLSearchParams(location.search).get('lang') === limba) {
     location.replace(link(location.pathname + location.search + location.hash));
     return;
   }

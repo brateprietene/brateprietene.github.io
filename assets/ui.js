@@ -97,7 +97,7 @@
 
   // Butonul „Donează” fix, jos, pe telefon: apare după ce derulezi și dispare când se văd
   // opțiunile de donație sau subsolul, ca să nu acopere conținutul.
-  const fix = document.querySelector('.mobile-donate');
+  const fix = document.querySelector('.donate-bara');
   if (fix && 'IntersectionObserver' in window) {
     document.body.classList.add('has-mobile-donate');
     const vizibile = new Set();
@@ -195,7 +195,7 @@
       });
     });
     // Butonul fix „Donează” stă într-un <aside>, ca tot conținutul paginii să fie într-o zonă (landmark)
-    document.querySelectorAll('.mobile-donate, .float-donate').forEach((el) => {
+    document.querySelectorAll('.float-donate').forEach((el) => {
       if (el.parentElement.tagName === 'ASIDE') return;
       const a = document.createElement('aside');
       a.setAttribute('aria-label', (window.I18N && window.I18N.t('nav.donate')) || 'Donează');

@@ -217,13 +217,7 @@
   .tl-milestone .tl-card { background: #f1f8f4; }
   .tl-item.tl-milestone > .dot { width: 20px; height: 20px; left: -29px; top: 20px; }
 
-  /* Comutator de limbă */
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .lang-switch { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-  .lang-switch button { font: 600 13px/1 "Source Sans 3", "SS3 Arial", "SS3 Roboto", system-ui, sans-serif; letter-spacing: 0.06em; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer; }
-  .lang-switch button:hover { color: var(--accent); }
-  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .untranslated { background: #fff7e8; border: 1px solid #ecd9b5; border-radius: 10px; padding: 10px 14px; color: var(--muted); font-size: 15px; }
 
   /* Pagina de mulțumire după donație */
@@ -340,7 +334,6 @@
   /* Antetul e fix (scos din fluxul paginii), iar spațiul lui e rezervat prin padding-ul din body.
      Așa, micșorarea la derulare nu mai mută conținutul și nu mai poate intra în buclă (pâlpâire). */
   body { padding-top: 120px; }
-  @media (max-width: 560px) { body { padding-top: 100px; } }
   header { position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: rgba(250, 247, 242, 0.82); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: padding .25s ease, border-color .25s ease, box-shadow .25s ease; }
   header.scrolled { padding: 10px 0; border-bottom-color: var(--line); box-shadow: 0 4px 18px rgba(21, 69, 111, .06); }
   .brand img { transition: height .25s ease; }
@@ -395,7 +388,6 @@
     /* antet mai scund pe telefon: numele pe cel mult două rânduri */
     .brand { gap: 10px; }
     .brand span { font-size: 17px; line-height: 1.2; max-width: 11em; }
-    .lang-switch button { padding: 7px 9px; font-size: 12px; }
   }
   @media (max-width: 560px) {
     .tl-photos.n3 img, .tl-photos.n3 figure:first-child img { height: auto; aspect-ratio: 3 / 2; }
@@ -408,13 +400,6 @@
   .feat-img-link:focus-visible { outline: 3px solid var(--warm); outline-offset: -3px; }
   @media (prefers-reduced-motion: reduce) { .feat-img-link .feat-img { transition: none; } }
 
-  /* Steaguri la limbi */
-  .lang-switch button { display: inline-flex; align-items: center; gap: 6px; }
-  .lang-switch .flag { width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); flex: none; }
-  @media (max-width: 560px) {
-    .lang-switch button { gap: 4px; padding: 6px 7px; }
-    .lang-switch .flag { width: 16px; height: 11px; }
-  }
   .way .note { font-size: 15px; background: #fff7e8; border: 1px solid #ecd9b5; border-radius: 10px; padding: 10px 12px; color: var(--ink); }
   @media (max-width: 1000px) {
     .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -541,13 +526,11 @@ footer a { color: inherit; }
 
 /* Detalii pliabile în texte (de ex. RMN-ul inițial, la costuri) */
 
-/* Telefon: loc pentru „Donează” în antet (limbile rămân doar cu steagul) */
+/* Telefon: loc pentru „Donează” în antet */
 @media (max-width: 560px) {
   header .wrap { gap: 8px; }
   .main-nav { margin-left: auto; }
   .main-nav a.nav-donate { padding: 7px 12px; font-size: 14px; }
-  .lang-switch button span { display: none; }
-  .lang-switch button { padding: 6px 7px; }
 }
 @media (max-width: 400px) {
   .brand span { font-size: 16px; }
@@ -623,7 +606,6 @@ header .nav-donate:hover { background: var(--warm-dark); }
   .main-nav.open { display: flex; }
   .main-nav > a { padding: 13px 14px; border-radius: 10px; font-size: 17px; }
   .main-nav > a[aria-current] { box-shadow: none; background: rgba(21, 69, 111, .07); border-radius: 10px; }
-  .lang-slot { margin: 8px 0 2px; padding: 10px 4px 2px; border-top: 1px solid var(--line); display: flex; justify-content: center; }
 }
 @media (max-width: 560px) {
   header .nav-donate { padding: 9px 14px; font-size: 15px; }
@@ -685,14 +667,18 @@ footer { padding: 40px 0 20px; font-size: 15px; }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-grid .foot-org { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr; } }
 
-/* Buton „Donează” fix, jos, pe telefon (doar pe pagina principală) */
-.mobile-donate { display: none; }
+/* Buton „Donează” fix, jos, pe telefon (prima pagină și articolele). Stă într-o bandă cu fundalul paginii, ca textul
+   să nu se vadă pe jumătate în jurul lui, și deasupra zonei de siguranță de pe iPhone. */
+.donate-bara { display: none; }
 @media (max-width: 760px) {
-  .mobile-donate { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 25; text-align: center; background: var(--warm); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 20px; border-radius: 999px; box-shadow: 0 10px 28px rgba(180, 80, 47, .35); transform: translateY(140%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; }
-  .mobile-donate.show { transform: none; visibility: visible; transition: transform .2s ease; }
-  body.has-mobile-donate footer { padding-bottom: 88px; }
+  .donate-bara { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: var(--bg); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .2s ease, visibility 0s .2s; }
+  .donate-bara.show { transform: none; visibility: visible; transition: transform .2s ease; }
+  .mobile-donate { display: flex; align-items: center; justify-content: center; min-height: 48px; background: var(--warm); color: #fff; font-weight: 700; text-decoration: none; padding: 0 20px; border-radius: 999px; }
+  .mobile-donate:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  body.has-mobile-donate footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  html:has(.donate-bara) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); } /* elementul focalizat nu rămâne sub bandă */
 }
-@media (prefers-reduced-motion: reduce) { .mobile-donate { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .donate-bara { transition: none; } }
 
 /* Pagini secundare: carduri cu linkuri și secțiuni de pagină */
 .page-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 32px; }
@@ -714,8 +700,7 @@ footer { padding: 40px 0 20px; font-size: 15px; }
 /* antet: încape pe 1280px */
 .main-nav > a { padding: 8px 10px; font-size: 15.5px; }
 .brand span { font-size: 19px; }
-.lang-slot { margin-left: 6px; }
-.lang-slot .lang-switch button { padding: 6px 8px; }
+@media (min-width: 1221px) { .lang-slot { margin-left: 6px; } }
 .foot-grid .foot-org { display: block; }
 @media (max-width: 440px) {
   header .wrap { gap: 8px; }
@@ -762,11 +747,6 @@ section.tr-summary { padding: 8px 0 64px; }
 @media (max-width: 560px) { .trs-card { padding: 22px 18px; } .trs-table { font-size: 15px; } .trs-table thead th { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
 
-/* antet pe desktop: limbile doar cu steaguri, ca să încapă și linkul FAQ */
-@media (min-width: 1121px) {
-  .lang-slot .lang-switch button span { display: none; }
-  .lang-slot .lang-switch button { padding: 6px 7px; }
-}
 
 /* Etapa 2: grupuri de butoane, bloc „Ai nevoie de sprijin?”, tabel transparență */
 .more-ways { align-items: center; gap: 12px 24px; }
@@ -789,7 +769,7 @@ section.help-cta { padding: 0 0 56px; }
 
 /* Lot 3: înălțimea antetului ca variabilă (setată de ui.js), titlu h2 în cardul de transparență */
 body { padding-top: var(--header-h, 120px); }
-@media (max-width: 560px) { body { padding-top: var(--header-h, 100px); } }
+@media (max-width: 560px) { body { padding-top: var(--header-h, 69px); } }
 .tr-card h2 { font: 600 20px/1.3 "Lora", "Lora Georgia", Georgia, serif; margin: 26px 0 12px; padding-top: 22px; border-top: 1px solid var(--line); }
 
 /* Caseta 3,5%: termenul în stânga, butonul în dreapta, aliniate pe centru */
@@ -821,6 +801,7 @@ body { padding-top: var(--header-h, 120px); }
 .crumbs li + li::before { content: "›"; content: "›" / ""; margin: 0 8px; color: var(--muted); }
 .crumbs a { display: inline-block; padding: 4px 0; }
 .art .art-cat { margin-bottom: 8px; }
+html:not([lang="de"]) .art-de { display: none; }
 a.art-lang { display: block; width: fit-content; margin-bottom: 18px; }
 .art-lang:empty { display: none; }
 .art-lang { font-size: 15px; background: #fff7e8; border: 1px solid #ecd9b5; border-radius: 10px; padding: 10px 14px; }
@@ -1000,7 +981,7 @@ section.newsletter { padding: 48px 0 0; }
 .nl-invite-open:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .nl-invite-x { flex: none; width: 44px; height: 44px; }
 @keyframes nl-in { from { opacity: 0; transform: translateY(12px); } }
-@media (max-width: 760px) { .nl-invite { left: 12px; bottom: 80px; } } /* deasupra butonului „Donează” fix */
+@media (max-width: 760px) { .nl-invite { left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); } } /* deasupra butonului „Donează” fix */
 @media (prefers-reduced-motion: reduce) { .nl-invite { animation: none; } }
 
 /* Prima pagină, ordinea din 20 dec 2026: proiecte → sprijin → articole + newsletter → donații + transparență → sponsori */
@@ -1055,7 +1036,6 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .art-card-foto img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-bottom: 1px solid var(--line); }
 .art-card-foto .art-card-title { padding: 0 18px; font-size: 19px; }
 /* Articolele sunt în română: apar și în engleză (pentru românii din străinătate), dar nu în germană (cerut de Alex, 23 dec 2026) */
-html[lang="de"] .fara-de { display: none !important; }
 
 /* ===================== Transparență: cifre pe scurt sus, detalii pliate (dec. 2026) ===================== */
 .trk-lead { max-width: 44em; margin: 0 0 6px; font-size: 18px; line-height: 1.55; color: var(--ink); }
@@ -1206,3 +1186,61 @@ main:focus { outline: none; }
   h1, .steps-simple li, .cost-g { overflow-wrap: anywhere; }
   .cost-g { min-width: 0; }
 }
+
+/* Selectorul de limbă, în antet: coduri RO, EN, DE, fără steaguri (Alex, 27 dec 2026) */
+.lang-switch { position: relative; }
+.lang-switch button { display: inline-flex; align-items: center; font-family: "Source Sans 3", "SS3 Arial", "SS3 Roboto", system-ui, sans-serif; font-weight: 600; cursor: pointer; border: 0; background: none; }
+.lang-lista { margin: 0; padding: 0; list-style: none; }
+.lang-lista li { margin: 0; }
+/* ecran lat: cele trei coduri, într-un grup */
+@media (min-width: 1221px) {
+  .lang-btn, .lang-switch .lang-bifa { display: none !important; }
+  .lang-lista { display: flex; gap: 2px; padding: 3px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+  .lang-lista button { position: relative; justify-content: center; min-width: 36px; height: 30px; padding: 0 9px; font-size: 14px; line-height: 1; letter-spacing: .03em; color: var(--muted); border-radius: 999px; transition: background .15s, color .15s; }
+  .lang-lista button:hover { color: var(--accent); background: rgba(21, 69, 111, .07); }
+  .lang-lista button[aria-current] { background: var(--accent); color: #fff; }
+  .lang-lista button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lang-nume { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* telefon și tabletă: codul limbii și o săgeată; lista are codul și numele fiecărei limbi */
+@media (max-width: 1220px) {
+  .lang-slot { order: 1; margin: 0; }
+  .menu-toggle { order: 2; width: 44px; height: 44px; }
+  .lang-btn { gap: 6px; height: 44px; min-width: 60px; padding: 0 11px; justify-content: center; font-size: 16px; line-height: 1; color: var(--accent); border-radius: 12px; }
+  .lang-switch .lang-btn { background: var(--bg); border: 1px solid var(--line); }
+  .lang-switch .lang-btn:hover, .lang-switch .lang-btn[aria-expanded="true"] { border-color: var(--accent); }
+  .lang-btn:focus-visible, .lang-lista button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .lang-sageata { width: 10px; height: 7px; flex: none; opacity: .7; transition: transform .15s; }
+  .lang-btn[aria-expanded="true"] .lang-sageata { transform: rotate(180deg); }
+  .lang-lista { display: none; position: absolute; top: calc(100% + 8px); right: 0; z-index: 45; width: 196px; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 16px 40px rgba(21, 69, 111, .16); }
+  .lang-btn[aria-expanded="true"] + .lang-lista { display: block; }
+  .lang-lista button { width: 100%; min-height: 44px; gap: 10px; padding: 0 12px; font-size: 16px; text-align: left; color: var(--ink); border-radius: 9px; }
+  .lang-lista button:hover { background: rgba(21, 69, 111, .05); }
+  .lang-lista button[aria-current] { color: var(--accent); background: rgba(21, 69, 111, .09); }
+  .lang-bifa { width: 16px; height: 16px; flex: none; visibility: hidden; }
+  .lang-lista button[aria-current] .lang-bifa { visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .lang-sageata { transition: none; } }
+
+/* „Donează”: pe telefon în meniu și în banda de jos, nu în antet; pe ecrane mai late rămâne în antet */
+header .main-nav > a.nav-donate-meniu { display: none; }
+@media (max-width: 760px) {
+  header .wrap { justify-content: flex-start; }
+  header .nav-donate { display: none; }
+  .lang-slot { margin-left: auto; }
+  header .main-nav > a.nav-donate-meniu { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px; padding: 0 20px; border-radius: 999px; background: var(--warm); color: #fff; }
+  header .main-nav > a.nav-donate-meniu:hover { background: var(--warm-dark); color: #fff; }
+}
+/* antetul pe telefon: un singur rând, mai scund */
+@media (max-width: 560px) {
+  header { padding: 11px 0; }
+  header.scrolled { padding: 6px 0; }
+  header .wrap { gap: 8px; }
+  .brand { flex: 0 1 auto; min-width: 0; gap: 8px; }
+  .brand img, header.scrolled .brand img { height: 44px; }
+  .brand span { font-size: 16px; line-height: 1.2; max-width: 7.2em; }
+}
+/* iPhone în modul landscape: conținutul rămâne în zona de siguranță, lângă decupajul ecranului */
+header, header.scrolled { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+main, footer { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.float-donate { margin-bottom: env(safe-area-inset-bottom); margin-right: env(safe-area-inset-right); }

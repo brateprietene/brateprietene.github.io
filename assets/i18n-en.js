@@ -112,6 +112,8 @@
   'art.lead': 'Information about health that everyone can understand: prevention, screening, treatments and nutrition, with cited sources.',
   'art.onlyRo': 'This article is available in Romanian only for now.',
   'art.readEn': 'Read in English',
+  'art.deNote': '',
+  'art.readRo': 'Read in Romanian',
   'art.crumbs': 'You are here',
   'art.home': 'Home',
   'art.more': 'More articles',

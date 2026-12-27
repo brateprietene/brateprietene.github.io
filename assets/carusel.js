@@ -13,13 +13,13 @@
   let timer = null;
 
   const t = (k, implicit) => (window.I18N && window.I18N.t(k)) || implicit;
-  // În engleză: titlul și coperta traduse; un articol fără traducere nu apare (la fel face tools/limbi.py pentru /en/)
+  // În engleză și germană: titlul și coperta traduse; un articol fără traducere nu apare (la fel face tools/limbi.py pentru /en/ și /de/)
   const carduri = [...track.querySelectorAll('li')].map((li) => {
     const titlu = li.querySelector('.art-card-title'), img = li.querySelector('img');
     return { li, titlu, img, ro: titlu.textContent, src: img && img.getAttribute('src') };
   });
   function limbaCardurilor() {
-    const en = !!window.I18N && window.I18N.lang === 'en';
+    const en = !!window.I18N && window.I18N.lang !== 'ro';
     if (!en && track.lang === 'en') return; // pagina /en/ e deja tradusă
     if (!en && track.dataset.limba !== 'en') return;
     track.dataset.limba = track.lang = en ? 'en' : 'ro';
