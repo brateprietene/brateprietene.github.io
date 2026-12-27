@@ -1,6 +1,6 @@
 # Newsletterul lunar Brațe Prietene
 
-Un email pe lună, la începutul lunii, despre luna care tocmai s-a încheiat (decizia lui Alex, 19 dec 2026).
+Un email pe lună, la începutul lunii, despre luna care tocmai s-a încheiat (decizia lui Alex, 19 dec 2026). Pleacă în aceeași zi cu postarea „raportul lunii” de pe Facebook și Instagram: pe 2, sau pe 3 când 2 cade luni, miercuri ori vineri, zile cu postare obișnuită (decizia lui Alex, 27 dec 2026). Excepție: prima ediție, pe 3 ianuarie 2027.
 Conținut: articolele publicate, noutățile asociației și proiectele, campaniile în curs, situația din raportul de transparență și, în ianuarie–mai, redirecționarea a 3,5% din impozit.
 
 Articolele apar cu poza lor, titlul, un singur enunț și linkul „Citește pe site”, niciodată cu tot textul (decizia lui Alex, 23 dec 2026). Primele 8 cu imagine, restul ca linkuri (`CU_POZA` în `tools/newsletter.py`). Pozele vin de pe site (`assets/articole/<slug>.jpg`), deci articolele trebuie să fie deja publicate.
@@ -11,9 +11,9 @@ Totul trece prin filtrul din `tools/AUDIT-ECHIPA.md` (contabil, jurist, medic).
 | Zi | Ce se întâmplă |
 |---|---|
 | tot timpul lunii | Alex trimite noutățile lunii: le scrie în conversație sau ca idee în Buffer, cu textul care începe cu „Newsletter:” |
-| 5 | Actualizarea lunară a raportului de transparență (`content/transparenta.json`, rândul cu data din metodologie) |
-| 6 | Sarcina programată pregătește ciorna în Brevo și îi trimite lui Alex linkul și rezumatul |
-| după aprobare | Alex trimite sau programează campania din Brevo (recomandat: în aceeași săptămână, seara, ora României) |
+| 1 | Alex trimite extrasele; actualizarea lunară a raportului de transparență (`content/transparenta.json`, rândul cu data din metodologie) |
+| 2 sau 3 | Sarcina programată pregătește ciorna în Brevo și postarea cu raportul în Buffer (ciornă) și îi trimite lui Alex linkul și rezumatul |
+| după aprobare | Alex trimite sau programează campania din Brevo (în aceeași zi cu postarea, seara, ora României) |
 
 ## Brevo
 - Expeditor: „Asociația Brațe Prietene” <contact@brateprietene.ro> (ID 2), răspuns la contact@brateprietene.ro.
@@ -27,7 +27,7 @@ Totul trece prin filtrul din `tools/AUDIT-ECHIPA.md` (contabil, jurist, medic).
 2. **Noutăți.** În Buffer (`list_ideas`, organizația „My organization”), ideile cu textul care începe cu „Newsletter:” din luna respectivă. Scrie-le în `content/newsletter/AAAA-LL.json`:
    `{"intro": "…" (opțional), "noutati": [{"titlu", "text", "link"}], "campanii": [{"titlu", "text", "link"}]}`.
    Doar ce a spus Alex sau ce e publicat pe site; nu inventa noutăți, cifre sau planuri. Articolele din categoria „Noutăți” intră automat.
-3. **Transparență.** Verifică că `content/transparenta.json` → `actualizat` e din luna care urmează celei raportate (după actualizarea de pe 5). Dacă nu e, nu amâna emailul, dar spune-i lui Alex; emailul afișează oricum data situației.
+3. **Transparență.** Verifică că `content/transparenta.json` → `actualizat` e din luna care urmează celei raportate (după actualizarea din extrasele trimise pe 1) și acoperă luna până în ultima zi. Dacă nu e, pregătește ciornele, dar recomandă-i lui Alex să aștepte cu ambele până se actualizează pagina.
 4. `python3 tools/newsletter.py AAAA-LL` → `tools/newsletter/out/newsletter-AAAA-LL.html` (nu se pune pe site). Citește avertizările afișate.
 5. **Audit**:
    - contabil: cele patru cifre și data sunt identice cu pagina /transparenta (aceleași etichete); nicio altă sumă;
