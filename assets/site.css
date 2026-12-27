@@ -834,7 +834,7 @@ section.home-art { padding: 64px 0 8px; }
 .art-pause .i-play, .art-pause.is-paused .i-pause { display: none; }
 .art-pause.is-paused .i-play { display: block; }
 @media (max-width: 900px) { .art-track { grid-auto-columns: calc((100% - 18px) / 2); } }
-@media (max-width: 600px) { .art-track { grid-auto-columns: 84%; } .home-art-lead { font-size: 17px; } }
+@media (max-width: 600px) { .art-track { grid-auto-columns: 84%; margin-inline: 0; } .home-art-lead { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .art-pause { display: none; } }
 .art-controls[hidden] { display: none; }
 section.home-links { padding: 56px 0 8px; }
