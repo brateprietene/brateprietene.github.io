@@ -326,9 +326,18 @@ def spatiere_320(b):
         for u in ('/', '/confidentialitate', '/povestea-lui-alex', '/redirectioneaza-3-5', '/articole/'):
             p2.goto(f'{BAZA}{u}?lang={limba}'); gata(p2)
             p2.add_style_tag(content='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}')
-            w = p2.evaluate("Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)))")
-            if w > 320:
-                rele.append(f'{limba} {u}: {w}px')
+            diagnostic = p2.evaluate("""() => {
+                const w = Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)));
+                const vinovati = [...document.querySelectorAll('body *')].map(e => {
+                    const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+                    return {e, right: Math.round(r.right * 10) / 10, left: Math.round(r.left * 10) / 10, width: Math.round(r.width * 10) / 10, position: c.position};
+                }).filter(x => x.width && x.right > innerWidth + 1 && x.position !== 'fixed')
+                  .sort((a, b) => b.right - a.right).slice(0, 4)
+                  .map(x => `${x.e.tagName.toLowerCase()}${x.e.id ? '#' + x.e.id : ''}${typeof x.e.className === 'string' && x.e.className ? '.' + x.e.className.trim().replace(/\\s+/g, '.') : ''} right=${x.right}px left=${x.left}px width=${x.width}px text=${(x.e.innerText || '').trim().slice(0, 70)}`);
+                return {w, vinovati};
+            }""")
+            if diagnostic['w'] > 320:
+                rele.append(f'{limba} {u}: {diagnostic["w"]}px; elemente: ' + ' | '.join(diagnostic['vinovati']))
     ok('320 px, cu spațiere mărită: nimic nu iese din ecran', not rele, '; '.join(rele))
 
 
@@ -741,7 +750,9 @@ def limbi_in_antet(b):
        and p.get_attribute('.lang-btn', 'aria-expanded') == 'true')
     p.keyboard.press('ArrowDown'); p.keyboard.press('ArrowDown'); pe = p.evaluate('document.activeElement.dataset.lang')
     p.keyboard.press('Escape'); inchis = not p.locator('.lang-lista').is_visible() and p.evaluate("document.activeElement.className") == 'lang-btn'
-    p.click('.lang-btn'); p.mouse.click(60, 600)
+    p.click('.lang-btn')
+    # Click pe spațiul liber din colțul principal, nu pe o coordonată fixă care poate nimeri un link/card.
+    p.locator('main').click(position={'x': 1, 'y': 1})
     ok('selectorul: săgeți, Escape (focusul revine pe buton), închidere la apăsare în afară', pe == 'en' and inchis and not p.locator('.lang-lista').is_visible())
     p.goto(BAZA + '/disclaimer?lang=ro'); gata(p); alege_limba(p, 'de'); p.wait_for_selector('html[lang="de"]', state='attached')
     ok('după alegere: aceeași pagină, lista închisă, codul nou', '/disclaimer' in p.url and p.locator('.lang-btn').inner_text().strip() == 'DE' and not p.locator('.lang-lista').is_visible(), p.url)
