@@ -86,14 +86,14 @@ Buffer este fluxul principal pentru calendar și publicare pe mai multe rețele.
 2. Orice schimbare de cod se face pe branch separat, pornit din versiunea curentă a lui `main`.
 3. Se deschide Pull Request; nu se face push direct în `main`.
 4. Se execută testele relevante și build-ul proiectului.
-5. Codex face review independent pe exact ultimul commit al PR-ului. Rezultatul trebuie să fie verificabil automat în GitHub (de exemplu check/status asociat SHA-ului); un comentariu liber de tip „LGTM” nu este suficient pentru auto-merge.
-6. Claude corectează problemele confirmate și reia testele și review-ul. Orice commit nou invalidează review-ul anterior până la reverificarea noului SHA.
+5. Codex face review independent manual pe exact ultimul commit al PR-ului, folosind fluxul local existent (`tools/review_codex.py`) într-o sesiune interactivă. Nu se folosește API OpenAI și nu se adaugă costuri API. Claude consemnează în PR rezultatul PASS/FAIL, SHA-ul verificat și observațiile relevante; nu inventează un rezultat dacă instrumentul nu a rulat.
+6. Claude corectează problemele confirmate și reia testele și review-ul. Orice commit nou invalidează review-ul anterior până la reverificarea noului SHA. Până când există un mecanism GitHub care poate impune automat condiția Codex, Claude activează auto-merge numai după ce a verificat manual PASS-ul Codex pentru SHA-ul curent și toate check-urile obligatorii sunt verzi.
 7. Claude clasifică riscul schimbării. Pentru riscurile transversale sau domeniile cu miză mare, cere audit independent ChatGPT înainte de merge.
-8. **PR-urile de rutină se pot auto-merge-ui în `main` fără aprobarea individuală a lui Alex**, numai dacă toate verificările obligatorii sunt verzi, Codex are un rezultat PASS verificabil pentru ultimul SHA, nu există observații blocking/high/critical nerezolvate, nu există conflicte și schimbarea nu intră într-o categorie rezervată aprobării umane.
+8. **PR-urile de rutină se pot auto-merge-ui în `main` fără aprobarea individuală a lui Alex**, numai după ce Claude a rulat/obținut review-ul manual Codex PASS pentru ultimul SHA și l-a consemnat în PR, toate verificările obligatorii sunt verzi, nu există observații blocking/high/critical nerezolvate, nu există conflicte și schimbarea nu intră într-o categorie rezervată aprobării umane.
 9. Pentru categoriile enumerate la secțiunea 6, Claude dezactivează/nu activează auto-merge și cere aprobarea explicită a lui Alex înainte de merge. Aprobarea pentru publicarea social media rămâne întotdeauna explicită.
 10. Claude îl informează pe Alex despre schimbările relevante, rezultatele verificărilor și excepțiile; informarea nu este o cerere de aprobare pentru fiecare PR de rutină.
 
-Auto-merge este o politică-țintă, nu o capacitate presupusă: poate fi folosit numai după ce setarea repository-ului, regulile pentru `main`, verificările obligatorii și rezultatul automat Codex au fost configurate și testate efectiv. Dacă oricare condiție nu este disponibilă sau verificabilă, PR-ul rămâne deschis și este escaladat pentru remedierea fluxului, nu este îmbinat printr-o scurtătură.
+Auto-merge este o politică-țintă, nu o capacitate presupusă: poate fi folosit numai după configurarea și testarea regulilor pentru `main` și a verificărilor obligatorii. Review-ul Codex rămâne manual, fără API plătit; Claude trebuie să îl ruleze și să confirme PASS pe SHA-ul curent înainte de a activa auto-merge. Dacă regulile GitHub nu sunt configurate/verificabile, review-ul nu a rulat sau oricare condiție nu este îndeplinită, PR-ul rămâne deschis și nu este îmbinat printr-o scurtătură.
 
 ## 6. Decizii care necesită aprobarea explicită a lui Alex
 
