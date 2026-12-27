@@ -191,7 +191,8 @@ def pagini(articole, l, traduse):
     def nota_lb(cale, tradus):
         # se vede doar când meniul e în altă limbă decât articolul (în română, textul e gol)
         if l == 'en':  # se vede doar în /de/articole/, unde textul articolelor e în engleză
-            return '<p class="art-lang" data-i18n="art.deNote"></p>'
+            return (f'<p class="art-lang art-de"><span data-i18n="art.deNote"></span> '
+                    f'<a href="/articole/{cale}" hreflang="ro" data-i18n="art.readRo">Citește în română</a></p>')
         if tradus:
             return f'<a class="art-lang" href="/en/articole/{cale}" data-i18n-link="/articole/{cale}" hreflang="en" data-i18n="art.readEn"></a>'
         return '<p class="art-lang" data-i18n="art.onlyRo"></p>'
@@ -350,7 +351,7 @@ def main():
         '      </div>\n'
         '      <p class="home-art-lead" data-i18n="art.lead">Informații despre sănătate pe înțelesul tuturor: '
         'prevenție, depistare, tratamente și nutriție, cu surse citate.</p>\n'
-        '      <p class="art-lang" data-i18n="art.deNote"></p>\n'
+        '      <p class="art-lang art-de" data-i18n="art.deNote"></p>\n'
         '      <div class="art-carousel" aria-roledescription="carusel" data-i18n-attr="aria-roledescription:art.carousel">\n'
         '        <ul class="art-list art-track" id="art-track" lang="ro">\n        ' + carduri + '\n        </ul>\n'
         '        <div class="art-controls" hidden>\n'

@@ -204,6 +204,12 @@ def hreflang(b):
     ok('RO /acc: hreflang ro,en,de,x-default', hl == 'ro,en,de,x-default', hl)
 
 
+def alege_limba(p, l):
+    """Schimbă limba din antet, ca un vizitator: din lista selectorului (telefon, tabletă) sau de pe steaguri (ecran lat)"""
+    if p.locator('.lang-btn').is_visible(): p.click('.lang-btn')
+    p.click(f'.lang-lista button[data-lang="{l}"]')
+
+
 @test
 def articole_limbi(b):
     """Articolele în engleză (/en/articole/): text, titlu, date structurate, căutare, schimbarea limbii; /proiect fără ?p= are H1 și titlu tradus"""
@@ -243,15 +249,15 @@ def articole_limbi(b):
        and p.locator('#art-track img').first.get_attribute('src').endswith('-card-en.webp'))
     # germana: meniul în germană, articolul în engleză, cu notă; în Google contează doar adresa din /en/
     p.goto(BAZA + '/articole/cancerul-in-lume?lang=de'); p.wait_for_url('**/de/articole/cancerul-in-lume'); gata(p)
-    d = p.evaluate("""() => ({l: document.documentElement.lang, m: document.querySelector('main').lang, n: document.querySelector('.art-lang').lang, h: document.querySelector('h1').textContent,
+    d = p.evaluate("""() => ({l: document.documentElement.lang, m: document.querySelector('main').lang, n: document.querySelector('.art-lang [data-i18n]').lang, h: document.querySelector('h1').textContent,
         nota: document.querySelector('.art-lang').textContent, can: document.querySelector('link[rel=canonical]').href, meniu: document.querySelector('.main-nav [data-i18n="nav.articles"]').textContent})""")
     ok('DE articol: meniu în germană, text în engleză marcat ca atare, notă, adresa canonică în /en/', d['l'] == 'de' and d['m'] == 'en' and d['n'] == 'de' and d['h'].startswith('Cancer worldwide')
-       and 'nur auf Rumänisch und Englisch' in d['nota'] and d['can'] == 'https://brateprietene.ro/en/articole/cancerul-in-lume' and d['meniu'] == 'Artikel', str(d))
+       and 'nur auf Rumänisch und Englisch' in d['nota'] and p.locator('.art-de a').get_attribute('href') == '/articole/cancerul-in-lume' and d['can'] == 'https://brateprietene.ro/en/articole/cancerul-in-lume' and d['meniu'] == 'Artikel', str(d))
     ok('DE articol: linkurile spre alte articole rămân în /de/', p.locator('.art-more a:not([href^="/de/articole/"])').count() == 0 and p.locator('.art-more a').count() == 3)
     p.goto(BAZA + '/de/articole/'); gata(p); p.fill('#at-q', 'smoking'); p.wait_for_timeout(300)
     ok('DE lista: nota și căutarea în engleză', p.locator('.art-lang').is_visible() and 'Quitting smoking' in p.locator('.at-item:visible .at-title').first.inner_text())
     p.goto(BAZA + '/de/articole/cancerul-in-lume'); gata(p)
-    p.click('.lang-switch button[data-lang="ro"]'); p.wait_for_url(BAZA + '/articole/cancerul-in-lume'); gata(p)
+    alege_limba(p, 'ro'); p.wait_for_url(BAZA + '/articole/cancerul-in-lume'); gata(p)
     ok('DE articol → RO: aceeași pagină, în română, fără notă', p.locator('h1').inner_text().startswith('Cancerul în lume') and not p.locator('.art-lang').is_visible())
     ok('articole EN și DE: fără erori JS', not erori, '; '.join(erori))
     p.goto(BAZA + '/proiect?lang=de'); gata(p)
@@ -400,7 +406,7 @@ def pagini_en_de(b):
                 erori_l.append(u)
         ok('paginile /en/ și /de/: limba și titlul H1 corecte', not erori_l, ', '.join(erori_l))
         p.goto(BAZA + '/en/acc'); gata(p)
-        p.click('.lang-switch button[data-lang="ro"]'); gata(p)
+        alege_limba(p, 'ro'); gata(p)
         ok('comutarea limbii pe /en/acc duce la /acc în română', p.url.rstrip('/').endswith('/acc') and p.evaluate('document.documentElement.lang') == 'ro', p.url)
         p.evaluate("localStorage.setItem('lang','ro')")
 
@@ -693,32 +699,54 @@ def navigare(b):
     p.locator('a[data-i18n="helpcta.button"]').first.click(); gata(p)
     ok('prima pagină → Cere sprijin', '/cere-sprijin' in p.url, p.url)
     p.goto(BAZA + '/'); gata(p)
-    p.click('.lang-switch button[data-lang="en"]'); gata(p)
+    alege_limba(p, 'en'); gata(p)
     p.locator('header a[href*="transparenta"]').first.click(); gata(p)
     ok('limba aleasă (EN) se păstrează la navigare', p.evaluate('document.documentElement.lang') == 'en', p.url)
-    p.click('.lang-switch button[data-lang="ro"]'); gata(p)
+    alege_limba(p, 'ro'); gata(p)
     ok('fără erori JS (navigare)', not erori, '; '.join(erori))
     ctx.close()
 
 
 @test
 def limbi_in_antet(b):
-    """Pe telefon limbile se văd în antet, fără să deschizi meniul; la derulare se ascund și reapar cu meniul deschis"""
+    """Selectorul de limbă: pe telefon și tabletă buton cu glob și listă, pe ecran lat steagurile; tastatură, Escape, pagina curentă"""
     ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 740})
     rele = []
     for l in ('ro', 'en', 'de'):
-        for w in (320, 360, 390, 560, 768, 1220):
+        for w in (320, 340, 341, 360, 374, 375, 390, 399, 400, 412, 430, 480, 481, 560, 561, 700, 701, 768, 1220):
             p.set_viewport_size({'width': w, 'height': 740}); p.goto(f'{BAZA}/?lang={l}'); gata(p)
-            r = p.evaluate("""() => { const c = (s) => document.querySelector('header ' + s).getBoundingClientRect(), L = c('.lang-switch');
-                const lovit = ['.brand', '.nav-donate', '.menu-toggle'].filter((s) => { const x = c(s); return x.left < L.right - 1 && x.right > L.left + 1 && x.top < L.bottom - 1 && x.bottom > L.top + 1; });
-                const mici = [...document.querySelectorAll('.lang-switch button')].filter((b) => { const x = b.getBoundingClientRect(); return x.width < 24 || x.height < 24; }).length;
-                return { ok: L.width > 0 && L.right <= innerWidth && !lovit.length && !mici, h: c('.wrap').height, lovit, mici, d: document.documentElement.scrollWidth - innerWidth }; }""")
-            if not r['ok'] or r['d'] > 0: rele.append(f'{l} {w}: {r}')
-    ok('limbile sunt vizibile în antet, fără suprapuneri, de la 320 la 1220 px (RO/EN/DE)', not rele, '; '.join(rele))
+            p.click('.lang-btn')
+            r = p.evaluate("""() => { const e = (s) => document.querySelector('header ' + s), c = (s) => e(s).getBoundingClientRect(), W = e('.wrap'), cs = getComputedStyle(W), m = c('.lang-lista');
+                const rand = ['.brand', '.nav-donate', '.lang-btn', '.menu-toggle'].map(c), margine = W.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+                const nume = document.createRange(); nume.selectNodeContents(e('.brand span'));
+                const gresit = [];
+                rand.forEach((x, i) => { if (i && (x.left < rand[i - 1].right + 3 || Math.abs((x.top + x.bottom) - (rand[1].top + rand[1].bottom)) > 4)) gresit.push('rândul ' + i); if (i && (x.width < 44 || x.height < 43.5)) gresit.push('sub 44 px ' + i); });
+                if (rand[3].right > margine + 1) gresit.push('iese din antet');
+                if (nume.getBoundingClientRect().right > rand[1].left) gresit.push('numele sub buton');
+                if (m.left < 0 || m.right > innerWidth || m.bottom > innerHeight) gresit.push('lista iese din ecran');
+                if ([...document.querySelectorAll('.lang-lista button')].some((b) => b.getBoundingClientRect().height < 44)) gresit.push('opțiune sub 44 px');
+                if ([...document.querySelectorAll('header .flag')].some((x) => x.getBoundingClientRect().width)) gresit.push('steag');
+                if (document.documentElement.scrollWidth > innerWidth) gresit.push('derulare laterală');
+                return gresit; }""")
+            if r: rele.append(f'{l} {w}: {r}')
+    ok('selectorul de limbă: un singur rând, 44 px, fără suprapuneri, de la 320 la 1220 px (RO/EN/DE)', not rele, '; '.join(rele))
     p.set_viewport_size({'width': 390, 'height': 740}); p.goto(BAZA + '/?lang=ro'); gata(p)
-    p.evaluate('window.scrollTo(0, 900)'); p.wait_for_timeout(500)
-    a = p.locator('.lang-switch').is_visible(); p.click('.menu-toggle'); p.wait_for_timeout(200)
-    ok('telefon, la derulare: limbile se ascund și reapar cu meniul deschis', not a and p.locator('.lang-switch').is_visible() and not erori, str(erori))
+    ok('selectorul închis: glob, codul limbii, nume pentru cititoarele de ecran', p.locator('.lang-btn').inner_text().strip() == 'RO' and p.locator('.lang-glob').is_visible()
+       and p.get_attribute('.lang-btn', 'aria-label') == 'Limba: RO, Română' and not p.locator('.lang-lista').is_visible())
+    p.focus('.lang-btn'); p.keyboard.press('Enter')
+    ok('selectorul deschis: limbile în denumirea lor, cea activă bifată', p.locator('.lang-lista button:visible').all_inner_texts() == ['Română', 'English', 'Deutsch']
+       and p.locator('.lang-lista [aria-current]').inner_text() == 'Română' and p.locator('.lang-bifa').evaluate_all("(b) => b.filter((x) => getComputedStyle(x).visibility === 'visible').length") == 1
+       and p.get_attribute('.lang-btn', 'aria-expanded') == 'true')
+    p.keyboard.press('ArrowDown'); p.keyboard.press('ArrowDown'); pe = p.evaluate('document.activeElement.dataset.lang')
+    p.keyboard.press('Escape'); inchis = not p.locator('.lang-lista').is_visible() and p.evaluate("document.activeElement.className") == 'lang-btn'
+    p.click('.lang-btn'); p.mouse.click(60, 600)
+    ok('selectorul: săgeți, Escape (focusul revine pe buton), închidere la apăsare în afară', pe == 'en' and inchis and not p.locator('.lang-lista').is_visible())
+    p.goto(BAZA + '/disclaimer?lang=ro'); gata(p); alege_limba(p, 'de'); p.wait_for_selector('html[lang="de"]', state='attached')
+    ok('după alegere: aceeași pagină, lista închisă, codul nou', '/disclaimer' in p.url and p.locator('.lang-btn').inner_text().strip() == 'DE' and not p.locator('.lang-lista').is_visible(), p.url)
+    p.goto(BAZA + '/en/transparenta'); gata(p); alege_limba(p, 'de'); p.wait_for_url('**/de/transparenta')
+    ok('EN → DE: rămâne pe aceeași pagină', p.url.endswith('/de/transparenta'), p.url)
+    p.set_viewport_size({'width': 1280, 'height': 740}); p.goto(BAZA + '/?lang=ro'); gata(p)
+    ok('ecran lat: cele trei steaguri, ca înainte', not p.locator('.lang-btn').is_visible() and p.locator('.lang-lista .flag:visible').count() == 3 and not erori, str(erori))
     ctx.close()
 
 

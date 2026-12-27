@@ -318,11 +318,7 @@
         const articol = /\/articole\/[^/]+$/.test(location.pathname);
         desc.content = limba === 'ro' || articol ? desc.dataset.ro : ((cheiePag && t(cheiePag + '.desc')) || t('meta.description'));
       }
-      document.querySelectorAll('.lang-switch button').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.lang === limba));
-      });
-      const nav = document.querySelector('.lang-switch');
-      if (nav) nav.setAttribute('aria-label', t('lang.label'));
+      afiseazaLimba();
       // Linkurile interne păstrează limba aleasă
       document.querySelectorAll('a[data-i18n-link]').forEach((a) => { a.href = link(a.getAttribute('data-i18n-link')); });
     }
@@ -363,17 +359,53 @@
     incarcaDict(noua);
   }
 
+  // Selectorul de limbă din antet. Pe telefon și tabletă: buton cu glob, codul limbii și o listă care se deschide.
+  // Pe ecran lat (peste 1220 px), aceeași listă se vede direct, cu steaguri (assets/site.css).
+  const GLOB = '<svg class="lang-glob" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></g></svg>';
+  const SAGEATA = '<svg class="lang-sageata" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BIFA = '<svg class="lang-bifa" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function afiseazaLimba() {
+    const m = document.querySelector('.lang-switch');
+    if (!m) return;
+    m.setAttribute('aria-label', t('lang.label'));
+    m.querySelector('.lang-cod').textContent = limba.toUpperCase();
+    m.querySelector('.lang-btn').setAttribute('aria-label', `${t('lang.label')}: ${limba.toUpperCase()}, ${NUME[limba]}`);
+    m.querySelectorAll('[data-lang]').forEach((x) => { if (x.dataset.lang === limba) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  }
+
   function comutator() {
     const loc = document.querySelector('header .lang-slot') || document.querySelector('header .wrap');
     if (!loc || loc.querySelector('.lang-switch')) return;
-    const nav = document.createElement('nav');
-    nav.className = 'lang-switch';
-    nav.innerHTML = LIMBI.map((l) => `<button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}" aria-label="${NUME[l]}" aria-pressed="false">${STEAG[l]}<span>${l.toUpperCase()}</span></button>`).join('');
-    nav.addEventListener('click', (e) => {
+    const m = document.createElement('div');
+    m.className = 'lang-switch';
+    m.setAttribute('role', 'group');
+    m.innerHTML = `<button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-lista">${GLOB}<span class="lang-cod"></span>${SAGEATA}</button><ul class="lang-lista" id="lang-lista">`
+      + LIMBI.map((l) => `<li><button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}">${BIFA}${STEAG[l]}<span class="lang-nume">${NUME[l]}</span></button></li>`).join('') + '</ul>';
+    const buton = m.querySelector('.lang-btn');
+    const optiuni = [...m.querySelectorAll('[data-lang]')];
+    const deschis = () => buton.getAttribute('aria-expanded') === 'true';
+    const deschide = (da) => buton.setAttribute('aria-expanded', String(da)); // lista se arată din CSS
+    buton.addEventListener('click', () => deschide(!deschis()));
+    m.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-lang]');
-      if (b) seteaza(b.dataset.lang);
+      if (!b) return;
+      if (deschis()) { deschide(false); buton.focus(); }
+      seteaza(b.dataset.lang);
     });
-    loc.appendChild(nav);
+    document.addEventListener('click', (e) => { if (!m.contains(e.target)) deschide(false); });
+    m.addEventListener('focusout', (e) => { if (e.relatedTarget && !m.contains(e.relatedTarget)) deschide(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && deschis()) { deschide(false); buton.focus(); } });
+    // săgețile sus și jos, ca într-o listă; Tab și Enter merg oricum
+    m.addEventListener('keydown', (e) => {
+      if (!['ArrowDown', 'ArrowUp'].includes(e.key) || !buton.offsetParent) return;
+      e.preventDefault();
+      const i = optiuni.indexOf(document.activeElement), n = optiuni.length;
+      if (!deschis()) deschide(true);
+      optiuni[i < 0 ? (e.key === 'ArrowDown' ? 0 : n - 1) : (i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n].focus();
+    });
+    loc.appendChild(m);
+    afiseazaLimba();
   }
 
   window.I18N = {

@@ -113,6 +113,7 @@
   'art.onlyRo': 'Dieser Artikel ist vorerst nur auf Rumänisch verfügbar.',
   'art.readEn': 'Auf Englisch lesen',
   'art.deNote': 'Die Artikel gibt es nur auf Rumänisch und Englisch. Hier lesen Sie die englische Fassung.',
+  'art.readRo': 'Auf Rumänisch lesen',
   'art.crumbs': 'Sie sind hier',
   'art.home': 'Startseite',
   'art.more': 'Weitere Artikel',

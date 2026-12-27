@@ -71,6 +71,7 @@ JS = r"""
     });
     doc.querySelector(s).innerHTML = h;
   });
+  if (l === 'en') doc.querySelectorAll('.art-de').forEach((el) => el.remove()); // nota despre articole e doar pentru germană
   // cardurile cu articole de pe prima pagină, ca în assets/carusel.js: titlul și coperta în engleză; fără traducere, cardul lipsește
   doc.querySelectorAll('.art-track').forEach((ul) => {
     ul.setAttribute('lang', 'en');
