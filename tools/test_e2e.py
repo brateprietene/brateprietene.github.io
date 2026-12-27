@@ -205,7 +205,7 @@ def hreflang(b):
 
 
 def alege_limba(p, l):
-    """Schimbă limba din antet, ca un vizitator: din lista selectorului (telefon, tabletă) sau de pe steaguri (ecran lat)"""
+    """Schimbă limba din antet, ca un vizitator: din lista selectorului (telefon, tabletă) sau de pe coduri (ecran lat)"""
     if p.locator('.lang-btn').is_visible(): p.click('.lang-btn')
     p.click(f'.lang-lista button[data-lang="{l}"]')
 
@@ -709,7 +709,7 @@ def navigare(b):
 
 @test
 def limbi_in_antet(b):
-    """Selectorul de limbă: pe telefon și tabletă buton cu glob și listă, pe ecran lat steagurile; tastatură, Escape, pagina curentă"""
+    """Selectorul de limbă: pe telefon și tabletă buton cu codul limbii și listă, pe ecran lat RO, EN, DE; fără steaguri; tastatură, Escape, pagina curentă"""
     ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 740})
     rele = []
     for l in ('ro', 'en', 'de'):
@@ -717,25 +717,27 @@ def limbi_in_antet(b):
             p.set_viewport_size({'width': w, 'height': 740}); p.goto(f'{BAZA}/?lang={l}'); gata(p)
             p.click('.lang-btn')
             r = p.evaluate("""() => { const e = (s) => document.querySelector('header ' + s), c = (s) => e(s).getBoundingClientRect(), W = e('.wrap'), cs = getComputedStyle(W), m = c('.lang-lista');
-                const rand = ['.brand', '.nav-donate', '.lang-btn', '.menu-toggle'].map(c), margine = W.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+                const rand = ['.brand', '.nav-donate', '.lang-btn', '.menu-toggle'].map(c).filter((x) => x.width), margine = W.getBoundingClientRect().right - parseFloat(cs.paddingRight);
                 const nume = document.createRange(); nume.selectNodeContents(e('.brand span'));
                 const gresit = [];
                 rand.forEach((x, i) => { if (i && (x.left < rand[i - 1].right + 3 || Math.abs((x.top + x.bottom) - (rand[1].top + rand[1].bottom)) > 4)) gresit.push('rândul ' + i); if (i && (x.width < 44 || x.height < 43.5)) gresit.push('sub 44 px ' + i); });
-                if (rand[3].right > margine + 1) gresit.push('iese din antet');
+                if (rand.at(-1).right > margine + 1) gresit.push('iese din antet');
                 if (nume.getBoundingClientRect().right > rand[1].left) gresit.push('numele sub buton');
+                if ((innerWidth <= 760) !== (rand.length === 3)) gresit.push('Donează în antet');
+                if (c('.brand img').height < 42) gresit.push('logo mic');
                 if (m.left < 0 || m.right > innerWidth || m.bottom > innerHeight) gresit.push('lista iese din ecran');
                 if ([...document.querySelectorAll('.lang-lista button')].some((b) => b.getBoundingClientRect().height < 44)) gresit.push('opțiune sub 44 px');
-                if ([...document.querySelectorAll('header .flag')].some((x) => x.getBoundingClientRect().width)) gresit.push('steag');
+                if ([...document.querySelectorAll('header .flag, .lang-glob')].length) gresit.push('steag sau glob');
                 if (document.documentElement.scrollWidth > innerWidth) gresit.push('derulare laterală');
                 return gresit; }""")
             if r: rele.append(f'{l} {w}: {r}')
     ok('selectorul de limbă: un singur rând, 44 px, fără suprapuneri, de la 320 la 1220 px (RO/EN/DE)', not rele, '; '.join(rele))
     p.set_viewport_size({'width': 390, 'height': 740}); p.goto(BAZA + '/?lang=ro'); gata(p)
-    ok('selectorul închis: glob, codul limbii, nume pentru cititoarele de ecran', p.locator('.lang-btn').inner_text().strip() == 'RO' and p.locator('.lang-glob').is_visible()
+    ok('selectorul închis: codul limbii și nume pentru cititoarele de ecran', p.locator('.lang-btn').inner_text().strip() == 'RO'
        and p.get_attribute('.lang-btn', 'aria-label') == 'Limba: RO, Română' and not p.locator('.lang-lista').is_visible())
     p.focus('.lang-btn'); p.keyboard.press('Enter')
-    ok('selectorul deschis: limbile în denumirea lor, cea activă bifată', p.locator('.lang-lista button:visible').all_inner_texts() == ['Română', 'English', 'Deutsch']
-       and p.locator('.lang-lista [aria-current]').inner_text() == 'Română' and p.locator('.lang-bifa').evaluate_all("(b) => b.filter((x) => getComputedStyle(x).visibility === 'visible').length") == 1
+    ok('selectorul deschis: limbile în denumirea lor, cea activă bifată', p.locator('.lang-lista button:visible').all_inner_texts() == ['RO · Română', 'EN · English', 'DE · Deutsch']
+       and p.locator('.lang-lista [aria-current]').inner_text() == 'RO · Română' and p.locator('.lang-bifa').evaluate_all("(b) => b.filter((x) => getComputedStyle(x).visibility === 'visible').length") == 1
        and p.get_attribute('.lang-btn', 'aria-expanded') == 'true')
     p.keyboard.press('ArrowDown'); p.keyboard.press('ArrowDown'); pe = p.evaluate('document.activeElement.dataset.lang')
     p.keyboard.press('Escape'); inchis = not p.locator('.lang-lista').is_visible() and p.evaluate("document.activeElement.className") == 'lang-btn'
@@ -746,7 +748,35 @@ def limbi_in_antet(b):
     p.goto(BAZA + '/en/transparenta'); gata(p); alege_limba(p, 'de'); p.wait_for_url('**/de/transparenta')
     ok('EN → DE: rămâne pe aceeași pagină', p.url.endswith('/de/transparenta'), p.url)
     p.set_viewport_size({'width': 1280, 'height': 740}); p.goto(BAZA + '/?lang=ro'); gata(p)
-    ok('ecran lat: cele trei steaguri, ca înainte', not p.locator('.lang-btn').is_visible() and p.locator('.lang-lista .flag:visible').count() == 3 and not erori, str(erori))
+    d = p.evaluate("""() => ({ b: [...document.querySelectorAll('.lang-lista button')].map((x) => x.textContent), a: getComputedStyle(document.querySelector('.lang-lista [aria-current]')).backgroundColor,
+        l: [...document.querySelectorAll('.lang-lista button')].map((x) => Math.round(x.getBoundingClientRect().width)), don: document.querySelector('header .nav-donate').offsetWidth > 0, m: document.querySelector('.nav-donate-meniu').offsetWidth })""")
+    ok('ecran lat: RO, EN, DE direct în antet, limba activă pe albastru, „Donează” la locul lui', not p.locator('.lang-btn').is_visible() and d['b'] == ['RO · Română', 'EN · English', 'DE · Deutsch']
+       and d['a'] == 'rgb(21, 69, 111)' and max(d['l']) < 60 and d['don'] and d['m'] == 0 and not erori, str(d) + str(erori))
+    ctx.close()
+
+
+@test
+def doneaza_pe_telefon(b):
+    """Pe telefon: „Donează” în meniu pe orice pagină și în banda de jos pe prima pagină și la articole; banda nu acoperă finalul paginii"""
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 740})
+    rele = []
+    for u in ('/', '/de/', '/articole/cancerul-in-lume', '/en/articole/cancerul-in-lume', '/de/articole/cancerul-in-lume', '/de/articole/', '/acc', '/de/transparenta'):
+        p.goto(BAZA + u); gata(p)
+        if '/articole/' in u or u in ('/', '/de/'):
+            if p.locator('.donate-bara').is_visible(): rele.append(u + ': banda se vede din prima')
+            p.evaluate("(document.querySelector('#articole') || { scrollIntoView: () => window.scrollTo({top: 1100, behavior: 'instant'}) }).scrollIntoView({behavior: 'instant'})"); p.wait_for_timeout(450)  # pe prima pagină banda se ascunde cât se văd opțiunile de donație
+            z = p.evaluate("(() => { const x = document.querySelector('.donate-bara').getBoundingClientRect(), y = document.querySelector('.mobile-donate').getBoundingClientRect(); return [Math.round(x.bottom), x.height, y.height, y.right <= innerWidth]; })()")
+            if not p.locator('.donate-bara').is_visible() or z[0] != 740 or z[1] > 70 or z[2] < 44 or not z[3]: rele.append(f'{u}: {z}')
+            p.evaluate("document.querySelector('.donate-bara ~ footer, footer').scrollIntoView({behavior: 'instant'})"); p.wait_for_timeout(450)
+            if p.locator('.donate-bara').is_visible(): rele.append(u + ': banda acoperă subsolul')
+            p.evaluate("window.scrollTo({top: 0, behavior: 'instant'})"); p.wait_for_timeout(450)
+        p.click('.menu-toggle')
+        m = p.locator('.nav-donate-meniu')
+        if not m.is_visible() or not m.get_attribute('href').endswith('#sustine') or m.bounding_box()['height'] < 44: rele.append(u + ': lipsește din meniu')
+    ok('telefon: „Donează” în meniu peste tot, bandă jos pe prima pagină și la articole', not rele and not erori, '; '.join(rele + erori))
+    p.goto(BAZA + '/de/articole/cancerul-in-lume'); gata(p); p.evaluate("window.scrollTo({top: 1100, behavior: 'instant'})"); p.wait_for_timeout(450)
+    p.click('.mobile-donate'); p.wait_for_url('**/de/#sustine'); gata(p)
+    ok('articol în germană → „Spenden”: opțiunile de donație, în germană', p.locator('#sustine').is_visible() and p.evaluate('document.documentElement.lang') == 'de', p.url)
     ctx.close()
 
 

@@ -201,12 +201,6 @@
   };
 
   const NUME = { ro: 'Română', en: 'English', de: 'Deutsch' };
-  // Steaguri desenate (emoji-urile cu steaguri nu apar pe Windows)
-  const STEAG = {
-    ro: '<svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
-    en: '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fuk2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fuk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fuk2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
-    de: '<svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>'
-  };
   const original = new Map(); // element → { html, attrs }
   const ascultatori = [];
 
@@ -359,9 +353,8 @@
     incarcaDict(noua);
   }
 
-  // Selectorul de limbă din antet. Pe telefon și tabletă: buton cu glob, codul limbii și o listă care se deschide.
-  // Pe ecran lat (peste 1220 px), aceeași listă se vede direct, cu steaguri (assets/site.css).
-  const GLOB = '<svg class="lang-glob" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></g></svg>';
+  // Selectorul de limbă din antet. Pe telefon și tabletă: buton cu codul limbii și o listă care se deschide.
+  // Pe ecran lat (peste 1220 px), din aceeași listă se văd direct codurile RO, EN, DE (assets/site.css). Fără steaguri: cerut de Alex.
   const SAGEATA = '<svg class="lang-sageata" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BIFA = '<svg class="lang-bifa" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -380,8 +373,8 @@
     const m = document.createElement('div');
     m.className = 'lang-switch';
     m.setAttribute('role', 'group');
-    m.innerHTML = `<button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-lista">${GLOB}<span class="lang-cod"></span>${SAGEATA}</button><ul class="lang-lista" id="lang-lista">`
-      + LIMBI.map((l) => `<li><button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}">${BIFA}${STEAG[l]}<span class="lang-nume">${NUME[l]}</span></button></li>`).join('') + '</ul>';
+    m.innerHTML = `<button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-lista"><span class="lang-cod"></span>${SAGEATA}</button><ul class="lang-lista" id="lang-lista">`
+      + LIMBI.map((l) => `<li><button type="button" data-lang="${l}" lang="${l}" title="${NUME[l]}">${BIFA}<span class="lang-optiune">${l.toUpperCase()}<span class="lang-nume"> · ${NUME[l]}</span></span></button></li>`).join('') + '</ul>';
     const buton = m.querySelector('.lang-btn');
     const optiuni = [...m.querySelectorAll('[data-lang]')];
     const deschis = () => buton.getAttribute('aria-expanded') === 'true';
