@@ -360,8 +360,6 @@ def spatiere_320(b):
 
 
 @test
-
-@test
 def proiecte_in_html(b):
     """„Despre noi”: cardul proiectului e în HTML (se citește și fără JavaScript) și se traduce"""
     ctx2, p2, _, _ = pagina_noua(b, java_script_enabled=False)
