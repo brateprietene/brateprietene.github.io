@@ -1244,3 +1244,6 @@ header .main-nav > a.nav-donate-meniu { display: none; }
 header, header.scrolled { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 main, footer { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .float-donate { margin-bottom: env(safe-area-inset-bottom); margin-right: env(safe-area-inset-right); }
+
+/* Caruselul are propria zonă de derulare; nu lăsăm marginile sale să lărgească pagina pe ecrane înguste. */
+.art-carousel { min-width: 0; max-width: 100%; overflow-x: clip; }
