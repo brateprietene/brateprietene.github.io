@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Publică ramura curentă, după ce Alex a spus da: push, pull request, squash merge, apoi așteaptă până e live.
+"""Deschide un Pull Request pentru ramura curentă; nu face niciodată merge direct.
 
     python3 tools/publica.py "Titlul" [fișier-cu-descrierea.md]
 
-Se oprește dacă ramura e main, dacă sunt modificări nesalvate sau dacă main are ceva ce ramura nu are.
-Nu face force push și nu publică altceva decât commiturile din ramură."""
+Merge-ul este responsabilitatea regulilor GitHub (checks obligatorii, review Codex
+verificabil și auto-merge). Până când aceste protecții sunt configurate, PR-ul
+rămâne deschis. Nu face force push și nu publică direct în main."""
 import json, subprocess, sys, time
 
 REPO = 'brateprietene/brateprietene.github.io'
@@ -27,18 +28,7 @@ if r('git', 'status', '--porcelain'):
 r('git', 'fetch', '-q', 'origin')
 if r('git', 'log', '--oneline', 'HEAD..origin/main'):
     sys.exit('✗ În main a apărut ceva nou. Adu-l întâi în ramură și rulează din nou testele.')
-t = time.time()
-r('git', 'push', '-q', '-u', 'origin', ramura)
 n = json.loads(r('gh', 'api', f'repos/{REPO}/pulls', '-f', f'title={titlu}', '-f', f'head={ramura}', '-f', 'base=main', '-f', f'body={corp}'))['number']
-sha = json.loads(r('gh', 'api', '-X', 'PUT', f'repos/{REPO}/pulls/{n}/merge', '-f', 'merge_method=squash'))['sha']
-print(f'PR {n} unit: {sha[:7]}', flush=True)
-while time.time() - t < 540:
-    time.sleep(6)
-    rulari = json.loads(r('gh', 'run', 'list', '-R', REPO, '-c', sha, '--json', 'name,status,conclusion', gol=True) or '[]')
-    if any(x['name'] == 'Publicare site' for x in rulari) and all(x['status'] == 'completed' for x in rulari):
-        break
-for x in rulari:
-    print(f"{x['name']}: {x['conclusion'] or x['status']}")
-bun = any(x['name'] == 'Publicare site' and x['conclusion'] == 'success' for x in rulari)
-print(('✓ Live și verificat' if bun else '✗ Publicarea nu s-a terminat cu bine') + f' ({time.time() - t:.0f} s)')
-sys.exit(0 if bun else 1)
+pr = json.loads(r('gh', 'api', f'repos/{REPO}/pulls/{n}'))
+print(f"✓ PR #{n} creat: {pr['html_url']}")
+print("Nu s-a făcut merge. GitHub va putea aplica auto-merge numai după configurarea verificărilor obligatorii și a protecției pentru main.")
