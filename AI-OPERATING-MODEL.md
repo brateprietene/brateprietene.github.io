@@ -43,11 +43,12 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 - Nu implementează corecturi, nu face merge și nu publică în rolul de reviewer.
 - Nu este considerat că a rulat review-ul dacă instrumentul nu a executat efectiv verificarea.
 
-### ChatGPT — consultant și verificare independentă la cerere
+### ChatGPT — auditor independent de linia a doua
 
-- Poate furniza audituri independente, analiză critică, cercetare și o a doua opinie pentru Claude sau Alex.
-- Nu este coordonatorul operațional și nu este o dependență obligatorie pentru activitatea curentă.
-- Poate folosi conectorii disponibili în această sesiune, dar nu trebuie presupus că are acces la conversația istorică Claude sau că poate transmite automat instrucțiuni în Claude.
+- Are un rol activ de control al calității, nu doar unul reactiv. Claude trebuie să solicite o verificare independentă ChatGPT când identifică riscuri transversale, medicale, juridice, financiare, donații, securitate/confidențialitate, arhitectură, strategie, reputație sau conținut cu impact mare, precum și la audituri periodice relevante.
+- ChatGPT verifică selectiv deciziile și livrabilele cu miză ridicată, contestă presupunerile și semnalează riscuri omise. Nu dublează review-ul obișnuit de cod al Codex.
+- ChatGPT poate folosi conectorii disponibili în sesiunea sa, dar nu are implicit acces la conversația istorică Claude și nu poate fi presupus că se poate trezi singur, monitoriza permanent GitHub/Buffer sau fi apelat automat de Claude.
+- Orice invocare automată între agenți trebuie demonstrată printr-o integrare funcțională, verificată și aprobată; nu se presupune că există și nu se activează API-uri plătite fără aprobarea lui Alex.
 - Nu înlocuiește sursele primare, verificarea umană sau review-ul tehnic.
 
 ## 3. Instrumente și sursa adevărului
@@ -60,7 +61,7 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 | Muse | Producție social media | Specialist, nu coordonator |
 | Buffer | Calendar și flux de publicare | Sursa centrală pentru postările programate |
 | Meta Business Suite | Inbox, comentarii și funcții native Meta | Se folosește complementar, nu ca al doilea calendar editorial |
-| ChatGPT | Audit și a doua opinie | La cerere, nu ca punct de intrare implicit |
+| ChatGPT | Audit independent de linia a doua | Activat selectiv de Claude la pragurile de risc și periodic; nu monitorizează autonom în fundal |
 
 Regulile, deciziile durabile și procedurile comune se documentează în repository. Conversațiile agenților sunt context de lucru, nu sursă unică pentru politici. Când apare o decizie nouă, Claude actualizează documentația relevantă prin Pull Request, fără a rescrie retroactiv istoricul.
 
@@ -85,12 +86,14 @@ Buffer este fluxul principal pentru calendar și publicare pe mai multe rețele.
 2. Orice schimbare de cod se face pe branch separat, pornit din versiunea curentă a lui `main`.
 3. Se deschide Pull Request; nu se face push direct în `main`.
 4. Se execută testele relevante și build-ul proiectului.
-5. Codex face review independent când este disponibil; observațiile se verifică, nu se acceptă automat.
-6. Claude corectează problemele confirmate și reia testele.
-7. Se verifică dacă schimbarea afectează date, plăți, securitate, confidențialitate, conținut medical/juridic sau funcționarea donațiilor.
-8. Alex este informat despre schimbări, teste, review, limitări și riscuri. Publicarea în `main` urmează politica de merge aprobată în repository.
+5. Codex face review independent pe exact ultimul commit al PR-ului. Rezultatul trebuie să fie verificabil automat în GitHub (de exemplu check/status asociat SHA-ului); un comentariu liber de tip „LGTM” nu este suficient pentru auto-merge.
+6. Claude corectează problemele confirmate și reia testele și review-ul. Orice commit nou invalidează review-ul anterior până la reverificarea noului SHA.
+7. Claude clasifică riscul schimbării. Pentru riscurile transversale sau domeniile cu miză mare, cere audit independent ChatGPT înainte de merge.
+8. **PR-urile de rutină se pot auto-merge-ui în `main` fără aprobarea individuală a lui Alex**, numai dacă toate verificările obligatorii sunt verzi, Codex are un rezultat PASS verificabil pentru ultimul SHA, nu există observații blocking/high/critical nerezolvate, nu există conflicte și schimbarea nu intră într-o categorie rezervată aprobării umane.
+9. Pentru categoriile enumerate la secțiunea 6, Claude dezactivează/nu activează auto-merge și cere aprobarea explicită a lui Alex înainte de merge. Aprobarea pentru publicarea social media rămâne întotdeauna explicită.
+10. Claude îl informează pe Alex despre schimbările relevante, rezultatele verificărilor și excepțiile; informarea nu este o cerere de aprobare pentru fiecare PR de rutină.
 
-Nu se pretinde că există protecție de branch, verificări obligatorii sau auto-merge până când setările GitHub și workflow-urile nu au fost configurate și testate efectiv. Un PR deschis nu înseamnă că modificarea este publicată.
+Auto-merge este o politică-țintă, nu o capacitate presupusă: poate fi folosit numai după ce setarea repository-ului, regulile pentru `main`, verificările obligatorii și rezultatul automat Codex au fost configurate și testate efectiv. Dacă oricare condiție nu este disponibilă sau verificabilă, PR-ul rămâne deschis și este escaladat pentru remedierea fluxului, nu este îmbinat printr-o scurtătură.
 
 ## 6. Decizii care necesită aprobarea explicită a lui Alex
 
@@ -105,7 +108,7 @@ Aprobarea lui Alex este obligatorie înainte de:
 - costuri noi, abonamente, servicii plătite sau infrastructură care generează costuri;
 - ștergeri ireversibile, schimbări de proprietate sau permisiuni și operațiuni cu risc ridicat.
 
-Pentru activitățile de rutină, agenții pot lucra autonom în limitele politicilor aprobate: cercetare, drafturi, analiză, îmbunătățiri tehnice reversibile, teste și pregătirea PR-urilor. Autonomia nu înlocuiește aprobările de mai sus.
+Pentru activitățile de rutină, agenții pot lucra autonom în limitele politicilor aprobate: cercetare, drafturi, analiză, îmbunătățiri tehnice reversibile, teste, review și auto-merge conform criteriilor stricte din secțiunea 5. Alex nu trebuie să aprobe fiecare merge de rutină. Autonomia nu înlocuiește aprobările explicite de mai sus.
 
 ## 7. Costuri, acces și securitate
 
@@ -132,4 +135,4 @@ Nu se folosesc formulări precum „configurat”, „verificat”, „review tr
 
 Acest document definește modelul operațional dorit; nu acordă automat permisiuni și nu creează conexiuni între produse. Capacitățile fiecărei integrări trebuie verificate în contul și sesiunea efectivă. Dacă Claude nu poate apela direct Muse sau Codex, fluxul rămâne asistat manual până când există o integrare verificată și aprobată de Alex.
 
-**Regula finală:** Claude coordonează. Muse produce conținut social. Codex verifică independent. GitHub păstrează istoricul și schimbările. Buffer gestionează publicarea. Alex păstrează controlul asupra deciziilor cu miză mare și asupra publicării.
+**Regula finală:** Claude coordonează. Muse produce conținut social. Codex verifică independent. ChatGPT intervine ca auditor independent la pragurile de risc. PR-urile de rutină se auto-merge-uiesc numai după verificări verzi și Codex PASS verificabil. GitHub păstrează istoricul și schimbările. Buffer gestionează publicarea. Alex păstrează controlul asupra deciziilor cu miză mare și asupra publicării.
