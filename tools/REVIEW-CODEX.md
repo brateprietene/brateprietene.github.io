@@ -14,7 +14,7 @@ Codex rulează doar în citire: nu modifică, nu face commit, nu publică.
 2. Corectează ce se confirmă **și ține de modificarea cerută**. Problemele vechi, găsite pe lângă, i le spune lui Alex, nu le repară singur.
 3. Regulile din CLAUDE.md și din AUDIT-ECHIPA.md au prioritate. O propunere care schimbă sume, linkuri de plată, date legale, texte medicale sau povestea lui Alex se decide de Alex.
 4. După corecturi, reia pregătirea și testele. Un al doilea review se face doar dacă a fost corectată o problemă gravă; cel mult două în total.
-5. Îi arată lui Alex pe scurt: `Codex: N observații`, ce a acceptat, ce a respins și de ce. Dacă Codex nu a putut rula, spune asta clar și întreabă dacă publică fără el. Nu scrie că review-ul a trecut dacă nu a rulat.
+5. Îi arată lui Alex pe scurt: `Codex: N observații`, ce a acceptat, ce a respins și de ce. Dacă Codex nu a putut rula, spune asta clar și lasă PR-ul deschis (excepție: sesiunile din cloud, vezi CLAUDE.md). Nu scrie că review-ul a trecut dacă nu a rulat.
 
 Ce primește Codex ajunge la OpenAI. În folderul proiectului nu se pun extrase de cont, date medicale personale sau nume de donatori.
 

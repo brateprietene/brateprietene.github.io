@@ -87,20 +87,21 @@ Buffer este fluxul principal pentru calendar și publicare pe mai multe rețele.
 3. Se deschide Pull Request; nu se face push direct în `main`.
 4. Se execută testele relevante și build-ul proiectului.
 5. Codex face review independent manual pe exact ultimul commit al PR-ului, folosind fluxul local existent (`tools/review_codex.py`) într-o sesiune interactivă. Nu se folosește API OpenAI și nu se adaugă costuri API. Claude consemnează în PR rezultatul PASS/FAIL, SHA-ul verificat și observațiile relevante; nu inventează un rezultat dacă instrumentul nu a rulat.
-6. Claude corectează problemele confirmate și reia testele și review-ul. Orice commit nou invalidează review-ul anterior până la reverificarea noului SHA. Până când există un mecanism GitHub care poate impune automat condiția Codex, Claude activează auto-merge numai după ce a verificat manual PASS-ul Codex pentru SHA-ul curent și toate check-urile obligatorii sunt verzi.
+6. Claude corectează problemele confirmate și reia testele și review-ul. Orice commit nou invalidează review-ul anterior până la reverificarea noului SHA.
 7. Claude clasifică riscul schimbării. Pentru riscurile transversale sau domeniile cu miză mare, cere audit independent ChatGPT înainte de merge.
-8. **PR-urile de rutină se pot auto-merge-ui în `main` fără aprobarea individuală a lui Alex**, numai după ce Claude a rulat/obținut review-ul manual Codex PASS pentru ultimul SHA și l-a consemnat în PR, toate verificările obligatorii sunt verzi, nu există observații blocking/high/critical nerezolvate, nu există conflicte și schimbarea nu intră într-o categorie rezervată aprobării umane.
-9. Pentru categoriile enumerate la secțiunea 6, Claude dezactivează/nu activează auto-merge și cere aprobarea explicită a lui Alex înainte de merge. Aprobarea pentru publicarea social media rămâne întotdeauna explicită.
+8. **Modificările de rutină se publică direct, fără aprobarea individuală a lui Alex** (regula lui, 28 decembrie 2026): reparații de build și de teste, buguri și modificările cerute de el, după ce Claude a judecat că au sens. Condiții: teste și verificarea GitHub verzi, review Codex fără observații grave nerezolvate, fără conflicte și fără teme din secțiunea 6.
+9. Pentru categoriile din secțiunea 6, PR-ul rămâne deschis (`tools/publica.py --doar-pr`) până la aprobarea explicită a lui Alex. Cererea lui pentru exact acea modificare este aprobare. Întrebările se pun o singură dată, împreună. Aprobarea pentru publicarea social media rămâne întotdeauna explicită.
 10. Claude îl informează pe Alex despre schimbările relevante, rezultatele verificărilor și excepțiile; informarea nu este o cerere de aprobare pentru fiecare PR de rutină.
 
-Auto-merge este o politică-țintă, nu o capacitate presupusă: poate fi folosit numai după configurarea și testarea regulilor pentru `main` și a verificărilor obligatorii. Review-ul Codex rămâne manual, fără API plătit; Claude trebuie să îl ruleze și să confirme PASS pe SHA-ul curent înainte de a activa auto-merge. Dacă regulile GitHub nu sunt configurate/verificabile, review-ul nu a rulat sau oricare condiție nu este îndeplinită, PR-ul rămâne deschis și nu este îmbinat printr-o scurtătură.
+`tools/publica.py` așteaptă verificarea GitHub pentru commitul curent și face merge numai dacă este verde. Funcția auto-merge din GitHub nu este necesară. Review-ul Codex rămâne manual, fără API plătit. Dacă verificarea pică sau review-ul nu a rulat, PR-ul rămâne deschis; excepție fac sesiunile din cloud, care nu au Codex (vezi `CLAUDE.md`). Pentru fișierele de plăți, sume, date ANAF, contract, confidențialitate, povestea lui Alex și automatizări, scriptul se oprește fără `--aprobat`, care se folosește numai dacă Alex a aprobat sau a cerut exact acea modificare. Lista din script e o plasă de siguranță, nu înlocuiește secțiunea 6.
 
 ## 6. Decizii care necesită aprobarea explicită a lui Alex
 
 Aprobarea lui Alex este obligatorie înainte de:
 - publicarea oricărei postări, inclusiv mutarea ei în coada activă Buffer;
+- texte noi sau schimbate ca înțeles pe site, în articole sau în newsletter (greșelile de scriere se corectează direct); articolele automate din postări deja aprobate au aprobarea permanentă a lui Alex;
 - schimbarea strategiei, poziției publice sau politicilor asociației;
-- modificarea linkurilor de donație, IBAN-urilor, datelor legale, contractelor sau informațiilor despre beneficiari;
+- modificarea linkurilor de donație și de plată, IBAN-urilor, datelor legale și ANAF, contractelor sau informațiilor despre beneficiari (actualizarea automată din registrul ANAF continuă ca până acum);
 - publicarea sau modificarea sumelor și raportărilor financiare;
 - schimbarea afirmațiilor medicale, recomandărilor sau materialelor care pot influența decizii de sănătate;
 - folosirea datelor personale, fotografiilor sau poveștilor beneficiarilor;
@@ -108,7 +109,7 @@ Aprobarea lui Alex este obligatorie înainte de:
 - costuri noi, abonamente, servicii plătite sau infrastructură care generează costuri;
 - ștergeri ireversibile, schimbări de proprietate sau permisiuni și operațiuni cu risc ridicat.
 
-Pentru activitățile de rutină, agenții pot lucra autonom în limitele politicilor aprobate: cercetare, drafturi, analiză, îmbunătățiri tehnice reversibile, teste, review și auto-merge conform criteriilor stricte din secțiunea 5. Alex nu trebuie să aprobe fiecare merge de rutină. Autonomia nu înlocuiește aprobările explicite de mai sus.
+Pentru activitățile de rutină, agenții pot lucra autonom în limitele politicilor aprobate: cercetare, drafturi, analiză, îmbunătățiri tehnice reversibile, teste, review și publicare conform condițiilor din secțiunea 5. Autonomia nu înlocuiește aprobările explicite de mai sus.
 
 ## 7. Costuri, acces și securitate
 
@@ -135,4 +136,4 @@ Nu se folosesc formulări precum „configurat”, „verificat”, „review tr
 
 Acest document definește modelul operațional dorit; nu acordă automat permisiuni și nu creează conexiuni între produse. Capacitățile fiecărei integrări trebuie verificate în contul și sesiunea efectivă. Dacă Claude nu poate apela direct Muse sau Codex, fluxul rămâne asistat manual până când există o integrare verificată și aprobată de Alex.
 
-**Regula finală:** Claude coordonează. Muse produce conținut social. Codex verifică independent. ChatGPT intervine ca auditor independent la pragurile de risc. PR-urile de rutină se auto-merge-uiesc numai după verificări verzi și Codex PASS verificabil. GitHub păstrează istoricul și schimbările. Buffer gestionează publicarea. Alex păstrează controlul asupra deciziilor cu miză mare și asupra publicării.
+**Regula finală:** Claude coordonează. Muse produce conținut social. Codex verifică independent. ChatGPT intervine ca auditor independent la pragurile de risc. Modificările de rutină se publică direct, după verificări verzi și review Codex. GitHub păstrează istoricul și schimbările. Buffer gestionează publicarea. Alex decide asupra conținutului și a modificărilor importante.
