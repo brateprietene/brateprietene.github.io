@@ -1,6 +1,7 @@
 """Cere un review independent de la Codex CLI (ChatGPT), doar în citire. Vezi tools/REVIEW-CODEX.md.
 
     python3 tools/review_codex.py --pr 101             review pe ultimul commit al PR-ului; rezultatul semnat ajunge în PR
+    python3 tools/review_codex.py --pr 101 --github    cere review-ul lui Codex din GitHub și așteaptă rezultatul (merge și din cloud)
     python3 tools/review_codex.py                      review de lucru, pe modificările față de origin/main (nu deschide poarta)
     python3 tools/review_codex.py --text ciorna.txt    un text (postare, articol)
     python3 tools/review_codex.py --imagine poza.png   adaugă o imagine (se poate repeta)
@@ -9,7 +10,7 @@
 Iese cu 0 la PASS (sau când review-ul de lucru a rulat), 3 la FAIL, 2 dacă nu e nimic de verificat, 1 dacă nu a putut rula.
 Folosește abonamentul ChatGPT din Codex CLI. Refuză să ruleze cu o cheie API plătită.
 """
-import argparse, datetime, json, os, pathlib, re, secrets, shutil, subprocess, sys, tempfile
+import argparse, datetime, json, os, pathlib, re, secrets, shutil, subprocess, sys, tempfile, time
 
 import poarta
 
@@ -164,6 +165,43 @@ def review_pr(n, imagini):
     sys.exit(0 if verdict == 'PASS' else 3)
 
 
+def rezultat_github(n, sha, dupa):
+    """(stare, text) puse de poartă după ce Codex din GitHub și-a scris rezultatul la cererea făcută la `dupa`; altfel None."""
+    R = f'repos/{poarta.REPO}'
+    raspuns = max((c['updated_at'] for c in poarta.toate(f'{R}/issues/{n}/comments')
+                   if c['user']['login'] == f'{poarta.CODEX_BOT}[bot]' and c['updated_at'] >= dupa), default=None)
+    if not raspuns:
+        return None
+    x = next((x for x in poarta.toate(f'{R}/commits/{sha}/statuses')  # cele mai noi primele
+              if x['context'] == poarta.CODEX and (x.get('creator') or {}).get('login') == poarta.BOT), None)
+    return (x['state'], x['description']) if x and x['created_at'] >= raspuns else ('pending', 'Codex a scris în PR, dar poarta nu are încă un rezultat.')
+
+
+def cere_in_github(n, minute=25):
+    """Cere în PR review-ul lui Codex din GitHub pentru ultimul commit și așteaptă până când poarta are un rezultat."""
+    R = f'repos/{poarta.REPO}'
+    sha = poarta.gh(f'{R}/pulls/{n}')['head']['sha']
+    semn = f'<!-- cere-codex:{sha} -->'
+    prag = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(minutes=minute)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    cerut = max((c['created_at'] for c in poarta.toate(f'{R}/issues/{n}/comments') if semn in (c.get('body') or '') and c['created_at'] > prag), default=None)
+    # o cerere aflată în curs nu se dublează: fiecare review consumă din limita planului
+    if not cerut or (rezultat_github(n, sha, cerut) or ('pending',))[0] != 'pending':
+        cerut = poarta.gh(f'{R}/issues/{n}/comments', '-f', f'body=@codex review\n\n{semn}')['created_at']
+    print(f'Codex verifică în GitHub commitul {sha[:7]}… poate dura câteva minute.', flush=True)
+    limita, rez = time.time() + minute * 60, None
+    while time.time() < limita:
+        time.sleep(20)
+        if poarta.gh(f'{R}/pulls/{n}')['head']['sha'] != sha:
+            sys.exit('✗ În PR a apărut un commit nou în timpul review-ului. Reia-l.')
+        rez = rezultat_github(n, sha, cerut)
+        if rez and rez[0] != 'pending':
+            print(f'\n=== Review Codex în GitHub: {"PASS" if rez[0] == "success" else "FAIL"} ===\n{rez[1]}\nhttps://github.com/{poarta.REPO}/pull/{n}')
+            sys.exit(0 if rez[0] == 'success' else 3)
+    sys.exit(f'✗ Review-ul NU are rezultat după {minute} minute; PR-ul {n} rămâne deschis. ' + (
+        f'Codex a răspuns în PR: citește ce spune (de exemplu limita planului atinsă). Poarta: {rez[1]}' if rez else
+        'Codex nu a răspuns: repository-ul nu e conectat în ChatGPT sau serviciul nu merge. Rămâne review-ul de pe Mac.'))
+
+
 def reguli_din_main(d):
     """tools/REVIEW-CODEX.md din origin/main, scris într-un dosar temporar."""
     p = pathlib.Path(d) / 'main'
@@ -184,12 +222,15 @@ def fa_cheia():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pr', type=int, help='numărul PR-ului; rezultatul semnat ajunge în PR')
+    ap.add_argument('--github', action='store_true', help='împreună cu --pr: review-ul îl face Codex în GitHub, nu pe acest calculator')
     ap.add_argument('--cheie', action='store_true', help='face cheia de semnat și arată linia publică')
     ap.add_argument('--text', help='fișier text de verificat, în locul modificărilor din git')
     ap.add_argument('--imagine', action='append', default=[], help='imagine de verificat')
     arg = ap.parse_args()
     if arg.cheie:
         return fa_cheia()
+    if arg.github:
+        return cere_in_github(arg.pr) if arg.pr else ap.error('--github cere și --pr')
     if arg.pr:
         return review_pr(arg.pr, arg.imagine)
     cod = secrets.token_hex(8)

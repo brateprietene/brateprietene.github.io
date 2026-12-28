@@ -5,11 +5,13 @@
     python3 tools/poarta.py --pr 101 --scrie    o scrie ca status pe commit (numai din GitHub Actions, vezi poarta.yml)
 
 Două statusuri, legate de SHA-ul exact al ultimului commit:
-  poarta/codex      review Codex PASS, semnat cu o cheie din .github/semnatari-codex. Un commit nou nu are semnătură.
+  poarta/codex      review Codex PASS pe acest commit, dovedit într-unul din două feluri:
+                    - făcut de Codex în GitHub: starea pe care aplicația lui o scrie în PR, cu SHA-ul complet;
+                    - făcut pe Mac: record semnat cu o cheie din .github/semnatari-codex.
   poarta/aprobare   modificarea e tehnică (tools/risc.py) sau Alex a scris în PR „Aprob <amprenta>”.
 
 În GitHub rulează mereu codul de pe main, niciodată cel din PR. Dacă lipsește ceva, poarta rămâne închisă.
-Fără API plătit: semnătura se face cu ssh-keygen, pe calculatorul unde a rulat Codex.
+Fără API plătit: ambele feluri folosesc abonamentul ChatGPT.
 """
 import argparse, base64, json, os, pathlib, re, subprocess, sys, tempfile
 
@@ -22,6 +24,8 @@ IDENTITATE, SPATIU = 'codex', 'brateprietene-codex'
 CODEX, APROBARE = 'poarta/codex', 'poarta/aprobare'
 BOT = 'github-actions[bot]'
 RECORD = re.compile(r'^<!-- review-codex:v1:([A-Za-z0-9+/=]+):([A-Za-z0-9+/=]+) -->', re.M)
+CODEX_BOT = 'chatgpt-codex-connector'  # aplicația GitHub „ChatGPT Codex Connector”
+STARE_BOT = re.compile(r'<!--\s*codex-review-state:v1\s*(\{.*?\})\s*-->', re.S)
 CAMPURI = {'v', 'repo', 'pr', 'sha', 'baza', 'verdict', 'grave', 'medii', 'mici', 'neverificat', 'codex', 'data'}
 
 
@@ -84,9 +88,66 @@ def recorduri(comentarii, pr, fisier):
     return sorted(out, key=lambda r: r['data'])
 
 
-def stare_codex(comentarii, pr, sha, fisier=SEMNATARI):
+def editat_doar_de_codex(c):
+    """Adevărat numai dacă nimeni în afară de aplicația Codex nu a modificat comentariul.
+
+    Cine are drept de scriere poate edita comentariul altcuiva, iar autorul afișat rămâne același. De aceea
+    se citește istoricul editărilor. Orice nu se poate dovedi (istoric incomplet, editor necunoscut) înseamnă nu.
+    """
+    x = subprocess.run(['gh', 'api', 'graphql', '-f', f'id={c["node_id"]}', '-f', 'query=query($id: ID!) { node(id: $id) { ... on IssueComment { '
+                        'body author { login __typename } lastEditedAt editor { login __typename } '
+                        'userContentEdits(first: 100) { totalCount pageInfo { hasNextPage } nodes { editor { login __typename } } } } } }'],
+                       capture_output=True, text=True, encoding='utf-8')
+    try:
+        n = json.loads(x.stdout)['data']['node']
+        e, codex = n['userContentEdits'], {'login': CODEX_BOT, '__typename': 'Bot'}
+        if x.returncode or n['author'] != codex or n['body'] != c['body'] or e['pageInfo']['hasNextPage'] is not False or len(e['nodes']) != e['totalCount']:
+            return False
+        if n['lastEditedAt'] is None:
+            return e['totalCount'] == 0
+        return n['editor'] == codex and e['totalCount'] > 0 and all(k['editor'] == codex for k in e['nodes'])
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
+def stare_codex_github(comentarii, sha, neatins=editat_doar_de_codex):
+    """Starea scrisă în PR de Codex din GitHub. Formatul nu e documentat de OpenAI: ce nu se recunoaște exact nu deschide poarta."""
+    stari = []
+    for c in comentarii:
+        if c.get('user', {}).get('login') != f'{CODEX_BOT}[bot]' or c['user'].get('type') != 'Bot':
+            continue
+        gasite = STARE_BOT.findall(c.get('body') or '')
+        if len(gasite) != 1:
+            continue
+        try:
+            r = json.loads(gasite[0])['code_review']
+            if r['commit_sha'] != sha:
+                stari.append(('pending', 'Review-ul Codex din GitHub e pentru alt commit. Trebuie cerut din nou.'))
+            elif r['status'] != 'completed':
+                stari.append(('pending', f'Codex în GitHub, pe {sha[:7]}: încă nu a terminat.'))
+            elif r['has_any_findings'] is False and r['has_unresolved_findings'] is False:
+                stari.append(('success', f'Codex PASS pe {sha[:7]}, în GitHub: nicio problemă gravă.') if neatins(c)
+                             else ('pending', 'Nu se poate dovedi că numai Codex a scris comentariul cu rezultatul. Rămâne review-ul de pe Mac.'))
+            elif r['has_any_findings'] is True:
+                stari.append(('failure', f'Codex a găsit probleme pe {sha[:7]}: vezi comentariile lui din PR.'))
+        except (ValueError, KeyError, TypeError):
+            continue
+    return cea_mai_stricta(stari) or ('pending', 'Lipsește review-ul Codex pentru acest commit.')
+
+
+def cea_mai_stricta(stari):
+    """O problemă găsită într-un loc nu e acoperită de un PASS din altul."""
+    gata = [s for f in ('failure', 'success') for s in stari if s[0] == f]
+    return (gata + [s for s in stari if not s[1].startswith('Lipsește')] + stari + [None])[0]
+
+
+def stare_codex(comentarii, pr, sha, fisier=SEMNATARI, neatins=editat_doar_de_codex):
+    return cea_mai_stricta([stare_codex_semnat(comentarii, pr, sha, fisier), stare_codex_github(comentarii, sha, neatins)])
+
+
+def stare_codex_semnat(comentarii, pr, sha, fisier=SEMNATARI):
     if not are_semnatari(fisier):
-        return 'failure', 'Cheia Codex nu e configurată (.github/semnatari-codex). PR-ul rămâne deschis.'
+        return 'pending', 'Lipsește review-ul Codex pentru acest commit.'
     toate_r = recorduri(comentarii, pr, fisier)
     r = [x for x in toate_r if x['sha'] == sha]
     if not r:

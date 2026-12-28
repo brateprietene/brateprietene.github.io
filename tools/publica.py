@@ -8,14 +8,14 @@
 
 Merge-ul se face numai dacă, pe exact ultimul commit al PR-ului, sunt verzi toate trei, puse de GitHub Actions:
   site-validation    testele și fișierele generate
-  poarta/codex       review Codex PASS semnat (tools/review_codex.py --pr N)
+  poarta/codex       review Codex PASS: pe Mac, semnat; în cloud, făcut de Codex în GitHub (tools/review_codex.py)
   poarta/aprobare    modificare tehnică sau aprobarea lui Alex (tools/risc.py)
 Dacă lipsește ceva, PR-ul rămâne deschis. Nu există opțiune care să sară peste ele, nici din cloud.
 --aprobat se folosește numai când Alex a aprobat sau a cerut exact această modificare; citatul rămâne în PR.
 Nu face force push și nu scrie direct în main."""
 import argparse, pathlib, shutil, subprocess, sys, time
 
-import poarta, risc
+import poarta, review_codex, risc
 from poarta import BOT, REPO, gh
 
 RAD = pathlib.Path(__file__).resolve().parent.parent
@@ -85,8 +85,11 @@ def main():
     if arg.doar_pr:
         print('Nu s-a făcut merge.')
         return
-    if verificari(sha)[poarta.CODEX][0] == 'pending' and shutil.which('codex'):
-        subprocess.run([sys.executable, str(RAD / 'tools/review_codex.py'), '--pr', str(n)], cwd=RAD)
+    if verificari(sha)[poarta.CODEX][0] == 'pending':
+        # pe Mac rulează Codex CLI; unde nu e instalat, review-ul îl face Codex în GitHub
+        aici = shutil.which('codex') and review_codex.CHEIE.exists()
+        subprocess.run([sys.executable, str(RAD / 'tools/review_codex.py'), '--pr', str(n), *([] if aici else ['--github'])], cwd=RAD)
+        t = time.time()
     limita = time.time() + 15 * 60
     while True:
         s = verificari(sha)
