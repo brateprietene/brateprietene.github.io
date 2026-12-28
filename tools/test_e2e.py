@@ -408,7 +408,7 @@ def acc(b):
         p2.goto(BAZA + u); gata(p2)
         inchise = p2.evaluate("['glosar', 'surse'].every((i) => { const d = document.getElementById(i); return d && d.tagName === 'DETAILS' && !d.open; })")
         p2.click('.page-meta a[href="#surse"]'); p2.wait_for_timeout(200)
-        ok(f'{u}: glosar și surse pliate, „Surse” se deschide din link', inchise and p2.evaluate("document.getElementById('surse').open") and p2.locator('#surse li').count() == 25)
+        ok(f'{u}: glosar și surse pliate, „Surse” se deschide din link', inchise and p2.evaluate("document.getElementById('surse').open") and p2.locator('#surse li').count() == 26)
         ok(f'{u}: fiecare link din cuprins duce la o secțiune din pagină', p2.evaluate("(() => { const l = [...document.querySelectorAll('.acc-cuprins a')]; return l.length === 11 && l.every((a) => document.getElementById(a.getAttribute('href').slice(1))); })()"))
         ok(f'{u}: avertismentul „nerevizuit de un medic” e vizibil', p2.evaluate("[...document.querySelectorAll('#acc-text em')].some((e) => e.offsetParent && !e.closest('details'))"))
 
