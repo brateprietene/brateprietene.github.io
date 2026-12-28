@@ -25,7 +25,7 @@ Excepție: postările personale ale lui Alex nu trec pe aici.
 10. **Întrebarea pentru cititori**, numai dacă e firească și răspunsul ajută pe cineva; altfel „fără întrebare”.
 11. **Blocul obligatoriu** de mai jos, copiat întreg.
 
-Brieful dă faptele și direcția, nu textul gata scris.
+Brieful dă faptele și direcția, nu textul gata scris. Conturile de colaboratori se completează numai în Buffer: repository-ul e public.
 
 ## Blocul obligatoriu
 
@@ -39,4 +39,4 @@ Brieful dă faptele și direcția, nu textul gata scris.
 >
 > Nu pomeni studiul clinic, medicamentul sau starea de sănătate a lui Alex; el e principalul beneficiar, nu singurul. Fără numele altor beneficiari sau ale donatorilor.
 >
-> Cel mult 5 hashtaguri. La Instagram, colaboratori: georgianamatza și alex_matza. Ambele postări ies în ziua din brief, cel târziu la 20:00, ora României. Nu modifica altă postare programată.
+> Cel mult 5 hashtaguri. La Instagram, colaboratori: `<conturile stabilite de Alex>`. Ambele postări ies în ziua din brief, cel târziu la 20:00, ora României. Nu modifica altă postare programată.
