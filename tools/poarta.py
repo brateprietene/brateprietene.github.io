@@ -220,6 +220,15 @@ def stare_aprobare(rez, amprenta, comentarii):
     return 'pending', f'Aprobarea lui Alex ({fel[:60]}): scrie în PR „Aprob {amprenta}”.'
 
 
+def cu_scutire(codex, motiv):
+    """Aplică scutirile hotărâte de Alex pe 28 decembrie 2026 (tools/REVIEW-CODEX.md), dovedite de risc.fara_codex.
+
+    Ține loc doar de un review care lipsește. Dacă unul a rulat și a găsit ceva grav, poarta rămâne închisă.
+    Testele și aprobarea lui Alex se cer în continuare, separat.
+    """
+    return ('success', f'Nu cere review Codex: {motiv}.') if motiv and codex[0] == 'pending' else codex
+
+
 def pr_pentru(sha):
     """Numărul PR-ului deschis către main al cărui ultim commit e sha, sau 0."""
     if not re.fullmatch(r'[0-9a-f]{40}', sha):
@@ -239,9 +248,7 @@ def evalueaza(n):
         if 'nu au apărut încă' not in codex[1] or incercare == 3:
             break
         time.sleep(15)
-    scutit = risc.fara_codex('origin/main', sha)
-    if scutit and codex[0] == 'pending':  # un review care a găsit ceva grav rămâne valabil și aici
-        codex = 'success', f'Nu cere review Codex: {scutit}.'
+    codex = cu_scutire(codex, risc.fara_codex('origin/main', sha))
     rez, amprenta = risc.analizeaza('origin/main', sha)
     return sha, {CODEX: codex, APROBARE: stare_aprobare(rez, amprenta, com)}, risc.raport(rez, amprenta)
 

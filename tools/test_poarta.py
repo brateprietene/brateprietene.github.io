@@ -326,6 +326,13 @@ class Codex(unittest.TestCase):
         self.assertEqual(st(self.com(sha=B), self.com(sha=A, verdict='FAIL', data='2026-12-28T11:00:00+00:00'), la_fel=da), 'failure')
         self.assertEqual(st(self.bot(sha=B, has_any_findings=True), la_fel=da, observatii=[self.obs(1, orig=B)], reviewuri=[{'user': self.CX, 'commit_id': B}]), 'failure')
 
+    def test_scutire(self):
+        lipsa, fail, bun = ('pending', 'Lipsește'), ('failure', 'grav'), ('success', 'PASS')
+        self.assertEqual(poarta.cu_scutire(lipsa, 'doar ghiduri')[0], 'success')
+        self.assertEqual(poarta.cu_scutire(lipsa, None), lipsa)
+        self.assertEqual(poarta.cu_scutire(fail, 'doar ghiduri'), fail, 'scutirea nu acoperă o problemă găsită')
+        self.assertEqual(poarta.cu_scutire(bun, 'doar ghiduri'), bun)
+
     def test_limita_de_doua(self):
         def incearca(corpuri, acord=None):
             vechi, scrise = (poarta.toate, poarta.gh), []
