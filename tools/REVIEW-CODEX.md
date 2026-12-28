@@ -3,13 +3,25 @@
 Regula lui Alex (24 decembrie 2026): orice modificare făcută cu Claude Code trece printr-un review al Codex înainte să-i fie arătată lui și înainte de publicare.
 
     $PY tools/review_codex.py --pr 101              review pe ultimul commit al PR-ului; deschide sau închide poarta/codex
+    $PY tools/review_codex.py --pr 101 --github     același lucru, făcut de Codex în GitHub (din cloud sau de pe telefon)
     $PY tools/review_codex.py                       review de lucru, pe modificările față de origin/main; nu deschide poarta
     $PY tools/review_codex.py --text ciorna.txt     un text (postare, articol)
     $PY tools/review_codex.py --imagine poza.png    adaugă o imagine la review
 
 Codex rulează doar în citire: nu modifică, nu face commit, nu publică. Rulează cu abonamentul ChatGPT; scriptul refuză o cheie API plătită.
 
-## Cum se leagă review-ul de commit
+## În GitHub, fără Mac
+
+Alex conectează o singură dată repository-ul la Codex, din ChatGPT, și pornește review-ul de cod pentru el (Code review; „Automatic review” rămâne oprit, ca să nu consume din limită la fiecare commit). Apoi:
+
+1. `--github` scrie în PR `@codex review` și așteaptă până la 25 de minute.
+2. Codex citește PR-ul și regulile din [AGENTS.md](../AGENTS.md) și raportează numai probleme grave (P0 și P1). Aplicația lui, `chatgpt-codex-connector[bot]`, ține în PR un comentariu cu o stare ascunsă, `codex-review-state:v1`: SHA-ul complet, dacă a terminat și dacă a găsit probleme.
+3. `tools/poarta.py` deschide `poarta/codex` numai dacă starea e a aplicației Codex, pentru exact ultimul commit, terminată, fără nicio problemă, și dacă istoricul editărilor arată că nimeni altcineva nu a modificat comentariul. Cuvintele „nicio problemă” dintr-un comentariu nu contează.
+4. Dacă a găsit probleme, corectează ce se confirmă și cere review pe commitul nou. Pentru o observație greșită, vezi pasul 5 de mai jos.
+
+Limite: formatul stării nu e documentat de OpenAI. Dacă îl schimbă, poarta rămâne închisă până adaptăm scriptul, iar review-ul de pe Mac merge în continuare. Review-urile din GitHub au o limită inclusă în planul ChatGPT; când se atinge, Codex scrie asta în PR. Nu cumpăra credite: așteaptă sau folosește Mac-ul.
+
+## Pe Mac: cum se leagă review-ul de commit
 
 1. `--pr N` ia de la GitHub SHA-ul ultimului commit și face o copie curată a lui. Codex citește copia aceea, nu dosarul de lucru.
 2. Codex răspunde într-un format JSON fix (`--output-schema`), cu un cod de control ales la fiecare rulare. Verdictul trebuie să se potrivească cu problemele: FAIL dacă modificarea aduce cel puțin una GRAVĂ, altfel PASS. Orice nepotrivire înseamnă că review-ul nu e valabil.
@@ -18,7 +30,7 @@ Codex rulează doar în citire: nu modifică, nu face commit, nu publică. Rulea
 
 Cheia se face o singură dată, pe calculatorul unde e autentificat Codex: `$PY tools/review_codex.py --cheie`. Partea privată rămâne acolo; linia publică intră în `.github/semnatari-codex`, printr-un PR aprobat de Alex. Dacă se pierde sau se schimbă calculatorul, se face alta și se înlocuiește linia.
 
-Ce nu dovedește semnătura: că observațiile lui Codex sunt corecte. Și că un agent de pe acel calculator nu a ocolit intenționat scriptul; pentru asta ar fi nevoie de Codex rulat de GitHub, adică de API plătit.
+Ce nu dovedește semnătura: că observațiile lui Codex sunt corecte. Și că un agent de pe acel calculator nu a ocolit intenționat scriptul; pentru asta există review-ul din GitHub, unde rezultatul îl scrie aplicația OpenAI.
 
 ## Ce face Claude cu rezultatul
 

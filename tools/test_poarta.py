@@ -183,8 +183,66 @@ class Codex(unittest.TestCase):
     def test_fara_cheie_configurata(self):
         gol = self.d / 'gol'
         gol.write_text('# nimic\n')
-        self.assertEqual(poarta.stare_codex([self.com()], 7, A, gol)[0], 'failure')
-        self.assertEqual(poarta.stare_codex([self.com()], 7, A, self.d / 'lipsa')[0], 'failure')
+        self.assertEqual(poarta.stare_codex([self.com()], 7, A, gol)[0], 'pending')
+        self.assertEqual(poarta.stare_codex([self.com()], 7, A, self.d / 'lipsa')[0], 'pending')
+
+    # Codex în GitHub
+    def bot(self, sha=A, login='chatgpt-codex-connector[bot]', tip='Bot', inainte='', **k):
+        r = {'commit_sha': sha, 'has_any_findings': False, 'has_unresolved_findings': False, 'status': 'completed', **k}
+        return {'node_id': 'x', 'user': {'login': login, 'type': tip},
+                'body': f'<!-- codex-pull-request-review-summary -->\n## Codex Review Summary\n{inainte}<!-- codex-review-state:v1\n' + json.dumps({'code_review': r}, indent=2) + '\n-->'}
+
+    def github(self, *c, neatins=True):
+        return poarta.stare_codex(list(c), 7, A, self.sem, lambda _: neatins)[0]
+
+    def test_github(self):
+        self.assertEqual(self.github(self.bot()), 'success')
+        self.assertEqual(self.github(self.bot(has_any_findings=True, has_unresolved_findings=True)), 'failure')
+        self.assertEqual(self.github(self.bot(has_any_findings=True)), 'failure', 'marcată rezolvată, dar fără review nou')
+        for k in (dict(sha=B), dict(sha=A[:10]), dict(status='running'), dict(status=None), dict(has_any_findings=None), dict(has_any_findings='false'), dict(has_unresolved_findings=True)):
+            self.assertEqual(self.github(self.bot(**k)), 'pending', k)
+
+    def test_github_falsuri(self):
+        for k in (dict(login='brateprietene', tip='User'), dict(login='chatgpt-codex-connector', tip='User'), dict(login='altceva[bot]')):
+            self.assertEqual(self.github(self.bot(**k)), 'pending', k)
+        self.assertEqual(self.github(self.bot(), neatins=False), 'pending', 'comentariul a fost editat de altcineva')
+        dublu = '<!-- codex-review-state:v1 {"code_review": {}} -->'
+        self.assertEqual(self.github(self.bot(inainte=dublu)), 'pending', 'două stări în același comentariu')
+        for corp in (None, "Codex Review: Didn't find any major issues. Reviewed commit: " + A[:10], '<!-- codex-review-state:v1 {stricat} -->',
+                     '<!-- codex-review-state:v1 {"code_review": null} -->', '<!-- codex-review-state:v1 {"security_review": {"status": "completed"}} -->'):
+            self.assertEqual(self.github({**self.bot(), 'body': corp}), 'pending', corp)
+
+    def test_github_si_mac(self):
+        """O problemă găsită într-un loc nu e acoperită de un PASS din altul; un rezultat lipsă nu îl blochează pe celălalt."""
+        self.assertEqual(self.github(self.bot(has_any_findings=True), self.com()), 'failure')
+        self.assertEqual(self.github(self.bot(), self.com(verdict='FAIL')), 'failure')
+        self.assertEqual(self.github(self.bot(status='running'), self.com()), 'success')
+        self.assertEqual(self.github(self.bot(), self.com(), neatins=False), 'success')
+
+    def test_cine_a_editat(self):
+        codex, om = {'login': 'chatgpt-codex-connector', '__typename': 'Bot'}, {'login': 'brateprietene', '__typename': 'User'}
+        def nod(editori, ultim, **k):
+            return {'body': 'b', 'author': codex, 'lastEditedAt': 'azi' if editori else None, 'editor': ultim,
+                    'userContentEdits': {'totalCount': len(editori), 'pageInfo': {'hasNextPage': False}, 'nodes': [{'editor': e} for e in editori]}, **k}
+        def verifica(n, cod=0):
+            vechi = poarta.subprocess.run
+            poarta.subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, cod, json.dumps({'data': {'node': n}}), '')
+            try:
+                return poarta.editat_doar_de_codex({'node_id': 'x', 'body': 'b'})
+            finally:
+                poarta.subprocess.run = vechi
+        self.assertTrue(verifica(nod([], None)))
+        self.assertTrue(verifica(nod([codex, codex], codex)))
+        self.assertFalse(verifica(nod([codex, om, codex], codex)), 'editat de altcineva și apoi de Codex')
+        self.assertFalse(verifica(nod([codex, om], om)))
+        self.assertFalse(verifica(nod([codex, None], codex)))
+        self.assertFalse(verifica(nod([], None, author=om)))
+        self.assertFalse(verifica(nod([], None, body='altul')))
+        self.assertFalse(verifica(nod([], None), cod=1))
+        self.assertFalse(verifica(None))
+        x = nod([codex], codex)
+        self.assertFalse(verifica({**x, 'userContentEdits': {**x['userContentEdits'], 'pageInfo': {'hasNextPage': True}}}))
+        self.assertFalse(verifica({**x, 'userContentEdits': {**x['userContentEdits'], 'totalCount': 0, 'nodes': []}}))
 
     def test_raspuns_codex(self):
         p = dict(gravitate='GRAVĂ', adusa_de_modificare=True, fisier='x', linie=1, descriere='d', corectura='c', siguranta='mare')
