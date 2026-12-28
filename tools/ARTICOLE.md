@@ -20,7 +20,7 @@ Fiecare postare publicată pe Facebook/Instagram de Asociația Brațe Prietene d
 4. `python3 tools/articole.py` (refăce și secțiunea „Articole recente” de pe prima pagină, cu cele mai noi 8 articole), apoi cache-bust: `NV=$(date +%Y%m%d%H%M); sed -i -E "s#\?v=[0-9]+#?v=$NV#g" *.html articole/*.html`.
 5. `python3 tools/csp.py` (actualizează politica de securitate a paginilor noi), apoi `python3 tools/validate.py` (trebuie 0 erori).
 6. Verifică local (`python3 tools/server.py 8767`): pagina se deschide, fără erori, fără depășire orizontală la 390 px.
-7. Creează un branch dedicat, adaugă fișierele (`git add assets/articole articole content sitemap.xml index.html` și imaginile noi, .jpg și .webp), fă commit și deschide un Pull Request către `main` cu `python3 tools/publica.py "Articol nou: <slug>"`. Nu face push direct în `main` și nu îmbina manual; PR-ul urmează verificările și politica de merge din `AI-OPERATING-MODEL.md`. Până când protecțiile GitHub și review-ul Codex automat nu sunt active, PR-ul rămâne deschis.
+7. Creează un branch dedicat, adaugă fișierele (`git add assets/articole articole content sitemap.xml index.html` și imaginile noi, .jpg și .webp), fă commit și deschide un Pull Request către `main` cu `python3 tools/publica.py "Articol nou: <slug>"`. Nu face push direct în `main`: `publica.py` așteaptă verificarea GitHub, face merge și confirmă că articolul e live. Articolele din postări deja publicate au aprobarea permanentă a lui Alex.
 
 ## Traducerea în engleză (cerută de Alex, 26 dec 2026)
 Fiecare articol nou se publică împreună cu versiunea lui engleză, la `/en/articole/<slug>`. Fără traducere, articolul rămâne doar în română și `validate.py` dă un avertisment.
