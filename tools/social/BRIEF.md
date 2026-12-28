@@ -32,7 +32,7 @@ Brieful dă faptele și direcția, nu textul gata scris. Conturile de colaborato
 
 > Folosește numai faptele de la punctul 6; dacă îți lipsește ceva, întreabă-l pe Alex, nu completa. Lasă postarea în Drafts și programeaz-o numai după ce Alex o aprobă.
 >
-> Aceleași fapte pe Facebook și Instagram. „📚 Surse”, cu linkurile, în text pe ambele rețele, chiar dacă la Instagram textul e scurt și povestea e în carusel. După surse: „⚠️ Text informativ, bazat pe articolele și studiile de la Surse. Nu înlocuiește sfatul medicului.”
+> Aceleași fapte pe Facebook și Instagram. „📚 Surse”, cu linkurile, în text pe ambele rețele, chiar dacă la Instagram textul e scurt și povestea e în carusel. La postările despre sănătate, după surse: „⚠️ Text informativ, bazat pe articolele și studiile de la Surse. Nu înlocuiește sfatul medicului.” La un anunț al asociației, rândul acesta nu se pune; rămân linkurile faptelor.
 >
 > Text alternativ în română la fiecare imagine, inclusiv la fiecare pagină din carusel. Fără imagini AI fotorealiste cu oameni, medici sau spitale; fără personaje, mărci sau poze ale unor persoane fără acord scris.
 >
