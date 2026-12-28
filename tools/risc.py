@@ -3,6 +3,7 @@
 
     python3 tools/risc.py                 ramura curentă față de origin/main
     python3 tools/risc.py BAZA SHA        două commituri
+    python3 tools/risc.py --fara-browser BAZA SHA    „da” dacă ajung testele rapide, fără browser
 
 Regula: o modificare trece fără aprobare numai dacă scriptul poate dovedi că e tehnică. Nu contează numele fișierului,
 ci ce se schimbă în el: cuvintele, cifrele, linkurile, imaginile. Un text identic, rearanjat în alt marcaj, e tehnic;
@@ -288,6 +289,19 @@ def fara_codex(baza, sha, rad=RAD):
     return 'doar data verificării ANAF'
 
 
+# Unelte care nu ating site-ul: hotărăsc cum se publică și au testele lor (tools/test_poarta.py)
+UNELTE_POARTA = {f'tools/{n}.py' for n in ('poarta', 'publica', 'risc', 'review_codex', 'pr_automat', 'test_poarta')}
+
+
+def fara_browser(baza, sha, rad=RAD):
+    """Adevărat dacă modificarea nu poate schimba site-ul: numai ghiduri .md și uneltele porții. Atunci testele de browser nu se rulează.
+
+    Orice alt fișier, oricât de mic, cere suita completă.
+    """
+    s = schimbari_brute(git('merge-base', baza, sha, rad=rad).strip(), sha, rad)
+    return bool(s) and all((c.endswith('.md') or c in UNELTE_POARTA) and all(m in ('000000', '100644', '100755') for m in moduri) for c, moduri in s.items())
+
+
 def aceeasi_modificare(vechi, nou, baza='origin/main', rad=RAD):
     """Adevărat dacă nou conține commitul vechi și PR-ul aduce exact aceeași modificare, adică între ele s-a adus doar main."""
     if vechi == nou:
@@ -316,6 +330,9 @@ def raport(rez, amprenta, scurt=6):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--fara-browser'] and len(sys.argv) == 4:  # pentru pr-checks.yml
+        print('da' if fara_browser(*sys.argv[2:]) else 'nu')
+        sys.exit(0)
     a = sys.argv[1:] or ['origin/main', 'HEAD']
     if a[0] in ('-h', '--help'):
         print(__doc__)

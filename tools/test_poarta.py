@@ -166,6 +166,30 @@ class FaraCodex(unittest.TestCase):
                   {'subsol.html': subsol}):
             self.assertIsNone(self.scutit(f), f)
 
+    def test_fara_browser(self):
+        def rapid(fis):
+            self.r.schimba(fis)
+            return risc.fara_browser(self.r.baza, 'pr', rad=self.r.d)
+        self.assertTrue(rapid({'CLAUDE.md': '# Alte reguli\n', 'tools/poarta.py': 'x = 1\n'}))
+        for f in ({'CLAUDE.md': '# Alte reguli\n', 'index.html': PAG.replace('v=1', 'v=2')}, {'assets/site.css': 'p { color: blue; }'}, {'tools/dimensiuni.py': 'print(2)\n'}, {'tools/validate.py': 'x\n'},
+                  {'.github/workflows/x.yml': 'name: y\n'}, {'content/transparenta.json': '{}'}, {'tools/poarta.py.html': 'x'}, {'altceva/tools/poarta.py': 'x'}):
+            self.assertFalse(rapid(f), f)
+        self.assertFalse(risc.fara_browser(self.r.baza, self.r.baza, rad=self.r.d), 'nicio modificare: rulează tot')
+        self.r.g('checkout', '-q', '-B', 'pr', self.r.baza)
+        (self.r.d / 'LEGATURA.md').symlink_to('index.html')
+        self.assertFalse(risc.fara_browser(self.r.baza, self.r.commit(), rad=self.r.d), 'legătură simbolică')
+
+    def test_verificarea_ramane_obligatorie(self):
+        """Traseul rapid scurtează verificarea, nu o sare: validarea și testele porții rulează mereu, iar jobul nu are condiție."""
+        t = (RAD / '.github/workflows/pr-checks.yml').read_text(encoding='utf-8')
+        pasi = {m[1]: m[0] for m in re.finditer(r'(?ms)^      - name: ([^\n]+)\n.*?(?=^      - |\Z)', t)}
+        self.assertNotRegex(t, r'(?m)^    if:|continue-on-error|paths')
+        self.assertIn('git show HEAD^1:tools/risc.py', t, 'un PR nu hotărăște singur ce teste i se fac')
+        for n in ('Validarea datelor și a ghidurilor', 'Testele porții de publicare'):
+            self.assertNotIn('if:', pasi[n], n)
+        for n in ('Pregătește browserul', 'Validare completă, generare limbi și teste end-to-end', 'Fișierele generate din commit sunt la zi'):
+            self.assertIn("if: steps.fel.outputs.rapid != 'da'", pasi[n], n)
+
     def test_doar_main_adus(self):
         g, r = self.r.g, self.r
         lung = '\n'.join(f'a{i} = {i}' for i in range(40)) + '\n'
