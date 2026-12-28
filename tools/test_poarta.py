@@ -202,6 +202,14 @@ class Codex(unittest.TestCase):
         for k in (dict(sha=B), dict(sha=A[:10]), dict(status='running'), dict(status=None), dict(has_any_findings=None), dict(has_any_findings='false'), dict(has_unresolved_findings=True)):
             self.assertEqual(self.github(self.bot(**k)), 'pending', k)
 
+    def test_github_format_real(self):
+        """Comentariul scris de Codex la PR 103, prima probă reală."""
+        def c(gasite):
+            g = str(gasite).lower()
+            return {**self.bot(), 'body': '<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {"code_review":{"commit_sha":"' + A + f'","has_any_findings":{g},'
+                    f'"has_unresolved_findings":{g},"status":"completed"}},"security_review":{{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}}}} -->\n\n<details>'}
+        self.assertEqual((self.github(c(True)), self.github(c(False))), ('failure', 'success'))
+
     def test_github_falsuri(self):
         for k in (dict(login='brateprietene', tip='User'), dict(login='chatgpt-codex-connector', tip='User'), dict(login='altceva[bot]')):
             self.assertEqual(self.github(self.bot(**k)), 'pending', k)
