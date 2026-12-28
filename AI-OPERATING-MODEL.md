@@ -51,6 +51,15 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 - Orice invocare automată între agenți trebuie demonstrată printr-o integrare funcțională, verificată și aprobată; nu se presupune că există și nu se activează API-uri plătite fără aprobarea lui Alex.
 - Nu înlocuiește sursele primare, verificarea umană sau review-ul tehnic.
 
+### Când apare un rol nou
+
+Un rol sau un agent nou se adaugă numai dacă sunt îndeplinite toate trei:
+- aceeași muncă revine des, nu doar o dată;
+- are instrumente sau date proprii, pe care rolurile de acum nu le folosesc;
+- aduce un rezultat pe care nu îl dă deja alt rol.
+
+Același model AI, cu alt nume, nu este o a doua părere. Verificarea independentă vine din surse, din alt model (Codex, ChatGPT) sau de la un om. Rolul nou se propune printr-un PR, cu ce face, ce nu are voie să facă și cât costă.
+
 ## 3. Instrumente și sursa adevărului
 
 | Instrument | Rol principal | Regulă |
@@ -64,6 +73,18 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 | ChatGPT | Audit independent de linia a doua | Activat selectiv de Claude la pragurile de risc și periodic; nu monitorizează autonom în fundal |
 
 Regulile, deciziile durabile și procedurile comune se documentează în repository. Conversațiile agenților sunt context de lucru, nu sursă unică pentru politici. Când apare o decizie nouă, Claude actualizează documentația relevantă prin Pull Request, fără a rescrie retroactiv istoricul.
+
+### Predarea unei sarcini
+
+Agenții nu văd conversațiile celorlalți. Orice sarcină dată lui Muse, Codex, ChatGPT sau unei alte sesiuni Claude se scrie așa, scurt, ca Alex să o poată copia dintr-o bucată:
+
+- **Obiectiv:** ce trebuie să iasă.
+- **Surse:** fișierele, linkurile și versiunea (SHA sau numărul PR-ului).
+- **Limite:** ce nu se schimbă și ce nu se publică.
+- **Livrabil:** forma în care vine răspunsul.
+- **Oprire:** când se oprește și îl întreabă pe Alex.
+
+În mesaj nu intră parole, extrase de cont, date medicale personale sau nume de donatori.
 
 ## 4. Fluxul de lucru — social media
 
