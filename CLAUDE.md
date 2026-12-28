@@ -53,5 +53,5 @@ Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets
 - Articole: [tools/ARTICOLE.md](tools/ARTICOLE.md)
 - Newsletter: [tools/NEWSLETTER.md](tools/NEWSLETTER.md)
 - Review cu Codex: [tools/REVIEW-CODEX.md](tools/REVIEW-CODEX.md)
-- Postări și imagini: [tools/social/README.md](tools/social/README.md)
+- Postări: Claude scrie brieful, Muse face postarea, Alex aprobă: [tools/social/BRIEF.md](tools/social/BRIEF.md); reguli pentru imagini: [tools/social/README.md](tools/social/README.md)
 - Biblioteci incluse: [tools/BIBLIOTECI.md](tools/BIBLIOTECI.md)

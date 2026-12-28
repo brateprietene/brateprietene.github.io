@@ -1,5 +1,7 @@
 # Social posts (Facebook + Instagram)
 
+**De pe 28 decembrie 2026, postările și imaginile lor le face Muse, după brieful scris de Claude: [BRIEF.md](BRIEF.md).** `ilustratii.py` rămâne pentru imaginile vechi și pentru cele cerute anume de Alex. Regulile de mai jos despre imagini și soluții sunt valabile oricine face postarea; la Instagram, Muse poate face și carusel, cu câte o idee pe pagină.
+
 - `ilustratii.py`: imaginile postărilor, 1080×1080, scene desenate în SVG (needs Playwright + Chromium). `python3 ilustratii.py dosar_iesire 28`.
 - `bold.py "text"`: Unicode bold for the post title.
 - `examples/`: published post texts, for style.
