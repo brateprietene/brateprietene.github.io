@@ -28,7 +28,7 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 
 ### Muse — specialist social media și conținut
 
-- Cercetează idei, propune campanii, creează texte și materiale vizuale și pregătește calendarul editorial.
+- Scrie textele și face imaginile postărilor de Facebook și Instagram, după brieful lui Claude din Buffer (`tools/social/BRIEF.md`), și le programează după aprobarea lui Alex. Poate propune idei și campanii.
 - Folosește Buffer ca instrument principal pentru drafturi, calendar, programare și statistici.
 - Poate crea și edita drafturi în Buffer fără aprobare individuală pentru fiecare operațiune de pregătire.
 - Păstrează toate postările în Drafts până la aprobarea explicită a lui Alex.
@@ -89,9 +89,9 @@ Agenții nu văd conversațiile celorlalți. Orice sarcină dată lui Muse, Code
 ## 4. Fluxul de lucru — social media
 
 1. Alex transmite obiectivul sau tema lui Claude.
-2. Claude stabilește brief-ul, publicul, mesajul, constrângerile și criteriile de succes.
-3. Muse poate produce variante de text, vizualuri și propuneri de calendar.
-4. Conținutul trece prin regulile editoriale, medicale, juridice și contabile aplicabile din `tools/AUDIT-ECHIPA.md`.
+2. Claude scrie brieful ca idee în Buffer, după `tools/social/BRIEF.md`: publicul, ideea, firul, faptele permise cu sursa lor și limitele. Nu scrie postarea și nu o programează.
+3. Muse face textele și imaginile, numai cu faptele din brief.
+4. Lunea, Claude compară postările din următoarele 10 zile, ciorne sau programate, cu brieful și cu sursele și îi spune lui Alex ce e de corectat, fără să le modifice. Conținutul trece prin regulile editoriale, medicale, juridice și contabile aplicabile din `tools/AUDIT-ECHIPA.md`.
 5. Muse salvează materialele în Drafts Buffer. Nu le pune în coada activă și nu le publică.
 6. Alex aprobă explicit conținutul și, dacă este relevant, data și ora.
 7. Numai după aprobare, Muse poate programa sau publica exact materialul aprobat.
