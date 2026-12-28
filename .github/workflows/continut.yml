@@ -1,14 +1,10 @@
-# După fiecare modificare în content/ sau în pozele proiectelor (de exemplu direct pe GitHub), regenerează cifrele
-# scrise static în HTML, variantele mici ale pozelor (tools/dimensiuni.py),
-# actualizează politica de securitate și verifică datele. Dacă verificarea găsește erori, GitHub trimite email.
-# Verificarea fiecărui PR cere deja ca fișierele generate să fie la zi (tools/derivate.py), deci de obicei nu e nimic de făcut.
-# Dacă totuși diferă ceva, deschide un PR; nu scrie în main. PR-ul acela, odată îmbinat, nu mai produce diferențe: fără buclă.
+# Reparație pornită manual (Actions → Cifre statice și verificări → Run workflow): regenerează cifrele scrise static în HTML,
+# variantele mici ale pozelor și politica de securitate, apoi verifică datele. Dacă diferă ceva, deschide un PR; nu scrie în main.
+# Nu mai pornește după fiecare modificare: main se schimbă numai prin PR, iar verificarea PR-ului cere deja ca fișierele
+# generate să fie la zi (tools/derivate.py).
 name: Cifre statice și verificări
 
 on:
-  push:
-    branches: [main]
-    paths: ['content/**', 'assets/proiecte/**', 'tools/validate.py', 'tools/date_statice.py', 'tools/dimensiuni.py']
   workflow_dispatch:
 
 permissions:

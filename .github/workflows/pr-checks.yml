@@ -1,3 +1,5 @@
+# Verificarea obligatorie a fiecărui PR (site-validation). Dacă se schimbă numai ghiduri .md sau uneltele porții, testele de
+# browser nu au ce verifica și se omit (tools/risc.py --fara-browser); validarea și testele porții rulează mereu.
 name: Verificări PR
 
 on:
@@ -19,25 +21,45 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2  # commitul de îmbinare și părintele lui din main
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
 
-      - name: Instalează dependențele de test
+      - name: Ce verificări sunt necesare
+        id: fel
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install playwright pillow pypdf
+          rapid=nu
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # hotărăște scriptul din main, nu cel din PR; la orice eroare rulează tot
+            mkdir -p /tmp/main/tools
+            git show HEAD^1:tools/risc.py > /tmp/main/tools/risc.py
+            rapid=$(GIT_DIR="$PWD/.git" python3 /tmp/main/tools/risc.py --fara-browser HEAD^1 HEAD) || rapid=nu
+          fi
+          [ "$rapid" = da ] || rapid=nu
+          echo "rapid=$rapid" >> "$GITHUB_OUTPUT"
+          echo "Testele de browser se omit: $rapid" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Instalează Chromium pentru Playwright
-        run: python -m playwright install --with-deps chromium
+      - name: Validarea datelor și a ghidurilor
+        run: python3 tools/validate.py
+
+      - name: Pregătește browserul
+        if: steps.fel.outputs.rapid != 'da'
+        run: |
+          python -m pip install playwright pillow pypdf
+          # Chrome e de obicei deja instalat pe mașinile GitHub; altfel se descarcă browserul (vezi tools/comun.py)
+          if command -v google-chrome > /dev/null; then echo PW_CANAL=chrome >> "$GITHUB_ENV"; else python -m playwright install --with-deps chromium; fi
 
       - name: Validare completă, generare limbi și teste end-to-end
+        if: steps.fel.outputs.rapid != 'da'
         env:
           PYTHONUNBUFFERED: '1'
         run: python3 tools/pregateste.py --teste
 
       - name: Fișierele generate din commit sunt la zi
+        if: steps.fel.outputs.rapid != 'da'
         run: python3 tools/derivate.py
 
       - name: Testele porții de publicare
