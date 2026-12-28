@@ -45,11 +45,12 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 
 ### ChatGPT — auditor independent de linia a doua
 
-- Are un rol activ de control al calității, nu doar unul reactiv. Claude trebuie să solicite o verificare independentă ChatGPT când identifică riscuri transversale, medicale, juridice, financiare, donații, securitate/confidențialitate, arhitectură, strategie, reputație sau conținut cu impact mare, precum și la audituri periodice relevante.
-- ChatGPT verifică selectiv deciziile și livrabilele cu miză ridicată, contestă presupunerile și semnalează riscuri omise. Nu dublează review-ul obișnuit de cod al Codex.
-- ChatGPT poate folosi conectorii disponibili în sesiunea sa, dar nu are implicit acces la conversația istorică Claude și nu poate fi presupus că se poate trezi singur, monitoriza permanent GitHub/Buffer sau fi apelat automat de Claude.
-- Orice invocare automată între agenți trebuie demonstrată printr-o integrare funcțională, verificată și aprobată; nu se presupune că există și nu se activează API-uri plătite fără aprobarea lui Alex.
-- Nu înlocuiește sursele primare, verificarea umană sau review-ul tehnic.
+- Evaluează independent întregul proiect: medical, bani, juridic, experiența vizitatorului, accesibilitate, căutare, cod și securitate, publicare, guvernanța AI, comunicare. Poate contrazice orice agent, cu dovezi, și poate recomanda blocarea unei publicări.
+- Auditul complet e săptămânal, programat de Alex în ChatGPT, lunea, din 4 ianuarie 2027. Auditul punctual îl cere Claude, printr-un mesaj pe care îl copiază Alex. Claude nu poate porni ChatGPT și nu presupune că un audit a rulat.
+- Nu dublează review-ul de cod al Codex, nu implementează, nu aprobă și nu publică.
+- Nu înlocuiește sursele primare, un specialist sau review-ul tehnic.
+
+Rolul complet, protocolul, gravitățile, cazurile obligatorii și urmărirea constatărilor: [tools/AUDITOR-INDEPENDENT.md](tools/AUDITOR-INDEPENDENT.md).
 
 ### Când apare un rol nou
 
@@ -70,7 +71,7 @@ Același model AI, cu alt nume, nu este o a doua părere. Verificarea independen
 | Muse | Producție social media | Specialist, nu coordonator |
 | Buffer | Calendar și flux de publicare | Sursa centrală pentru postările programate |
 | Meta Business Suite | Inbox, comentarii și funcții native Meta | Se folosește complementar, nu ca al doilea calendar editorial |
-| ChatGPT | Audit independent de linia a doua | Activat selectiv de Claude la pragurile de risc și periodic; nu monitorizează autonom în fundal |
+| ChatGPT | Audit independent de linia a doua | Săptămânal, programat de Alex, și punctual, cerut de Claude prin Alex; recomandă, nu execută |
 
 Regulile, deciziile durabile și procedurile comune se documentează în repository. Conversațiile agenților sunt context de lucru, nu sursă unică pentru politici. Când apare o decizie nouă, Claude actualizează documentația relevantă prin Pull Request, fără a rescrie retroactiv istoricul.
 
@@ -109,7 +110,7 @@ Buffer este fluxul principal pentru calendar și publicare pe mai multe rețele.
 4. Se execută testele relevante și build-ul proiectului.
 5. Codex face review independent pe exact ultimul commit al PR-ului, în unul din două feluri. **În GitHub** (din cloud, telefon sau Mac): `tools/review_codex.py --pr N --github` îl cere cu `@codex review`, iar aplicația Codex își scrie rezultatul în PR, legat de SHA-ul complet. **Pe Mac**: `tools/review_codex.py --pr N` rulează Codex CLI, iar scriptul semnează rezultatul cu o cheie care există doar pe acel calculator. Dacă există ambele, o problemă găsită într-un loc nu e acoperită de un PASS din celălalt. Nu se folosește API OpenAI și nu se adaugă costuri API. Un review care nu a rulat, un răspuns neclar sau un text „PASS” scris de mână nu deschid poarta.
 6. Claude corectează problemele confirmate și reia testele și review-ul. Orice modificare nouă invalidează review-ul anterior. Rămâne valabil numai dacă de atunci s-a adus doar `main` în ramură, iar scriptul dovedește că modificarea PR-ului e identică. Cel mult două review-uri la un PR, pe Mac și în GitHub la un loc; al treilea, doar cu acordul lui Alex.
-7. Claude clasifică riscul schimbării. Pentru riscurile transversale sau domeniile cu miză mare, cere audit independent ChatGPT înainte de merge.
+7. Claude clasifică riscul schimbării și cere audit independent ChatGPT în cazurile din `tools/AUDITOR-INDEPENDENT.md`, unde scrie și care se fac obligatoriu înainte de merge.
 8. **Modificările de rutină se publică direct, fără aprobarea individuală a lui Alex** (regula lui, 28 decembrie 2026): reparații de build și de teste, buguri și modificările cerute de el, după ce Claude a judecat că au sens. Condiții: teste verzi, review Codex PASS valabil pentru ultimul commit (sau scutire), fără conflicte și fără teme din secțiunea 6.
 9. Pentru categoriile din secțiunea 6, PR-ul rămâne deschis până la aprobarea explicită a lui Alex, consemnată în PR ca `Aprob <amprenta>`. Amprenta (`tools/risc.py`) se schimbă odată cu orice cuvânt, cifră sau link din partea aprobată, deci aprobarea nu trece asupra altei modificări. Cererea lui pentru exact acea modificare este aprobare. Întrebările se pun o singură dată, împreună. Aprobarea pentru publicarea social media rămâne întotdeauna explicită.
 10. Claude îl informează pe Alex despre schimbările relevante, rezultatele verificărilor și excepțiile; informarea nu este o cerere de aprobare pentru fiecare PR de rutină.
@@ -165,4 +166,4 @@ Nu se folosesc formulări precum „configurat”, „verificat”, „review tr
 
 Acest document definește modelul operațional dorit; nu acordă automat permisiuni și nu creează conexiuni între produse. Capacitățile fiecărei integrări trebuie verificate în contul și sesiunea efectivă. Dacă Claude nu poate apela direct Muse sau Codex, fluxul rămâne asistat manual până când există o integrare verificată și aprobată de Alex.
 
-**Regula finală:** Claude coordonează. Muse produce conținut social. Codex verifică independent. ChatGPT intervine ca auditor independent la pragurile de risc. Modificările de rutină se publică direct, după verificări verzi și review Codex. GitHub păstrează istoricul și schimbările. Buffer gestionează publicarea. Alex decide asupra conținutului și a modificărilor importante.
+**Regula finală:** Claude coordonează. Muse produce conținut social. Codex verifică independent. ChatGPT auditează independent, săptămânal și la pragurile de risc. Modificările de rutină se publică direct, după verificări verzi și review Codex. GitHub păstrează istoricul și schimbările. Buffer gestionează publicarea. Alex decide asupra conținutului și a modificărilor importante.
