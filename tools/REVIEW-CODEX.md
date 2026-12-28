@@ -1,6 +1,11 @@
 # Review cu Codex (ChatGPT)
 
-Regula lui Alex (24 decembrie 2026): orice modificare făcută cu Claude Code trece printr-un review al Codex înainte să-i fie arătată lui și înainte de publicare.
+Regula lui Alex (24 decembrie 2026, restrânsă pe 28 decembrie): modificările făcute cu Claude Code trec printr-un review al Codex înainte de publicare.
+
+- **Scutite:** PR-urile care schimbă doar ghiduri interne (`.md`) sau doar data verificării ANAF. `tools/risc.py` dovedește asta pe conținut; un singur alt fișier atins cere review.
+- **Fără review nou** când de la ultimul s-a adus doar `main` în ramură, iar modificarea PR-ului e identică, literă cu literă.
+- **Cel mult două review-uri la un PR**, pe Mac și în GitHub la un loc. Rulează întâi testele, strânge toate corecturile într-un singur commit, apoi cere al doilea. Dacă rămâne ceva grav, oprește-te și întreabă-l pe Alex; pentru încă unul: `--acord "cuvintele lui"`.
+- Înainte să ceri review-ul, verifică dacă trimiterea ramurii a reușit și dacă PR-ul arată ultimul commit. Pe 28 decembrie s-au pierdut review-uri cerute pe o versiune veche.
 
     $PY tools/review_codex.py --pr 101              review pe ultimul commit al PR-ului; deschide sau închide poarta/codex
     $PY tools/review_codex.py --pr 101 --github     același lucru, făcut de Codex în GitHub (din cloud sau de pe telefon)
@@ -28,7 +33,7 @@ Limite: poarta vede dacă o observație a fost editată, dar nu și dacă a fost
 1. `--pr N` ia de la GitHub SHA-ul ultimului commit și face o copie curată a lui. Codex citește copia aceea, nu dosarul de lucru.
 2. Codex răspunde într-un format JSON fix (`--output-schema`), cu un cod de control ales la fiecare rulare. Verdictul trebuie să se potrivească cu problemele: FAIL dacă modificarea aduce cel puțin una GRAVĂ, altfel PASS. Orice nepotrivire înseamnă că review-ul nu e valabil.
 3. Scriptul semnează rezultatul cu `ssh-keygen` și îl pune în PR. Semnătura acoperă PR-ul, SHA-ul și verdictul.
-4. GitHub Actions verifică semnătura cu cheia publică din `.github/semnatari-codex` și scrie `poarta/codex` pe acel SHA. Un commit nou nu are status, deci cere review nou. Pentru același commit contează ultimul review.
+4. GitHub Actions verifică semnătura cu cheia publică din `.github/semnatari-codex` și scrie `poarta/codex` pe acel SHA. Un commit nou nu are status; poarta îl recalculează și cere review nou, dacă modificarea s-a schimbat. Pentru același commit contează ultimul review.
 
 Cheia se face o singură dată, pe calculatorul unde e autentificat Codex: `$PY tools/review_codex.py --cheie`. Partea privată rămâne acolo; linia publică intră în `.github/semnatari-codex`, printr-un PR aprobat de Alex. Dacă se pierde sau se schimbă calculatorul, se face alta și se înlocuiește linia.
 
@@ -39,7 +44,7 @@ Ce nu dovedește semnătura: că observațiile lui Codex sunt corecte. Și că u
 1. Verifică fiecare observație în cod sau la sursă. Codex e o a doua părere, nu o autoritate: se poate înșela, ca și Claude. Două AI-uri de acord nu dovedesc că o cifră e corectă; doar sursa o dovedește.
 2. Corectează ce se confirmă **și ține de modificarea cerută**. Problemele vechi, găsite pe lângă, i le spune lui Alex, nu le repară singur.
 3. Regulile din CLAUDE.md și din AUDIT-ECHIPA.md au prioritate. O propunere care schimbă sume, linkuri de plată, date legale, texte medicale sau povestea lui Alex se decide de Alex.
-4. După corecturi, reia pregătirea și testele, apoi review-ul: orice commit nou are nevoie de unul. Strânge corecturile într-un singur commit, ca să nu consumi review-uri degeaba. Dacă după al treilea review verdictul e tot FAIL, oprește-te și întreabă-l pe Alex.
+4. După corecturi, reia pregătirea și testele, apoi cere al doilea review, care e și ultimul fără acordul lui Alex.
 5. Dacă o problemă GRAVĂ s-a dovedit greșită la verificare, nu se trece peste ea: explică în descrierea PR-ului de ce, reia review-ul, iar dacă rămâne FAIL decide Alex.
 6. Îi arată lui Alex pe scurt: `Codex: PASS/FAIL pe <SHA>, N observații`, ce a acceptat, ce a respins și de ce. Dacă Codex nu a putut rula, spune asta clar și lasă PR-ul deschis, și din cloud. Nu scrie că review-ul a trecut dacă nu a rulat.
 

@@ -134,6 +134,62 @@ class Risc(unittest.TestCase):
         self.assertNotEqual(x, self.cere({'content/acc.json': json.dumps({**ACC, 'ro': {'text': 'Altceva despre tumora.'}})}))
 
 
+class FaraCodex(unittest.TestCase):
+    """Când nu mai e nevoie de un review: ghiduri, data ANAF și ramura în care s-a adus doar main."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.r = Repo(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def scutit(self, fis):
+        self.r.schimba(fis)
+        return risc.fara_codex(self.r.baza, 'pr', rad=self.r.d)
+
+    def test_ghiduri(self):
+        self.assertTrue(self.scutit({'CLAUDE.md': '# Alte reguli\n', 'tools/x/GHID.md': 'nou\n'}))
+        for f in ({'CLAUDE.md': '# Alte reguli\n', 'tools/dimensiuni.py': 'print(2)\n'}, {'assets/site.css': 'p { color: blue; }'}, {'CLAUDE.md.py': 'x\n'}, {'.github/workflows/x.yml': 'name: y\n'},
+                  {'content/acc.json': json.dumps({**ACC, 'ro': {'text': 'Altul.'}})}):
+            self.assertIsNone(self.scutit(f), f)
+        self.r.g('checkout', '-q', '-B', 'pr', self.r.baza)
+        (self.r.d / 'LEGATURA.md').symlink_to('index.html')
+        self.r.commit()
+        self.assertIsNone(risc.fara_codex(self.r.baza, 'pr', rad=self.r.d), 'legătură simbolică')
+        self.assertIsNone(risc.fara_codex(self.r.baza, self.r.baza, rad=self.r.d), 'nicio modificare')
+
+    def test_anaf(self):
+        data, subsol = json.dumps({**ANAF, 'verificat': '2026-12-28'}), BAZA['subsol.html'].replace('21 dec', '28 dec')
+        self.assertTrue(self.scutit({'content/anaf.json': data, 'subsol.html': subsol}))
+        for f in ({'content/anaf.json': json.dumps({**ANAF, 'in_registru': False}), 'subsol.html': subsol}, {'content/anaf.json': data, 'subsol.html': subsol + '<script>x()</script>'},
+                  {'content/anaf.json': data, 'assets/ui.js': 'const n = 2;\n'}, {'content/anaf.json': data, 'index.html': PAG.replace('v=1', 'v=2')}, {'content/anaf.json': data, 'nou.html': PAG},
+                  {'subsol.html': subsol}):
+            self.assertIsNone(self.scutit(f), f)
+
+    def test_doar_main_adus(self):
+        g, r = self.r.g, self.r
+        lung = '\n'.join(f'a{i} = {i}' for i in range(40)) + '\n'
+        g('checkout', '-q', 'main'); r.scrie({'lung.py': lung}); r.commit()
+        g('checkout', '-q', '-b', 'lucru'); r.scrie({'lung.py': lung.replace('a30 = 30', 'a30 = 31')}); vechi = r.commit()
+        la_fel = lambda a, b: risc.aceeasi_modificare(a, b, 'main', r.d)
+        g('checkout', '-q', 'main'); r.scrie({'lung.py': '# nou\n' + lung, 'altul.py': 'x = 1\n'}); r.commit()
+        g('checkout', '-q', 'lucru'); g('merge', '-q', '--no-edit', 'main'); adus = g('rev-parse', 'HEAD')
+        self.assertTrue(la_fel(vechi, adus))
+        self.assertTrue(la_fel(vechi, vechi))
+        self.assertFalse(la_fel(adus, vechi), 'commitul verificat trebuie să fie în ramură')
+        r.scrie({'altul.py': 'x = 2\n'}); strecurat = r.commit()
+        self.assertFalse(la_fel(vechi, strecurat), 'o schimbare nouă, după merge')
+        g('checkout', '-q', '-b', 'spatii', adus); r.scrie({'lung.py': '# nou\n' + lung.replace('a30 = 30', ' a30 = 31')})
+        self.assertFalse(la_fel(vechi, r.commit()), 'în Python și un spațiu contează')
+        g('checkout', '-q', 'main'); r.scrie({'lung.py': '# nou\n' + lung.replace('a29 = 29', 'a29 = 0')}); r.commit()
+        g('checkout', '-q', 'lucru'); g('reset', '-q', '--hard', adus)
+        r.scrie({'lung.py': '# nou\n' + lung.replace('a29 = 29', 'a29 = 0').replace('a30 = 30', 'a30 = 31')}); r.commit()
+        g('merge', '-q', '--no-edit', '-X', 'ours', 'main')
+        self.assertFalse(la_fel(vechi, g('rev-parse', 'HEAD')), 'main a schimbat chiar rândurile vecine')
+        self.assertFalse(la_fel('f' * 40, adus))
+        self.assertFalse(la_fel('--help', adus))
+
+
 class Codex(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -260,6 +316,38 @@ class Codex(unittest.TestCase):
         self.assertEqual(self.github(self.bot(), self.com(verdict='FAIL')), 'failure')
         self.assertEqual(self.github(self.bot(status='running'), self.com()), 'success')
         self.assertEqual(self.github(self.bot(), self.com(), neatins=False), 'success')
+
+    def test_review_pe_commit_echivalent(self):
+        da, nu = (lambda v, n: v == n or (v, n) == (B, A)), (lambda v, n: v == n)
+        st = lambda *c, la_fel, **k: poarta.stare_codex(list(c), 7, A, self.sem, lambda _: True, la_fel=la_fel, **k)[0]
+        self.assertEqual((st(self.com(sha=B), la_fel=da), st(self.com(sha=B), la_fel=nu)), ('success', 'pending'))
+        self.assertEqual((st(self.bot(sha=B), la_fel=da), st(self.bot(sha=B), la_fel=nu)), ('success', 'pending'))
+        self.assertEqual(st(self.com(sha=B, verdict='FAIL'), la_fel=da), 'failure', 'și un FAIL rămâne valabil')
+        self.assertEqual(st(self.com(sha=B), self.com(sha=A, verdict='FAIL', data='2026-12-28T11:00:00+00:00'), la_fel=da), 'failure')
+        self.assertEqual(st(self.bot(sha=B, has_any_findings=True), la_fel=da, observatii=[self.obs(1, orig=B)], reviewuri=[{'user': self.CX, 'commit_id': B}]), 'failure')
+
+    def test_scutire(self):
+        lipsa, fail, bun = ('pending', 'Lipsește'), ('failure', 'grav'), ('success', 'PASS')
+        self.assertEqual(poarta.cu_scutire(lipsa, 'doar ghiduri')[0], 'success')
+        self.assertEqual(poarta.cu_scutire(lipsa, None), lipsa)
+        self.assertEqual(poarta.cu_scutire(fail, 'doar ghiduri'), fail, 'scutirea nu acoperă o problemă găsită')
+        self.assertEqual(poarta.cu_scutire(bun, 'doar ghiduri'), bun)
+
+    def test_limita_de_doua(self):
+        def incearca(corpuri, acord=None):
+            vechi, scrise = (poarta.toate, poarta.gh), []
+            poarta.toate, poarta.gh = lambda *a: [{'body': c} for c in corpuri], lambda *a: scrise.append(a)
+            try:
+                review_codex.peste_limita(7, acord)
+            finally:
+                poarta.toate, poarta.gh = vechi
+            return len(scrise)
+        doua = [self.com()['body'], '@codex review\n\n<!-- cere-codex -->', 'alt comentariu', None]
+        self.assertEqual(incearca(doua[1:]), 0)
+        for acord in (None, '', '  '):
+            with self.assertRaises(SystemExit):
+                incearca(doua, acord)
+        self.assertEqual(incearca(doua, 'da, încă unul'), 1, 'acordul rămâne scris în PR')
 
     def test_cine_a_editat(self):
         codex, om = {'login': 'chatgpt-codex-connector', '__typename': 'Bot'}, {'login': 'brateprietene', '__typename': 'User'}

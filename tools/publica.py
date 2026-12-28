@@ -85,6 +85,10 @@ def main():
     if arg.doar_pr:
         print('Nu s-a făcut merge.')
         return
+    for _ in range(15):  # poarta spune întâi dacă review-ul mai e necesar; așa nu se cere unul degeaba
+        if verificari(sha)[poarta.CODEX][1] != 'nu a rulat încă':
+            break
+        time.sleep(8)
     if verificari(sha)[poarta.CODEX][0] == 'pending':
         # pe Mac rulează Codex CLI; unde nu e instalat, review-ul îl face Codex în GitHub
         aici = shutil.which('codex') and review_codex.CHEIE.exists()
