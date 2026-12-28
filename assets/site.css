@@ -744,7 +744,20 @@ section.tr-summary { padding: 8px 0 64px; }
 .trs-link { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
 .trs-link:hover { border-bottom-color: #fff; }
 .trs-link:focus-visible { outline: 3px solid #e0a76f; outline-offset: 3px; }
-@media (max-width: 560px) { .trs-card { padding: 22px 18px; } .trs-table { font-size: 15px; } .trs-table thead th { font-size: 14px; } }
+@media (max-width: 560px) {
+  .trs-card { padding: 22px 18px; }
+  .trs-table { font-size: 15px; }
+  .trs-table thead th { font-size: 14px; }
+  /* Tabelul rămâne în card: numele se pot împărți când nu mai e loc, sumele niciodată */
+  .trs-table th { overflow-wrap: anywhere; }
+}
+@media (max-width: 370px) {
+  .trs-table { font-size: 13px; }
+  .trs-table thead th { font-size: 12px; }
+  .trs-table th, .trs-table td { padding: 8px 0 8px 5px; }
+  .trs-table td { white-space: normal; }
+  .trs-table i { width: 7px; height: 7px; margin-right: 3px; }
+}
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
 
 
@@ -834,7 +847,7 @@ section.home-art { padding: 64px 0 8px; }
 .art-pause .i-play, .art-pause.is-paused .i-pause { display: none; }
 .art-pause.is-paused .i-play { display: block; }
 @media (max-width: 900px) { .art-track { grid-auto-columns: calc((100% - 18px) / 2); } }
-@media (max-width: 600px) { .art-track { grid-auto-columns: 84%; } .home-art-lead { font-size: 17px; } }
+@media (max-width: 600px) { .art-track { grid-auto-columns: 84%; margin-inline: 0; } .home-art-lead { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .art-pause { display: none; } }
 .art-controls[hidden] { display: none; }
 section.home-links { padding: 56px 0 8px; }
@@ -985,7 +998,8 @@ section.newsletter { padding: 48px 0 0; }
 @media (prefers-reduced-motion: reduce) { .nl-invite { animation: none; } }
 
 /* Prima pagină, ordinea din 20 dec 2026: proiecte → sprijin → articole + newsletter → donații + transparență → sponsori */
-section.help-cta { padding: 28px 0 8px; }
+/* display: block: regula .help-cta (flex) e pentru butoanele din Cere sprijin; aici lățea cadrul după cel mai lung cuvânt */
+section.help-cta { display: block; padding: 28px 0 8px; }
 .help-card .help-res { margin: 10px 0 0; font-size: 15px; }
 .support .wrap > h2 { margin: 0 0 14px; }
 section.tr-summary { padding: 8px 0 56px; }
@@ -1244,3 +1258,6 @@ header .main-nav > a.nav-donate-meniu { display: none; }
 header, header.scrolled { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 main, footer { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .float-donate { margin-bottom: env(safe-area-inset-bottom); margin-right: env(safe-area-inset-right); }
+
+/* Caruselul are propria zonă de derulare; nu lăsăm marginile sale să lărgească pagina pe ecrane înguste. */
+.art-carousel { min-width: 0; max-width: 100%; overflow-x: clip; }

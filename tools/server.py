@@ -21,4 +21,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().send_error(code, message, explain)
     def log_message(self, *a): pass
 
-http.server.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1]) if len(sys.argv) > 1 else 8767), H).serve_forever()
+class Srv(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # implicit 5: testele în paralel pierdeau conexiuni pe Mac
+
+
+Srv(('127.0.0.1', int(sys.argv[1]) if len(sys.argv) > 1 else 8767), H).serve_forever()

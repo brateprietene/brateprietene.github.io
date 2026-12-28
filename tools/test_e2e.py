@@ -326,9 +326,37 @@ def spatiere_320(b):
         for u in ('/', '/confidentialitate', '/povestea-lui-alex', '/redirectioneaza-3-5', '/articole/'):
             p2.goto(f'{BAZA}{u}?lang={limba}'); gata(p2)
             p2.add_style_tag(content='*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}')
-            w = p2.evaluate("Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)))")
-            if w > 320:
-                rele.append(f'{limba} {u}: {w}px')
+            diagnostic = p2.evaluate("""() => {
+                const round = n => Math.round(n * 10) / 10;
+                const selectors = ['html','body','header','main','.home-art','.home-art > .wrap','.art-carousel','#art-track','footer'];
+                const containere = selectors.map(sel => {
+                    const e = document.querySelector(sel);
+                    if (!e) return sel + ': absent';
+                    const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+                    return sel + ': left=' + round(r.left) + ' right=' + round(r.right) +
+                      ' width=' + round(r.width) + ' client=' + e.clientWidth + ' scroll=' + e.scrollWidth +
+                      ' overflowX=' + c.overflowX + ' min=' + c.minWidth + ' max=' + c.maxWidth;
+                });
+                const html = document.documentElement, body = document.body;
+                const horsCarrousel = [...document.querySelectorAll('body *')].map(e => {
+                    const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+                    return {e, right:round(r.right), left:round(r.left), width:round(r.width), position:c.position};
+                }).filter(x => x.width && (x.right > innerWidth + 1 || x.left < -1) &&
+                    x.position !== 'fixed' && !x.e.closest('.art-carousel'))
+                  .sort((a,b) => Math.max(b.right-innerWidth,-b.left) - Math.max(a.right-innerWidth,-a.left))
+                  .slice(0,8)
+                  .map(x => x.e.tagName.toLowerCase() + (x.e.id ? '#' + x.e.id : '') +
+                    (typeof x.e.className === 'string' && x.e.className ? '.' + x.e.className.trim().replace(/\\s+/g,'.') : '') +
+                    ' left=' + x.left + ' right=' + x.right + ' width=' + x.width +
+                    ' text=' + (x.e.innerText || '').trim().slice(0,60));
+                const meniu = Math.max(0, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)));
+                return {meniu, viewport:innerWidth, docClient:html.clientWidth, docScroll:html.scrollWidth,
+                    bodyClient:body.clientWidth, bodyScroll:body.scrollWidth, containere, horsCarrousel};
+            }""")
+            if max(diagnostic['docScroll'], diagnostic['bodyScroll'], diagnostic['meniu']) > 320:
+                rele.append(f'{limba} {u}: document={diagnostic["docScroll"]} body={diagnostic["bodyScroll"]} meniu={diagnostic["meniu"]}; ' +
+                    'containere: ' + ' | '.join(diagnostic['containere']) +
+                    '; în afara caruselului: ' + ' | '.join(diagnostic['horsCarrousel']))
     ok('320 px, cu spațiere mărită: nimic nu iese din ecran', not rele, '; '.join(rele))
 
 
@@ -741,7 +769,9 @@ def limbi_in_antet(b):
        and p.get_attribute('.lang-btn', 'aria-expanded') == 'true')
     p.keyboard.press('ArrowDown'); p.keyboard.press('ArrowDown'); pe = p.evaluate('document.activeElement.dataset.lang')
     p.keyboard.press('Escape'); inchis = not p.locator('.lang-lista').is_visible() and p.evaluate("document.activeElement.className") == 'lang-btn'
-    p.click('.lang-btn'); p.mouse.click(60, 600)
+    p.click('.lang-btn')
+    # Click pe spațiul liber din colțul principal, nu pe o coordonată fixă care poate nimeri un link/card.
+    p.locator('main').click(position={'x': 1, 'y': 1})
     ok('selectorul: săgeți, Escape (focusul revine pe buton), închidere la apăsare în afară', pe == 'en' and inchis and not p.locator('.lang-lista').is_visible())
     p.goto(BAZA + '/disclaimer?lang=ro'); gata(p); alege_limba(p, 'de'); p.wait_for_selector('html[lang="de"]', state='attached')
     ok('după alegere: aceeași pagină, lista închisă, codul nou', '/disclaimer' in p.url and p.locator('.lang-btn').inner_text().strip() == 'DE' and not p.locator('.lang-lista').is_visible(), p.url)
