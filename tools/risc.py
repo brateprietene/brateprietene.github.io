@@ -275,4 +275,6 @@ def raport(rez, amprenta, scurt=6):
 
 if __name__ == '__main__':
     a = sys.argv[1:] or ['origin/main', 'HEAD']
-    print(raport(*analizeaza(*a[:2])))
+    if len(a) != 2 or a[0].startswith('-'):
+        sys.exit(__doc__)
+    print(raport(*analizeaza(*a)))
