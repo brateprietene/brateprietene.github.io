@@ -1,4 +1,24 @@
 {
+ "boala-veche-de-mii-de-ani-cu-nume-de-crab": {
+  "ro": "464c96f3778e",
+  "titlu": "A disease thousands of years old, named after a crab",
+  "titlu_seo": "A disease thousands of years old, named for a crab",
+  "rezumat": "An Egyptian papyrus from about 3,600 years ago describes swellings of the breast for which there was no treatment. The first episode of the series “The history of treatments”: where the name “cancer” comes from and the wrong explanation believed for more than a thousand years.",
+  "descriere_seo": "An Egyptian papyrus from 3,600 years ago describes breast swellings with no treatment. Where the name “cancer” comes from and what early physicians believed.",
+  "coperta": {
+   "mare": "3,600",
+   "text": "years ago, an Egyptian papyrus described a disease with “no treatment”."
+  },
+  "corp": "<p>The first episode of the series “The history of treatments” (episode 1 of 15) starts from a question: how did the first physicians explain cancer, when they had no microscope and not even a fitting word for this disease?</p><h2>A papyrus 3,600 years old</h2><p>About 3,600 years ago, in ancient Egypt, someone carefully copied onto papyrus an older surgical treatise, known today as the Edwin Smith Papyrus. Most of the cases it describes are wounds and injuries, with advice on how to treat them. Among them, however, is a completely different case: swellings in the breast, cool to the touch, bulging under the hand and with no fluid in them. Under treatment, the author writes briefly: there is no treatment.</p><p>Was it cancer? The description resembles what is known today, but a diagnosis cannot be made from a text. Preserved bones show, however, that the disease is very old: an Egyptian skull more than 4,000 years old, studied in 2024, has lesions consistent with a possible cancer that had spread in the body, that is, reached places far from where it began.</p><h2>Where the name comes from</h2><p>The name came later, from Greece. About 2,400 years ago, the physician Hippocrates likened some tumours to a crab, in Greek “karkinos”. The Romans then translated the word into Latin: “cancer”. The name has survived to this day.</p><h2>A wrong explanation, believed for more than a thousand years</h2><p>The hardest question remained: where does the disease come from? Physicians had no microscope and did not know that the body is made of cells. They believed that health depends on the balance of four fluids in the body, called humours: blood, phlegm, yellow bile and black bile. Cancer, they said, appears when there is too much black bile.</p><p>Galen, a Greek physician who worked in Rome in the second century, reinforced this explanation. His authority was so great that the idea lasted for more than a thousand years.</p><p>The explanation was wrong. Physicians had described well what they saw and felt under the hand, but they had no way of checking what was happening inside the body.</p><h2>Key points</h2><p>Observing a disease well is one thing; knowing its cause is another. Episode 2 shows how physicians began to check.</p>",
+  "surse": [
+   "The Edwin Smith Surgical Papyrus, translation by J. H. Breasted, case 45: bulging tumours of the breast, “There is no treatment” (copy from the 17th century BC)",
+   "Tondini T, Isidro A, Camarós E. Case report: boundaries of oncological and traumatological medical care in ancient Egypt: new palaeopathological insights from two human skulls. Frontiers in Medicine, 2024 (skull 236, 2687–2345 BC). doi:10.3389/fmed.2024.1371645",
+   "American Cancer Society. Understanding What Cancer Is: Ancient Times to Present (Hippocrates, 460–370 BC, “karkinos”; Celsus and the Latin translation)",
+   "National Cancer Institute, SEER Training Modules. Cancer: A Historic Perspective (excess of black bile; Hippocrates and Galen dominated medical thought for 1,500 years)",
+   "Panegyres K. The Crab: Facing Cancer in Greco-Roman Antiquity. Antigone, 2024 (the four humours; Galen, “On Black Bile”)",
+   "World History Encyclopedia. Galen (Greek physician who worked in Rome, AD 129–216)"
+  ]
+ },
  "de-la-nu-exista-tratament-la-medicina-moderna": {
   "ro": "ef6b15e61826",
   "titlu": "How did we get from “there is no treatment” to modern medicine?",

@@ -1,5 +1,46 @@
 [
   {
+    "slug": "boala-veche-de-mii-de-ani-cu-nume-de-crab",
+    "data": "2026-12-28",
+    "categorie": "Istoria tratamentelor",
+    "titlu": "Boala veche de mii de ani, cu nume de crab",
+    "rezumat": "Un papirus egiptean de acum aproximativ 3.600 de ani descrie umflături ale sânului pentru care nu exista tratament. Primul episod din seria „Istoria tratamentelor”: de unde vine numele de „cancer” și explicația greșită crezută peste o mie de ani.",
+    "corp": "<p>Primul episod din seria „Istoria tratamentelor” (episodul 1 din 15) pornește de la o întrebare: cum își explicau cancerul primii medici, care nu aveau nici microscop, nici măcar un cuvânt potrivit pentru această boală?</p><h2>Un papirus vechi de 3.600 de ani</h2><p>Acum aproximativ 3.600 de ani, în Egiptul antic, cineva copia cu grijă pe papirus un tratat de chirurgie mai vechi, cunoscut astăzi drept papirusul Edwin Smith. Cele mai multe cazuri descrise sunt răni și leziuni, însoțite de sfaturi despre cum se tratează. Printre ele apare însă un caz cu totul diferit: umflături la sân, reci la atingere, bombate sub mână și fără lichid în ele. La rubrica de tratament, autorul notează scurt: nu există tratament.</p><p>Era cancer? Descrierea seamănă cu ce se știe astăzi, dar un diagnostic nu se poate pune după un text. Oasele păstrate arată însă că boala este foarte veche: un craniu egiptean de peste 4.000 de ani, studiat în 2024, are leziuni care se potrivesc cu un posibil cancer răspândit în corp, adică ajuns departe de locul în care a apărut.</p><h2>De unde vine numele</h2><p>Numele a venit mai târziu, din Grecia. Acum aproximativ 2.400 de ani, medicul Hipocrate a asemănat unele tumori cu un crab, în greacă „karkinos”. Romanii au tradus apoi cuvântul în latină: „cancer”. Numele s-a păstrat până astăzi.</p><h2>O explicație greșită, crezută peste o mie de ani</h2><p>Rămânea întrebarea cea mai grea: de unde vine boala? Medicii nu aveau microscop și nu știau că organismul este alcătuit din celule. Credeau că sănătatea depinde de echilibrul a patru lichide din corp, numite umori: sânge, flegmă, bilă galbenă și bilă neagră. Cancerul, spuneau ei, apare atunci când există prea multă bilă neagră.</p><p>Galen, un medic grec care a lucrat la Roma în secolul al II-lea, a întărit această explicație. Autoritatea lui a fost atât de mare, încât ideea a rezistat peste o mie de ani.</p><p>Explicația era greșită. Medicii descriseseră bine ce vedeau și ce simțeau sub mână, dar nu aveau cum să verifice ce se petrece în interiorul corpului.</p><h2>De reținut</h2><p>Una este să observi bine o boală, alta este să îi cunoști cauza. Episodul 2 arată cum au început medicii să verifice.</p>",
+    "surse": [
+      {
+        "text": "The Edwin Smith Surgical Papyrus, traducerea lui J. H. Breasted, cazul 45: umflături bombate la sân, „There is no treatment” (copie din secolul al XVII-lea î. Hr.)",
+        "url": "https://www.academia.dk/MedHist/Biblioteket/edwin-smith-surg-pap.php"
+      },
+      {
+        "text": "Tondini T, Isidro A, Camarós E. Case report: boundaries of oncological and traumatological medical care in ancient Egypt: new palaeopathological insights from two human skulls. Frontiers in Medicine, 2024 (craniul 236, 2687–2345 î. Hr.). doi:10.3389/fmed.2024.1371645",
+        "url": "https://doi.org/10.3389/fmed.2024.1371645"
+      },
+      {
+        "text": "American Cancer Society. Understanding What Cancer Is: Ancient Times to Present (Hipocrate, 460–370 î. Hr., „karkinos”; Celsus și traducerea în latină)",
+        "url": "https://www.cancer.org/cancer/understanding-cancer/history-of-cancer/what-is-cancer.html"
+      },
+      {
+        "text": "National Cancer Institute, SEER Training Modules. Cancer: A Historic Perspective (excesul de bilă neagră; Hipocrate și Galen au dominat gândirea medicală 1.500 de ani)",
+        "url": "https://training.seer.cancer.gov/disease/history/"
+      },
+      {
+        "text": "Panegyres K. The Crab: Facing Cancer in Greco-Roman Antiquity. Antigone, 2024 (cele patru umori; Galen, „Despre bila neagră”)",
+        "url": "https://antigonejournal.com/2024/05/cancer-greeks-romans/"
+      },
+      {
+        "text": "World History Encyclopedia. Galen (medic grec care a lucrat la Roma, 129–216 d. Hr.)",
+        "url": "https://www.worldhistory.org/Galen/"
+      }
+    ],
+    "postari_buffer": [
+      "6b2965a3a56bea5a802daf95",
+      "6b2965a3e64b62e1bd128b0d"
+    ],
+    "verificat": "2026-12-28",
+    "imagine_alt": "Ilustrație: în fața piramidelor, un personaj egiptean scrie pe un papirus, iar lângă el stă un crab roșu. Titlu: „Boala veche de mii de ani, cu nume de crab”. Dedesubt: „«Karkinos», îi spuneau grecii: crab.” Eticheta „Episodul 1 din 15”. Sigla Brațe Prietene.",
+    "descriere_seo": "Un papirus egiptean de acum 3.600 de ani descrie umflături ale sânului fără tratament. De unde vine numele de „cancer” și ce credeau primii medici."
+  },
+  {
     "slug": "de-la-nu-exista-tratament-la-medicina-moderna",
     "data": "2026-12-26",
     "categorie": "Istoria tratamentelor",
