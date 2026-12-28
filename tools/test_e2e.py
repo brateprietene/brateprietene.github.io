@@ -349,11 +349,12 @@ def spatiere_320(b):
                     (typeof x.e.className === 'string' && x.e.className ? '.' + x.e.className.trim().replace(/\\s+/g,'.') : '') +
                     ' left=' + x.left + ' right=' + x.right + ' width=' + x.width +
                     ' text=' + (x.e.innerText || '').trim().slice(0,60));
-                return {viewport:innerWidth, docClient:html.clientWidth, docScroll:html.scrollWidth,
+                const meniu = Math.max(0, ...[...document.querySelectorAll('header .menu-toggle')].map(e => Math.round(e.getBoundingClientRect().right)));
+                return {meniu, viewport:innerWidth, docClient:html.clientWidth, docScroll:html.scrollWidth,
                     bodyClient:body.clientWidth, bodyScroll:body.scrollWidth, containere, horsCarrousel};
             }""")
-            if diagnostic['docScroll'] > 320 or diagnostic['bodyScroll'] > 320:
-                rele.append(f'{limba} {u}: document={diagnostic["docScroll"]} body={diagnostic["bodyScroll"]}; ' +
+            if max(diagnostic['docScroll'], diagnostic['bodyScroll'], diagnostic['meniu']) > 320:
+                rele.append(f'{limba} {u}: document={diagnostic["docScroll"]} body={diagnostic["bodyScroll"]} meniu={diagnostic["meniu"]}; ' +
                     'containere: ' + ' | '.join(diagnostic['containere']) +
                     '; în afara caruselului: ' + ' | '.join(diagnostic['horsCarrousel']))
     ok('320 px, cu spațiere mărită: nimic nu iese din ecran', not rele, '; '.join(rele))

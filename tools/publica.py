@@ -6,7 +6,7 @@
 Merge-ul este responsabilitatea regulilor GitHub (checks obligatorii, review Codex
 verificabil și auto-merge). Până când aceste protecții sunt configurate, PR-ul
 rămâne deschis. Nu face force push și nu publică direct în main."""
-import json, subprocess, sys, time
+import json, subprocess, sys
 
 REPO = 'brateprietene/brateprietene.github.io'
 
@@ -28,6 +28,7 @@ if r('git', 'status', '--porcelain'):
 r('git', 'fetch', '-q', 'origin')
 if r('git', 'log', '--oneline', 'HEAD..origin/main'):
     sys.exit('✗ În main a apărut ceva nou. Adu-l întâi în ramură și rulează din nou testele.')
+r('git', 'push', '-q', '-u', 'origin', ramura)
 n = json.loads(r('gh', 'api', f'repos/{REPO}/pulls', '-f', f'title={titlu}', '-f', f'head={ramura}', '-f', 'base=main', '-f', f'body={corp}'))['number']
 pr = json.loads(r('gh', 'api', f'repos/{REPO}/pulls/{n}'))
 print(f"✓ PR #{n} creat: {pr['html_url']}")

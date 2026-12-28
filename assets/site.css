@@ -746,12 +746,17 @@ section.tr-summary { padding: 8px 0 64px; }
 .trs-link:focus-visible { outline: 3px solid #e0a76f; outline-offset: 3px; }
 @media (max-width: 560px) {
   .trs-card { padding: 22px 18px; }
-  /* Pe ecrane inguste, tabelul financiar ramane in card: coloane fixe si text care se poate imparti. */
-  .trs-table { table-layout: fixed; font-size: 14px; }
-  .trs-table th, .trs-table td { box-sizing: border-box; padding: 8px 2px; white-space: normal; overflow-wrap: anywhere; }
-  .trs-table th:first-child { width: 20%; }
-  .trs-table th:not(:first-child), .trs-table td { width: 26.666%; }
+  .trs-table { font-size: 15px; }
   .trs-table thead th { font-size: 14px; }
+  /* Tabelul rămâne în card: numele se pot împărți când nu mai e loc, sumele niciodată */
+  .trs-table th { overflow-wrap: anywhere; }
+}
+@media (max-width: 370px) {
+  .trs-table { font-size: 13px; }
+  .trs-table thead th { font-size: 12px; }
+  .trs-table th, .trs-table td { padding: 8px 0 8px 5px; }
+  .trs-table td { white-space: normal; }
+  .trs-table i { width: 7px; height: 7px; margin-right: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
 
@@ -993,7 +998,8 @@ section.newsletter { padding: 48px 0 0; }
 @media (prefers-reduced-motion: reduce) { .nl-invite { animation: none; } }
 
 /* Prima pagină, ordinea din 20 dec 2026: proiecte → sprijin → articole + newsletter → donații + transparență → sponsori */
-section.help-cta { padding: 28px 0 8px; }
+/* display: block: regula .help-cta (flex) e pentru butoanele din Cere sprijin; aici lățea cadrul după cel mai lung cuvânt */
+section.help-cta { display: block; padding: 28px 0 8px; }
 .help-card .help-res { margin: 10px 0 0; font-size: 15px; }
 .support .wrap > h2 { margin: 0 0 14px; }
 section.tr-summary { padding: 8px 0 56px; }
