@@ -45,6 +45,14 @@ La îndoială se aplică toate trei. Ce schimbă texte, cifre sau linkuri arată
 
 ## Afirmații medicale
 
+**A doua verificare, separată.** Pagina ACC și textele noi despre tratamente, prognostic sau studii clinice se mai verifică o dată, într-o sesiune nouă, care nu a scris textul și primește doar textul și sursele. Rezultatul e un tabel, câte un rând pentru fiecare afirmație importantă:
+
+| Afirmația | Sursa exactă | Ce spune sursa | Certitudine | Propunere |
+|---|---|---|---|---|
+
+Certitudinea e una dintre: *susținută*, *susținută parțial*, *nesusținută*, *neverificabilă*. Ce e *nesusținut* sau *neverificabil* nu se publică; ce e *susținut parțial* se reformulează cât spune sursa. Un articol făcut dintr-o postare verificată astfel, cu aceleași fapte, nu reia verificarea. Nu e o validare făcută de un medic.
+
+
 - Fiecare cifră are link la pagina exactă din care vine (articol, DOI, raport), nu doar la site-ul instituției. Cifra din imagine se verifică la fel ca cea din text.
 - Comparațiile folosesc același indicator, același an, aceeași populație și aceeași sursă (greșeala din decembrie: România 2023, sursă OCDE, comparată cu media UE 2024, alt raport).
 - Un rezultat valabil pentru un subgrup nu se generalizează (greșeala din decembrie: „jumătate din risc” era valabil doar la bărbați; la femei era o treime).
@@ -73,6 +81,12 @@ La îndoială se aplică toate trei. Ce schimbă texte, cifre sau linkuri arată
 - Imagini: doar proprii sau cu drept de folosire; nicio fotografie a unei persoane publice.
 
 ## Cifre și bani
+
+**Concluzia verificării** e una dintre trei, cu perioada și documentele folosite:
+- **reconciliat:** diferența e zero sau e explicată printr-un document (comision, curs, decontare);
+- **nereconciliat:** a rămas o diferență neexplicată; se spune suma și nu se publică;
+- **neverificabil:** lipsește un document; se spune care și nu se publică.
+
 
 - Orice sumă publicată se reconciliază cu extrasele de cont și cu raportul Stripe (sold de deschidere + intrări − comisioane − cheltuieli ± diferențe de curs = sold de închidere).
 - Se spune data situației, cursul BNR folosit și data lui, dacă suma e netă sau brută.
