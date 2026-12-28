@@ -13,7 +13,7 @@ Două statusuri, legate de SHA-ul exact al ultimului commit:
 În GitHub rulează mereu codul de pe main, niciodată cel din PR. Dacă lipsește ceva, poarta rămâne închisă.
 Fără API plătit: ambele feluri folosesc abonamentul ChatGPT.
 """
-import argparse, base64, json, os, pathlib, re, subprocess, sys, tempfile
+import argparse, base64, json, os, pathlib, re, subprocess, sys, tempfile, time
 
 import risc
 
@@ -26,6 +26,9 @@ BOT = 'github-actions[bot]'
 RECORD = re.compile(r'^<!-- review-codex:v1:([A-Za-z0-9+/=]+):([A-Za-z0-9+/=]+) -->', re.M)
 CODEX_BOT = 'chatgpt-codex-connector'  # aplicația GitHub „ChatGPT Codex Connector”
 STARE_BOT = re.compile(r'<!--\s*codex-review-state:v1\s*(\{.*?\})\s*-->', re.S)
+OBSERVATIE = '<!-- codex-code-review-finding:v1 -->'
+GRAVITATE = re.compile(r'\*\*<sub><sub>!\[P([0-3]) Badge\]\(https://img\.shields\.io/badge/P\1-')  # la începutul observației
+PRIMIT = '<!-- codex-review-receipt:v1 -->'
 CAMPURI = {'v', 'repo', 'pr', 'sha', 'baza', 'verdict', 'grave', 'medii', 'mici', 'neverificat', 'codex', 'data'}
 
 
@@ -94,7 +97,7 @@ def editat_doar_de_codex(c):
     Cine are drept de scriere poate edita comentariul altcuiva, iar autorul afișat rămâne același. De aceea
     se citește istoricul editărilor. Orice nu se poate dovedi (istoric incomplet, editor necunoscut) înseamnă nu.
     """
-    x = subprocess.run(['gh', 'api', 'graphql', '-f', f'id={c["node_id"]}', '-f', 'query=query($id: ID!) { node(id: $id) { ... on IssueComment { '
+    x = subprocess.run(['gh', 'api', 'graphql', '-f', f'id={c["node_id"]}', '-f', 'query=query($id: ID!) { node(id: $id) { ... on Comment { '
                         'body author { login __typename } lastEditedAt editor { login __typename } '
                         'userContentEdits(first: 100) { totalCount pageInfo { hasNextPage } nodes { editor { login __typename } } } } } }'],
                        capture_output=True, text=True, encoding='utf-8')
@@ -110,11 +113,39 @@ def editat_doar_de_codex(c):
         return False
 
 
-def stare_codex_github(comentarii, sha, neatins=editat_doar_de_codex):
+def e_codex(c):
+    return c.get('user', {}).get('login') == f'{CODEX_BOT}[bot]' and c['user'].get('type') == 'Bot'
+
+
+def observatii_github(comentarii, sha, observatii, reviewuri, neatins):
+    """(stare, text) când Codex din GitHub are observații: P0 și P1 deschise închid poarta, P2 și P3 nu.
+
+    Starea lui Codex nu spune gravitatea, deci se citește din eticheta fiecărei observații. Codex numără și observațiile
+    din review-urile mai vechi ale PR-ului; una e deschisă cât timp rândul ei nu s-a schimbat (GitHub îi păstrează `line`).
+    Ce nu se poate citi sigur se tratează ca grav.
+    """
+    ajuns = any(e_codex(r) and r.get('commit_id') == sha for r in reviewuri) \
+        or any(e_codex(c) and (c.get('body') or '').startswith(PRIMIT) and f'`{sha[:10]}`' in c['body'] for c in comentarii)
+    ale_lui = [o for o in observatii if e_codex(o) and not o.get('in_reply_to_id')]
+    if not ajuns or not ale_lui:
+        return 'pending', f'Codex anunță observații pe {sha[:7]}, dar ele nu au apărut încă în PR.'
+    grave = minore = 0
+    for o in ale_lui:
+        g = GRAVITATE.match(o['body']) if OBSERVATIE in o['body'] else None
+        if g and neatins(o) and (g[1] in '23' or o.get('line') is None and o.get('subject_type') != 'file' and o['original_commit_id'] != sha):
+            minore += g[1] in '23' and o.get('line') is not None
+        else:
+            grave += 1
+    if grave:
+        return 'failure', f'Codex pe {sha[:7]}: {grave} probleme grave (P0/P1) deschise sau necitite. Vezi PR-ul.'
+    return 'success', f'Codex PASS pe {sha[:7]}, în GitHub: nimic grav; {minore} observații minore (P2/P3) deschise.'
+
+
+def stare_codex_github(comentarii, sha, neatins=editat_doar_de_codex, observatii=(), reviewuri=()):
     """Starea scrisă în PR de Codex din GitHub. Formatul nu e documentat de OpenAI: ce nu se recunoaște exact nu deschide poarta."""
     stari = []
     for c in comentarii:
-        if c.get('user', {}).get('login') != f'{CODEX_BOT}[bot]' or c['user'].get('type') != 'Bot':
+        if not e_codex(c):
             continue
         gasite = STARE_BOT.findall(c.get('body') or '')
         if len(gasite) != 1:
@@ -125,11 +156,12 @@ def stare_codex_github(comentarii, sha, neatins=editat_doar_de_codex):
                 stari.append(('pending', 'Review-ul Codex din GitHub e pentru alt commit. Trebuie cerut din nou.'))
             elif r['status'] != 'completed':
                 stari.append(('pending', f'Codex în GitHub, pe {sha[:7]}: încă nu a terminat.'))
+            elif not neatins(c):
+                stari.append(('pending', 'Nu se poate dovedi că numai Codex a scris comentariul cu rezultatul. Rămâne review-ul de pe Mac.'))
             elif r['has_any_findings'] is False and r['has_unresolved_findings'] is False:
-                stari.append(('success', f'Codex PASS pe {sha[:7]}, în GitHub: nicio problemă gravă.') if neatins(c)
-                             else ('pending', 'Nu se poate dovedi că numai Codex a scris comentariul cu rezultatul. Rămâne review-ul de pe Mac.'))
+                stari.append(('success', f'Codex PASS pe {sha[:7]}, în GitHub: nicio observație.'))
             elif r['has_any_findings'] is True:
-                stari.append(('failure', f'Codex a găsit probleme pe {sha[:7]}: vezi comentariile lui din PR.'))
+                stari.append(observatii_github(comentarii, sha, observatii, reviewuri, neatins))
         except (ValueError, KeyError, TypeError):
             continue
     return cea_mai_stricta(stari) or ('pending', 'Lipsește review-ul Codex pentru acest commit.')
@@ -141,8 +173,8 @@ def cea_mai_stricta(stari):
     return (gata + [s for s in stari if not s[1].startswith('Lipsește')] + stari + [None])[0]
 
 
-def stare_codex(comentarii, pr, sha, fisier=SEMNATARI, neatins=editat_doar_de_codex):
-    return cea_mai_stricta([stare_codex_semnat(comentarii, pr, sha, fisier), stare_codex_github(comentarii, sha, neatins)])
+def stare_codex(comentarii, pr, sha, fisier=SEMNATARI, neatins=editat_doar_de_codex, observatii=(), reviewuri=()):
+    return cea_mai_stricta([stare_codex_semnat(comentarii, pr, sha, fisier), stare_codex_github(comentarii, sha, neatins, observatii, reviewuri)])
 
 
 def stare_codex_semnat(comentarii, pr, sha, fisier=SEMNATARI):
@@ -184,9 +216,14 @@ def evalueaza(n):
     if pr['base']['ref'] != 'main' or pr['state'] != 'open':
         sys.exit(f'PR {n} nu e deschis către main.')
     risc.git('fetch', '-q', 'origin', 'main', f'pull/{n}/head')  # doar obiectele git; nimic din PR nu se execută
-    com = toate(f'repos/{REPO}/issues/{n}/comments')
+    for incercare in range(4):  # observațiile pot apărea la câteva secunde după ce Codex anunță că a terminat
+        com, obs, rev = (toate(f'repos/{REPO}/{c}') for c in (f'issues/{n}/comments', f'pulls/{n}/comments', f'pulls/{n}/reviews'))
+        codex = stare_codex(com, n, sha, observatii=obs, reviewuri=rev)
+        if 'nu au apărut încă' not in codex[1] or incercare == 3:
+            break
+        time.sleep(15)
     rez, amprenta = risc.analizeaza('origin/main', sha)
-    return sha, {CODEX: stare_codex(com, n, sha), APROBARE: stare_aprobare(rez, amprenta, com)}, risc.raport(rez, amprenta)
+    return sha, {CODEX: codex, APROBARE: stare_aprobare(rez, amprenta, com)}, risc.raport(rez, amprenta)
 
 
 if __name__ == '__main__':

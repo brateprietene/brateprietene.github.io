@@ -1,0 +1,27 @@
+name: Probă poartă (temporar)
+on:
+  push:
+    branches: [codex-gravitate]
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - run: |
+          cd tools
+          python3 - <<'PY'
+          import poarta
+          R = f'repos/{poarta.REPO}'
+          for n, sha in ((103, 'c83ced13293e7eaf44ee84597f01557f9e54e182'), (103, '48dc063'), (104, 'c241baf'), (104, 'd5ea4869ffd8134ed976ad7d163a7274f2b7e0ee'), (104, '7d11e37efe616cda04ef08b83b6b4b5694433d14')):
+              com, obs, rev = (poarta.toate(f'{R}/{c}') for c in (f'issues/{n}/comments', f'pulls/{n}/comments', f'pulls/{n}/reviews'))
+              print('REZ', n, sha[:7], poarta.stare_codex_github(com, sha, observatii=obs, reviewuri=rev))
+              print('REZ observatii', [(poarta.GRAVITATE.match(o['body'])[1], o['line'], poarta.editat_doar_de_codex(o)) for o in obs if poarta.e_codex(o)])
+          PY
+        env:
+          GH_TOKEN: ${{ github.token }}

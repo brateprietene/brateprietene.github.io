@@ -192,13 +192,18 @@ class Codex(unittest.TestCase):
         return {'node_id': 'x', 'user': {'login': login, 'type': tip},
                 'body': f'<!-- codex-pull-request-review-summary -->\n## Codex Review Summary\n{inainte}<!-- codex-review-state:v1\n' + json.dumps({'code_review': r}, indent=2) + '\n-->'}
 
-    def github(self, *c, neatins=True):
-        return poarta.stare_codex(list(c), 7, A, self.sem, lambda _: neatins)[0]
+    def github(self, *c, neatins=True, obs=(), rev=()):
+        return poarta.stare_codex(list(c), 7, A, self.sem, lambda _: neatins, obs, rev)[0]
+
+    CX = {'login': 'chatgpt-codex-connector[bot]', 'type': 'Bot'}
+
+    def obs(self, p, line=5, orig=A, **k):
+        return {'user': self.CX, 'line': line, 'original_commit_id': orig, 'subject_type': 'line',
+                'body': f'**<sub><sub>![P{p} Badge](https://img.shields.io/badge/P{p}-yellow?style=flat)</sub></sub>  Titlu**\n\nText.\n\n<!-- codex-code-review-finding:v1 -->', **k}
 
     def test_github(self):
         self.assertEqual(self.github(self.bot()), 'success')
-        self.assertEqual(self.github(self.bot(has_any_findings=True, has_unresolved_findings=True)), 'failure')
-        self.assertEqual(self.github(self.bot(has_any_findings=True)), 'failure', 'marcată rezolvată, dar fără review nou')
+        self.assertEqual(self.github(self.bot(has_any_findings=True, has_unresolved_findings=True)), 'pending', 'observațiile nu se văd încă')
         for k in (dict(sha=B), dict(sha=A[:10]), dict(status='running'), dict(status=None), dict(has_any_findings=None), dict(has_any_findings='false'), dict(has_unresolved_findings=True)):
             self.assertEqual(self.github(self.bot(**k)), 'pending', k)
 
@@ -208,7 +213,36 @@ class Codex(unittest.TestCase):
             g = str(gasite).lower()
             return {**self.bot(), 'body': '<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {"code_review":{"commit_sha":"' + A + f'","has_any_findings":{g},'
                     f'"has_unresolved_findings":{g},"status":"completed"}},"security_review":{{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}}}} -->\n\n<details>'}
-        self.assertEqual((self.github(c(True)), self.github(c(False))), ('failure', 'success'))
+        self.assertEqual((self.github(c(True)), self.github(c(False))), ('pending', 'success'))
+
+    def test_github_gravitate(self):
+        da, rev = self.bot(has_any_findings=True, has_unresolved_findings=True), [{'user': self.CX, 'commit_id': A}]
+        g = lambda *o, rev=rev, c=(), **k: self.github(da, *c, obs=o, rev=rev, **k)
+        self.assertEqual(g(self.obs(2), self.obs(3)), 'success')
+        for p in (0, 1):
+            self.assertEqual(g(self.obs(p)), 'failure')
+            self.assertEqual(g(self.obs(3), self.obs(p)), 'failure')
+        self.assertEqual(g(self.obs(1, orig=B)), 'failure', 'P1 dintr-un review mai vechi, cu rândul neschimbat')
+        self.assertEqual(g(self.obs(1, line=None, orig=B), self.obs(2)), 'success', 'P1 veche, cu rândul schimbat, iar review-ul nou nu o mai ridică')
+        self.assertEqual(g(self.obs(1, line=None)), 'failure', 'P1 din review-ul acestui commit')
+        self.assertEqual(g(self.obs(1, line=None, orig=B, subject_type='file')), 'failure', 'P1 pe tot fișierul: nu are rând')
+        self.assertEqual(g(self.obs(1, in_reply_to_id=4), self.obs(2)), 'success', 'răspunsurile nu sunt observații')
+        # review-ul acestui commit nu a ajuns încă în PR
+        self.assertEqual(g(self.obs(2, orig=B), rev=[{'user': self.CX, 'commit_id': B}]), 'pending')
+        self.assertEqual(g(self.obs(2, orig=B), rev=[{'user': {'login': 'brateprietene', 'type': 'User'}, 'commit_id': A}]), 'pending')
+        curat = {'user': self.CX, 'body': f'<!-- codex-review-receipt:v1 -->\n\nCodex Review\n\n**Reviewed commit:** `{A[:10]}`'}
+        self.assertEqual(g(self.obs(2, orig=B), rev=[], c=[curat]), 'success')
+        self.assertEqual(g(rev=rev), 'pending', 'observație anunțată, dar niciuna vizibilă')
+
+    def test_github_gravitate_necitibila(self):
+        da, rev = self.bot(has_any_findings=True), [{'user': self.CX, 'commit_id': A}]
+        for corp in ('', 'P3', '<!-- codex-code-review-finding:v1 -->', self.obs(3)['body'].replace('badge/P3', 'badge/P1'), self.obs(3)['body'].replace('finding:v1', 'finding:v2'),
+                     'Vezi ' + self.obs(3)['body'], self.obs(3)['body'].replace('P3', 'P7')):
+            self.assertEqual(self.github(da, obs=[self.obs(3), {**self.obs(3), 'body': corp}], rev=rev), 'failure', corp)
+        om = {'login': 'brateprietene', 'type': 'User'}
+        self.assertEqual(self.github(da, obs=[{**self.obs(3), 'user': om}], rev=rev), 'pending', 'observație scrisă de altcineva')
+        editat = lambda c: 'badge/P3' not in (c.get('body') or '')
+        self.assertEqual(poarta.stare_codex([da], 7, A, self.sem, editat, [self.obs(3)], rev)[0], 'failure', 'observația a fost editată')
 
     def test_github_falsuri(self):
         for k in (dict(login='brateprietene', tip='User'), dict(login='chatgpt-codex-connector', tip='User'), dict(login='altceva[bot]')):
@@ -222,7 +256,7 @@ class Codex(unittest.TestCase):
 
     def test_github_si_mac(self):
         """O problemă găsită într-un loc nu e acoperită de un PASS din altul; un rezultat lipsă nu îl blochează pe celălalt."""
-        self.assertEqual(self.github(self.bot(has_any_findings=True), self.com()), 'failure')
+        self.assertEqual(self.github(self.bot(has_any_findings=True), self.com(), obs=[self.obs(1)], rev=[{'user': self.CX, 'commit_id': A}]), 'failure')
         self.assertEqual(self.github(self.bot(), self.com(verdict='FAIL')), 'failure')
         self.assertEqual(self.github(self.bot(status='running'), self.com()), 'success')
         self.assertEqual(self.github(self.bot(), self.com(), neatins=False), 'success')
