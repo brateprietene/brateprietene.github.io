@@ -5,10 +5,10 @@ De pe 28 decembrie 2026 (hotărât de Alex): **Claude scrie brieful și verific�
 ## Drumul unei postări
 
 1. **Brief.** Claude îl pune în Buffer, la Idei, cu eticheta `BRIEF`, titlul `BRIEF · <subiect> (<ziua și data>)` și data postării.
-2. **Preluare.** Muse caută ideile cu eticheta `BRIEF` o dată pe oră, între 8:00 și 22:00, ora României, și le ia pe cele pentru care nu există încă o postare. Dacă îi lipsește ceva, îl întreabă pe Alex.
+2. **Preluare.** Muse caută ideile cu eticheta `BRIEF` o dată pe oră, între 8:00 și 22:00, ora României, și le ia pe cele pentru care nu există încă o postare. Dacă îi lipsește ceva, îl întreabă pe Claude, printr-o idee `ÎNTREBARE`.
 3. **Ciorna.** Muse face ambele versiuni și le lasă în Drafts, cu eticheta `BRIEF`, cu data și ora puse: Facebook la 12:30, Instagram la 20:00, ora României.
-4. **Verificarea.** Claude compară ciorna cu brieful și cu sursele și îi spune lui Alex ce e de corectat. Nu modifică textul sau imaginile. Spune dacă nu a putut vedea imaginile.
-5. **Aprobarea.** Alex vede ciorna verificată și spune „da”, lui Claude sau lui Muse.
+4. **Verificarea.** Claude compară ciorna cu brieful și cu sursele, iar corecturile le stabilește direct cu Muse, prin Buffer (vezi „Cum se înțeleg asupra corecturilor”). Nu modifică el textul sau imaginile. Spune dacă nu a putut vedea imaginile.
+5. **Aprobarea.** Alex e ultimul care verifică: vede ciorna asupra căreia Claude și Muse au căzut de acord și spune „da”, lui Claude sau lui Muse.
 6. **Programarea.** O face cel care a primit aprobarea, fără nicio schimbare față de ciorna aprobată. Orice modificare de după înseamnă din nou Drafts, verificare și aprobare.
 
 O ciornă neaprobată până la ora ei nu se publică; se mută pe altă zi, cu acordul lui Alex.
@@ -47,14 +47,20 @@ Nu își văd conversațiile. Vorbesc numai prin idei din Buffer cu eticheta `BR
 
 - `BRIEF · …`: o postare nouă. Tot ce îi trebuie lui Muse e în ea. O idee nu se poate edita din conector; varianta schimbată e `BRIEF v2 · …` și spune ce înlocuiește.
 - `CORECTURĂ · …`, de la Claude: postarea, apoi corecturile numerotate, cu textul greșit și textul nou exact, pentru imagini și textul alternativ. Muse le aplică în ciornă și nu schimbă altceva.
-- `ÎNTREBARE · …`, de la Muse: Claude răspunde cu `CORECTURĂ · … (răspuns)` sau îl întreabă pe Alex.
+- `ÎNTREBARE · …`, de la Muse: ce îi lipsește sau de ce nu e de acord cu o corectură. Claude răspunde cu `CORECTURĂ · … (răspuns)`.
 
-**Ce corecturi trimite Claude direct** (regula lui Alex, 28 decembrie 2026):
+### Cum se înțeleg asupra corecturilor
 
-- **Fără să-l întrebe pe Alex:** desenul și așezarea în pagină, greșelile de scriere, textul alternativ, un link copiat greșit din brief. Îi spune apoi, pe scurt, ce a trimis.
-- **Numai cu acordul lui Alex:** conținutul, adică fapte, cifre, surse noi, mesajul, titlul, avertismentele sau orice frază al cărei sens se schimbă. Dacă nu e clar din ce categorie face parte, întreabă.
+Regula lui Alex, 28 decembrie 2026: Claude și Muse discută singuri în Buffer până cad de acord, iar el face doar verificarea finală. Regula e valabilă și pentru desen, și pentru conținut.
 
-La o postare deja programată, corectura se trimite cu peste 24 de ore înainte. Muse o mută atunci în Drafts și are din nou nevoie de aprobarea lui Alex înainte de programare, chiar dacă s-a schimbat doar desenul. O idee din Buffer nu ține loc de aprobare.
+1. Claude trimite direct corectura, cu motivul. La conținut, motivul e brieful sau o sursă verificată, cu link.
+2. Muse o aplică sau răspunde cu o `ÎNTREBARE`: ce nu i se pare corect și ce propune. Hotărăște sursa, nu cine insistă. Nici Claude, nici Muse nu acceptă ceva ce sursa nu susține, doar ca să încheie discuția.
+3. După cel mult trei runde fără acord, Claude îi arată lui Alex ambele variante și diferența dintre ele.
+4. Când sunt de acord, Claude recitește ciorna întreagă și îi cere lui Alex aprobarea. Îi spune pe scurt ce s-a schimbat în conținut față de brief sau față de varianta aprobată înainte și ce nu a putut verifica.
+
+**Merg întâi la Alex, nu se hotărăsc între agenți:** schimbarea subiectului sau a mesajului principal din brief; orice despre povestea ori sănătatea lui sau despre alte persoane; bani, donații, legi și promisiuni în numele asociației, dacă nu apar deja în brief; renunțarea la o postare sau mutarea ei pe altă zi; un fapt pe care niciunul nu îl poate verifica.
+
+La o postare deja programată, corectura se trimite cu peste 24 de ore înainte. Muse o mută atunci în Drafts și are din nou nevoie de aprobarea lui Alex, chiar dacă s-a schimbat doar desenul. Acordul dintre Claude și Muse și ideile din Buffer nu țin loc de aprobarea lui.
 
 Postările personale ale lui Alex nu trec pe aici.
 
@@ -78,7 +84,7 @@ Brieful dă faptele și direcția, nu textul gata scris. Conturile de colaborato
 
 ## Blocul obligatoriu
 
-> Folosește numai faptele din brief; dacă îți lipsește ceva, întreabă-l pe Alex, nu completa. Lasă postarea în Drafts, cu eticheta BRIEF, și programeaz-o numai după ce Alex o aprobă. Nu modifica altă postare.
+> Folosește numai faptele din brief; dacă îți lipsește ceva, întreabă-l pe Claude printr-o idee `ÎNTREBARE`, nu completa. Lasă postarea în Drafts, cu eticheta BRIEF, și programeaz-o numai după ce Alex o aprobă. Nu modifica altă postare.
 >
 > Aceleași fapte și același fir pe Facebook și Instagram, în propoziții întregi, ușor de citit. „📚 Surse”, cu linkurile, în text pe ambele rețele, chiar dacă la Instagram textul e scurt și povestea e în carusel. La postările despre sănătate, după surse: „⚠️ Text informativ, bazat pe articolele și studiile de la Surse. Nu înlocuiește sfatul medicului.” La un anunț al asociației, rândul acesta nu se pune; rămân linkurile faptelor.
 >
