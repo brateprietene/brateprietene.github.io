@@ -110,6 +110,13 @@ def stare_aprobare(rez, amprenta, comentarii):
     return 'pending', f'Aprobarea lui Alex ({fel[:60]}): scrie în PR „Aprob {amprenta}”.'
 
 
+def pr_pentru(sha):
+    """Numărul PR-ului deschis către main al cărui ultim commit e sha, sau 0."""
+    if not re.fullmatch(r'[0-9a-f]{40}', sha):
+        sys.exit('✗ Lipsește --pr sau un --sha complet.')
+    return next((p['number'] for p in toate(f'repos/{REPO}/pulls?state=open&base=main') if p['head']['sha'] == sha), 0)
+
+
 def evalueaza(n):
     pr = gh(f'repos/{REPO}/pulls/{n}')
     sha = pr['head']['sha']
@@ -123,13 +130,18 @@ def evalueaza(n):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--pr', type=int, required=True)
+    ap.add_argument('--pr', type=int, default=0)
+    ap.add_argument('--sha', default='', help='caută PR-ul deschis al cărui ultim commit e acesta')
     ap.add_argument('--scrie', action='store_true')
     arg = ap.parse_args()
     if arg.scrie and os.environ.get('GITHUB_ACTIONS') != 'true':
         sys.exit('✗ Statusurile le scrie numai GitHub Actions (poarta.yml): cele scrise de altcineva nu sunt luate în seamă.')
     try:
-        sha, stari, text = evalueaza(arg.pr)
+        n = arg.pr or pr_pentru(arg.sha)
+        if not n:
+            print('Niciun PR deschis către main nu are acest ultim commit. Nimic de verificat.')
+            sys.exit(0)
+        sha, stari, text = evalueaza(n)
         for ctx, (stare, descriere) in stari.items():
             print(f'{ctx}: {stare} – {descriere}')
             if arg.scrie:

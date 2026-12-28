@@ -257,6 +257,18 @@ class Automatizari(unittest.TestCase):
         t = self.FISIERE['poarta.yml']
         self.assertEqual(re.findall(r'ref: (.*)', t), ['main'])
         self.assertNotRegex(t, r'ref:.*(head|merge)|pip install|npm|run:.*\$\{\{')
+        self.assertIn(re.search(r'(?m)^name: (.*)', self.FISIERE['pr-checks.yml'])[1], re.search(r'workflows: \[(.*)\]', t)[1], 'numele workflow-ului urmărit')
+        for nume, f in self.FISIERE.items():
+            self.assertNotRegex(f, r'(?m)^\s*pull_request_target:', f'{nume}: blocat de GitHub la repository-urile publice')
+
+    def test_pr_pentru_sha(self):
+        vechi, poarta.gh = poarta.gh, lambda *a: [{'number': 5, 'head': {'sha': B}}, {'number': 9, 'head': {'sha': A}}]
+        try:
+            self.assertEqual((poarta.pr_pentru(A), poarta.pr_pentru('c' * 40)), (9, 0))
+        finally:
+            poarta.gh = vechi
+        with self.assertRaises(SystemExit):
+            poarta.pr_pentru('')
 
     def test_ruleset(self):
         r = json.loads((RAD / '.github/ruleset-main.json').read_text(encoding='utf-8'))

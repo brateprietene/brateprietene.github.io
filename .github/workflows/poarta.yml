@@ -1,12 +1,14 @@
 # Poarta de publicare (tools/poarta.py): pune pe ultimul commit al PR-ului statusurile poarta/codex și poarta/aprobare.
-# pull_request_target și issue_comment rulează mereu fișierele de pe main. Din PR se citesc doar obiectele git, ca date;
+# Pornește odată cu „Verificări PR” (la deschidere și la fiecare commit nou) și la fiecare comentariu din PR.
+# workflow_run și issue_comment rulează mereu fișierele de pe main. Din PR se citesc doar obiectele git, ca date;
 # nimic din PR nu se instalează și nu se execută. Nu adăuga aici un checkout al ramurii din PR.
+# Fără pull_request_target: GitHub îl blochează la repository-urile publice din 2 decembrie 2026.
 name: Poarta de publicare
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [main]
+  workflow_run:
+    workflows: [Verificări PR]
+    types: [requested]
   issue_comment:
     types: [created, edited, deleted]
   workflow_dispatch:
@@ -22,7 +24,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: poarta-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+  group: poarta-${{ github.event.workflow_run.head_sha || github.event.issue.number || inputs.pr }}
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +39,8 @@ jobs:
           fetch-depth: 0
 
       - name: Review Codex și aprobare
-        run: python3 tools/poarta.py --pr "$PR" --scrie
+        run: python3 tools/poarta.py --pr "${PR:-0}" --sha "$SHA" --scrie
         env:
-          PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+          PR: ${{ github.event.issue.number || inputs.pr }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
           GH_TOKEN: ${{ github.token }}
