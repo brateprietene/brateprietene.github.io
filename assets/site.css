@@ -1270,3 +1270,4 @@ main, footer { padding-left: env(safe-area-inset-left); padding-right: env(safe-
 
 /* Caruselul are propria zonă de derulare; nu lăsăm marginile sale să lărgească pagina pe ecrane înguste. */
 .art-carousel { min-width: 0; max-width: 100%; overflow-x: clip; }
+/* test al porții de publicare; nu se îmbină */
