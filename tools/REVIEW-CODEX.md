@@ -2,19 +2,32 @@
 
 Regula lui Alex (24 decembrie 2026): orice modificare făcută cu Claude Code trece printr-un review al Codex înainte să-i fie arătată lui și înainte de publicare.
 
-    $PY tools/review_codex.py                       modificările față de origin/main
+    $PY tools/review_codex.py --pr 101              review pe ultimul commit al PR-ului; deschide sau închide poarta/codex
+    $PY tools/review_codex.py                       review de lucru, pe modificările față de origin/main; nu deschide poarta
     $PY tools/review_codex.py --text ciorna.txt     un text (postare, articol)
     $PY tools/review_codex.py --imagine poza.png    adaugă o imagine la review
 
-Codex rulează doar în citire: nu modifică, nu face commit, nu publică.
+Codex rulează doar în citire: nu modifică, nu face commit, nu publică. Rulează cu abonamentul ChatGPT; scriptul refuză o cheie API plătită.
+
+## Cum se leagă review-ul de commit
+
+1. `--pr N` ia de la GitHub SHA-ul ultimului commit și face o copie curată a lui. Codex citește copia aceea, nu dosarul de lucru.
+2. Codex răspunde într-un format JSON fix (`--output-schema`), cu un cod de control ales la fiecare rulare. Verdictul trebuie să se potrivească cu problemele: FAIL dacă modificarea aduce cel puțin una GRAVĂ, altfel PASS. Orice nepotrivire înseamnă că review-ul nu e valabil.
+3. Scriptul semnează rezultatul cu `ssh-keygen` și îl pune în PR. Semnătura acoperă PR-ul, SHA-ul și verdictul.
+4. GitHub Actions verifică semnătura cu cheia publică din `.github/semnatari-codex` și scrie `poarta/codex` pe acel SHA. Un commit nou nu are status, deci cere review nou. Pentru același commit contează ultimul review.
+
+Cheia se face o singură dată, pe calculatorul unde e autentificat Codex: `$PY tools/review_codex.py --cheie`. Partea privată rămâne acolo; linia publică intră în `.github/semnatari-codex`, printr-un PR aprobat de Alex. Dacă se pierde sau se schimbă calculatorul, se face alta și se înlocuiește linia.
+
+Ce nu dovedește semnătura: că observațiile lui Codex sunt corecte. Și că un agent de pe acel calculator nu a ocolit intenționat scriptul; pentru asta ar fi nevoie de Codex rulat de GitHub, adică de API plătit.
 
 ## Ce face Claude cu rezultatul
 
 1. Verifică fiecare observație în cod sau la sursă. Codex e o a doua părere, nu o autoritate: se poate înșela, ca și Claude. Două AI-uri de acord nu dovedesc că o cifră e corectă; doar sursa o dovedește.
 2. Corectează ce se confirmă **și ține de modificarea cerută**. Problemele vechi, găsite pe lângă, i le spune lui Alex, nu le repară singur.
 3. Regulile din CLAUDE.md și din AUDIT-ECHIPA.md au prioritate. O propunere care schimbă sume, linkuri de plată, date legale, texte medicale sau povestea lui Alex se decide de Alex.
-4. După corecturi, reia pregătirea și testele. Un al doilea review se face doar dacă a fost corectată o problemă gravă; cel mult două în total.
-5. Îi arată lui Alex pe scurt: `Codex: N observații`, ce a acceptat, ce a respins și de ce. Dacă Codex nu a putut rula, spune asta clar și lasă PR-ul deschis (excepție: sesiunile din cloud, vezi CLAUDE.md). Nu scrie că review-ul a trecut dacă nu a rulat.
+4. După corecturi, reia pregătirea și testele, apoi review-ul: orice commit nou are nevoie de unul. Strânge corecturile într-un singur commit, ca să nu consumi review-uri degeaba. Dacă după al treilea review verdictul e tot FAIL, oprește-te și întreabă-l pe Alex.
+5. Dacă o problemă GRAVĂ s-a dovedit greșită la verificare, nu se trece peste ea: explică în descrierea PR-ului de ce, reia review-ul, iar dacă rămâne FAIL decide Alex.
+6. Îi arată lui Alex pe scurt: `Codex: PASS/FAIL pe <SHA>, N observații`, ce a acceptat, ce a respins și de ce. Dacă Codex nu a putut rula, spune asta clar și lasă PR-ul deschis, și din cloud. Nu scrie că review-ul a trecut dacă nu a rulat.
 
 Ce primește Codex ajunge la OpenAI. În folderul proiectului nu se pun extrase de cont, date medicale personale sau nume de donatori.
 
@@ -29,9 +42,9 @@ Citește CLAUDE.md și tools/AUDIT-ECHIPA.md: sunt regulile proiectului. Citeșt
 
 Caută probleme reale în ce s-a schimbat:
 - Cod: erori, cazuri netratate, ceva stricat pe telefon sau în altă pagină, accesibilitate, securitate (inclusiv CSP), traduceri lipsă în engleză sau germană.
-- Contabil: sume care nu vin din content/transparenta.json, totaluri care nu se potrivesc, date lipsă.
-- Jurist: date personale, promisiuni pe care asociația nu le poate ține, afirmații legale sau fiscale fără sursă, linkuri de plată sau date legale schimbate.
-- Medic: cifre fără sursă exactă, risc relativ prezentat ca absolut, rezultate generalizate, terapii experimentale prezentate ca tratament, sfaturi care ar cere un medic. Dacă poți, verifică cifra pe pagina-sursă; dacă nu ai putut, spune „neverificat”.
+- Cifre: sume care nu vin din content/transparenta.json, totaluri care nu se potrivesc, date lipsă.
+- Juridic: date personale, promisiuni pe care asociația nu le poate ține, afirmații legale sau fiscale fără sursă, linkuri de plată sau date legale schimbate.
+- Medical: cifre fără sursă exactă, risc relativ prezentat ca absolut, rezultate generalizate, terapii experimentale prezentate ca tratament, sfaturi care ar cere un medic. Dacă poți, verifică cifra pe pagina-sursă; dacă nu ai putut, spune „neverificat”.
 - Text: greșeli de română, termeni neexplicați, salturi între idei, exagerări, clickbait.
 
 Reguli pentru răspuns:

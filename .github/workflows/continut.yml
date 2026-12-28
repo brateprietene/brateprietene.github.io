@@ -1,6 +1,8 @@
 # După fiecare modificare în content/ sau în pozele proiectelor (de exemplu direct pe GitHub), regenerează cifrele
 # scrise static în HTML, variantele mici ale pozelor (tools/dimensiuni.py),
 # actualizează politica de securitate și verifică datele. Dacă verificarea găsește erori, GitHub trimite email.
+# Verificarea fiecărui PR cere deja ca fișierele generate să fie la zi (tools/derivate.py), deci de obicei nu e nimic de făcut.
+# Dacă totuși diferă ceva, deschide un PR; nu scrie în main. PR-ul acela, odată îmbinat, nu mai produce diferențe: fără buclă.
 name: Cifre statice și verificări
 
 on:
@@ -10,7 +12,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write        # doar ramuri automat/…
+  pull-requests: write
+  issues: write
   actions: write
 
 concurrency:
@@ -44,15 +48,9 @@ jobs:
           python3 tools/csp.py
           python3 tools/validate.py
 
-      - name: Commit și publicare
-        run: |
-          git add -A assets/proiecte assets/dimensiuni.json
-          if git diff --quiet HEAD; then echo "Nimic de actualizat."; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Cifre statice și variante de imagini regenerate după modificarea conținutului"
-          git push
-          # commiturile făcute cu GITHUB_TOKEN nu pornesc singure alte workflow-uri; publicarea se pornește explicit
-          gh workflow run pages.yml --ref main
+      - name: Pull request, dacă diferă ceva
+        run: >-
+          python3 tools/pr_automat.py continut "Cifre statice și variante de imagini regenerate"
+          "Fișierele generate din content/ nu erau la zi în main."
         env:
           GH_TOKEN: ${{ github.token }}

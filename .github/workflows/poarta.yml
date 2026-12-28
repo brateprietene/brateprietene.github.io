@@ -1,0 +1,43 @@
+# Poarta de publicare (tools/poarta.py): pune pe ultimul commit al PR-ului statusurile poarta/codex și poarta/aprobare.
+# pull_request_target și issue_comment rulează mereu fișierele de pe main. Din PR se citesc doar obiectele git, ca date;
+# nimic din PR nu se instalează și nu se execută. Nu adăuga aici un checkout al ramurii din PR.
+name: Poarta de publicare
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Numărul PR-ului
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  statuses: write
+
+concurrency:
+  group: poarta-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+  cancel-in-progress: false
+
+jobs:
+  poarta:
+    if: github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.issue.state == 'open')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Review Codex și aprobare
+        run: python3 tools/poarta.py --pr "$PR" --scrie
+        env:
+          PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+          GH_TOKEN: ${{ github.token }}

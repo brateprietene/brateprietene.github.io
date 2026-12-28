@@ -5,7 +5,7 @@ Conținut: articolele publicate, noutățile asociației și proiectele, campani
 
 Articolele apar cu poza lor, titlul, un singur enunț și linkul „Citește pe site”, niciodată cu tot textul (decizia lui Alex, 23 dec 2026). Primele 8 cu imagine, restul ca linkuri (`CU_POZA` în `tools/newsletter.py`). Pozele vin de pe site (`assets/articole/<slug>.jpg`), deci articolele trebuie să fie deja publicate.
 
-Totul trece prin filtrul din `tools/AUDIT-ECHIPA.md` (contabil, jurist, medic).
+Totul trece prin listele din `tools/AUDIT-ECHIPA.md` (medical, juridic, cifre).
 
 ## Calendar
 | Zi | Ce se întâmplă |
@@ -30,11 +30,11 @@ Totul trece prin filtrul din `tools/AUDIT-ECHIPA.md` (contabil, jurist, medic).
 3. **Transparență.** Verifică că `content/transparenta.json` → `actualizat` e din luna care urmează celei raportate (după actualizarea din extrasele trimise pe 1) și acoperă luna până în ultima zi. Dacă nu e, pregătește ciornele, dar recomandă-i lui Alex să aștepte cu ambele până se actualizează pagina.
 4. `python3 tools/newsletter.py AAAA-LL` → `tools/newsletter/out/newsletter-AAAA-LL.html` (nu se pune pe site). Citește avertizările afișate.
 5. **Audit**:
-   - contabil: cele patru cifre și data sunt identice cu pagina /transparenta (aceleași etichete); nicio altă sumă;
-   - jurist: dezabonarea, CIF-ul, linkul de confidențialitate există; nu apar date ale altor beneficiari; textul despre 3,5% e cel de pe pagina /redirectioneaza-3-5; nicio promisiune de folosire a banilor care nu e în contracte;
-   - medic: rezumatele de articole sunt cele verificate deja pe site; nicio afirmație medicală nouă.
+   - cifre: cele patru cifre și data sunt identice cu pagina /transparenta (aceleași etichete); nicio altă sumă;
+   - juridic: dezabonarea, CIF-ul, linkul de confidențialitate există; nu apar date ale altor beneficiari; textul despre 3,5% e cel de pe pagina /redirectioneaza-3-5; nicio promisiune de folosire a banilor care nu e în contracte;
+   - medical: rezumatele de articole sunt cele verificate deja pe site; nicio afirmație medicală nouă.
 6. Verifică HTML-ul cu ghidul Brevo `email-template-check`, apoi creează ciorna (`email_campaign_management_create_email_campaign`): nume „Newsletter AAAA-LL”, subiect „Newsletter Brațe Prietene – <luna> <an>”, previewText afișat de script, sender `{"id": 2}`, replyTo contact@brateprietene.ro, recipients `{"listIds": [2]}`. Fără `scheduledAt`.
-7. Mesaj către Alex (în română): linkul ciornei (https://app.brevo.com/marketing-campaign/edit/<id>), ce conține, avertizările, rândul `Audit: contabil ✔ · jurist ✔ · medic ✔` (⚠ și motivul unde e cazul), și că o poate testa din Brevo (Previzualizare și test) și apoi trimite sau programa.
+7. Mesaj către Alex (în română): linkul ciornei (https://app.brevo.com/marketing-campaign/edit/<id>), ce conține, avertizările, rândurile „Verificat de Claude” și „Revizie de specialist” din AUDIT-ECHIPA.md, și că o poate testa din Brevo (Previzualizare și test) și apoi trimite sau programa.
 8. Statistici: cu `email_campaign_management_get_email_campaigns` (status sent, statistics globalStats), adaugă în mesaj deschiderile, clicurile și dezabonările ediției trecute.
 
 ## Test pentru dezabonare
