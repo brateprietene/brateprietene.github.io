@@ -173,22 +173,39 @@ def cea_mai_stricta(stari):
     return (gata + [s for s in stari if not s[1].startswith('Lipsește')] + stari + [None])[0]
 
 
-def stare_codex(comentarii, pr, sha, fisier=SEMNATARI, neatins=editat_doar_de_codex, observatii=(), reviewuri=()):
-    return cea_mai_stricta([stare_codex_semnat(comentarii, pr, sha, fisier), stare_codex_github(comentarii, sha, neatins, observatii, reviewuri)])
+def stare_codex(comentarii, pr, sha, fisier=SEMNATARI, neatins=editat_doar_de_codex, observatii=(), reviewuri=(), la_fel=lambda vechi, nou: vechi == nou):
+    """la_fel(vechi, nou) spune dacă un review făcut pe vechi e valabil pentru nou (risc.aceeasi_modificare)."""
+    verificat = next((x for x in sha_verificate(comentarii) if x != sha and la_fel(x, sha)), None)
+    return cea_mai_stricta([stare_codex_semnat(comentarii, pr, sha, fisier, la_fel),
+                            stare_codex_github(comentarii, verificat if verificat and sha not in sha_verificate(comentarii) else sha, neatins, observatii, reviewuri)])
 
 
-def stare_codex_semnat(comentarii, pr, sha, fisier=SEMNATARI):
+def sha_verificate(comentarii):
+    """SHA-urile din stările scrise de Codex în GitHub (una pe PR, cea a ultimului review)."""
+    out = []
+    for c in comentarii:
+        for t in STARE_BOT.findall(c.get('body') or '') if e_codex(c) else ():
+            try:
+                x = json.loads(t)['code_review']['commit_sha']
+            except (ValueError, KeyError, TypeError):
+                continue
+            if isinstance(x, str) and re.fullmatch(r'[0-9a-f]{40}', x):
+                out.append(x)
+    return out
+
+
+def stare_codex_semnat(comentarii, pr, sha, fisier=SEMNATARI, la_fel=lambda vechi, nou: vechi == nou):
     if not are_semnatari(fisier):
         return 'pending', 'Lipsește review-ul Codex pentru acest commit.'
     toate_r = recorduri(comentarii, pr, fisier)
-    r = [x for x in toate_r if x['sha'] == sha]
+    r = [x for x in toate_r if la_fel(x['sha'], sha)]
     if not r:
         return 'pending', ('Review-ul Codex e pentru un commit mai vechi: ' + toate_r[-1]['sha'][:7] + '. Trebuie reluat.' if toate_r
                            else 'Lipsește review-ul Codex pentru acest commit.')
     u = r[-1]
     if u['verdict'] == 'PASS' and u['grave'] == 0:
-        return 'success', f'Codex PASS pe {sha[:7]}: {u["medii"]} medii, {u["mici"]} mici.'
-    return 'failure', f'Codex FAIL pe {sha[:7]}: {u["grave"]} probleme grave.'
+        return 'success', f'Codex PASS pe {u["sha"][:7]}: {u["medii"]} medii, {u["mici"]} mici.' + ('' if u['sha'] == sha else ' Apoi s-a adus doar main.')
+    return 'failure', f'Codex FAIL pe {u["sha"][:7]}: {u["grave"]} probleme grave.'
 
 
 # ---------- aprobarea lui Alex ----------
@@ -218,10 +235,13 @@ def evalueaza(n):
     risc.git('fetch', '-q', 'origin', 'main', f'pull/{n}/head')  # doar obiectele git; nimic din PR nu se execută
     for incercare in range(4):  # observațiile pot apărea la câteva secunde după ce Codex anunță că a terminat
         com, obs, rev = (toate(f'repos/{REPO}/{c}') for c in (f'issues/{n}/comments', f'pulls/{n}/comments', f'pulls/{n}/reviews'))
-        codex = stare_codex(com, n, sha, observatii=obs, reviewuri=rev)
+        codex = stare_codex(com, n, sha, observatii=obs, reviewuri=rev, la_fel=risc.aceeasi_modificare)
         if 'nu au apărut încă' not in codex[1] or incercare == 3:
             break
         time.sleep(15)
+    scutit = risc.fara_codex('origin/main', sha)
+    if scutit and codex[0] == 'pending':  # un review care a găsit ceva grav rămâne valabil și aici
+        codex = 'success', f'Nu cere review Codex: {scutit}.'
     rez, amprenta = risc.analizeaza('origin/main', sha)
     return sha, {CODEX: codex, APROBARE: stare_aprobare(rez, amprenta, com)}, risc.raport(rez, amprenta)
 

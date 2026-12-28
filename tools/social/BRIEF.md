@@ -17,7 +17,7 @@ O ciornă neaprobată până la ora ei nu se publică; se mută pe altă zi, cu 
 
 ### Ritmul obișnuit
 
-- **Vineri:** Claude scrie briefurile pentru miercuri, vineri și lunea de după. Lunea imediat următoare are deja postarea pregătită, pentru că Facebook iese la 12:30, înainte să se trezească Alex.
+- **Vineri:** Claude scrie briefurile pentru miercuri, vineri și lunea de peste zece zile. Astfel, postarea de luni se verifică și se aprobă cu o săptămână înainte: în ziua ei ar fi prea târziu, pentru că Facebook iese la 12:30, înainte să se trezească Alex.
 - **În weekend:** Muse face ciornele.
 - **Luni:** Claude le verifică, Alex aprobă.
 
@@ -29,7 +29,17 @@ Alex îi spune lui Claude ideea. Claude verifică faptele, pune brieful imediat,
 
 Muse lasă lunar o idee `REZULTATE · <luna>`, scurtă: ce postări au fost distribuite, salvate și comentate, cu cifrele. Claude o citește înainte de briefurile următoare. Puține postări arată o tendință, nu o dovadă.
 
-Muse și Claude nu își văd conversațiile: tot ce îi trebuie lui Muse e în brief. O idee nu se poate edita din conector; o corectură e o idee nouă, `BRIEF v2 · …`, care spune ce înlocuiește. Postările personale ale lui Alex nu trec pe aici.
+### Cum comunică Muse și Claude
+
+Nu își văd conversațiile. Vorbesc numai prin idei din Buffer cu eticheta `BRIEF`, ca să nu care Alex mesajele:
+
+- `BRIEF · …`: o postare nouă. Tot ce îi trebuie lui Muse e în ea. O idee nu se poate edita din conector; varianta schimbată e `BRIEF v2 · …` și spune ce înlocuiește.
+- `CORECTURĂ · …`, de la Claude: postarea, apoi corecturile numerotate, cu textul greșit și textul nou exact, pentru imagini și textul alternativ. Muse le aplică în ciornă și nu schimbă altceva.
+- `ÎNTREBARE · …`, de la Muse: Claude răspunde cu `CORECTURĂ · … (răspuns)` sau îl întreabă pe Alex.
+
+La o postare deja programată, Claude trimite o corectură numai pentru un fapt greșit ori o sursă, un avertisment sau un text alternativ lipsă, cu peste 24 de ore înainte. Muse o mută atunci în Drafts și are din nou nevoie de aprobarea lui Alex. O idee din Buffer nu ține loc de aprobare.
+
+Postările personale ale lui Alex nu trec pe aici.
 
 ## Șablonul
 

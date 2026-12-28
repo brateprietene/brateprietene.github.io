@@ -261,6 +261,48 @@ def analizeaza(baza, sha, rad=RAD):
     return rez, hashlib.sha256(json.dumps(cer, ensure_ascii=False).encode()).hexdigest()[:12] if cer else None
 
 
+def schimbari_brute(baza, sha, rad=RAD):
+    """{cale: (mod vechi, mod nou)} între baza comună și sha."""
+    brut = git('diff', '--raw', '-z', '--no-renames', '--abbrev=40', baza, sha, rad=rad).split('\0')
+    return {cale: tuple(meta.lstrip(':').split()[:2]) for meta, cale in zip(brut[::2], brut[1::2])}
+
+
+def fara_codex(baza, sha, rad=RAD):
+    """De ce modificarea nu are nevoie de review Codex (regula lui Alex, 28 decembrie 2026) sau None, dacă are.
+
+    Numai două situații, dovedite pe conținut: doar ghiduri interne (.md) sau doar data verificării ANAF.
+    """
+    baza = git('merge-base', baza, sha, rad=rad).strip()
+    s = schimbari_brute(baza, sha, rad)
+    if not s or any(m not in ('000000', '100644') for moduri in s.values() for m in moduri):
+        return None
+    if all(c.endswith('.md') for c in s):
+        return 'doar ghiduri interne (.md)'
+    cit = lambda cale: [git('show', f'{r}:{cale}', gol=True, brut=True, rad=rad) for r in (baza, sha)]
+    if 'content/anaf.json' not in s or not doar_data_anaf(*cit('content/anaf.json')):
+        return None
+    for cale in set(s) - {'content/anaf.json'}:
+        a, b = (re.sub(PROPOZITIE_ANAF, 'ANAF', t.decode('utf-8', 'replace')) for t in cit(cale))
+        if not cale.endswith('.html') or '000000' in s[cale] or a != b:  # orice alt caracter schimbat cere review
+            return None
+    return 'doar data verificării ANAF'
+
+
+def aceeasi_modificare(vechi, nou, baza='origin/main', rad=RAD):
+    """Adevărat dacă nou conține commitul vechi și PR-ul aduce exact aceeași modificare, adică între ele s-a adus doar main."""
+    if vechi == nou:
+        return True
+    if not re.fullmatch(r'[0-9a-f]{40}', vechi) or subprocess.run(['git', 'merge-base', '--is-ancestor', vechi, nou], cwd=rad, capture_output=True).returncode:
+        return False
+
+    def dif(sha):
+        d = git('diff', '--binary', '--full-index', '--no-renames', '--no-ext-diff', '--no-textconv', git('merge-base', baza, sha, rad=rad).strip(), sha, brut=True, rad=rad)
+        # numărul rândului și identificatorul fișierului se schimbă când main s-a mișcat; rândurile din jur și cele modificate, nu
+        return re.sub(rb'(?m)^(@@ )-[\d,]+ \+[\d,]+( @@).*$|^index [0-9a-f]+\.\.[0-9a-f]+( \d+)?$', rb'\1\2\3', d)
+    a = dif(vechi)
+    return bool(a) and a == dif(nou)
+
+
 def raport(rez, amprenta, scurt=6):
     out = []
     for x in rez:

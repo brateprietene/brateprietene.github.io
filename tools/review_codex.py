@@ -130,11 +130,12 @@ def diferente(baza, sha, rad):
     return dif
 
 
-def review_pr(n, imagini):
+def review_pr(n, imagini, acord=None):
     """Review pe o copie curată a commitului din PR, apoi record semnat, pus în PR ca un comentariu."""
     if not CHEIE.exists():
         sys.exit(f'✗ Lipsește cheia de semnat ({CHEIE}). Rulează întâi: python3 tools/review_codex.py --cheie')
     codex = codex_gata()
+    peste_limita(n, acord)
     R = f'repos/{poarta.REPO}'
     sha = poarta.gh(f'{R}/pulls/{n}')['head']['sha']
     git('fetch', '-q', 'origin', 'main', f'pull/{n}/head')
@@ -177,7 +178,17 @@ def rezultat_github(n, sha, dupa):
     return (x['state'], x['description']) if x and x['created_at'] >= raspuns else ('pending', 'Codex a scris în PR, dar poarta nu are încă un rezultat.')
 
 
-def cere_in_github(n, minute=25):
+def peste_limita(n, acord):
+    """Cel mult două review-uri la un PR, pe Mac și în GitHub la un loc (regula lui Alex, 28 decembrie 2026)."""
+    com = poarta.toate(f'repos/{poarta.REPO}/issues/{n}/comments')
+    facute = sum(bool(poarta.RECORD.search(c.get('body') or '')) or (c.get('body') or '').startswith('@codex review') for c in com)
+    if facute >= 2 and not (acord or '').strip():
+        sys.exit(f'✗ PR-ul {n} are deja {facute} review-uri. Oprește-te, spune-i lui Alex ce a rămas și întreabă-l. Dacă e de acord cu încă unul: --acord "cuvintele lui".')
+    if facute >= 2:
+        poarta.gh(f'repos/{poarta.REPO}/issues/{n}/comments', '-f', f'body=Încă un review Codex, peste limita de două. Alex a scris în conversație: „{acord.strip()}”')
+
+
+def cere_in_github(n, minute=25, acord=None):
     """Cere în PR review-ul lui Codex din GitHub pentru ultimul commit și așteaptă până când poarta are un rezultat."""
     R = f'repos/{poarta.REPO}'
     sha = poarta.gh(f'{R}/pulls/{n}')['head']['sha']
@@ -186,6 +197,7 @@ def cere_in_github(n, minute=25):
     cerut = max((c['created_at'] for c in poarta.toate(f'{R}/issues/{n}/comments') if semn in (c.get('body') or '') and c['created_at'] > prag), default=None)
     # o cerere aflată în curs nu se dublează: fiecare review consumă din limita planului
     if not cerut or (rezultat_github(n, sha, cerut) or ('pending',))[0] != 'pending':
+        peste_limita(n, acord)
         cerut = poarta.gh(f'{R}/issues/{n}/comments', '-f', f'body=@codex review\n\n{semn}')['created_at']
     print(f'Codex verifică în GitHub commitul {sha[:7]}… poate dura câteva minute.', flush=True)
     limita, rez = time.time() + minute * 60, None
@@ -223,6 +235,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pr', type=int, help='numărul PR-ului; rezultatul semnat ajunge în PR')
     ap.add_argument('--github', action='store_true', help='împreună cu --pr: review-ul îl face Codex în GitHub, nu pe acest calculator')
+    ap.add_argument('--acord', metavar='CITAT', help='cuvintele lui Alex, pentru al treilea review la același PR')
     ap.add_argument('--cheie', action='store_true', help='face cheia de semnat și arată linia publică')
     ap.add_argument('--text', help='fișier text de verificat, în locul modificărilor din git')
     ap.add_argument('--imagine', action='append', default=[], help='imagine de verificat')
@@ -230,9 +243,9 @@ def main():
     if arg.cheie:
         return fa_cheia()
     if arg.github:
-        return cere_in_github(arg.pr) if arg.pr else ap.error('--github cere și --pr')
+        return cere_in_github(arg.pr, acord=arg.acord) if arg.pr else ap.error('--github cere și --pr')
     if arg.pr:
-        return review_pr(arg.pr, arg.imagine)
+        return review_pr(arg.pr, arg.imagine, arg.acord)
     cod = secrets.token_hex(8)
     prompt = prompt_de_baza(RAD, cod)
     if arg.text:

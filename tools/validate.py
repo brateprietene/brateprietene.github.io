@@ -425,6 +425,19 @@ r = subprocess.run([sys.executable, str(R / 'tools/csp.py'), '--check'], capture
 if r.returncode:
     e(r.stdout.strip())
 
+# ---------- ghidurile interne sunt publice: fără date personale, chei sau conturi ----------
+import hashlib
+CONTURI = {'568a139903ea9470', 'f64179b747da2c47'}  # amprentele conturilor personale care au ajuns odată într-un ghid
+for f in sorted(p for p in R.rglob('*.md') if not {'.git', 'node_modules'} & set(p.parts)):
+    t = f.read_text(encoding='utf-8')
+    for nume, r in (('un CNP', r'\b[1-8]\d{12}\b'), ('un IBAN', r'\bRO\d{2} ?[A-Z]{4} ?\w{4}'), ('un număr de telefon', r'(?<![\d/.])(?:\+40|0)7\d{2}[ .]?\d{3}[ .]?\d{3}\b'),
+                    ('o cheie sau un token', r'\b(?:sk|rk)_live_\w|\bgh[pousr]_\w{20}|github_pat_\w|xkeysib-\w|BEGIN [A-Z ]*PRIVATE KEY'),
+                    ('o adresă de email personală', r'[\w.+-]+@(?!brateprietene\.ro\b|anthropic\.com\b|users\.noreply\.github\.com\b)[\w-]+\.[a-z]{2,}')):
+        if re.search(r, t):
+            e(f'{f.relative_to(R)}: conține {nume}. Repository-ul e public.')
+    if any(hashlib.sha256(c.encode()).hexdigest()[:16] in CONTURI for c in set(re.findall(r'[a-z0-9_.]{5,30}', t.lower()))):
+        e(f'{f.relative_to(R)}: conține un cont personal. Se scrie numai în Buffer.')
+
 for a in avert:
     print('AVERTISMENT:', a)
 for x in erori:
