@@ -1,0 +1,4 @@
+# Cheile publice care pot semna un review Codex (tools/review_codex.py --pr). Format: ssh-keygen, ALLOWED SIGNERS.
+# Fără nicio cheie aici, poarta/codex rămâne închisă. Cheia privată stă numai pe calculatorul unde rulează Codex.
+# Linia se obține cu: python3 tools/review_codex.py --cheie
+codex namespaces="brateprietene-codex" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMbIg8h+rUoTWtlfMt7OlyBSKusli6FUDxa9Jb+IKqfy

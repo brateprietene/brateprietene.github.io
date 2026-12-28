@@ -1,18 +1,49 @@
-# Filtrul de audit: contabil, jurist, medic
+# Verificarea conținutului: afirmații medicale, date juridice, cifre
 
-Regula lui Alex (18 decembrie 2026): **orice decizie și orice acțiune** pentru Asociația Brațe Prietene
-(site, postări, articole, transparență, contracte, newsletter, răspunsuri publice) trece înainte de publicare
-prin trei verificări, ca la auditul din decembrie 2026 (tools/AUDIT-2026-12.md). Scopul: să nu mai publicăm
-cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le corectăm.
+Regula lui Alex (18 decembrie 2026, restrânsă la verificările relevante pe 28 decembrie 2026): ce publică Asociația Brațe Prietene
+(site, postări, articole, transparență, contracte, newsletter, răspunsuri publice) trece înainte prin listele de mai jos, ca la auditul
+din decembrie 2026 (tools/AUDIT-2026-12.md). Scopul: să nu mai publicăm cifre, afirmații juridice sau promisiuni medicale pe care
+trebuie apoi să le corectăm.
+
+## Cine verifică și ce înseamnă
+
+Listele le aplică un agent AI. Asta e o verificare documentară, nu părerea unui specialist. Nu se confundă:
+
+| Domeniu | Verificare documentară (o face Claude, eventual și ChatGPT) | Revizie de specialist (o face numai un om) |
+|---|---|---|
+| Medical | afirmația e comparată cu sursa exactă citată | un medic citește textul și răspunde pentru el. **Asociația nu are medic.** |
+| Juridic | textul e comparat cu legea, contractul sau registrul public | un avocat sau consilier juridic dă un sfat pentru cazul nostru |
+| Contabil | sumele se potrivesc cu extrasele și cu `content/transparenta.json` | contabilul asociației verifică sau semnează |
+
+Nu scriem `medic ✔`, `jurist ✔` sau `contabil ✔`: ar părea că a verificat un specialist. Review-ul Codex e tehnic, iar acordul a două
+AI-uri nu e o revizie de specialist.
+
+## Ce liste se aplică
+
+| Activitate | Medical | Juridic | Cifre |
+|---|---|---|---|
+| Text medical, articol, postare despre sănătate, în orice limbă | da | da | da, dacă apar sume |
+| Transparență, donații, costuri, sponsorizări | dacă apar afirmații medicale | da | da |
+| Contracte, politici, date legale, confidențialitate | dacă apar afirmații medicale | da | da, dacă apar sume |
+| Povestea sau datele unui beneficiar | da | da | da, dacă apar sume |
+| Newsletter, răspuns public, anunț al asociației | da | da | da |
+| Cod, stil, teste, automatizări care nu schimbă ce citește sau folosește vizitatorul | – | – | – |
+
+La îndoială se aplică toate trei. Ce schimbă texte, cifre sau linkuri arată `python3 tools/risc.py`.
 
 ## Cum se aplică
 
-1. Înainte de orice publicare, push, programare în Buffer sau trimitere: treci conținutul prin cele trei liste de mai jos.
+1. Înainte de orice publicare, push, programare în Buffer sau trimitere: treci conținutul prin listele potrivite din tabel.
 2. Ce nu trece și se poate corecta: corectezi, cu sursa exactă.
 3. Ce nu trece și nu se poate verifica sau ține de o decizie a asociației: **nu publici**; îi spui lui Alex ce lipsește.
-4. În mesajul final către Alex pui o linie: `Audit: contabil ✔ · jurist ✔ · medic ✔`, cu ⚠ și o explicație scurtă unde a fost o problemă.
+4. Mesajul final către Alex se încheie cu ce s-a verificat și de cine, numai pentru ce s-a aplicat:
 
-## Medic
+       Verificat de Claude: medical față de surse ✔ · juridic pe documente ✔ · cifre față de extrase ⚠ (motivul)
+       Revizie de specialist: medic nu · avocat nu · contabil nu
+
+   „Nu” devine „da, <numele și data>” doar dacă omul a văzut chiar versiunea aceasta. La o modificare doar tehnică: `Verificat: teste N/N · Codex PASS <SHA>. Fără conținut.`
+
+## Afirmații medicale
 
 - Fiecare cifră are link la pagina exactă din care vine (articol, DOI, raport), nu doar la site-ul instituției. Cifra din imagine se verifică la fel ca cea din text.
 - Comparațiile folosesc același indicator, același an, aceeași populație și aceeași sursă (greșeala din decembrie: România 2023, sursă OCDE, comparată cu media UE 2024, alt raport).
@@ -29,10 +60,10 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 - Imaginea postării e o scenă desenată, caldă, cu titlu scurt și o singură idee, cel mult o cifră (regula lui Alex, 23 dec. 2026). Se face cu tools/social/ilustratii.py, după tools/social/README.md. Regula are prioritate față de instrucțiunile mai vechi care cer post-template.html, shoot.py, casete cu cifre sau bandă cu episodul următor.
 - Fără clickbait. Îndemnul la distribuire, urmărire sau donație apare numai când are rost, nu la fiecare postare. Textele de Facebook (mai ample, cu linkuri) și Instagram (compacte) sunt diferite.
 - Muse poate crea și pregăti postări în Buffer, inclusiv text, imagini și propuneri de dată/oră. Postările rămân în Drafts (nu în coada activă de publicare) până la aprobarea explicită a lui Alex. Muse nu publică, nu activează publicarea automată și nu mută postările în coada activă fără această aprobare. După aprobare, poate finaliza programarea/publicarea conform datei și orei aprobate.
-- „medic ✔” în linia de audit înseamnă verificare față de surse, nu revizuire de către un medic.
+- Bifa din mesajul final înseamnă verificare față de surse, nu revizuire de către un medic.
 - Nu se menționează medicamentul sau detaliile studiului clinic al lui Alex.
 
-## Jurist
+## Date și afirmații juridice
 
 - Nicio afirmație de fapt neverificabilă (greșeala din decembrie: „Ne-ați întrebat…” fără dovadă că cineva a întrebat). Citatele și atribuirile au sursă.
 - Statutul juridic și fiscal (Registrul entităților, deductibilitate, 501(c)(3), Formular 230/177) se afirmă doar dacă e verificat; donațiile din străinătate nu sunt deductibile.
@@ -41,7 +72,7 @@ cifre, afirmații juridice sau promisiuni medicale pe care trebuie apoi să le c
 - Conflict de interese: orice decizie care îi privește pe Alex sau pe Georgiana (plăți, sponsorizări, comunicare) e semnalată, iar regula de abținere se aplică după ce asociația adoptă politica.
 - Imagini: doar proprii sau cu drept de folosire; nicio fotografie a unei persoane publice.
 
-## Contabil
+## Cifre și bani
 
 - Orice sumă publicată se reconciliază cu extrasele de cont și cu raportul Stripe (sold de deschidere + intrări − comisioane − cheltuieli ± diferențe de curs = sold de închidere).
 - Se spune data situației, cursul BNR folosit și data lui, dacă suma e netă sau brută.

@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Testele porții de publicare (tools/poarta.py, risc.py, review_codex.py, publica.py, pr_automat.py).
+
+    python3 tools/test_poarta.py
+
+Nu folosesc rețeaua și nici Codex: repository-ul, cheia și răspunsurile sunt făcute pe loc.
+"""
+import json, pathlib, re, subprocess, tempfile, unittest
+
+import poarta, pr_automat, publica, review_codex, risc
+
+RAD = pathlib.Path(__file__).resolve().parent.parent
+A, B = 'a' * 40, 'b' * 40
+PAG = '<html lang="ro"><head><link href="a.css?v=1"><meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'sha256-x=\'"></head>' \
+      '<body><p>Operația este de obicei primul pas.</p><a href="https://donate.stripe.com/abc">Donează</a><!--ARTICOLE-START--><i>x</i><!--ARTICOLE-END--></body></html>'
+ACC = {l: {'text': t} for l, t in (('ro', 'Lipsa fuziunii nu exclude ACC.'), ('en', 'Its absence does not rule out ACC.'), ('de', 'Fehlt sie, ist ACC nicht ausgeschlossen.'))}
+ANAF = {'verificat': '2026-12-21', 'cui': 1, 'in_registru': True, 'inscris_din': '2026-05-08'}
+ART = [{'slug': 'unu', 'titlu': 'Unu', 'corp': '<p>Text</p>', 'postari_buffer': ['p1']}]
+BAZA = {
+    'index.html': PAG, 'acc.html': PAG, 'content/acc.json': json.dumps(ACC), 'content/anaf.json': json.dumps(ANAF),
+    'content/transparenta.json': json.dumps({'surse': {'donatii': 1000}}), 'content/plati.json': json.dumps({'iban': {'ron': 'RO03BTRL'}}),
+    'content/articole.json': json.dumps(ART), 'content/articole-en.json': json.dumps({'unu': {'titlu': 'One'}}), 'articole/unu.html': PAG, 'sitemap.xml': '<urlset></urlset>',
+    'assets/site.css': 'p { color: red; }', 'assets/ui.js': 'const n = 1;\nconst m = "Mulțumim pentru sprijin";\n', 'assets/i18n-en.js': '{\n"a": "Donate",\n}\n',
+    'assets/contract.js': 'const MODEL = 1;\n', 'tools/dimensiuni.py': 'print(1)\n', 'CLAUDE.md': '# Reguli\n', '.github/workflows/x.yml': 'name: x\n', 'subsol.html':
+    '<p>Verificat automat în Registrul entităților/unităților de cult al ANAF la 21 decembrie 2026: înscrisă în registru.</p>'}
+
+
+class Repo:
+    def __init__(self, d):
+        self.d = pathlib.Path(d)
+        self.g('init', '-q', '-b', 'main')
+        self.scrie(BAZA)
+        self.baza = self.commit()
+
+    def g(self, *a):
+        return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=self.d, check=True, capture_output=True, text=True).stdout.strip()
+
+    def scrie(self, fis):
+        for k, v in fis.items():
+            p = self.d / k
+            if v is None:
+                p.unlink()
+                continue
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(v if isinstance(v, bytes) else v.encode())
+
+    def commit(self):
+        self.g('add', '-A')
+        self.g('commit', '-q', '--allow-empty', '-m', 'x')
+        return self.g('rev-parse', 'HEAD')
+
+    def schimba(self, fis):
+        self.g('checkout', '-q', '-B', 'pr', self.baza)
+        self.scrie(fis)
+        return risc.analizeaza(self.baza, self.commit(), rad=self.d)
+
+
+class Risc(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.r = Repo(cls.tmp.name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def cere(self, fis, eticheta=None):
+        rez, a = self.r.schimba(fis)
+        self.assertIsNotNone(a, f'{list(fis)} ar trebui să ceară aprobare')
+        if eticheta:
+            self.assertIn(eticheta, [k for x in rez for k in x['categorii']])
+        return a
+
+    def tehnic(self, fis):
+        rez, a = self.r.schimba(fis)
+        self.assertIsNone(a, risc.raport(rez, a))
+        return rez
+
+    def test_medical(self):
+        self.cere({'content/acc.json': json.dumps({**ACC, 'ro': {'text': 'Lipsa fuziunii exclude ACC.'}})}, 'medical')
+        self.cere({'acc.html': PAG.replace('de obicei', 'mereu')}, 'medical')
+
+    def test_traducere_medicala(self):
+        for l, t in (('en', 'Its absence rules out ACC.'), ('de', 'Fehlt sie, ist ACC ausgeschlossen.')):
+            self.cere({'content/acc.json': json.dumps({**ACC, l: {'text': t}})}, 'medical')
+        self.cere({'content/articole-en.json': json.dumps({'unu': {'titlu': 'Two'}})}, 'medical')
+        self.cere({'assets/i18n-en.js': '{\n"a": "Give",\n}\n'})
+
+    def test_financiar_si_juridic(self):
+        self.cere({'content/transparenta.json': json.dumps({'surse': {'donatii': 1001}})}, 'financiar')
+        self.cere({'content/plati.json': json.dumps({'iban': {'ron': 'RO04BTRL'}})}, 'financiar')
+        self.cere({'index.html': PAG.replace('/abc', '/abd')}, 'financiar')
+        self.cere({'assets/contract.js': 'const MODEL = 2;\n'}, 'juridic')
+        self.cere({'content/anaf.json': json.dumps({**ANAF, 'in_registru': False})}, 'juridic')
+
+    def test_nu_numele_fisierului(self):
+        """Text nou într-un fișier „tehnic” cere aprobare; un fișier „sensibil” fără schimbare de conținut, nu."""
+        self.cere({'assets/ui.js': 'const n = 1;\nconst m = "Tratamentul vindecă boala";\n'}, 'medical')
+        self.cere({'assets/ui.js': 'const n = 1;\nconst m = "Mulțumim pentru sprijin";\nfetch("/x")\n'})
+        self.cere({'assets/site.css': 'p::after { content: "Vindecare garantată"; }'})
+        self.tehnic({'content/transparenta.json': json.dumps({'surse': {'donatii': 1000}}, indent=4)})
+        self.tehnic({'acc.html': PAG.replace('a.css?v=1', 'a.css?v=2').replace('sha256-x', 'sha256-y').replace('<p>', '<p class="z">')})
+
+    def test_tehnic(self):
+        self.tehnic({'assets/site.css': 'p { color: blue; }', 'assets/ui.js': 'const n = 2;\nconst m = "Mulțumim pentru sprijin";\n', 'tools/dimensiuni.py': 'print(2)\n'})
+        self.tehnic({'index.html': PAG.replace('Operația', 'Operatia').replace('primul pas', 'primul   pas')})
+
+    def test_reguli_si_necunoscut(self):
+        self.cere({'CLAUDE.md': '# Alte reguli\n'}, 'automatizări și reguli')
+        self.cere({'.github/workflows/x.yml': 'name: y\n'}, 'automatizări și reguli')
+        self.cere({'ceva.bin': b'\xff\x00'}, 'neclasificat')
+        self.cere({'poza.jpg': b'\xff\xd8'}, 'imagine')
+        self.cere({'acc.html': None}, 'medical')
+
+    def test_aprobari_permanente(self):
+        self.tehnic({'content/anaf.json': json.dumps({**ANAF, 'verificat': '2026-12-28'}), 'subsol.html': BAZA['subsol.html'].replace('21 dec', '28 dec')})
+        self.cere({'content/anaf.json': json.dumps({**ANAF, 'verificat': '2026-12-28'}), 'subsol.html': BAZA['subsol.html'].replace('21 dec', '28 dec'),
+                   'acc.html': PAG.replace('primul', 'ultimul')}, 'medical')
+        nou = {'slug': 'doi', 'titlu': 'Doi', 'corp': '<p>Nou</p>', 'postari_buffer': ['p2']}
+        pag = {'articole/doi.html': PAG, 'articole/unu.html': PAG.replace('primul', 'al doilea'), 'sitemap.xml': '<urlset>doi</urlset>',
+               'index.html': PAG.replace('<i>x</i>', '<i>doi</i>'), 'assets/articole/doi.jpg': b'\xff\xd8'}
+        self.tehnic({'content/articole.json': json.dumps([nou] + ART), **pag})
+        self.cere({'content/articole.json': json.dumps([{**nou, 'postari_buffer': []}] + ART), **pag}, 'medical')
+        self.cere({'content/articole.json': json.dumps([nou, {**ART[0], 'corp': '<p>Altul</p>'}]), **pag}, 'medical')
+        self.cere({'content/articole.json': json.dumps([nou] + ART), **pag, 'index.html': PAG.replace('Donează', 'Plătește')})
+        self.cere({'content/articole.json': json.dumps([nou] + ART), **pag, 'assets/articole/doi-altul.jpg': b'\xff\xd8'}, 'imagine')
+        self.cere({'content/articole.json': json.dumps([nou] + ART), **pag, 'tools/articole.py': 'print("text nou aici")\n'})
+
+    def test_amprenta(self):
+        a = {'content/acc.json': json.dumps({**ACC, 'ro': {'text': 'Altceva despre tumori.'}})}
+        x = self.cere(a)
+        self.assertEqual(x, self.cere({**a, 'assets/site.css': 'p { color: blue; }'}), 'o corectură tehnică nu anulează aprobarea')
+        self.assertNotEqual(x, self.cere({'content/acc.json': json.dumps({**ACC, 'ro': {'text': 'Altceva despre tumora.'}})}))
+
+
+class Codex(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        d = pathlib.Path(cls.tmp.name)
+        for n in ('mac', 'altul'):
+            subprocess.run(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-f', str(d / n)], check=True)
+        cls.d, cls.sem = d, d / 'semnatari'
+        cls.sem.write_text('# comentariu\n' + f'codex namespaces="{poarta.SPATIU}" ' + ' '.join((d / 'mac.pub').read_text().split()[:2]) + '\n')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def com(self, sha=A, verdict='PASS', pr=7, cheie='mac', data='2026-12-28T10:00:00+00:00'):
+        r = {'v': 1, 'repo': poarta.REPO, 'pr': pr, 'sha': sha, 'baza': B, 'verdict': verdict, 'grave': int(verdict == 'FAIL'), 'medii': 0, 'mici': 0,
+             'neverificat': 0, 'codex': 'x', 'data': data}
+        return {'body': poarta.semneaza(r, self.d / cheie) + '\ntext'}
+
+    def stare(self, *c, sha=A):
+        return poarta.stare_codex(list(c), 7, sha, self.sem)[0]
+
+    def test_nu_a_rulat(self):
+        self.assertEqual(self.stare(), 'pending')
+        self.assertEqual(self.stare({'body': 'Review Codex: PASS pentru ' + A}, {'body': None}), 'pending')
+
+    def test_fail(self):
+        self.assertEqual(self.stare(self.com(verdict='FAIL')), 'failure')
+        self.assertEqual(self.stare(self.com(), self.com(verdict='FAIL', data='2026-12-28T11:00:00+00:00')), 'failure')
+
+    def test_pass(self):
+        self.assertEqual(self.stare(self.com()), 'success')
+
+    def test_pass_pe_sha_vechi(self):
+        stare, text = poarta.stare_codex([self.com(sha=B)], 7, A, self.sem)
+        self.assertEqual(stare, 'pending')
+        self.assertIn('mai vechi', text)
+
+    def test_falsuri(self):
+        self.assertEqual(self.stare(self.com(cheie='altul')), 'pending', 'altă cheie')
+        self.assertEqual(self.stare(self.com(pr=8)), 'pending', 'alt PR')
+        import base64
+        date, semn = poarta.RECORD.search(self.com(verdict='FAIL')['body']).groups()
+        fals = base64.b64encode(base64.b64decode(date).replace(b'"FAIL"', b'"PASS"').replace(b'"grave": 1', b'"grave": 0')).decode()
+        self.assertEqual(self.stare({'body': f'<!-- review-codex:v1:{fals}:{semn} -->'}), 'pending', 'verdict schimbat după semnare')
+
+    def test_fara_cheie_configurata(self):
+        gol = self.d / 'gol'
+        gol.write_text('# nimic\n')
+        self.assertEqual(poarta.stare_codex([self.com()], 7, A, gol)[0], 'failure')
+        self.assertEqual(poarta.stare_codex([self.com()], 7, A, self.d / 'lipsa')[0], 'failure')
+
+    def test_raspuns_codex(self):
+        p = dict(gravitate='GRAVĂ', adusa_de_modificare=True, fisier='x', linie=1, descriere='d', corectura='c', siguranta='mare')
+        r = lambda v, *l, cod='k', **k: json.dumps({'cod_control': cod, 'verdict': v, 'probleme': list(l), 'neverificat': [], **k})
+        self.assertEqual(review_codex.interpreteaza(r('PASS'), 'k')[0], 'PASS')
+        self.assertEqual(review_codex.interpreteaza(r('PASS', {**p, 'adusa_de_modificare': False}), 'k')[0], 'PASS')
+        self.assertEqual(review_codex.interpreteaza(r('FAIL', p), 'k')[0], 'FAIL')
+        for rau in ('PASS', '', r('PASS', p), r('FAIL'), r('PASS', cod='altul'), r('OK'), r('PASS', altceva=1), r('PASS', {'gravitate': 'MICĂ'})):
+            with self.assertRaises(ValueError, msg=rau):
+                review_codex.interpreteaza(rau, 'k')
+
+
+class Aprobare(unittest.TestCase):
+    REZ = [{'aprobare': True, 'categorii': ['medical']}]
+
+    def stare(self, corp, login='brateprietene', rol='OWNER'):
+        return poarta.stare_aprobare(self.REZ, '0123456789ab', [{'body': corp, 'user': {'login': login}, 'author_association': rol}])[0]
+
+    def test_aprobare(self):
+        self.assertEqual(poarta.stare_aprobare([], None, [])[0], 'success')
+        self.assertEqual(poarta.stare_aprobare(self.REZ, '0123456789ab', [])[0], 'pending')
+        self.assertEqual(self.stare('Aprob 0123456789ab\n\nConsemnat'), 'success')
+        for corp in ('Aprob', 'da', 'Aprob ffffffffffff', 'Nu Aprob 0123456789ab', 'Text\nAprob 0123456789ab'):
+            self.assertEqual(self.stare(corp), 'pending', corp)
+        self.assertEqual(self.stare('Aprob 0123456789ab', 'altcineva', 'NONE'), 'pending')
+
+
+class Merge(unittest.TestCase):
+    def stari(self, statusuri, rulari=(('success', 'github-actions'),)):
+        def gh(cale, *a):
+            if 'check-runs' in cale:
+                return {'check_runs': [{'id': i, 'status': 'completed', 'conclusion': c, 'app': {'slug': s}} for i, (c, s) in enumerate(rulari)]}
+            return [{'context': c, 'state': s, 'description': '', 'creator': {'login': l}} for c, s, l in statusuri]
+        vechi = publica.gh, poarta.gh
+        publica.gh = poarta.gh = gh
+        try:
+            return publica.verificari(A)
+        finally:
+            publica.gh, poarta.gh = vechi
+
+    def test_toate_trei(self):
+        bune = [(poarta.CODEX, 'success', poarta.BOT), (poarta.APROBARE, 'success', poarta.BOT)]
+        self.assertTrue(publica.poate_merge(self.stari(bune)))
+        self.assertFalse(publica.poate_merge(self.stari([])))
+        self.assertFalse(publica.poate_merge(self.stari(bune[:1])))
+        self.assertFalse(publica.poate_merge(self.stari(bune[1:])))
+        self.assertFalse(publica.poate_merge(self.stari(bune, rulari=[('failure', 'github-actions')])))
+        self.assertFalse(publica.poate_merge(self.stari(bune, rulari=[('success', 'altă-aplicație')])))
+        self.assertFalse(publica.poate_merge(self.stari([(poarta.CODEX, 'success', 'brateprietene'), bune[1]])), 'status scris de un agent, nu de GitHub Actions')
+        self.assertFalse(publica.poate_merge(self.stari([(poarta.CODEX, 'pending', poarta.BOT), *bune])), 'contează cel mai nou')
+
+
+class Automatizari(unittest.TestCase):
+    FISIERE = {f.name: f.read_text(encoding='utf-8') for f in (RAD / '.github/workflows').glob('*.yml')}
+
+    def test_nu_scriu_in_main(self):
+        for r in ('main', 'refs/heads/main', 'automat/../main', 'automat/anaf', 'alta', 'automat/anaf-20261228-101010\nmain'):
+            self.assertFalse(pr_automat.ramura_permisa(r), r)
+            with self.assertRaises(SystemExit):
+                pr_automat.trimite(r)
+        self.assertTrue(pr_automat.ramura_permisa('automat/anaf-20261228-101010'))
+        for nume, t in self.FISIERE.items():
+            cod = re.sub(r'(?m)(^|\s)#.*$', '', t)
+            self.assertIn('permissions:', cod, nume)
+            self.assertNotRegex(cod, r'git\s+(push|commit)|gh\s+pr\s+merge|write-all|/merge\b', nume)
+            if re.search(r'contents:\s*write', cod):
+                self.assertIn('tools/pr_automat.py', cod, nume)
+
+    def test_poarta_nu_executa_codul_din_pr(self):
+        t = self.FISIERE['poarta.yml']
+        self.assertEqual(re.findall(r'ref: (.*)', t), ['main'])
+        self.assertNotRegex(t, r'ref:.*(head|merge)|pip install|npm|run:.*\$\{\{')
+
+    def test_ruleset(self):
+        r = json.loads((RAD / '.github/ruleset-main.json').read_text(encoding='utf-8'))
+        cer = next(x for x in r['rules'] if x['type'] == 'required_status_checks')['parameters']['required_status_checks']
+        self.assertEqual({x['context'] for x in cer}, {publica.VALIDARE, poarta.CODEX, poarta.APROBARE})
+        self.assertEqual(r['bypass_actors'], [])
+        self.assertIn(f'name: {publica.VALIDARE}', self.FISIERE['pr-checks.yml'])
+
+
+if __name__ == '__main__':
+    unittest.main()

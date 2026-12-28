@@ -36,3 +36,9 @@ jobs:
         env:
           PYTHONUNBUFFERED: '1'
         run: python3 tools/pregateste.py --teste
+
+      - name: Fișierele generate din commit sunt la zi
+        run: python3 tools/derivate.py
+
+      - name: Testele porții de publicare
+        run: python3 tools/test_poarta.py
