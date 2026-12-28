@@ -275,7 +275,7 @@
   'co.optA': 'Direct bank transfer',
   'co.optAdesc': 'The company transfers the amount to the association’s account, at any time during the year. The amount is deducted from corporate income tax through the annual return (form 101).',
   'co.optB': 'Redirection through Form 177',
-  'co.optBdesc': 'No payment from the company’s account: after the end of the fiscal year, ANAF transfers part of the corporate income tax owed to the association.',
+  'co.optBdesc': 'No payment from the company’s account: after the end of the fiscal year, ANAF transfers part of the corporate income tax owed to the association, up to the amount the company has not already used for sponsorships.',
   'co.oneOption': 'For the same amount, choose only one option.',
   'co.b1': 'Ask us for the redirection contract',
   'co.b1text': 'Write to us and we will send you the contract, which states that payment is made through Form 177. The contract is signed in the year after the one whose tax is redirected: for example, for the 2026 tax, in 2027.',
@@ -372,7 +372,7 @@
   'firms.hide': 'Hide company sponsorship',
 
   'co.title': 'Sponsorship for companies',
-  'co.lead': 'Companies can support the association through a sponsorship contract. If the company pays corporate income tax in Romania, the sponsorship is deducted from that tax: up to 20% of the corporate income tax, capped at 0.75% of turnover. The association is listed in the Romanian register of entities eligible for tax deductions (Registrul entităților).',
+  'co.lead': 'Companies can support the association through a sponsorship contract. If the company pays corporate income tax in Romania, the sponsorship is deducted from that tax: up to 20% of the corporate income tax, capped at 0.75% of turnover. Micro-enterprises (taxed on revenue) no longer have this tax relief since 2024. The association is listed in the Romanian register of entities eligible for tax deductions (Registrul entităților).',
   'co.s1': 'Fill in the company details and download the contract',
   'f.firma': 'Company name',
   'f.sediu': 'Registered office',

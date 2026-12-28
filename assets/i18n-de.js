@@ -275,7 +275,7 @@
   'co.optA': 'Direkte Banküberweisung',
   'co.optAdesc': 'Das Unternehmen überweist den Betrag jederzeit im Laufe des Jahres auf das Konto des Vereins. Der Betrag wird über die jährliche Erklärung (Formular 101) von der Körperschaftsteuer abgezogen.',
   'co.optB': 'Umwidmung über das Formular 177',
-  'co.optBdesc': 'Ohne Zahlung vom Firmenkonto: Nach Ende des Geschäftsjahres überweist die ANAF dem Verein einen Teil der geschuldeten Körperschaftsteuer.',
+  'co.optBdesc': 'Ohne Zahlung vom Firmenkonto: Nach Ende des Geschäftsjahres überweist die ANAF dem Verein einen Teil der geschuldeten Körperschaftsteuer, bis zu dem Betrag, den das Unternehmen noch nicht für Sponsoring genutzt hat.',
   'co.oneOption': 'Für denselben Betrag gilt nur eine der beiden Möglichkeiten.',
   'co.b1': 'Fordern Sie den Vertrag für die Umwidmung an',
   'co.b1text': 'Schreiben Sie uns, und wir senden Ihnen den Vertrag, der die Zahlung über das Formular 177 vorsieht. Der Vertrag wird im Jahr nach dem Steuerjahr geschlossen, dessen Steuer umgewidmet wird: zum Beispiel für die Steuer 2026 im Jahr 2027.',
@@ -372,7 +372,7 @@
   'firms.hide': 'Unternehmenssponsoring ausblenden',
 
   'co.title': 'Sponsoring für Unternehmen',
-  'co.lead': 'Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen. Zahlt das Unternehmen in Rumänien Körperschaftsteuer, wird das Sponsoring von dieser Steuer abgezogen: bis zu 20 % der Körperschaftsteuer, höchstens 0,75 % des Umsatzes. Der Verein ist im rumänischen Register der steuerbegünstigten Einrichtungen (Registrul entităților) eingetragen.',
+  'co.lead': 'Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen. Zahlt das Unternehmen in Rumänien Körperschaftsteuer, wird das Sponsoring von dieser Steuer abgezogen: bis zu 20 % der Körperschaftsteuer, höchstens 0,75 % des Umsatzes. Für Kleinstunternehmen (Besteuerung nach Umsatz) gilt diese Vergünstigung seit 2024 nicht mehr. Der Verein ist im rumänischen Register der steuerbegünstigten Einrichtungen (Registrul entităților) eingetragen.',
   'co.s1': 'Firmendaten eingeben und Vertrag herunterladen',
   'f.firma': 'Firmenname',
   'f.sediu': 'Firmensitz',
