@@ -18,7 +18,7 @@ Excepție: postările personale ale lui Alex nu trec pe aici.
 3. **Întrebarea centrală** și singura idee cu care pleacă cititorul.
 4. **Titlu propus**: atrage, dar e exact; litere normale.
 5. **Firul**: 4–6 pași, fiecare urmând din cel dinainte.
-6. **Faptele permise**: listă numerotată. Fiecare cifră, dată, nume sau drept are linkul exact, tipul și mărimea studiului, populația și valorile absolute. Ce s-a citit doar în rezumat e marcat. Ce nu s-a putut verifica nu intră.
+6. **Faptele permise**: listă numerotată. Fiecare cifră, dată, nume sau drept are linkul exact. Pentru ce vine dintr-un studiu se adaugă tipul și mărimea lui, populația și valorile absolute. Ce s-a citit doar în rezumat e marcat. Ce nu s-a putut verifica nu intră.
 7. **Nu scrie**: variantele greșite sau exagerate și ce ar cere validarea unui medic.
 8. **Termeni de explicat**, fiecare cu explicația lui într-o frază.
 9. **Imaginea sau caruselul**: ideea de arătat și ce nu trebuie să se înțeleagă din ea. Formatul îl alege Muse.
