@@ -492,6 +492,12 @@ class Automatizari(unittest.TestCase):
             for comanda in re.findall(r'pip install (.*)', t):
                 self.assertTrue(comanda == '-r tools/requirements-ci.txt' or re.fullmatch(r'--no-deps( [a-z]+==[0-9.]+)+', comanda), f'{nume}: {comanda}')
 
+    def test_descrierea_spune_ca_e_claude(self):
+        t = publica.descriere('Titlu\n', {'CLAUDECODE': '1'})
+        self.assertEqual(t, 'Titlu\n\n' + publica.NOTA_AI)
+        self.assertEqual(publica.descriere(t, {'CLAUDECODE': '1'}), t, 'nota apare o singură dată')
+        self.assertEqual(publica.descriere('Titlu\n', {}), 'Titlu', 'rulat de un om: fără notă')
+
     def test_pr_pentru_sha(self):
         vechi, poarta.gh = poarta.gh, lambda *a: [{'number': 5, 'head': {'sha': B}}, {'number': 9, 'head': {'sha': A}}]
         try:

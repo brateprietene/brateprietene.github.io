@@ -13,17 +13,24 @@ Merge-ul se face numai dacă, pe exact ultimul commit al PR-ului, sunt verzi toa
 Dacă lipsește ceva, PR-ul rămâne deschis. Nu există opțiune care să sară peste ele, nici din cloud.
 --aprobat se folosește numai când Alex a aprobat sau a cerut exact această modificare; citatul rămâne în PR.
 Nu face force push și nu scrie direct în main."""
-import argparse, pathlib, shutil, subprocess, sys, time
+import argparse, os, pathlib, shutil, subprocess, sys, time
 
 import poarta, review_codex, risc
 from poarta import BOT, REPO, gh
 
 RAD = pathlib.Path(__file__).resolve().parent.parent
 VALIDARE = 'site-validation'
+NOTA_AI = 'Pregătit de Claude (AI) și deschis din contul asociației. Aprobarea lui Alex, când e necesară, apare separat în acest PR.'
 
 
 def git(*a):
     return risc.git(*a).strip()
+
+
+def descriere(text, mediu=os.environ):
+    """Descrierea PR-ului. Când scriptul e rulat de Claude Code (CLAUDECODE=1), spune deschis cine a făcut modificarea."""
+    text = text.rstrip()
+    return f'{text}\n\n{NOTA_AI}' if mediu.get('CLAUDECODE') and NOTA_AI not in text else text
 
 
 def verificari(sha):
@@ -68,7 +75,7 @@ def main():
             sys.exit('✗ În main a apărut ceva nou. Adu-l întâi în ramură și rulează din nou testele.')
         git('push', '-q', '-u', 'origin', f'HEAD:refs/heads/{ramura}')
         deschise = gh(f'repos/{REPO}/pulls?state=open&base=main&head={REPO.split("/")[0]}:{ramura}')
-        corp = pathlib.Path(arg.descriere).read_text(encoding='utf-8') if arg.descriere else arg.titlu
+        corp = descriere(pathlib.Path(arg.descriere).read_text(encoding='utf-8') if arg.descriere else arg.titlu)
         n = deschise[0]['number'] if deschise else gh(f'repos/{REPO}/pulls', '-f', f'title={arg.titlu}', '-f', f'head={ramura}', '-f', 'base=main',
                                                      '-f', f'body={corp}')['number']
     print(f'PR {n}: https://github.com/{REPO}/pull/{n}', flush=True)
