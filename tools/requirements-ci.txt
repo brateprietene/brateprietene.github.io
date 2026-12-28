@@ -1,0 +1,6 @@
+# Versiunile folosite de GitHub Actions la verificări și la publicare. Se schimbă numai prin PR, cu testele complete.
+# Browserul este Chrome-ul instalat pe mașinile GitHub (tools/comun.py), deci versiunea lui se schimbă odată cu ele.
+greenlet==3.5.6
+pillow==13.0.0
+playwright==1.66.1
+pypdf==7.4.2

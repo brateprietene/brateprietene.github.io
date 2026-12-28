@@ -240,7 +240,9 @@ def evalueaza(n):
     pr = gh(f'repos/{REPO}/pulls/{n}')
     sha = pr['head']['sha']
     if pr['base']['ref'] != 'main' or pr['state'] != 'open':
-        sys.exit(f'PR {n} nu e deschis către main.')
+        # Se întâmplă când un comentariu ajunge aici imediat după merge: nu e o eroare și nu se scrie niciun status.
+        print(f'PR {n} nu e deschis către main: nimic de verificat.')
+        sys.exit(0 if pr['state'] != 'open' else 1)
     risc.git('fetch', '-q', 'origin', 'main', f'pull/{n}/head')  # doar obiectele git; nimic din PR nu se execută
     for incercare in range(4):  # observațiile pot apărea la câteva secunde după ce Codex anunță că a terminat
         com, obs, rev = (toate(f'repos/{REPO}/{c}') for c in (f'issues/{n}/comments', f'pulls/{n}/comments', f'pulls/{n}/reviews'))

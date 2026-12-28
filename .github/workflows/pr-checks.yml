@@ -48,7 +48,7 @@ jobs:
       - name: Pregătește browserul
         if: steps.fel.outputs.rapid != 'da'
         run: |
-          python -m pip install playwright pillow pypdf
+          python -m pip install -r tools/requirements-ci.txt
           # Chrome e de obicei deja instalat pe mașinile GitHub; altfel se descarcă browserul (vezi tools/comun.py)
           if command -v google-chrome > /dev/null; then echo PW_CANAL=chrome >> "$GITHUB_ENV"; else python -m playwright install --with-deps chromium; fi
 
