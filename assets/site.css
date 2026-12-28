@@ -744,7 +744,15 @@ section.tr-summary { padding: 8px 0 64px; }
 .trs-link { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
 .trs-link:hover { border-bottom-color: #fff; }
 .trs-link:focus-visible { outline: 3px solid #e0a76f; outline-offset: 3px; }
-@media (max-width: 560px) { .trs-card { padding: 22px 18px; } .trs-table { font-size: 15px; } .trs-table thead th { font-size: 14px; } }
+@media (max-width: 560px) {
+  .trs-card { padding: 22px 18px; }
+  /* Pe ecrane inguste, tabelul financiar ramane in card: coloane fixe si text care se poate imparti. */
+  .trs-table { table-layout: fixed; font-size: 14px; }
+  .trs-table th, .trs-table td { box-sizing: border-box; padding: 8px 2px; white-space: normal; overflow-wrap: anywhere; }
+  .trs-table th:first-child { width: 20%; }
+  .trs-table th:not(:first-child), .trs-table td { width: 26.666%; }
+  .trs-table thead th { font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) { .trs-bar .seg { transition: none; } }
 
 
