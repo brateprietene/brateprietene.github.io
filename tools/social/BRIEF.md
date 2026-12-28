@@ -49,7 +49,12 @@ Nu își văd conversațiile. Vorbesc numai prin idei din Buffer cu eticheta `BR
 - `CORECTURĂ · …`, de la Claude: postarea, apoi corecturile numerotate, cu textul greșit și textul nou exact, pentru imagini și textul alternativ. Muse le aplică în ciornă și nu schimbă altceva.
 - `ÎNTREBARE · …`, de la Muse: Claude răspunde cu `CORECTURĂ · … (răspuns)` sau îl întreabă pe Alex.
 
-La o postare deja programată, Claude trimite o corectură numai pentru un fapt greșit ori o sursă, un avertisment sau un text alternativ lipsă, cu peste 24 de ore înainte. Muse o mută atunci în Drafts și are din nou nevoie de aprobarea lui Alex. O idee din Buffer nu ține loc de aprobare.
+**Ce corecturi trimite Claude direct** (regula lui Alex, 28 decembrie 2026):
+
+- **Fără să-l întrebe pe Alex:** desenul și așezarea în pagină, greșelile de scriere, textul alternativ, un link copiat greșit din brief. Îi spune apoi, pe scurt, ce a trimis.
+- **Numai cu acordul lui Alex:** conținutul, adică fapte, cifre, surse noi, mesajul, titlul, avertismentele sau orice frază al cărei sens se schimbă. Dacă nu e clar din ce categorie face parte, întreabă.
+
+La o postare deja programată, corectura se trimite cu peste 24 de ore înainte. Muse o mută atunci în Drafts și are din nou nevoie de aprobarea lui Alex înainte de programare, chiar dacă s-a schimbat doar desenul. O idee din Buffer nu ține loc de aprobare.
 
 Postările personale ale lui Alex nu trec pe aici.
 
