@@ -15,11 +15,11 @@ Codex rulează doar în citire: nu modifică, nu face commit, nu publică. Rulea
 Alex conectează o singură dată repository-ul la Codex, din ChatGPT, și pornește review-ul de cod pentru el (Code review; „Automatic review” rămâne oprit, ca să nu consume din limită la fiecare commit). Apoi:
 
 1. `--github` scrie în PR `@codex review` și așteaptă până la 25 de minute.
-2. Codex citește PR-ul și regulile din [AGENTS.md](../AGENTS.md) și raportează numai probleme grave (P0 și P1). Aplicația lui, `chatgpt-codex-connector[bot]`, ține în PR un comentariu cu o stare ascunsă, `codex-review-state:v1`: SHA-ul complet, dacă a terminat și dacă a găsit probleme.
+2. Codex citește PR-ul și regulile din [AGENTS.md](../AGENTS.md) și raportează problemele cu gravitatea lor, de la P0 (cea mai mare) la P3. Documentația OpenAI spune că în GitHub apar doar P0 și P1; la prima probă (PR 103) a raportat și una P3. Aplicația lui, `chatgpt-codex-connector[bot]`, ține în PR un comentariu cu o stare ascunsă, `codex-review-state:v1`: SHA-ul complet, dacă a terminat și dacă a găsit probleme.
 3. `tools/poarta.py` deschide `poarta/codex` numai dacă starea e a aplicației Codex, pentru exact ultimul commit, terminată, fără nicio problemă, și dacă istoricul editărilor arată că nimeni altcineva nu a modificat comentariul. Cuvintele „nicio problemă” dintr-un comentariu nu contează.
-4. Dacă a găsit probleme, corectează ce se confirmă și cere review pe commitul nou. Pentru o observație greșită, vezi pasul 5 de mai jos.
+4. Orice observație, și una minoră, ține poarta închisă: starea nu spune gravitatea. Corectează ce se confirmă și cere review pe commitul nou. Pentru o observație greșită, vezi pasul 5 de mai jos.
 
-Limite: formatul stării nu e documentat de OpenAI. Dacă îl schimbă, poarta rămâne închisă până adaptăm scriptul, iar review-ul de pe Mac merge în continuare. Review-urile din GitHub au o limită inclusă în planul ChatGPT; când se atinge, Codex scrie asta în PR. Nu cumpăra credite: așteaptă sau folosește Mac-ul.
+Limite: formatul stării nu e documentat de OpenAI; a fost confirmat la PR 103. Dacă îl schimbă, poarta rămâne închisă până adaptăm scriptul, iar review-ul de pe Mac merge în continuare. Review-urile din GitHub au o limită inclusă în planul ChatGPT; când se atinge, Codex scrie asta în PR. Nu cumpăra credite: așteaptă sau folosește Mac-ul.
 
 ## Pe Mac: cum se leagă review-ul de commit
 
