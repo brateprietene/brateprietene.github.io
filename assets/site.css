@@ -1181,6 +1181,16 @@ main:focus { outline: none; }
 .acc-pliat summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--accent); }
 .acc-pliat[open] summary::after { content: "−"; }
 .acc-pliat summary h2 { margin: 0; }
+.acc-cuprins { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 20px; margin: 22px 0; }
+.acc-cuprins summary { cursor: pointer; font-weight: 600; }
+.acc-cuprins ul { margin: 10px 0 0; }
+.acc-cuprins li { margin: 0; }
+.acc-cuprins a { display: block; width: fit-content; padding: 4px 0; }
+.acc-cuprins summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.acc-page h2[id] { scroll-margin-top: 100px; }
+.acc-page .table-wrap th:not([align]) { text-align: left; }
+.acc-page #diagnostic + p + .table-wrap th:first-child { width: 34%; }
+@media (max-width: 480px) { .acc-page .table-wrap table td.th-empty:first-child { width: 28%; } }
 .acc-pliat summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .acc-nr { font: 400 16px/1 "Source Sans 3", "SS3 Arial", "SS3 Roboto", system-ui, sans-serif; color: var(--muted); }
 
