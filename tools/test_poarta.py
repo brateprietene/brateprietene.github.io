@@ -473,6 +473,25 @@ class Automatizari(unittest.TestCase):
         for nume, f in self.FISIERE.items():
             self.assertNotRegex(f, r'(?m)^\s*pull_request_target:', f'{nume}: blocat de GitHub la repository-urile publice')
 
+    def test_pr_inchis(self):
+        """Un PR deja închis nu e o eroare; un PR deschis către altă ramură, da. În niciun caz nu se ajunge la verdict."""
+        vechi = poarta.gh
+        try:
+            for stare, baza, cod in (('closed', 'main', 0), ('open', 'alta', 1)):
+                poarta.gh = lambda *a: {'head': {'sha': A}, 'base': {'ref': baza}, 'state': stare}
+                with self.assertRaises(SystemExit) as c:
+                    poarta.evalueaza(5)
+                self.assertEqual(c.exception.code, cod)
+        finally:
+            poarta.gh = vechi
+
+    def test_versiuni_fixate(self):
+        for l in (RAD / 'tools/requirements-ci.txt').read_text(encoding='utf-8').splitlines():
+            self.assertRegex(l, r'^(#.*|[a-z0-9-]+==[0-9.]+)$')
+        for nume, t in self.FISIERE.items():
+            for comanda in re.findall(r'pip install (.*)', t):
+                self.assertTrue(comanda == '-r tools/requirements-ci.txt' or re.fullmatch(r'--no-deps( [a-z]+==[0-9.]+)+', comanda), f'{nume}: {comanda}')
+
     def test_pr_pentru_sha(self):
         vechi, poarta.gh = poarta.gh, lambda *a: [{'number': 5, 'head': {'sha': B}}, {'number': 9, 'head': {'sha': A}}]
         try:
