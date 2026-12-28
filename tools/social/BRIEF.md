@@ -4,8 +4,9 @@ De pe 28 decembrie 2026 (hotărât de Alex): **Claude scrie briefurile, Muse fac
 
 1. Claude scrie brieful ca idee în Buffer, cu titlul `BRIEF · <ziua, data> · <tema>` și data postării.
 2. Muse scrie textele, face imaginile și lasă postarea în Drafts.
-3. Alex aprobă textul, imaginile, ziua și ora. Abia apoi Muse o programează, exact așa cum a fost aprobată. Orice schimbare ulterioară cere o nouă aprobare.
-4. Lunea, Claude compară postările din următoarele 10 zile, ciorne sau programate, cu brieful și cu sursele, și îi spune lui Alex ce e de corectat. Nu modifică el postările.
+3. Claude compară ciorna cu brieful și cu sursele și îi spune lui Alex ce e de corectat. Face asta lunea, pentru ciornele din următoarele 10 zile, sau oricând îi cere Alex. Nu modifică el postările și spune dacă nu a putut vedea imaginile.
+4. După corecturi, Alex aprobă textul, imaginile, ziua și ora.
+5. Muse programează postarea exact așa cum a fost aprobată. Orice schimbare ulterioară se verifică și se aprobă din nou.
 
 Muse și Claude nu își văd conversațiile: tot ce îi trebuie lui Muse e în brief. O idee nu se poate edita din conector; o corectură e o idee nouă, `BRIEF v2 · …`, care spune ce înlocuiește.
 

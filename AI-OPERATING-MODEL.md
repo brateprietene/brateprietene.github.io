@@ -91,8 +91,8 @@ Agenții nu văd conversațiile celorlalți. Orice sarcină dată lui Muse, Code
 1. Alex transmite obiectivul sau tema lui Claude.
 2. Claude scrie brieful ca idee în Buffer, după `tools/social/BRIEF.md`: publicul, ideea, firul, faptele permise cu sursa lor și limitele. Nu scrie postarea și nu o programează.
 3. Muse face textele și imaginile, numai cu faptele din brief.
-4. Lunea, Claude compară postările din următoarele 10 zile, ciorne sau programate, cu brieful și cu sursele și îi spune lui Alex ce e de corectat, fără să le modifice. Conținutul trece prin regulile editoriale, medicale, juridice și contabile aplicabile din `tools/AUDIT-ECHIPA.md`.
-5. Muse salvează materialele în Drafts Buffer. Nu le pune în coada activă și nu le publică.
+4. Muse salvează materialele în Drafts Buffer. Nu le pune în coada activă și nu le publică.
+5. Claude compară ciorna cu brieful, cu sursele și cu regulile aplicabile din `tools/AUDIT-ECHIPA.md` și îi spune lui Alex ce e de corectat, fără să o modifice: lunea, pentru următoarele 10 zile, sau la cererea lui Alex.
 6. Alex aprobă explicit conținutul și, dacă este relevant, data și ora.
 7. Numai după aprobare, Muse poate programa sau publica exact materialul aprobat.
 8. Claude urmărește rezultatele și propune îmbunătățiri; schimbările de strategie sau de poziție ale asociației se escaladează la Alex.
