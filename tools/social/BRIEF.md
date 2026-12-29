@@ -17,7 +17,7 @@ O ciornă neaprobată până la ora ei nu se publică; se mută pe altă zi, cu 
 
 ### Ritmul obișnuit
 
-Postări: luni, miercuri și vineri; din 16 ianuarie 2027 și sâmbăta, rubrica „Noutatea săptămânii”.
+Postări: luni, miercuri și vineri; din 16 ianuarie 2027 și sâmbăta, rubrica „Noutatea săptămânii”. Raportul lunar nu se postează: apare numai pe pagina Transparență (decizia lui Alex, 29 decembrie 2026).
 
 - **Vineri:** Claude scrie briefurile pentru miercuri, vineri, sâmbăta de peste opt zile și lunea de peste zece zile. Astfel, postarea de luni se verifică și se aprobă cu o săptămână înainte: în ziua ei ar fi prea târziu, pentru că Facebook iese la 12:30, înainte să se trezească Alex.
 - **În weekend:** Muse face ciornele.
@@ -31,7 +31,7 @@ Aprobată de Alex pe 28 decembrie 2026. O noutate din cercetare, mai ales din id
 2. Cel mult una din două postări e despre un studiu făcut doar pe celule sau animale.
 3. Dacă nu există o noutate bună, săptămâna rămâne cu trei postări.
 
-Se citește studiul original, nu doar știrea, și se spune data lui reală. Un rezultat preclinic nu se prezintă ca tratament; fără doze și fără îndemn la suplimente. Când raportul lunii cade sâmbăta, îi ia locul.
+Se citește studiul original, nu doar știrea, și se spune data lui reală. Un rezultat preclinic nu se prezintă ca tratament; fără doze și fără îndemn la suplimente.
 
 ### Postări ad-hoc
 
