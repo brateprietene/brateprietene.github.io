@@ -1,5 +1,34 @@
 [
   {
+    "slug": "a-doua-opinie-medicala-un-drept-al-pacientului",
+    "data": "2026-12-30",
+    "categorie": "Viața cu cancerul",
+    "titlu": "A doua opinie medicală: un drept al pacientului, nu o jignire",
+    "titlu_seo": "A doua opinie medicală, un drept al pacientului",
+    "rezumat": "Orice pacient are dreptul să ceară și să obțină o altă opinie medicală. Din 14 martie 2026, persoanele asigurate au dreptul la a doua consultație plătită de sistemul de asigurări, dacă este justificată.",
+    "descriere_seo": "Orice pacient poate cere o altă opinie medicală. Din 14 martie 2026, a doua consultație poate fi plătită de asigurări. Ce documente sunt utile.",
+    "coperta": {
+      "mare": "Un drept",
+      "text": "a doua opinie medicală, plătită de asigurări din 2026, dacă e justificată"
+    },
+    "corp": "<p>A doua opinie medicală este un drept al pacientului, nu o jignire adusă medicului care îl tratează. O persoană care a primit un diagnostic greu sau o propunere de tratament și simte nevoia să mai asculte un medic înainte să decidă poate face acest lucru, iar legea îi recunoaște dreptul. Din 2026, legea prevede și că a doua consultație poate fi plătită de sistemul de asigurări de sănătate.</p><h2>Ce spune legea</h2><ul><li>Orice pacient are dreptul să ceară și să obțină o altă opinie medicală (Legea drepturilor pacientului nr. 46/2003, art. 11).</li><li>Din 14 martie 2026, data intrării în vigoare a Legii nr. 27/2026, persoanele asigurate au dreptul la a doua consultație medicală, plătită de sistemul de asigurări, dacă aceasta este justificată. Medicul poate folosi investigațiile existente sau poate cere altele.</li></ul><h2>Ce nu este încă limpede</h2><p>Legea recunoaște dreptul, dar nu descrie pașii concreți. La data verificării nu am găsit publicate regulile de decontare. De aceea, este util ca pacientul să întrebe dinainte casa de asigurări de sănătate și clinica dacă a doua opinie se decontează și ce bilet de trimitere este necesar.</p><h2>Ce documente sunt utile la consultație</h2><ul><li>Biletul de externare sau scrisoarea medicală.</li><li>Rezultatul complet al biopsiei, dacă s-a făcut una.</li><li>Imaginile de la CT, RMN sau PET, nu doar interpretarea lor. Legea prevede că, la externare, pacientul poate primi la cerere, o singură dată, o copie a înregistrărilor investigațiilor de înaltă performanță făcute în spital (art. 12). Copia merită păstrată cu grijă.</li><li>Lista medicamentelor luate în prezent.</li><li>Întrebările pentru medic, scrise pe hârtie.</li></ul><h2>Timpul contează</h2><p>Înainte de a cere a doua opinie, este important ca pacientul să întrebe medicul curant cât timp are la dispoziție. A doua opinie nu trebuie să întârzie un tratament urgent.</p><h2>De reținut</h2><ul><li>A doua opinie poate confirma planul de tratament, iar pacientul poate merge mai departe mai liniștit.</li><li>Poate arăta și că există alte variante care merită discutate cu medicul.</li><li>Pentru cancerele rare, pe pagina Resurse a site-ului (brateprietene.ro/resurse) sunt adunate rețeaua europeană de centre specializate și alte resurse utile.</li></ul><p>Textul se bazează pe legile de la Surse și nu înlocuiește sfatul unui jurist.</p>",
+    "surse": [
+      {
+        "text": "Legea drepturilor pacientului nr. 46/2003, art. 11 și 12 (în limba română), Portalul legislativ al Ministerului Justiției",
+        "url": "https://legislatie.just.ro/Public/DetaliiDocument/41483"
+      },
+      {
+        "text": "Legea nr. 27/2026, care modifică Legea drepturilor pacientului nr. 46/2003 (în limba română), Portalul legislativ al Ministerului Justiției",
+        "url": "https://legislatie.just.ro/Public/DetaliiDocument/308178"
+      }
+    ],
+    "postari_buffer": [
+      "6b2fc4b72b0a87107446857f",
+      "6b2fc49620526577bbcd9dfb"
+    ],
+    "verificat": "2026-12-30"
+  },
+  {
     "slug": "boala-veche-de-mii-de-ani-cu-nume-de-crab",
     "data": "2026-12-28",
     "categorie": "Istoria tratamentelor",
