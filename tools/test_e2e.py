@@ -96,26 +96,16 @@ def limba(b):
 
 
 @test
-def copiere_iban(b):
-    """Copiere IBAN"""
+def copiere(b):
+    """Butonul „Copiază” (adresa de email, pe pagina Cere sprijin)"""
     ctx, p, erori, _ = pagina_noua(b)
-    p.goto(BAZA + '/?lang=ro'); gata(p)
-    p.evaluate("window._ev = []; if (window.UI) window.UI.track = (n) => { window._ev.push(n); }; 0")
-    p.click('details.bank-details > summary')
-    btn = p.locator('button.copy[data-copy^="RO"]').first
-    iban = btn.get_attribute('data-copy')
+    p.goto(BAZA + '/cere-sprijin?lang=ro'); gata(p)
+    btn = p.locator('button.copy[data-copy="contact@brateprietene.ro"]').first
     btn.scroll_into_view_if_needed(); btn.click()
-    ok('copiază IBAN în clipboard', p.evaluate('navigator.clipboard.readText()') == iban)
-    ev = p.evaluate('window._ev')
+    ok('copiază adresa în clipboard', p.evaluate('navigator.clipboard.readText()') == 'contact@brateprietene.ro')
     p.wait_for_timeout(120)
     ok('copierea e anunțată cititoarelor de ecran', p.locator('#copy-status[role=status]').inner_text().strip() != '')
-    ok('eveniment de copiere IBAN (doar dacă există un instrument de analiză)', ev[:1] == ['copy_iban_ron'], str(ev))
-
-    # 3. Linkurile Stripe
-    hrefs = p.eval_on_selector_all('a[data-track="click_stripe"]', 'a => a.map(x => x.href)')
-    ok('3 linkuri Stripe (RON/EUR/USD) spre donate.stripe.com',
-       len(hrefs) >= 3 and all(h.startswith('https://donate.stripe.com/') for h in hrefs), str(hrefs))
-    ok('fără erori JS (donații)', not erori, '; '.join(erori))
+    ok('fără erori JS (copiere)', not erori, '; '.join(erori))
     ctx.close()
 
 
@@ -676,20 +666,31 @@ def accesibilitate(b, limba):
 
 
 @test
-def copiere_cif(b):
-    """Copiere CIF și SWIFT"""
-    ctx, p, erori, _ = pagina_noua(b)
+def pauza_donatii(b):
+    """Din 1 ianuarie 2027: campania pentru Alex s-a încheiat, donațiile directe sunt în pauză; rămân 3,5% și sponsorizarea"""
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
     p.goto(BAZA + '/?lang=ro'); gata(p)
-    p.evaluate("document.querySelectorAll('details.bank-details').forEach(d => d.open = true)")
-    ok('donații: card (3 monede), 3 IBAN-uri, 3,5% și firme; Zelle nu mai apare',
-       p.locator('#sustine a[data-cur]').count() == 3 and p.locator('#sustine .ibans > div').count() == 3
-       and p.locator('#sustine [data-track=click_230], #sustine [data-track=click_company_sponsorship]').count() == 2 and 'zelle' not in p.content().lower())
-    for cod, nume in (('54572354', 'CIF'), ('BTRLRO22', 'SWIFT')):
-        btn = p.locator(f'button.copy[data-copy="{cod}"]').first
-        btn.scroll_into_view_if_needed(); btn.click()
-        ok(f'copiază {nume} în clipboard', p.evaluate('navigator.clipboard.readText()') == cod)
-
-    ok('fără erori JS (CIF, SWIFT)', not erori, '; '.join(erori))
+    html = p.content()
+    ok('prima pagină: fără Stripe, IBAN, date bancare sau „Donează”; Zelle nu mai apare',
+       'stripe.com' not in html and not re.search(r'RO\d{2} ?BTRL', html) and p.locator('details.bank-details, .ibans, .donate-bara, [data-cur]').count() == 0
+       and 'Donează' not in p.locator('body').inner_text() and 'zelle' not in html.lower())
+    ok('„Cum poți ajuta”: 3,5% și firme, apoi newsletterul',
+       p.locator('#sustine .way').count() == 2 and p.locator('#sustine .way a[href$="redirectioneaza-3-5"]').is_visible()
+       and p.locator('#sustine .way a[href$="sponsorizare-firme"]').is_visible() and p.locator('#sustine .how-nl a[data-newsletter]').is_visible()
+       and not p.locator('#sustine .how-abroad').is_visible())
+    ok('#acum: mesajul de încheiere, cu link la Transparență',
+       'Campania pentru Alex s-a încheiat' in p.locator('#acum h2').inner_text() and p.locator('#acum .feat-text a[href$="transparenta"]').count() == 1)
+    btn = p.locator('header .nav-donate')
+    ok('butonul din antet: „Implică-te”, spre „Cum poți ajuta”', btn.inner_text().strip() == 'Implică-te' and btn.get_attribute('href').endswith('#sustine'))
+    p.goto(BAZA + '/donatii'); p.wait_for_url('**/#acum'); gata(p)
+    ok('adresa veche /donatii: mesajul și cele două opțiuni, nu 404', p.locator('#acum h2').is_visible() and p.locator('#sustine .way').count() == 2, p.url)
+    for l, cuv in (('en', 'Romanian income tax'), ('de', 'rumänische Einkommensteuer')):
+        p.goto(f'{BAZA}/{l}/'); gata(p)
+        ok(f'{l.upper()}: o frază pentru cei din străinătate', cuv in p.locator('#sustine .how-abroad').inner_text() and p.locator('#sustine .how-abroad').is_visible())
+    p.goto(BAZA + '/povestea-lui-alex?lang=ro'); gata(p)
+    ok('povestea: caseta nu mai cheamă la donații, nici butonul plutitor',
+       p.locator('.cta-box').count() == 1 and 'Donează' not in p.locator('body').inner_text() and p.locator('.float-donate').count() == 0)
+    ok('fără erori JS (pauza donațiilor)', not erori, '; '.join(erori))
     ctx.close()
 
 
@@ -781,33 +782,28 @@ def limbi_in_antet(b):
     p.set_viewport_size({'width': 1280, 'height': 740}); p.goto(BAZA + '/?lang=ro'); gata(p)
     d = p.evaluate("""() => ({ b: [...document.querySelectorAll('.lang-lista button')].map((x) => x.textContent), a: getComputedStyle(document.querySelector('.lang-lista [aria-current]')).backgroundColor,
         l: [...document.querySelectorAll('.lang-lista button')].map((x) => Math.round(x.getBoundingClientRect().width)), don: document.querySelector('header .nav-donate').offsetWidth > 0, m: document.querySelector('.nav-donate-meniu').offsetWidth })""")
-    ok('ecran lat: RO, EN, DE direct în antet, limba activă pe albastru, „Donează” la locul lui', not p.locator('.lang-btn').is_visible() and d['b'] == ['RO · Română', 'EN · English', 'DE · Deutsch']
+    ok('ecran lat: RO, EN, DE direct în antet, limba activă pe albastru, „Implică-te” la locul lui', not p.locator('.lang-btn').is_visible() and d['b'] == ['RO · Română', 'EN · English', 'DE · Deutsch']
        and d['a'] == 'rgb(21, 69, 111)' and max(d['l']) < 60 and d['don'] and d['m'] == 0 and not erori, str(d) + str(erori))
     ctx.close()
 
 
 @test
-def doneaza_pe_telefon(b):
-    """Pe telefon: „Donează” în meniu pe orice pagină și în banda de jos pe prima pagină și la articole; banda nu acoperă finalul paginii"""
+def implica_te_pe_telefon(b):
+    """Pe telefon: „Implică-te” e în meniu pe orice pagină, nu în antet; fără bandă fixă jos"""
     ctx, p, erori, _ = pagina_noua(b, viewport={'width': 390, 'height': 740})
     rele = []
-    for u in ('/', '/de/', '/articole/cancerul-in-lume', '/en/articole/cancerul-in-lume', '/de/articole/cancerul-in-lume', '/de/articole/', '/acc', '/de/transparenta'):
+    for u in ('/', '/de/', '/articole/cancerul-in-lume', '/en/articole/cancerul-in-lume', '/de/articole/', '/acc', '/de/transparenta'):
         p.goto(BAZA + u); gata(p)
-        if '/articole/' in u or u in ('/', '/de/'):
-            if p.locator('.donate-bara').is_visible(): rele.append(u + ': banda se vede din prima')
-            p.evaluate("(document.querySelector('#articole') || { scrollIntoView: () => window.scrollTo({top: 1100, behavior: 'instant'}) }).scrollIntoView({behavior: 'instant'})"); p.wait_for_timeout(450)  # pe prima pagină banda se ascunde cât se văd opțiunile de donație
-            z = p.evaluate("(() => { const x = document.querySelector('.donate-bara').getBoundingClientRect(), y = document.querySelector('.mobile-donate').getBoundingClientRect(); return [Math.round(x.bottom), x.height, y.height, y.right <= innerWidth]; })()")
-            if not p.locator('.donate-bara').is_visible() or z[0] != 740 or z[1] > 70 or z[2] < 44 or not z[3]: rele.append(f'{u}: {z}')
-            p.evaluate("document.querySelector('.donate-bara ~ footer, footer').scrollIntoView({behavior: 'instant'})"); p.wait_for_timeout(450)
-            if p.locator('.donate-bara').is_visible(): rele.append(u + ': banda acoperă subsolul')
-            p.evaluate("window.scrollTo({top: 0, behavior: 'instant'})"); p.wait_for_timeout(450)
+        if p.locator('.donate-bara, .mobile-donate').count(): rele.append(u + ': banda de jos există încă')
+        if p.locator('header .nav-donate').is_visible(): rele.append(u + ': butonul e în antet')
         p.click('.menu-toggle')
         m = p.locator('.nav-donate-meniu')
         if not m.is_visible() or not m.get_attribute('href').endswith('#sustine') or m.bounding_box()['height'] < 44: rele.append(u + ': lipsește din meniu')
-    ok('telefon: „Donează” în meniu peste tot, bandă jos pe prima pagină și la articole', not rele and not erori, '; '.join(rele + erori))
-    p.goto(BAZA + '/de/articole/cancerul-in-lume'); gata(p); p.evaluate("window.scrollTo({top: 1100, behavior: 'instant'})"); p.wait_for_timeout(450)
-    p.click('.mobile-donate'); p.wait_for_url('**/de/#sustine'); gata(p)
-    ok('articol în germană → „Spenden”: opțiunile de donație, în germană', p.locator('#sustine').is_visible() and p.evaluate('document.documentElement.lang') == 'de', p.url)
+        if not p.locator('.main-nav a[data-i18n="nav.newsletter"]').is_visible(): rele.append(u + ': lipsește Newsletter din meniu')
+    ok('telefon: „Implică-te” și „Newsletter” în meniu peste tot, fără bandă jos', not rele and not erori, '; '.join(rele + erori))
+    p.goto(BAZA + '/de/articole/cancerul-in-lume'); gata(p)
+    p.click('.menu-toggle'); p.click('.nav-donate-meniu'); p.wait_for_url('**/de/#sustine'); gata(p)
+    ok('articol în germană → „Mitmachen”: opțiunile, în germană', p.locator('#sustine').is_visible() and p.evaluate('document.documentElement.lang') == 'de', p.url)
     ctx.close()
 
 
@@ -827,10 +823,10 @@ def tabele_intregi(b):
 
 @test
 def structura(b):
-    """Structura din dec. 2026: meniu cu 4 intrări, drumul pacientului, subsol, pagina 404"""
-    for limba, asteptat in (('ro', ['Pentru pacienți', 'Despre noi', 'Transparență', 'Articole']),
-                            ('en', ['For patients', 'About us', 'Transparency', 'Articles']),
-                            ('de', ['Für Patienten', 'Über uns', 'Transparenz', 'Artikel'])):
+    """Structura din dec. 2026 (Newsletter în meniu din 1 ian. 2027): meniu cu 5 intrări, drumul pacientului, subsol, pagina 404"""
+    for limba, asteptat in (('ro', ['Pentru pacienți', 'Despre noi', 'Transparență', 'Articole', 'Newsletter']),
+                            ('en', ['For patients', 'About us', 'Transparency', 'Articles', 'Newsletter']),
+                            ('de', ['Für Patienten', 'Über uns', 'Transparenz', 'Artikel', 'Newsletter'])):
         ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
         p.goto(f'{BAZA}/?lang={limba}'); gata(p)
         m = [x.inner_text() for x in p.locator('.main-nav > a').all() if x.is_visible()]

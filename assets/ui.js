@@ -95,22 +95,6 @@
   const an = document.getElementById('y');
   if (an) an.textContent = new Date().getFullYear();
 
-  // Butonul „Donează” fix, jos, pe telefon: apare după ce derulezi și dispare când se văd
-  // opțiunile de donație sau subsolul, ca să nu acopere conținutul.
-  const fix = document.querySelector('.donate-bara');
-  if (fix && 'IntersectionObserver' in window) {
-    document.body.classList.add('has-mobile-donate');
-    const vizibile = new Set();
-    const act = () => fix.classList.toggle('show', window.scrollY > 520 && vizibile.size === 0);
-    const obs = new IntersectionObserver((ent) => {
-      ent.forEach((e) => { if (e.isIntersecting) vizibile.add(e.target); else vizibile.delete(e.target); });
-      act();
-    });
-    document.querySelectorAll('#sustine, footer, .hero').forEach((x) => obs.observe(x));
-    window.addEventListener('scroll', act, { passive: true });
-    act();
-  }
-
   // Analiză fără cookie-uri (Umami). INACTIVĂ cât timp `id` e gol. Pentru activare:
   //  1. completați script + id de la cloud.umami.is (regiunea UE);
   //  2. în tools/csp.py, ANALITICA = ['https://<gazda scriptului>'], apoi python3 tools/csp.py;

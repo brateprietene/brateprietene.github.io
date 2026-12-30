@@ -97,6 +97,12 @@
   },
   "changelog": [
     {
+      "data": "2027-01-01",
+      "ro": "Asociația a încheiat campania de strângere de fonduri pentru Alex și a pus pe pauză donațiile directe (card și transfer bancar). Banii rămași pentru Alex rămân trecuți la proiectul lui și se folosesc pentru tratamentul lui, până sunt cheltuiți. Sumele trimise în continuare de cei care au deja datele bancare apar în raport, ca până acum. Nota nu schimbă cifrele din raport.",
+      "en": "The association has closed the fundraising campaign for Alex and paused direct donations (card and bank transfer). The money remaining for Alex stays listed under his project and is used for his treatment until it is spent. Amounts still sent by people who already have the bank details appear in the report, as before. This note does not change the figures in the report.",
+      "de": "Der Verein hat die Spendenkampagne für Alex beendet und direkte Spenden (Karte und Banküberweisung) pausiert. Das für Alex verbliebene Geld bleibt unter seinem Projekt aufgeführt und wird für seine Behandlung verwendet, bis es aufgebraucht ist. Beträge, die Menschen mit den Bankdaten weiterhin überweisen, erscheinen wie bisher im Bericht. Diese Notiz ändert die Zahlen im Bericht nicht."
+    },
+    {
       "data": "2026-12-25",
       "ro": "Banii rămași au acum același nume peste tot: „Rămași pentru Alex”. Sub cele patru cifre spunem cât era în bancă și cât la Stripe, iar diferența de 335,50 lei apare pe componente: comisioane, dobândă și diferențe de curs. „Alte cauze” se numește acum „alți beneficiari”. Este o schimbare de prezentare: cifrele rămân aceleași, la 16 decembrie 2026.",
       "en": "The money left now has the same name everywhere: “Remaining for Alex”. Below the four figures we say how much was in the bank and how much at Stripe, and the 335.50 lei difference is shown by component: fees, interest and exchange-rate differences. “Other causes” is now called “other beneficiaries”. This is a change in presentation: the figures stay the same, as of 16 December 2026.",
