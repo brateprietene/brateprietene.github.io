@@ -1,19 +1,18 @@
 {
-  "actualizat": "2026-12-16",
-  "corectat": "2026-12-23",
-  "verificat": "2026-12-23",
-  "curs_data": "2026-12-16",
-  "curs_usd": 4.9913,
-  "curs_eur": 5.3459,
+  "actualizat": "2026-12-31",
+  "verificat": "2027-01-01",
+  "curs_data": "2026-12-31",
+  "curs_usd": 5.0495,
+  "curs_eur": 5.3494,
   "surse": {
-    "firme": 237363,
-    "persoane": 109769,
-    "impozit": 51056,
-    "card": 56283
+    "firme": 263863,
+    "persoane": 144684,
+    "impozit": 52791,
+    "card": 75931
   },
   "utilizari": {
     "alex": 226700,
-    "disponibil": 227436
+    "disponibil": 309952
   },
   "alti_beneficiari": 2,
   "reconciliere": {
@@ -65,37 +64,43 @@
       {
         "id": "2026-T4",
         "de_la": "2026-10-01",
-        "pana_la": "2026-12-16",
+        "pana_la": "2026-12-31",
         "sold_deschidere": 89.65,
         "intrari": {
-          "persoane": 87598.85,
-          "impozit": 21681.96,
-          "firme_contracte": 112782.0,
+          "persoane": 122513.55,
+          "impozit": 23416.94,
+          "firme_contracte": 139282.0,
           "firme_177": 0.0,
-          "card": 56283.03,
+          "card": 75931.23,
           "dobanda": 0.0,
           "destinatie_speciala": 41971.0
         },
-        "comisioane": 1149.92,
+        "comisioane": 1562.82,
         "cheltuieli": {
           "alex": 50000.0,
           "destinatie_speciala": 41971.0
         },
-        "diferente_curs": 150.14,
-        "sold_inchidere": 227435.71
+        "diferente_curs": 281.87,
+        "sold_inchidere": 309952.42
       }
     ],
     "sold_final": {
-      "data": "2026-12-16",
-      "bt_lei": 182462.72,
-      "bt_eur": 4080.19,
+      "data": "2026-12-31",
+      "bt_lei": 269925.48,
+      "bt_eur": 4881.4,
       "bt_usd": 1728.2,
-      "stripe_lei": 14534.73,
-      "stripe_disponibil_lei": 7106.01,
-      "stripe_in_decontare_lei": 7428.72
+      "stripe_lei": 5187.83,
+      "stripe_disponibil_lei": 499.9,
+      "stripe_in_decontare_lei": 4687.93
     }
   },
   "changelog": [
+    {
+      "data": "2027-01-01",
+      "ro": "Actualizare la 31 decembrie 2026: totalul strâns trece de la 496.442 la 579.240 lei, iar banii rămași pentru Alex, de la 227.436 la 309.952 lei. Între timp nu s-au făcut plăți. Situația dinainte se oprea la ora la care am descărcat lista de tranzacții din 16 decembrie; cele două donații intrate mai târziu în aceeași zi, 5.070 lei, sunt incluse acum. Pentru 30 și 31 decembrie, sumele vin din aplicația băncii și le comparăm cu extrasele când apar.",
+      "en": "Update to 31 December 2026: the total raised goes from 496,442 to 579,240 lei, and the money remaining for Alex from 227,436 to 309,952 lei. No payments were made in the meantime. The previous report stopped at the hour when we downloaded the list of transactions on 16 December; the two donations received later that day, 5,070 lei, are now included. For 30 and 31 December, the amounts come from the bank’s app and we will compare them with the statements once they are issued.",
+      "de": "Aktualisierung zum 31. Dezember 2026: Der insgesamt gesammelte Betrag steigt von 496.442 auf 579.240 Lei, das für Alex verbliebene Geld von 227.436 auf 309.952 Lei. In der Zwischenzeit gab es keine Zahlungen. Der vorige Stand endete zu der Uhrzeit, als wir am 16. Dezember die Umsatzliste heruntergeladen haben; die zwei später am selben Tag eingegangenen Spenden, 5.070 Lei, sind jetzt enthalten. Für den 30. und 31. Dezember stammen die Beträge aus der Bank-App; wir gleichen sie mit den Kontoauszügen ab, sobald diese vorliegen."
+    },
     {
       "data": "2027-01-01",
       "ro": "Asociația a încheiat campania de strângere de fonduri pentru Alex și a pus pe pauză donațiile directe (card și transfer bancar). Banii rămași pentru Alex rămân trecuți la proiectul lui și se folosesc pentru tratamentul lui, până sunt cheltuiți. Sumele trimise în continuare de cei care au deja datele bancare apar în raport, ca până acum. Nota nu schimbă cifrele din raport.",

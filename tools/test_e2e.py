@@ -458,7 +458,7 @@ def transparenta(b):
        'disponibil pentru virare' in bal and 'în curs de decontare' in bal, bal[-200:])
     upd = p.locator('#tr-updated').inner_text()
     ok('Transparență: data soldurilor separată de data corectării și a verificării',
-       upd.startswith('Situația conturilor la') and 'corectat la' in upd and 'verificat la' in upd, upd)
+       upd.startswith('Situația conturilor la') and 'verificat la' in upd and ('corectat la' in upd) == ('corectat' in json.load(urllib.request.urlopen(BAZA + '/content/transparenta.json'))), upd)
     p.goto(BAZA + '/transparenta?lang=en'); gata(p)
     p.evaluate("document.querySelectorAll('.trd details').forEach(d => d.open = true)")
     ok('Transparency EN: puntea în engleză', 'Total raised for Alex' in p.locator('#tr-bridge').inner_text())
@@ -484,7 +484,7 @@ def text_static_en_de(b):
     """Faza 3: nota cu bani, povestea fără „înseamnă că tratamentul funcționează”, HTML static EN/DE fără română"""
     ctx, p, erori, externe = pagina_noua(b)
     p.goto(BAZA + '/?lang=ro'); gata(p)
-    ok('prima pagină: diferența în lei, cu bani (335,50 lei)', '335,50 lei' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
+    ok('prima pagină: diferența în lei, cu bani (616,67 lei)', '616,67 lei' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/povestea-lui-alex?lang=ro'); gata(p)
     corp = p.locator('body').text_content()  # și textul din secțiunile pliate
     ok('povestea: speranță, fără afirmația că tratamentul funcționează',
@@ -522,7 +522,7 @@ def audit_final(b):
     p.evaluate("document.querySelectorAll('.trd details').forEach(d => d.open = true)")
     _pt = p.locator('#tr-bridge').inner_text()
     ok('puntea: doar banii asociației, fără Zelle',
-       '454.471,21 − 226.700,00' in _pt and 'Zelle' not in _pt, _pt[-300:])
+       '537.269,09 − 226.700,00' in _pt and 'Zelle' not in _pt, _pt[-300:])
     for _l, _g in (('ro', 'soția lui Alex'), ('en', 'the wife of Alex'), ('de', 'die Ehefrau von Alex')):
         p.goto(BAZA + ('/transparenta?lang=ro' if _l == 'ro' else f'/{_l}/transparenta')); gata(p)
         ok(f'transparența {_l}: nota de guvernanță', _g in p.locator('#guvernanta + ul').inner_text())
@@ -544,8 +544,8 @@ def audit_final(b):
        p.locator('.home-art:visible').count() == 1 and p.locator('#art-track li').count() > 0
        and p.locator('#art-track li a:not([href^="/en/articole/"])').count() == 0 and not re.search('[ăâîșț]', p.locator('#art-track').inner_text())
        and p.locator('footer [data-i18n="nav.articles"]').is_visible() and 'in Romanian' in p.locator('[data-i18n="nl.text"]').inner_text())
-    ok('EN: sumarul pe proiecte (Alex, alți beneficiari, total)', all(x in _tb for x in ('Alex', 'Others', '$91,053', '$8,409', '$45,419', '$45,566')) and '$99,461' in p.locator('#trs-total').inner_text(), _tb)
-    ok('EN: nota cu lei și echivalentul în dolari', '335.50 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
+    ok('EN: sumarul pe proiecte (Alex, alți beneficiari, total)', all(x in _tb for x in ('Alex', 'Others', '$106,400', '$8,312', '$44,896', '$61,383')) and '$114,712' in p.locator('#trs-total').inner_text(), _tb)
+    ok('EN: nota cu lei și echivalentul în dolari', '616.67 lei (≈ $' in p.locator('#trs-note').inner_text(), p.locator('#trs-note').inner_text())
     p.goto(BAZA + '/despre-noi?lang=ro'); gata(p)
     ok('Despre noi: contact pentru presă', 'Pentru presă' in p.locator('main').inner_text())
     p.evaluate("localStorage.setItem('lang','ro')")
