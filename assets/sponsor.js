@@ -26,13 +26,17 @@
   if (location.hash === '#companii') arata(true);
   window.addEventListener('hashchange', () => { if (location.hash === '#companii') arata(true); });
 
-  // Varianta de sponsorizare: formularul de contract apare doar la transfer direct; Formularul 177 are pașii lui
-  const bloc177 = document.getElementById('co-177');
+  // Varianta de sponsorizare: același formular, cu câmpurile și pașii marcați data-doar pentru cealaltă variantă ascunși.
+  // Câmpurile ascunse sunt și dezactivate: nu se validează și nu ajung în contract sau în email.
   document.querySelectorAll('input[name="co-varianta"]').forEach((r) => r.addEventListener('change', () => {
     const v = (document.querySelector('input[name="co-varianta"]:checked') || {}).value;
     const f = document.getElementById('sponsor-form');
-    if (f) f.hidden = v !== 'transfer';
-    if (bloc177) bloc177.hidden = v !== 'f177';
+    if (!f || !v) return;
+    f.hidden = false;
+    f.querySelectorAll('[data-doar]').forEach((el) => {
+      el.hidden = el.dataset.doar !== v;
+      el.querySelectorAll('input').forEach((i) => { i.disabled = el.hidden; });
+    });
   }));
 
   const form = document.getElementById('sponsor-form');
@@ -42,7 +46,8 @@
   const sendStatus = document.getElementById('send-status');
   const campuri = form.querySelectorAll('.fields input');
 
-  const date = () => Object.fromEntries(new FormData(form).entries());
+  const varianta = () => (document.querySelector('input[name="co-varianta"]:checked') || {}).value;
+  const date = () => ({ ...Object.fromEntries(new FormData(form).entries()), varianta: varianta() });
   const slug = (t) => (t || 'firma').normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'firma';
 
@@ -80,7 +85,7 @@
     const v = el.validity;
     if (v.valid) return '';
     if (v.valueMissing) return I.t('js.req');
-    return I.t({ iban: 'js.badIban', cui: 'js.badCui', email: 'js.badEmail', suma: 'js.badSum', data_plata: 'js.badDate' }[el.name] || 'js.req');
+    return I.t({ iban: 'js.badIban', cui: 'js.badCui', email: 'js.badEmail', suma: 'js.badSum', data_plata: 'js.badDate', an_fiscal: 'js.badYear' }[el.name] || 'js.req');
   }
   function arataEroare(el) {
     const id = `err-${el.name}`;
@@ -108,7 +113,7 @@
   I.onChange(() => campuri.forEach((el) => { if (el.hasAttribute('aria-invalid')) arataEroare(el); }));
 
   function valid(status) {
-    const gresite = [...campuri].filter((el) => !arataEroare(el));
+    const gresite = [...campuri].filter((el) => !el.disabled && !arataEroare(el));
     status.textContent = gresite.length ? I.t('js.fixFields') + gresite.length : '';
     if (gresite.length) gresite[0].focus();
     return !gresite.length;
@@ -124,7 +129,7 @@
       const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Contract-sponsorizare-Brate-Prietene-${slug(f.firma)}.pdf`;
+      a.download = `Contract-sponsorizare${f.varianta === 'f177' ? '-Formular-177' : ''}-Brate-Prietene-${slug(f.firma)}.pdf`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       genStatus.textContent = I.t('js.generated');
@@ -139,7 +144,7 @@
   const ETICHETE = {
     firma: 'Denumirea firmei', sediu: 'Sediul social', regcom: 'Nr. Registrul Comerțului', cui: 'CUI',
     iban: 'IBAN', banca: 'Banca', reprezentant: 'Reprezentant legal', calitate: 'Funcția', suma: 'Suma (lei)',
-    data_plata: 'Plata până la data de', contact: 'Persoana de contact', email: 'Email', telefon: 'Telefon'
+    data_plata: 'Plata până la data de', an_fiscal: 'Redirecționare prin Formularul 177, anul fiscal', contact: 'Persoana de contact', email: 'Email', telefon: 'Telefon'
   };
 
   form.addEventListener('submit', (e) => {
@@ -147,9 +152,9 @@
     if (!valid(sendStatus)) return;
     const f = date();
     const corp = 'Bună ziua,\n\nVă trimit atașat contractul de sponsorizare semnat de firma noastră.\n\n' +
-      Object.entries(ETICHETE).map(([k, l]) => `${l}: ${f[k] || '-'}`).join('\n') +
+      Object.entries(ETICHETE).filter(([k]) => k !== (f.varianta === 'f177' ? 'data_plata' : 'an_fiscal')).map(([k, l]) => `${l}: ${f[k] || '-'}`).join('\n') +
       '\n\nVă rog să ne trimiteți contractul semnat de asociație pe adresa ' + (f.email || '') + '.\n\nMulțumesc,\n' + (f.contact || '');
-    const subiect = `Contract de sponsorizare – ${f.firma || ''} (${f.suma || '?'} lei)`;
+    const subiect = `Contract de sponsorizare${f.varianta === 'f177' ? ' prin Formularul 177' : ''} – ${f.firma || ''} (${f.suma || '?'} lei)`;
     window.location.href = `mailto:${ASOC_EMAIL}?subject=${encodeURIComponent(subiect)}&body=${encodeURIComponent(corp)}`;
     sendStatus.textContent = I.t('js.mailOpened');
   });
