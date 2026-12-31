@@ -514,6 +514,9 @@ footer a { color: inherit; }
 .co-opt-title { display: block; font-weight: 600; font-size: 18px; margin-bottom: 4px; }
 .co-opt-desc { display: block; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .co-one { margin: 10px 0 0; }
+.co-fac-t { margin: 0 0 8px; font-weight: 600; }
+.co-fac { margin: 0 0 26px; padding-left: 22px; }
+.co-fac li { margin: 0 0 8px; }
 .co-info { margin: 28px 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .co-info h2 { margin: 0 0 8px; font-size: 24px; }
 .co-info p { margin: 0 0 12px; }

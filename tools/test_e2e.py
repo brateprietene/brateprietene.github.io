@@ -717,8 +717,8 @@ def contract_177(b):
             p.click('#gen-contract')
         texte[varianta] = ' '.join(' '.join(pg.extract_text() or '' for pg in pypdf.PdfReader(dl.value.path()).pages).split())
     a, t = texte['f177'], texte['transfer']
-    ok('177: PDF-ul are anul fiscal, Formularul 177, art. 4.8 și modelul lui', all(x in a for x in ('anul fiscal 2026', 'Formularului 177', '4.8. Dacă organul fiscal', 'F177')), a[:200])
-    ok('177: PDF-ul nu cere plata din contul firmei', 'ordin de plată' not in a and 'se obligă să vireze' not in a)
+    ok('177: PDF-ul are anul fiscal, Formularul 177, plata condiționată la 4.1 și modelul lui', all(x in a for x in ('anul fiscal 2026', 'Formularului 177', 'depinde de depunerea Formularului 177', 'F177')), a[:200])
+    ok('177: PDF-ul nu cere plata din contul firmei', 'ordin de plată' not in a and 'se obligă să vireze' not in a and '4.8.' not in a)
     ok('transfer: PDF-ul nu are clauze 177', '177' not in t and '4.8.' not in t and 'ordin de plată' in t and 'se obligă să vireze' in t)
     ok('fără erori JS și fără cereri externe (contract 177)', not erori and not externe, '; '.join(erori + externe))
     ctx.close()
