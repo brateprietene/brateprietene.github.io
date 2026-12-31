@@ -605,9 +605,15 @@
         return `${nr(lei)} ${I.t('tr.lei')}`;
       };
       // diferența față de strâns minus transferat, pe componente, în lei rotunjiți: {c} comisioane, {d} dobândă, {f} curs
+      // suma exactă în lei, cu echivalentul în moneda paginii și în dolari: „335,50 Lei (≈ 63 €, ≈ 67 $)”
+      const cuEchiv = (txt, v) => `${txt} (${[moneda !== 'RON' ? `≈ ${suma(v)}` : '', echiv(v)].filter(Boolean).join(', ')})`;
       const cuSemn = (v) => `${v < 0 ? '−' : '+'}${Math.round(Math.abs(v)).toLocaleString(loc)} ${I.t('tr.lei')}`;
       const componente = (t, c, d, f) => t.replace('{c}', cuSemn(-c)).replace('{d}', cuSemn(d)).replace('{f}', cuSemn(f));
-      const echiv = (lei) => (moneda !== 'USD' && cursUsd ? `≈ ${inUsd(lei)}` : '');
+      const echiv = (lei) => (moneda !== 'USD' && cursUsd ? `≈\u00a0${inUsd(lei)}` : '');
+      // suma cu echivalentul în dolari: dedesubt (cifre și tabele) sau în paranteză (propoziții); la zero, fără echivalent
+      const usdHtml = (lei) => (Math.round(lei) && echiv(lei) ? `<small class="usd">${esc(echiv(lei))}</small>` : '');
+      const sumaUsd = (lei) => `${suma(lei)}${Math.round(lei) && echiv(lei) ? ` (${echiv(lei)})` : ''}`;
+      const notaUsd = () => (moneda !== 'USD' && cursUsd && trDate.curs_data ? ` ${I.t('tr.usdNote').replace('{d}', new Date(trDate.curs_data + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }))}` : '');
       const surse = Object.entries(trDate.surse || {}).filter(([, v]) => v > 0);
       const total = surse.reduce((s, [, v]) => s + v, 0);
       if (!total) return;
@@ -626,7 +632,6 @@
         return s.includes('T') ? `${data}, ${d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })}` : data;
       };
       if (complet) {
-        document.getElementById('tr-total').textContent = suma(totalGen);
         // Cele patru cifre și bara „Unde sunt banii”: ajutor + comisioane + sold = încasări + dobândă ± curs (la ban, din reconciliere)
         const sumP = (f) => perioade.reduce((a, x) => a + (Number(f(x)) || 0), 0);
         const alexOut = sumP((x) => (x.cheltuieli || {}).alex);
@@ -637,12 +642,14 @@
         const sold = perioade.length ? perioade[perioade.length - 1].sold_inchidere : 0;
         const baza = ajutor + comis + sold;
         const pune = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        pune('tr-k-out', suma(ajutor));
-        pune('tr-k-fee', suma(comis));
-        pune('tr-k-av', suma(sold));
+        const puneSuma = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = esc(suma(v)) + usdHtml(v); };
+        puneSuma('tr-total', totalGen);
+        puneSuma('tr-k-out', ajutor);
+        puneSuma('tr-k-fee', comis);
+        puneSuma('tr-k-av', sold);
         const cati = Number(trDate.alti_beneficiari) || 0;
         const cheieOut = altiOut > 0 && cati ? (cati === 1 ? 'trk.outNote1' : 'trk.outNote') : 'trk.outNote0';
-        pune('tr-k-out-note', I.t(cheieOut).replace('{a}', suma(alexOut)).replace('{b}', suma(altiOut)).replace('{n}', cati));
+        pune('tr-k-out-note', I.t(cheieOut).replace('{a}', sumaUsd(alexOut)).replace('{b}', sumaUsd(altiOut)).replace('{n}', cati));
         const parti3 = [['out', ajutor], ['fee', comis], ['av', sold]].filter(([, v]) => v > 0);
         const wb = document.getElementById('tr-w-bar');
         if (wb) wb.innerHTML = parti3.map(([c, v]) => `<span class="${c}" style="width:${(v / baza * 100).toFixed(2)}%"></span>`).join('');
@@ -658,19 +665,18 @@
         ['tr-per-in', 'tr-per-out', 'tr-per-fee'].forEach((id) => pune(id, interval));
         pune('tr-per-av', la);
         // proiectele, separat: Alex și alți beneficiari
-        const zero = (v) => (Math.round(v) ? suma(v) : (moneda === 'RON' ? `0 ${I.t('tr.lei')}` : suma(0)));
-        pune('trp-in', suma(total));
-        pune('trp-out', suma(alexOut));
-        pune('trp-bal', suma(sold - (altiIn - altiOut)));
-        pune('trp-sp', zero(altiIn));
-        pune('trp-sp-out', zero(altiOut));
-        pune('trp-sp-bal', zero(altiIn - altiOut));
+        puneSuma('trp-in', total);
+        puneSuma('trp-out', alexOut);
+        puneSuma('trp-bal', sold - (altiIn - altiOut));
+        puneSuma('trp-sp', altiIn);
+        puneSuma('trp-sp-out', altiOut);
+        puneSuma('trp-sp-bal', Math.round(altiIn - altiOut) || 0);
         const costuri = comis - dobanda - curs;
         const costTxt = `${costuri.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
-        pune('trp-note', costuri > 0.005 ? componente(I.t('trp.note').replace('{x}', I.lang === 'ro' ? costTxt : `${costTxt} (≈ ${suma(costuri)})`), comis, dobanda, curs) : '');
+        pune('trp-note', costuri > 0.005 ? componente(I.t('trp.note').replace('{x}', cuEchiv(costTxt, costuri)), comis, dobanda, curs) : '');
         // unde se află banii rămași: în bancă și la Stripe (la ban, din soldurile pe conturi)
         const sfin = (trDate.reconciliere || {}).sold_final;
-        if (sfin && Number(sfin.stripe_lei) > 0) pune('tr-k-split', I.t('trk.split').replace('{t}', suma(sold)).replace('{b}', suma(sold - sfin.stripe_lei)).replace('{s}', suma(sfin.stripe_lei)).replace('{p}', suma(sfin.stripe_in_decontare_lei || 0)));
+        if (sfin && Number(sfin.stripe_lei) > 0) pune('tr-k-split', I.t('trk.split').replace('{t}', sumaUsd(sold)).replace('{b}', sumaUsd(sold - sfin.stripe_lei)).replace('{s}', sumaUsd(sfin.stripe_lei)).replace('{p}', sumaUsd(sfin.stripe_in_decontare_lei || 0)) + notaUsd());
         pune('trp-per', I.t('trp.per').replace('{p}', interval).replace('{d}', la));
         pune('rc-log-n', `(${I.t('trd.notes').replace('{n}', (trDate.changelog || []).length)})`);
         const rates = document.getElementById('tr-rates');
@@ -723,12 +729,13 @@
         const totalChelt = chelt.reduce((s, [, v]) => s + v, 0);
         const disp = (trDate.utilizari || {}).disponibil || 0;
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        set('trs-total', suma(totalGen));
+        const totEl = document.getElementById('trs-total');
+        if (totEl) totEl.innerHTML = esc(suma(totalGen)) + usdHtml(totalGen);
         // tabelul pe proiecte: strâns, plătit, disponibil (în română sumele sunt în lei, unitatea e în capul de tabel)
         const n = (v) => (moneda === 'RON' ? nr(v) : suma(v));
         const altiDisp = altiIn - altiOut;
         const pct = (c) => `<i class="${c}"></i>`;
-        const linie = (cls, et, a, b, c, i1, i2) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(et)}</th><td>${esc(n(a))}</td><td>${i1}${esc(n(b))}</td><td>${i2}${esc(n(c))}</td></tr>`;
+        const linie = (cls, et, a, b, c, i1, i2) => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(et)}</th><td>${esc(n(a))}${usdHtml(a)}</td><td>${i1}${esc(n(b))}${usdHtml(b)}</td><td>${i2}${esc(n(c))}${usdHtml(c)}</td></tr>`;
         const corp = document.getElementById('trs-tab');
         if (corp) corp.innerHTML = linie('', I.t('trs.pAlex'), total, totalChelt, disp - altiDisp, pct('spent'), pct('avail'))
           + (altiIn > 0 ? linie('', I.t('trs.pOther'), altiIn, altiOut, altiDisp, pct('other'), '') : '')
@@ -745,9 +752,8 @@
         const sumR = (f) => perR.reduce((s, x) => s + (Number(f(x)) || 0), 0);
         const difEx = perR.length ? sumR((x) => x.comisioane) - sumR((x) => (x.intrari || {}).dobanda) - sumR((x) => x.diferente_curs) : dif;
         const lei2 = (v) => `${Number(v).toLocaleString(I.lang === 'en' ? 'en-US' : I.lang === 'de' ? 'de-DE' : 'ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${I.t('tr.lei')}`;
-        // în EN/DE, lângă lei și echivalentul în moneda în care sunt afișate celelalte sume
-        const difTxt = I.lang === 'ro' ? lei2(difEx) : `${lei2(difEx)} (≈ ${suma(difEx)})`;
-        set('trs-note', Math.round(dif) > 0 ? componente(I.t('trs.diff').replace('{x}', difTxt), sumR((x) => x.comisioane), sumR((x) => (x.intrari || {}).dobanda), sumR((x) => x.diferente_curs)) : '');
+        const difTxt = cuEchiv(lei2(difEx), difEx);
+        set('trs-note', Math.round(dif) > 0 ? componente(I.t('trs.diff').replace('{x}', difTxt), sumR((x) => x.comisioane), sumR((x) => (x.intrari || {}).dobanda), sumR((x) => x.diferente_curs)) + notaUsd() : '');
       }
       section.hidden = false;
     } catch (e) { console.error(e); }

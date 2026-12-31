@@ -742,6 +742,8 @@ section.tr-summary { padding: 8px 0 64px; }
 .trs-card { background: linear-gradient(135deg, #15456f 0%, #1d5687 100%); color: #fff; border-radius: 18px; padding: 30px 32px; box-shadow: 0 14px 36px rgba(21, 69, 111, .18); }
 .trs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
 .trs-big { font: 600 clamp(38px, 6vw, 56px)/1.05 "Lora", "Lora Georgia", Georgia, serif; color: #fff; }
+.trs-big .usd { margin-left: 12px; font: 400 22px/1.2 "Source Sans 3", "SS3 Arial", "SS3 Roboto", system-ui, sans-serif; color: rgba(255,255,255,.85); white-space: nowrap; }
+.trs-table .usd { display: block; font-size: 14px; font-weight: 400; color: rgba(255,255,255,.8); }
 .trs-label { font-size: 18px; color: rgba(255,255,255,.8); margin-left: 6px; }
 .trs-date { font-size: 14px; color: rgba(255,255,255,.7); }
 .trs-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.15); }
@@ -1078,6 +1080,8 @@ section.tr-summary + section.sponsors { padding-top: 16px; }
 .trk span { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; color: var(--ink); }
 .trk b { display: block; font: 600 26px/1.2 "Lora", "Lora Georgia", Georgia, serif; color: var(--c); white-space: nowrap; }
 .trk small { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.trk b .usd { margin-top: 2px; font: 400 15px/1.4 "Source Sans 3", "SS3 Arial", "SS3 Roboto", system-ui, sans-serif; color: var(--muted); }
+.trp dd { text-align: right; } .trp dd .usd { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
 .trk-block, .article .transparency .trk-block.tr-card { margin-top: 20px; }
 .article .transparency .faq + .trk-block.tr-card { margin-top: 32px; }
 .transparency .trk-block h2, .transparency .trk-where h2 { margin: 0 0 14px; padding: 0; border: 0; font: 600 22px/1.3 "Lora", "Lora Georgia", Georgia, serif; color: var(--accent); }

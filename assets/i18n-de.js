@@ -269,6 +269,7 @@
   'fb.how': 'Schreiben Sie uns an <a href="mailto:contact@brateprietene.ro?subject=Feedback%20Website">contact@brateprietene.ro</a>. Wenn Sie möchten, nennen Sie uns die Seite, auf der Sie das Problem gefunden haben.',
   'fb.button': 'E-Mail schreiben',
   'fb.privacy': 'Ihre Nachricht geht aus Ihrem eigenen E-Mail-Programm direkt an den Verein. Die Website erhebt und übermittelt keine Daten. Details in der <a href="confidentialitate">Datenschutzerklärung</a> (auf Rumänisch).',
+  'tr.usdNote': 'Der Gegenwert in US-Dollar (≈) ist ein Richtwert zum Kurs der Rumänischen Nationalbank vom {d}.',
   'tr.rates': 'Wechselkurse der Rumänischen Nationalbank vom',
   'footer.privacy': 'Datenschutzerklärung',
   'privacy.note': 'Diese Datenschutzerklärung ist auf Rumänisch verfügbar. Für Fragen auf Deutsch oder Englisch schreiben Sie an contact@brateprietene.ro.',

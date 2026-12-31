@@ -210,14 +210,19 @@ _ut = tr.get('utilizari') or {}
 _chelt = sum(v for k, v in _ut.items() if k != 'disponibil')
 _alti_in, _alti_out = tot.get(('intrari', 'destinatie_speciala'), 0), tot.get(('cheltuieli', 'destinatie_speciala'), 0)
 _gen = intrari + _alti_in
+def _lei_usd(v, unitate=' lei'):
+    """Suma așa cum o scrie site-ul: în lei, cu echivalentul în dolari la cursul din fișier (la zero, fără echivalent)."""
+    return f'{mii(v)}{unitate}' + (f'<small class="usd">≈ {mii(v / tr["curs_usd"])} $</small>' if round(v) else '')
+
+
 for f, html, id_, v in (('index.html', _ix_h, 'trs-total', _gen), ('transparenta.html', _tr_h, 'tr-total', _gen)):
     b = _bloc(html, id_)
-    if b is None or b.strip() != f'{mii(v)} lei':
-        e(f'{f}: #{id_} = {b!r}, dar în transparenta.json e {mii(v)} lei; rulați python3 tools/date_statice.py')
+    if b is None or b.strip().replace('&nbsp;', ' ').replace('\xa0', ' ') != _lei_usd(v):
+        e(f'{f}: #{id_} = {b!r}, dar în transparenta.json e {_lei_usd(v)}; rulați python3 tools/date_statice.py')
 # tabelul pe proiecte de pe prima pagină: Alex, alte cauze, total × strâns, plătit, disponibil
 _disp = _ut.get('disponibil', 0)
-_ast = [mii(x) for x in (intrari, _chelt, _disp - (_alti_in - _alti_out), _alti_in, _alti_out, _alti_in - _alti_out, _gen, _chelt + _alti_out, _disp)]
-_are = re.findall(r'<td>(?:<i[^>]*></i>)?([^<]*)</td>', _bloc(_ix_h, 'trs-tab') or '')
+_ast = [_lei_usd(x, '') for x in (intrari, _chelt, _disp - (_alti_in - _alti_out), _alti_in, _alti_out, _alti_in - _alti_out, _gen, _chelt + _alti_out, _disp)]
+_are = re.findall(r'<td>(?:<i[^>]*></i>)?(.*?)</td>', (_bloc(_ix_h, 'trs-tab') or '').replace('&nbsp;', ' ').replace('\xa0', ' '))
 if _are != _ast:
     e(f'index.html: tabelul pe proiecte arată {_are}, dar din transparenta.json rezultă {_ast}; rulați python3 tools/date_statice.py')
 if per and sf:
@@ -238,8 +243,8 @@ if per and sf:
         e('transparenta.json: ajutor + comisioane + sold ≠ încasări + dobândă ± diferențe de curs')
     for id_, v in (('tr-k-out', _aj), ('tr-k-fee', _com), ('tr-k-av', sold), ('trp-in', intrari), ('trp-out', _fol),
                    ('trp-bal', sold - (_spi - _spo)), ('trp-sp', _spi), ('trp-sp-out', _spo), ('trp-sp-bal', _spi - _spo)):
-        if (_bloc(_tr_h, id_) or '').strip() != f'{mii(v)} lei':
-            e(f'transparenta.html: #{id_} = {_bloc(_tr_h, id_)!r}, dar din transparenta.json rezultă {mii(v)} lei; rulați python3 tools/date_statice.py')
+        if (_bloc(_tr_h, id_) or '').strip().replace('&nbsp;', ' ').replace('\xa0', ' ') != _lei_usd(v):
+            e(f'transparenta.html: #{id_} = {_bloc(_tr_h, id_)!r}, dar din transparenta.json rezultă {_lei_usd(v)}; rulați python3 tools/date_statice.py')
     if _spo and not (isinstance(tr.get('alti_beneficiari'), int) and tr['alti_beneficiari'] > 0):
         e('transparenta.json: lipsește „alti_beneficiari” (câți alți beneficiari au primit sponsorizările cu destinație specială)')
     for id_ in ('tr-src', 'tr-table', 'tr-bridge', 'rc-table', 'rc-bal'):
