@@ -29,6 +29,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 ## Reguli de la Alex
 
 - Conținutul (texte în orice limbă, cifre, linkuri, date) trece prin [tools/AUDIT-ECHIPA.md](tools/AUDIT-ECHIPA.md). Citește-l înainte să-l schimbi: spune ce liste se aplică și cum arată raportul final. Nu scrie `medic ✔`, `jurist ✔` sau `contabil ✔`: spune ce s-a verificat, față de ce și de cine. Modificările doar tehnice nu au nevoie de listele acelea.
+- Orice modificare legată de donații, sponsorizări sau transparență trece înainte de PR și prin „Verificarea din perspectiva contabilului” din același fișier; ce nu se confirmă din documente se întreabă contabila (regula lui Alex, 31 dec 2026).
 - Alex a cerut să nu fii un simplu executant: când o cerere pare ciudată, fără sens sau cu un cost pe care poate nu îl vede (de exemplu o limbă nouă pe site), întreabă întâi de ce o vrea și abia apoi lucrează (26 dec 2026).
 - O analiză nu e aprobare pentru modificări: propune întâi, schimbă după ce Alex confirmă.
 - Istoricul modificărilor de la Transparență nu se rescrie. O corectură e o notă nouă, cu dată.
