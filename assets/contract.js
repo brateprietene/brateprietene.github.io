@@ -14,6 +14,8 @@
   const GOL = '__________';
   // Versiunea modelului de contract. Schimb-o la orice modificare a clauzelor de mai jos.
   const MODEL = 'v2026.12-3';
+  // Varianta cu plata prin Formularul 177: diferă numai art. 2.1, ultima frază din 4.1 și art. 4.8.
+  const MODEL_177 = 'v2027.01-F177-1';
 
   const val = (x) => {
     const s = (x || '').trim();
@@ -36,6 +38,7 @@
 
   function continut(f) {
     const firma = val(f.firma);
+    const f177 = f.varianta === 'f177';
     return [
       P([['CONTRACT DE SPONSORIZARE', true]], { align: 'center', size: 13, after: 2 }),
       P([`Nr. ${GOL} / ${GOL}`], { align: 'center', after: 12 }),
@@ -46,7 +49,8 @@
       P(['1.2. ', [ASOC.nume, true], `, persoană juridică cu scop nepatrimonial, cu sediul în ${ASOC.sediu}, cod fiscal ${ASOC.cf}, cont IBAN ${ASOC.iban} deschis la ${ASOC.banca}, reprezentată legal prin `, [ASOC.reprezentant, true], ' în calitate de președinte, denumită în continuare ', ['BENEFICIAR', true], '.']),
 
       H('Articolul 2 - Obiectul contractului'),
-      P([`2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează în lei, în contul indicat de către beneficiar, prin ordin de plată, până la data de ${data(f.data_plata)}.`]),
+      P([f177 ? `2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează prin redirecționarea impozitului pe profit datorat de sponsor pentru anul fiscal ${val(f.an_fiscal)}, pe baza Formularului 177 „Cerere privind redirecționarea impozitului pe profit”, depus de sponsor. Suma se virează de organul fiscal în contul beneficiarului indicat la art. 1.2.`
+        : `2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează în lei, în contul indicat de către beneficiar, prin ordin de plată, până la data de ${data(f.data_plata)}.`]),
       P(['2.2. Contractul se încheie în conformitate cu prevederile Legii nr. 32/1994 și are ca scop susținerea activității desfășurate de beneficiar.']),
       P(['2.3. Domeniul de activitate al beneficiarului: social-umanitar.']),
 
@@ -54,7 +58,9 @@
       P(['3.1. Prezentul contract intră în vigoare la data semnării lui și este valabil până la executarea integrală a obligațiilor de către părți.']),
 
       H('Articolul 4 - Obligațiile părților'),
-      P(['4.1. Sponsorul acordă beneficiarului, asociație non-profit, un sprijin materializat prin prezenta sponsorizare, în scopul desfășurării activităților sale. Beneficiarul se obligă să folosească sponsorizarea obținută numai în scopul prevăzut mai sus. Sponsorul se obligă să vireze suma menționată la art. 2.1 din prezentul Contract în contul bancar al Asociației.']),
+      P([`4.1. Sponsorul acordă beneficiarului, asociație non-profit, un sprijin materializat prin prezenta sponsorizare, în scopul desfășurării activităților sale. Beneficiarul se obligă să folosească sponsorizarea obținută numai în scopul prevăzut mai sus. ${f177
+        ? 'Sponsorul se obligă să depună Formularul 177 cu suma menționată la art. 2.1 până la termenul legal de depunere a declarației anuale de impozit pe profit și să transmită beneficiarului dovada depunerii.'
+        : 'Sponsorul se obligă să vireze suma menționată la art. 2.1 din prezentul Contract în contul bancar al Asociației.'}`]),
       P(['4.2. Părțile au dreptul de a aduce la cunoștința publicului sponsorizarea, prin promovarea numelui, mărcii sau imaginii partenerului, în orice modalitate care nu lezează imaginii acestora și care nu încalcă prevederile legale.']),
       P(['4.3. În executarea prezentului contract, părțile se obligă să acționeze cu bună-credință cu respectarea drepturilor celeilalte părți.']),
       P(['4.4. În special, dar fără a se limita la acestea, părțile se obligă:']),
@@ -66,6 +72,7 @@
       P(['4.6. Sponsorul se obligă să nu urmărească, direct sau indirect, direcționarea activității Beneficiarului. Promovarea prevăzută la art. 4.2 se limitează la menționarea sponsorizării, a numelui, mărcii sau imaginii Sponsorului și nu constituie publicitate comercială.']),
       P(['4.7. Beneficiarul folosește suma primită exclusiv pentru activitățile prevăzute în statutul său și păstrează documentele justificative conform legii. Beneficiarul publică pe site-ul propriu doar sume agregate. Numele sau marca Sponsorului se publică doar dacă Sponsorul își dă acordul prin prezentul contract: ',
          [f.publicare ? '[X] Da, sunt de acord   [ ] Nu' : '[ ] Da, sunt de acord   [X] Nu', true], '.']),
+      ...(f177 ? [P(['4.8. Dacă organul fiscal virează o sumă mai mică decât cea menționată la art. 2.1 sau respinge cererea, valoarea contractului se reduce la suma efectiv virată, iar sponsorul nu datorează diferența din fonduri proprii.'])] : []),
 
       H('Articolul 5 - Forța majoră'),
       P(['5.1. Nici una din părțile prezentului contract nu va fi răspunzătoare pentru neexecutarea la termen sau/și în mod necorespunzător, totală sau parțială a oricăreia din obligațiile care îi revin, dacă neexecutarea obligației respective a fost cauzată de un eveniment imprevizibil la data încheierii contractului și ale cărui consecințe sunt de neînlăturat de către partea care îl invocă, cum ar fi, dar fără a se limita la acestea: război, calamități naturale, greve, restricțiile legale și, în general, orice alt eveniment care este în afara controlului părții care îl invocă.']),
@@ -194,20 +201,21 @@
     }
 
     const blocuri = continut(f);
+    const model = f.varianta === 'f177' ? MODEL_177 : MODEL;
     blocuri.forEach((blk) => (blk.semnaturi ? semnaturi(blk.semnaturi) : paragraf(blk)));
 
     // Amprenta textului (SHA-256): orice modificare ulterioară a textului contractului o schimbă.
     const text = blocuri.map((blk) => (blk.semnaturi ? blk.semnaturi.flat().join('\n') : blk.runs.map((r) => r[0]).join(''))).join('\n');
     let amprenta = '';
     try {
-      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(MODEL + '\n' + text));
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(model + '\n' + text));
       amprenta = Array.from(new Uint8Array(h)).map((x) => x.toString(16).padStart(2, '0')).join('');
     } catch (e) { /* fără crypto.subtle (context nesigur): contractul se generează fără amprentă */ }
-    pdf.setSubject('Model ' + MODEL + (amprenta ? ' | SHA-256 text: ' + amprenta : ''));
+    pdf.setSubject('Model ' + model + (amprenta ? ' | SHA-256 text: ' + amprenta : ''));
     pdf.setCreationDate(new Date());
     const pagini = pdf.getPages();
     pagini.forEach((pg, i) => {
-      const subsol = `Model contract ${MODEL}` + (amprenta ? ` · Amprenta text SHA-256: ${amprenta.slice(0, 16)}` : '') + ` · Pagina ${i + 1} din ${pagini.length}`;
+      const subsol = `Model contract ${model}` + (amprenta ? ` · Amprenta text SHA-256: ${amprenta.slice(0, 16)}` : '') + ` · Pagina ${i + 1} din ${pagini.length}`;
       pg.drawText(subsol, { x: M, y: 28, size: 7.5, font: REG, color: rgb(0.45, 0.45, 0.45) });
     });
     return pdf.save();

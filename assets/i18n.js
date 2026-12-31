@@ -190,6 +190,7 @@
       'js.badEmail': "Adresa de email nu este completă. Exemplu: nume@firma.ro",
       'js.badSum': "Scrieți o sumă de cel puțin 1 leu, cu cel mult două zecimale.",
       'js.badDate': "Data nu este completă.",
+      'js.badYear': "Scrieți anul cu patru cifre, de exemplu 2026.",
       'js.fixFields': "Câmpuri de verificat: ",
       'js.badIban': 'IBAN-ul nu este valid: cifrele de control nu se potrivesc. Verificați dacă nu e o greșeală de tastare.',
       'js.badCui': 'CUI-ul nu este valid: cifra de control nu se potrivește. Verificați dacă nu e o greșeală de tastare.',

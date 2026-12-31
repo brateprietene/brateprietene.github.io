@@ -694,6 +694,37 @@ def copiere_cif(b):
 
 
 @test
+def contract_177(b):
+    """Contractul prin Formularul 177: clauzele lui, fără cele de transfer; contractul de transfer rămâne neschimbat"""
+    import pypdf
+    ctx, p, erori, externe = pagina_noua(b, accept_downloads=True)
+    p.goto(BAZA + '/sponsorizare-firme?lang=ro'); gata(p)
+    texte = {}
+    for varianta in ('f177', 'transfer'):
+        p.check(f'input[name="co-varianta"][value="{varianta}"]')
+        for k, v in date_test.items():
+            el = p.locator(f'[name="{k}"]')
+            if el.count() and el.first.is_visible():
+                el.first.fill(v)
+        if varianta == 'f177':
+            ok('177: data plății și pasul cu transferul sunt ascunse', not p.is_visible('[name="data_plata"]') and not p.is_visible('[data-i18n="co.s4text"]') and p.is_visible('[data-i18n="co.b2text"]'))
+            p.click('#gen-contract')
+            ok('177: fără anul fiscal, contractul nu se generează', p.get_attribute('[name="an_fiscal"]', 'aria-invalid') == 'true')
+            p.fill('[name="an_fiscal"]', '2026')
+        else:
+            ok('transfer: anul fiscal și pașii 177 sunt ascunși', not p.is_visible('[name="an_fiscal"]') and not p.is_visible('[data-i18n="co.b2text"]') and p.is_visible('[data-i18n="co.s4text"]'))
+        with p.expect_download(timeout=30000) as dl:
+            p.click('#gen-contract')
+        texte[varianta] = ' '.join(' '.join(pg.extract_text() or '' for pg in pypdf.PdfReader(dl.value.path()).pages).split())
+    a, t = texte['f177'], texte['transfer']
+    ok('177: PDF-ul are anul fiscal, Formularul 177, art. 4.8 și modelul lui', all(x in a for x in ('anul fiscal 2026', 'Formularului 177', '4.8. Dacă organul fiscal', 'F177')), a[:200])
+    ok('177: PDF-ul nu cere plata din contul firmei', 'ordin de plată' not in a and 'se obligă să vireze' not in a)
+    ok('transfer: PDF-ul nu are clauze 177', '177' not in t and '4.8.' not in t and 'ordin de plată' in t and 'se obligă să vireze' in t)
+    ok('fără erori JS și fără cereri externe (contract 177)', not erori and not externe, '; '.join(erori + externe))
+    ctx.close()
+
+
+@test
 def contract_gresit(b):
     """Contract: IBAN-ul și CUI-ul greșite (cifre de control) nu generează contractul"""
     ctx, p, erori, externe = pagina_noua(b, accept_downloads=True)
