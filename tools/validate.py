@@ -384,11 +384,13 @@ for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorte
         if _x != _pl['swift']:
             e(f'{_f.name}: SWIFT necunoscut {_x}')
 # Strângerea de fonduri e în pauză (decizia asociației, în vigoare din 1 ianuarie 2027; revenirea: tools/STRANGERE-FONDURI.md).
-# Datele de plată rămân în content/plati.json, dar paginile publice nu mai au linkuri Stripe, IBAN-urile în euro și dolari
+# Datele de plată rămân în content/plati.json, care nu se publică pe site (exclus în pages.yml), iar paginile publice nu mai au linkuri Stripe, IBAN-urile în euro și dolari
 # sau butoane „Donează”. IBAN-ul în lei rămâne doar acolo unde e contul sponsorizărilor și al Formularului 230.
 _IBAN_LEI_PERMIS = {'sponsorizare-firme.html', 'redirectioneaza-3-5.html', 'contract.js', 'i18n-en.js', 'i18n-de.js'}
 _publice = [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('assets/*.js')),
             *[f for f in sorted(R.glob('content/*.json')) if f.name != 'plati.json']]
+if "--exclude='content/plati.json'" not in (R / '.github/workflows/pages.yml').read_text(encoding='utf-8'):
+    e('pages.yml: content/plati.json nu se publică pe site')
 for _f in _publice:
     if _f.name.endswith('.min.js'):
         continue
