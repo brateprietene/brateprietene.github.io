@@ -17,7 +17,7 @@
   // Varianta cu plata prin Formularul 177: diferă numai art. 2.1, ultima frază din 4.1 și art. 4.8.
   // Surse (citite la 31 dec 2026): formularul https://static.anaf.ro/static/10/Anaf/formulare/177_A2_OPANAF_3562_2024.pdf
   // și virarea către beneficiar, condițiile și respingerea https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_773_2026.pdf
-  const MODEL_177 = 'v2027.01-F177-1';
+  const MODEL_177 = 'v2027.01-F177-2';
 
   const val = (x) => {
     const s = (x || '').trim();
@@ -61,7 +61,7 @@
 
       H('Articolul 4 - Obligațiile părților'),
       P([`4.1. Sponsorul acordă beneficiarului, asociație non-profit, un sprijin materializat prin prezenta sponsorizare, în scopul desfășurării activităților sale. Beneficiarul se obligă să folosească sponsorizarea obținută numai în scopul prevăzut mai sus. ${f177
-        ? 'Sponsorul se obligă să depună Formularul 177 cu suma menționată la art. 2.1 până la termenul legal de depunere a declarației anuale de impozit pe profit și să transmită beneficiarului dovada depunerii.'
+        ? 'Sponsorul se obligă să depună Formularul 177 cu suma menționată la art. 2.1 până la termenul legal de depunere a declarației anuale de impozit pe profit.'
         : 'Sponsorul se obligă să vireze suma menționată la art. 2.1 din prezentul Contract în contul bancar al Asociației.'}`]),
       P(['4.2. Părțile au dreptul de a aduce la cunoștința publicului sponsorizarea, prin promovarea numelui, mărcii sau imaginii partenerului, în orice modalitate care nu lezează imaginii acestora și care nu încalcă prevederile legale.']),
       P(['4.3. În executarea prezentului contract, părțile se obligă să acționeze cu bună-credință cu respectarea drepturilor celeilalte părți.']),
