@@ -438,7 +438,7 @@ def transparenta(b):
     ok('Transparență: detaliile sunt pliate la început, cifrele de sus sunt vizibile',
        p.locator('.trd details[open]').count() == 0 and p.locator('.trk li:visible').count() == 4 and p.locator('#rc-log').is_hidden())
     _k = [p.locator(x).inner_text() for x in ('#tr-total', '#tr-k-out', '#tr-k-fee', '#tr-k-av')]
-    ok('Transparență: patru cifre, în lei, cu echivalentul în dolari', all(re.fullmatch(r'[\d.]+ lei\s+≈ [\d.]+\s\$', x) for x in _k) and len(set(_k)) == 4, str(_k))
+    ok('Transparență: patru cifre, în lei, cu echivalentul în dolari', all(re.fullmatch(r'[\d.]+ lei\s+≈\s[\d.]+\s\$', x) for x in _k) and len(set(_k)) == 4, str(_k))
     _w = p.locator('#tr-w-list').inner_text()
     ok('Transparență: bara „Unde sunt banii” are trei părți cu procente', p.locator('#tr-w-bar span').count() == 3 and _w.count('%') == 3, _w)
     ok('Transparență: banii altor beneficiari, separat de totalul pentru Alex',

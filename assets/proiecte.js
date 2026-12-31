@@ -609,7 +609,7 @@
       const cuEchiv = (txt, v) => `${txt} (${[moneda !== 'RON' ? `≈ ${suma(v)}` : '', echiv(v)].filter(Boolean).join(', ')})`;
       const cuSemn = (v) => `${v < 0 ? '−' : '+'}${Math.round(Math.abs(v)).toLocaleString(loc)} ${I.t('tr.lei')}`;
       const componente = (t, c, d, f) => t.replace('{c}', cuSemn(-c)).replace('{d}', cuSemn(d)).replace('{f}', cuSemn(f));
-      const echiv = (lei) => (moneda !== 'USD' && cursUsd ? `≈ ${inUsd(lei)}` : '');
+      const echiv = (lei) => (moneda !== 'USD' && cursUsd ? `≈\u00a0${inUsd(lei)}` : '');
       // suma cu echivalentul în dolari: dedesubt (cifre și tabele) sau în paranteză (propoziții); la zero, fără echivalent
       const usdHtml = (lei) => (Math.round(lei) && echiv(lei) ? `<small class="usd">${esc(echiv(lei))}</small>` : '');
       const sumaUsd = (lei) => `${suma(lei)}${Math.round(lei) && echiv(lei) ? ` (${echiv(lei)})` : ''}`;
