@@ -29,6 +29,8 @@ AI-uri nu e o revizie de specialist.
 | Newsletter, răspuns public, anunț al asociației | da | da | da |
 | Cod, stil, teste, automatizări care nu schimbă ce citește sau folosește vizitatorul | – | – | – |
 
+Donațiile, sponsorizările și transparența trec în plus prin „Verificarea din perspectiva contabilului”, la finalul acestui fișier.
+
 La îndoială se aplică toate trei. Ce schimbă texte, cifre sau linkuri arată `python3 tools/risc.py`.
 
 ## Cum se aplică
@@ -94,3 +96,26 @@ Certitudinea e una dintre: *susținută*, *susținută parțial*, *nesusținută
 - Istoricul modificărilor nu se rescrie (regula lui Alex, 23 decembrie 2026): notele deja publicate rămân cum sunt. O corectură se face printr-o notă nouă, cu data, suma și motivul.
 - Afișare conservatoare: nicio reclasificare fără confirmare scrisă de la Alex sau Georgiana; fiecare schimbare are o intrare în changelog (RO/EN/DE).
 - `python3 tools/validate.py` trebuie să dea 0 erori înainte de push.
+
+## Verificarea din perspectiva contabilului
+
+Regula lui Alex (31 decembrie 2026): orice modificare legată de donații, sponsorizări sau transparență trece și prin lista aceasta,
+înainte de PR. Intră aici texte, cifre, contracte, formulare, pași și postări, în orice limbă, și codul care calculează sau
+ascunde o sumă. O face Claude, ca citire separată, după ce textul e gata. Nu e părerea unui contabil și nu o înlocuiește.
+
+1. **Operațiunea e numită corect?** Donație, sponsorizare, redirecționare prin Formularul 177 (firme) și 3,5% prin Formularul 230
+   (persoane fizice) sunt lucruri diferite, cu acte diferite.
+2. **Cine are facilitatea?** Dreptul de a sponsoriza e separat de dreptul la o facilitate fiscală. Se spune pentru cine e valabilă și
+   pentru cine nu (impozit pe profit, microîntreprindere, impozit minim, firmă fără profit sau cu impozitul neachitat).
+3. **Când?** Anul fiscal, data contractului, termenul de depunere. Regula e în vigoare azi, cu link la actul oficial.
+4. **Cât?** Procentele, plafonul și la ce se aplică. Fără „deductibil 100%” și fără economii promise.
+5. **Ce acte rămân?** Fiecare sumă are contract, factură, extras sau dovadă de plată. Dacă lipsește ceva, se spune ce.
+6. **Contractul e firesc pentru o firmă?** Fără obligații inutile pentru sponsor. O clauză neobișnuită se întreabă contabila înainte,
+   chiar dacă pare corectă juridic (31 decembrie 2026: art. 4.8 și dovada depunerii, scoase din contractul 177).
+7. **Sumele se închid?** Perioada, moneda, cursul, comisioanele și soldul se potrivesc cu documentele (vezi „Cifre și bani”).
+8. **Se potrivește peste tot?** Pagina pentru firme, Întrebări frecvente, Donează, Transparență, contractul, EN și DE spun același lucru.
+9. **Trimite la contabil?** Unde depinde de situația firmei, textul spune să confirme cu contabilul ei.
+
+Ce nu se poate confirma dintr-un act oficial sau dintr-un document al asociației devine întrebare pentru contabilă și nu se publică până
+la răspuns. În descrierea PR-ului și în raportul către Alex: `Din perspectiva contabilului, verificat de Claude: puncte trecute, ce s-a
+corectat, ce rămâne de întrebat contabila`.
