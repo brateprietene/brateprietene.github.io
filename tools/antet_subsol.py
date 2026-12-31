@@ -45,7 +45,7 @@ PRINCIPAL_404 = '''<main id="continut" class="article" tabindex="-1">
       <p class="lead" data-i18n="nf.text">Adresa e greșită sau pagina a fost mutată. Poate cauți una dintre acestea:</p>
       <ul class="nf-list">
         <li><a href="cere-sprijin" data-i18n-link="cere-sprijin"><strong data-i18n="nav.patients">Pentru pacienți</strong><span data-i18n="nf.patients">Cum te putem ajuta dacă tu sau cineva drag aveți carcinom adenoid chistic (ACC)</span></a></li>
-        <li><a href="./#sustine" data-i18n-link="./#sustine"><strong data-i18n="foot.h.help">Cum poți ajuta</strong><span data-i18n="nf.help">Donații, 3,5% din impozit și sponsorizare</span></a></li>
+        <li><a href="./#sustine" data-i18n-link="./#sustine"><strong data-i18n="foot.h.help">Cum poți ajuta</strong><span data-i18n="nf.help">3,5% din impozit și sponsorizare pentru firme</span></a></li>
         <li><a href="articole/" data-i18n-link="articole/"><strong data-i18n="nav.articles">Articole</strong><span data-i18n="nf.articles">Informații despre sănătate, cu surse citate</span></a></li>
       </ul>
       <p><a href="./" data-i18n-link="./" data-i18n="nf.home">Mergi la prima pagină</a></p>

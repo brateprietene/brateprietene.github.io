@@ -256,13 +256,14 @@
     </details>`).join('');
   }
 
-  // Caseta de donație, inserată în text acolo unde apare [donatie]
+  // Caseta inserată în text acolo unde apare [donatie]. Din 1 ianuarie 2027 nu mai cheamă la donații: campania pentru Alex
+  // s-a încheiat, iar butonul duce la „Cum poți ajuta” (3,5% și sponsorizare). Vezi tools/STRANGERE-FONDURI.md.
   function casetaDonatie() {
     return `<aside class="cta-box">
       <h3>${esc(I.t('js.boxTitle'))}</h3>
       <p>${esc(I.t('js.boxText'))}</p>
       <div class="cta-actions">
-        <a class="btn donate" href="${esc(I.link('./#sustine'))}" data-track="click_donate">${esc(I.t('js.donate'))}</a>
+        <a class="btn donate" href="${esc(I.link('./#sustine'))}" data-track="click_donate">${esc(I.t('js.involve'))}</a>
         <button type="button" class="btn outline js-share">${esc(I.t('js.share'))}</button>
       </div>
     </aside>`;
@@ -294,33 +295,6 @@
     const vechi = btn.textContent;
     btn.textContent = I.t('js.copied');
     setTimeout(() => { btn.textContent = vechi; }, 2000);
-  }
-
-  // Butonul „Donează” care apare la derulare și dispare lângă casetele de donație
-  let plutitor = null;
-  function butonPlutitor() {
-    if (!plutitor) {
-      plutitor = document.createElement('a');
-      plutitor.className = 'float-donate';
-      plutitor.dataset.track = 'click_donate';
-      document.body.appendChild(plutitor);
-      const vizibile = new Set();
-      const actualizeaza = () => {
-        const departe = window.scrollY > 700;
-        plutitor.classList.toggle('show', departe && vizibile.size === 0);
-      };
-      plutitor._obs = new IntersectionObserver((ent) => {
-        ent.forEach((e) => { if (e.isIntersecting) vizibile.add(e.target); else vizibile.delete(e.target); });
-        actualizeaza();
-      });
-      window.addEventListener('scroll', actualizeaza, { passive: true });
-      plutitor._act = actualizeaza;
-    }
-    plutitor.href = I.link('./#sustine');
-    plutitor.textContent = I.t('js.donate');
-    plutitor._obs.disconnect();
-    document.querySelectorAll('.cta-box, .support-cta').forEach((x) => plutitor._obs.observe(x));
-    plutitor._act();
   }
 
   // Rezumatul poate avea linkuri markdown: în paginile proiectelor le afișăm, în carduri (care sunt deja linkuri) nu
@@ -384,7 +358,6 @@
       cuprins(el);
       if (window.UI) window.UI.reveal(el);
       el.querySelectorAll('.js-share').forEach((b) => b.addEventListener('click', () => distribuie(b, p.titlu)));
-      butonPlutitor();
       if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
     } catch (e) {
       console.error(e);

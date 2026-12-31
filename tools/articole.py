@@ -187,9 +187,6 @@ def pagini(articole, l, traduse):
     BAZA = SITE + ('/en' if l == 'en' else '')
     head, header, footer = sablon()
     header_rel, footer_rel = relativ(header), relativ(footer)
-    # butonul „Donează” fix, jos, pe telefon, ca pe prima pagină (Alex, 27 dec 2026): în antetul de telefon nu mai e
-    footer_rel = ('\n\n<aside class="donate-bara" aria-label="Donează" data-i18n-attr="aria-label:nav.donate"><a class="mobile-donate" href="../#sustine" data-i18n-link="../#sustine" data-i18n="nav.donate" data-track="click_donate">Donează</a></aside>'
-                  + footer_rel)
 
     def nota_lb(cale, tradus):
         # se vede doar când meniul e în altă limbă decât articolul (în română, textul e gol)

@@ -383,13 +383,38 @@ for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorte
     for _x in re.findall(r'\bBTRLRO[A-Z0-9]{2,5}\b', _t):
         if _x != _pl['swift']:
             e(f'{_f.name}: SWIFT necunoscut {_x}')
+# Strângerea de fonduri e în pauză (decizia asociației, în vigoare din 1 ianuarie 2027; revenirea: tools/STRANGERE-FONDURI.md).
+# Datele de plată rămân în content/plati.json, care nu se publică pe site (exclus în pages.yml), iar paginile publice nu mai au linkuri Stripe, IBAN-urile în euro și dolari
+# sau butoane „Donează”. IBAN-ul în lei rămâne doar acolo unde e contul sponsorizărilor și al Formularului 230.
+_IBAN_LEI_PERMIS = {'sponsorizare-firme.html', 'redirectioneaza-3-5.html', 'contract.js', 'i18n-en.js', 'i18n-de.js'}
+_publice = [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('assets/*.js')),
+            *[f for f in sorted(R.glob('content/*.json')) if f.name != 'plati.json']]  # plati.json nu ajunge pe site: pages.yml îl exclude
+if "--exclude='content/plati.json'" not in (R / '.github/workflows/pages.yml').read_text(encoding='utf-8'):
+    e('pages.yml: content/plati.json nu se publică pe site')
+for _f in _publice:
+    if _f.name.endswith('.min.js'):
+        continue
+    _t = _f.read_text(encoding='utf-8')
+    _fara = re.sub(r' |&nbsp;', '', _t)
+    if re.search(r'https://(?:donate|buy)\.stripe\.com/', _t):
+        e(f'{_f.relative_to(R)}: link de plată Stripe; donațiile directe sunt în pauză')
+    for _m in ('eur', 'usd'):
+        if _pl['iban'][_m] in _fara:
+            e(f'{_f.relative_to(R)}: IBAN-ul de donații în {_m}; donațiile directe sunt în pauză')
+    if _pl['iban']['ron'] in _fara and _f.name not in _IBAN_LEI_PERMIS:
+        e(f'{_f.relative_to(R)}: IBAN-ul în lei apare în afara paginilor de sponsorizare și 3,5%')
+    if _f.suffix == '.html' and re.search(r'data-i18n="(?:nav|foot)\.donate"|class="donate-bara"|class="mobile-donate"|>Donează<', _t):
+        e(f'{_f.relative_to(R)}: buton sau link „Donează”; donațiile directe sunt în pauză')
+for _f in ('sponsorizare-firme.html', 'assets/contract.js'):
+    if _pl['iban']['ron'] not in re.sub(r' |&nbsp;', '', (R / _f).read_text(encoding='utf-8')):
+        e(f'{_f}: lipsește IBAN-ul în lei pentru sponsorizări (content/plati.json)')
 _h = (R / 'index.html').read_text(encoding='utf-8')
-for _m, _u in _pl['stripe'].items():
-    if not re.search(r'data-cur="%s" href="%s"' % (_m, re.escape(_u)), _h):
-        e(f'index.html: butonul de card „{_m}” nu duce la linkul Stripe din content/plati.json')
-for _x in (*_pl['iban'].values(), _pl['cif'], _pl['swift']):
-    if f'data-copy="{_x}"' not in _h:
-        e(f'index.html: lipsește butonul de copiere pentru {_x}')
+_meniu = re.search(r'<nav class="main-nav".*?</nav>', _h, re.S).group(0)
+_ordine = [x for x in re.findall(r'data-i18n="(nav\.[a-z]+)"', _meniu)]
+if _ordine[:5] != ['nav.patients', 'nav.about', 'nav.transparency', 'nav.articles', 'nav.newsletter']:
+    e(f'index.html: meniul principal trebuie să fie Pentru pacienți · Despre noi · Transparență · Articole · Newsletter (acum: {_ordine})')
+if not re.search(r'<a href="newsletter"[^>]*data-i18n="nav\.newsletter"', _meniu):
+    e('index.html: „Newsletter” din meniu trebuie să ducă la /newsletter')
 
 
 def exista(cale):

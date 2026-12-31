@@ -3,6 +3,8 @@
 Un email pe lună, la începutul lunii, despre luna care tocmai s-a încheiat (decizia lui Alex, 19 dec 2026). Ciorna se pregătește pe 2, sau pe 3 când 2 cade luni, miercuri ori vineri (decizia lui Alex, 27 dec 2026). Excepție: prima ediție, pe 3 ianuarie 2027.
 Conținut: articolele publicate, noutățile asociației și proiectele, campaniile în curs, situația din raportul de transparență și, în ianuarie–mai, redirecționarea a 3,5% din impozit.
 
+Din 1 ianuarie 2027, donațiile directe sunt în pauză: newsletterul nu cheamă la donații (card, transfer) până nu se reia strângerea de fonduri (tools/STRANGERE-FONDURI.md).
+
 Pe Facebook și Instagram nu se publică raport lunar: raportul lunii apare numai pe pagina Transparență (decizia lui Alex, 29 dec 2026).
 
 Articolele apar cu poza lor, titlul, un singur enunț și linkul „Citește pe site”, niciodată cu tot textul (decizia lui Alex, 23 dec 2026). Primele 8 cu imagine, restul ca linkuri (`CU_POZA` în `tools/newsletter.py`). Pozele vin de pe site (`assets/articole/<slug>.jpg`), deci articolele trebuie să fie deja publicate.
