@@ -269,6 +269,7 @@
   'fb.how': 'Write to us at <a href="mailto:contact@brateprietene.ro?subject=Website%20feedback">contact@brateprietene.ro</a>. If you like, tell us on which page you found the problem.',
   'fb.button': 'Send us an email',
   'fb.privacy': 'Your message goes from your own email app directly to the association. The website does not collect or pass on any data. Details in the <a href="confidentialitate">privacy policy</a> (in Romanian).',
+  'tr.usdNote': 'The dollar equivalent (≈) is indicative, at the National Bank of Romania rate of {d}.',
   'tr.rates': 'National Bank of Romania exchange rates of',
   'footer.privacy': 'Privacy policy',
   'privacy.note': 'This privacy policy is available in Romanian. For questions in English, write to contact@brateprietene.ro.',
