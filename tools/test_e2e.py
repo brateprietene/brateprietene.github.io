@@ -708,12 +708,12 @@ def contract_177(b):
             if el.count() and el.first.is_visible():
                 el.first.fill(v)
         if varianta == 'f177':
-            ok('177: data plății și pasul cu transferul sunt ascunse', not p.is_visible('[name="data_plata"]') and not p.is_visible('[data-i18n="co.s4text"]') and p.is_visible('[data-i18n="co.b2text"]'))
+            ok('177: data plății și pasul cu transferul sunt ascunse', not p.is_visible('[name="data_plata"]') and not p.is_visible('[data-i18n="cf.s4AT"]') and p.is_visible('[data-i18n="cf.s4BT"]'))
             p.click('#gen-contract')
             ok('177: fără anul fiscal, contractul nu se generează', p.get_attribute('[name="an_fiscal"]', 'aria-invalid') == 'true')
             p.fill('[name="an_fiscal"]', '2026')
         else:
-            ok('transfer: anul fiscal și pașii 177 sunt ascunși', not p.is_visible('[name="an_fiscal"]') and not p.is_visible('[data-i18n="co.b2text"]') and p.is_visible('[data-i18n="co.s4text"]'))
+            ok('transfer: anul fiscal și pașii 177 sunt ascunși', not p.is_visible('[name="an_fiscal"]') and not p.is_visible('[data-i18n="cf.s4BT"]') and p.is_visible('[data-i18n="cf.s4AT"]'))
         with p.expect_download(timeout=30000) as dl:
             p.click('#gen-contract')
         texte[varianta] = ' '.join(' '.join(pg.extract_text() or '' for pg in pypdf.PdfReader(dl.value.path()).pages).split())

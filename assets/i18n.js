@@ -106,7 +106,6 @@
       'tr.asof': 'Situația conturilor la',
       'tr.corrected': 'corectat la',
       'tr.checked': 'verificat la',
-      'co.accountant': 'Dacă și cât puteți deduce depinde de situația firmei: confirmați cu contabilul firmei.',
       'trs.asof': 'Situația la',
       'trs.total': 'total strâns de asociație',
       'trs.pAlex': 'Alex',

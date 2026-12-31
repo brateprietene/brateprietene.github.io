@@ -388,7 +388,7 @@ for _f in [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorte
 # sau butoane „Donează”. IBAN-ul în lei rămâne doar acolo unde e contul sponsorizărilor și al Formularului 230.
 _IBAN_LEI_PERMIS = {'sponsorizare-firme.html', 'redirectioneaza-3-5.html', 'contract.js', 'i18n-en.js', 'i18n-de.js'}
 _publice = [*sorted(R.glob('*.html')), *sorted(R.glob('articole/*.html')), *sorted(R.glob('assets/*.js')),
-            *[f for f in sorted(R.glob('content/*.json')) if f.name != 'plati.json']]
+            *[f for f in sorted(R.glob('content/*.json')) if f.name != 'plati.json']]  # plati.json nu ajunge pe site: pages.yml îl exclude
 if "--exclude='content/plati.json'" not in (R / '.github/workflows/pages.yml').read_text(encoding='utf-8'):
     e('pages.yml: content/plati.json nu se publică pe site')
 for _f in _publice:
