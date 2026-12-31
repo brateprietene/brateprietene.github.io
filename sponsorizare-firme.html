@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/source-sans-3-ro-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-ro-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lora-ro-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=202612310827">
-<link rel="stylesheet" href="assets/site.css?v=202612310827">
+<link rel="stylesheet" href="assets/fonts.css?v=202612310910">
+<link rel="stylesheet" href="assets/site.css?v=202612310910">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://d568a95a.sibforms.com; worker-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
@@ -58,54 +58,60 @@
   <section class="companies article-companies" id="companii">
     <div class="wrap">
       <h1 data-i18n="co.title">Sponsorizare pentru firme</h1>
-      <p class="lead" data-i18n="co.lead">Firmele pot susține asociația printr-un contract de sponsorizare. Asociația este înscrisă în Registrul entităților pentru care se acordă deduceri fiscale.</p>
-      <p class="co-fac-t" data-i18n="co.fac">Orice firmă poate sponsoriza. Facilitatea fiscală diferă:</p>
-      <ul class="co-fac">
-        <li data-i18n="co.facA"><strong>Plătește impozit pe profit:</strong> scade sponsorizarea din impozit, până la 20% din impozit și cel mult 0,75% din cifra de afaceri.</li>
-        <li data-i18n="co.facB"><strong>Este microîntreprindere:</strong> poate sponsoriza, dar din 2024 nu mai scade suma din impozit.</li>
-        <li data-i18n="co.facC"><strong>Nu are profit sau nu datorează impozit pe profit:</strong> poate sponsoriza, dar nu are din ce impozit să scadă suma în acel an.</li>
-      </ul>
+      <p class="lead" data-i18n="cf.lead">Orice firmă ne poate susține printr-un contract de sponsorizare. Contractul îl generați chiar pe această pagină. Aflați mai jos ce să alegeți și ce aveți de făcut, pas cu pas.</p>
+
+      <h2 class="co-h" data-i18n="cf.h1">Ce trebuie să știți</h2>
+      <dl class="co-bine">
+        <div><dt data-i18n="cf.a">Ce câștigă firma</dt><dd data-i18n="cf.aT">Dacă firma plătește <strong>impozit pe profit</strong>, scade sponsorizarea din acest impozit, în anumite limite. Banii care ar fi mers la stat ajung la asociație.</dd></div>
+        <div><dt data-i18n="cf.b">Cine nu are acest avantaj</dt><dd data-i18n="cf.bT">Microîntreprinderile (din 2024) și firmele care nu au impozit pe profit de plată în acel an. Și ele pot sponsoriza, dar suma nu li se scade din impozit.</dd></div>
+        <div><dt data-i18n="cf.c">Cât se poate scădea</dt><dd><p data-i18n="cf.cT">Cea mai mică dintre două sume: 20% din impozitul pe profit sau 0,75% din cifra de afaceri. Limita e una pe an, pentru toate sponsorizările firmei.</p><p class="co-ex" data-i18n="cf.cE">Exemplu: la o cifră de afaceri de 1.000.000 lei și un impozit pe profit de 10.000 lei, cele două sume sunt 7.500 și 2.000 lei. Se pot scădea cel mult 2.000 lei.</p></dd></div>
+        <div><dt data-i18n="cf.d">Pe cine întrebați</dt><dd data-i18n="cf.dT">Contabilul firmei. El știe ce impozit plătește firma și cât poate scădea. Vorbiți cu el înainte de a semna.</dd></div>
+      </dl>
 
       <fieldset class="co-choice" id="co-choice">
-        <legend data-i18n="co.choose">Alegeți cum vreți să sponsorizați</legend>
+        <legend data-i18n="cf.h2">Alegeți tipul de sponsorizare</legend>
         <label class="co-opt">
           <input type="radio" name="co-varianta" value="transfer">
           <span class="co-opt-body">
-            <span class="co-opt-title" data-i18n="co.optA">Transfer bancar direct</span>
-            <span class="co-opt-desc" data-i18n="co.optAdesc">Firma virează suma în contul asociației, oricând în cursul anului. Suma se scade din impozitul pe profit, prin declarația anuală (formularul 101).</span>
+            <span class="co-opt-title" data-i18n="cf.oA">Transfer bancar direct</span>
+            <span class="co-opt-desc" data-i18n="cf.oAd">Firma plătește suma din contul ei.</span>
+            <span class="co-opt-rand" data-i18n="cf.oAw"><b>Pentru cine:</b> orice firmă</span>
+            <span class="co-opt-rand" data-i18n="cf.oAt"><b>Când:</b> oricând în cursul anului</span>
           </span>
         </label>
         <label class="co-opt">
           <input type="radio" name="co-varianta" value="f177">
           <span class="co-opt-body">
-            <span class="co-opt-title" data-i18n="co.optB">Redirecționare prin Formularul 177</span>
-            <span class="co-opt-desc" data-i18n="co.optBdesc">Fără plată din contul firmei: după încheierea anului fiscal, ANAF virează asociației o parte din impozitul pe profit datorat, în limitele prevăzute de lege. Suma exactă o calculează contabilul firmei.</span>
+            <span class="co-opt-title" data-i18n="cf.oB">Redirecționare prin Formularul 177</span>
+            <span class="co-opt-desc" data-i18n="cf.oBd">Firma nu plătește în plus: ANAF ne trimite o parte din impozitul ei pe profit.</span>
+            <span class="co-opt-rand" data-i18n="cf.oBw"><b>Pentru cine:</b> firme care plătesc impozit pe profit</span>
+            <span class="co-opt-rand" data-i18n="cf.oBt"><b>Când:</b> după încheierea anului, de regulă până pe 25 iunie</span>
           </span>
         </label>
       </fieldset>
-      <p class="fine" data-i18n="co.registry">Puteți verifica înscrierea asociației (CIF 54572354) în registrul public de pe <a href="https://www.anaf.ro/portal/servicii-online/cele-mai-utilizate-servicii/informatii-despre-operatorii-economici" target="_blank" rel="noopener">anaf.ro</a>, căutând după CIF.</p>
-        <p class="fine" data-i18n="co.accountant">Dacă și cât puteți deduce depinde de situația firmei: confirmați cu contabilul firmei. Surse: <a href="https://static.anaf.ro/static/10/Cluj/cj_imp_micro_20dec2024.pdf" target="_blank" rel="noopener">ANAF, microîntreprinderile</a>; <a href="https://static.anaf.ro/static/10/Anaf/legislatie/L_296_2023.pdf" target="_blank" rel="noopener">Legea 296/2023, art. 18^1 alin. (10) și (11), impozitul minim</a>.</p>
-        <p class="fine co-one" data-i18n="co.oneOption">Pentru aceeași sumă se alege o singură variantă.</p>
-
-      <section class="co-info" id="formular-177" aria-labelledby="co-info-t">
-        <h2 id="co-info-t" data-i18n="co.i177.h">Formularul 177: cine, când și cât</h2>
-        <p data-i18n="co.i177.lead">Firma nu plătește în plus: o parte din impozitul pe profit pe care îl datorează ajunge la asociație.</p>
-        <p data-i18n="co.i177.ask"><strong>Înainte de a semna, vorbiți cu contabilul firmei:</strong> el știe dacă firma poate redirecționa, ce sumă și până când.</p>
-        <details><summary data-i18n="co.i177.who">Cine poate redirecționa?</summary><p data-i18n="co.i177.whoT">Firmele care plătesc impozit pe profit și datorează impozit pentru anul respectiv.</p></details>
-        <details><summary data-i18n="co.i177.not">Cine nu poate?</summary><p data-i18n="co.i177.notT">Microîntreprinderile: din 2024 nu mai au facilități pentru sponsorizare. Pentru 2026, nici firmele care datorează impozitul minim pe cifra de afaceri; ele pot scădea doar sponsorizarea făcută prin transfer direct. Nici firmele care nu au plătit integral impozitul pe profit pentru anul respectiv, de exemplu când e eșalonat la plată.</p></details>
-        <details><summary data-i18n="co.i177.when">Când se face?</summary><p data-i18n="co.i177.whenT">După încheierea anului fiscal, pentru impozitul pe anul anterior. Pentru 2026: contractul se semnează în 2027, iar formularul se depune până la 25 iunie 2027. Firmele cu alt an fiscal pot avea alt termen.</p></details>
-        <details><summary data-i18n="co.i177.max">Cât se poate redirecționa?</summary><p data-i18n="co.i177.maxT">Cel mult 20% din impozitul pe profit, dar nu peste 0,75% din cifra de afaceri. Din această limită se scad sponsorizările deja făcute pentru același an și sumele reportate.</p></details>
-        <details><summary data-i18n="co.i177.pfq">Ce pot face persoanele fizice?</summary><p data-i18n="co.i177.pf">Persoanele fizice nu folosesc Formularul 177. Ele pot redirecționa 3,5% din impozitul pe venit <a href="redirectioneaza-3-5" data-i18n-link="redirectioneaza-3-5">prin Formularul 230</a>.</p></details>
-        <p class="fine" data-i18n="co.i177.src">Surse: <a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_3562_2024.pdf" target="_blank" rel="noopener">procedura ANAF pentru Formularul 177</a>, <a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_773_2026.pdf" target="_blank" rel="noopener">modificarea ei din 2026</a> și <a href="https://static.anaf.ro/static/10/Anaf/legislatie/OUG_8_2026.pdf" target="_blank" rel="noopener">OUG 8/2026, termenul de 25 iunie</a>. Informații generale, verificate la 31 decembrie 2026.</p>
-      </section>
+      <p class="fine co-one" data-i18n="cf.one">Pentru aceeași sumă alegeți un singur tip.</p>
 
       <form class="sponsor" id="sponsor-form" hidden>
+        <section class="co-info" data-doar="transfer" hidden>
+          <h2 data-i18n="cf.hA">Transfer bancar direct, pe înțelesul tuturor</h2>
+          <details><summary data-i18n="cf.q1">Cine poate?</summary><p data-i18n="cf.A1">Orice firmă, inclusiv microîntreprinderile și firmele fără profit.</p></details>
+          <details><summary data-i18n="cf.q2">Când se face?</summary><p data-i18n="cf.A2">Oricând. Suma se scade din impozitul anului în care faceți sponsorizarea: ce sponsorizați în 2027 se scade din impozitul pe 2027.</p></details>
+          <details><summary data-i18n="cf.q3">Ce sumă?</summary><p data-i18n="cf.A3">Suma o alegeți dumneavoastră. Ce trece de limita de mai sus nu se scade din impozit.</p></details>
+          <details><summary data-i18n="cf.q4">Cum ajung banii la asociație?</summary><p data-i18n="cf.A4">Firma virează suma în contul din contract. Dacă plătește impozit pe profit, contabilul trece apoi sponsorizarea în declarația anuală (formularul 101).</p></details>
+        </section>
+        <section class="co-info" data-doar="f177" hidden>
+          <h2 data-i18n="cf.hB">Formularul 177, pe înțelesul tuturor</h2>
+          <details><summary data-i18n="cf.q1">Cine poate?</summary><p data-i18n="cf.B1">Firmele care plătesc impozit pe profit și îl achită integral pentru anul respectiv. Cât timp nu e plătit integral, de exemplu pentru că e eșalonat, ANAF respinge cererea. Pentru anul 2026, nu pot folosi formularul nici firmele care datorează impozitul minim pe cifra de afaceri (doar firme foarte mari). Cine nu poate folosi Formularul 177 poate alege transferul direct.</p></details>
+          <details><summary data-i18n="cf.q2">Când se face?</summary><p data-i18n="cf.B2">După încheierea anului, pentru impozitul pe acel an. De exemplu, pentru 2026: semnați contractul în 2027 și depuneți formularul până la 25 iunie 2027. Dacă anul fiscal al firmei nu e cel calendaristic, termenul poate fi altul.</p></details>
+          <details><summary data-i18n="cf.q3">Ce sumă?</summary><p data-i18n="cf.B3">Partea din limita de mai sus pe care firma nu a folosit-o deja prin alte sponsorizări pentru același an sau prin sume reportate din anii trecuți. O calculează contabilul.</p></details>
+          <details><summary data-i18n="cf.q4">Cum ajung banii la asociație?</summary><p data-i18n="cf.B4">Contabilul depune Formularul 177 online, în Spațiul Privat Virtual (contul firmei la ANAF). ANAF verifică cererea și ne virează suma. Firma nu face niciun transfer.</p></details>
+        </section>
+        <h2 class="co-h" data-i18n="cf.h3">Faceți contractul</h2>
         <ol class="steps">
           <li class="step">
             <span class="num">1</span>
             <div class="body">
-              <h2 data-i18n="co.s1">Completează datele firmei și descarcă contractul</h2>
-              <p class="fine" data-doar="f177" hidden data-i18n="co.b1text">Contractul prevede plata prin Formularul 177. Se încheie în anul următor celui pentru care se redirecționează impozitul: de exemplu, pentru impozitul pe 2026, în 2027. Suma o calculează contabilul firmei.</p>
+              <h3 data-i18n="cf.s1">Completați datele și descărcați contractul</h3>
               <div class="fields">
                 <label class="wide"><span data-i18n="f.firma">Denumirea firmei</span><input name="firma" required autocomplete="organization"></label>
                 <label class="wide"><span data-i18n="f.sediu">Sediul social</span><input name="sediu" required placeholder="Strada, număr, localitate, județ" data-i18n-attr="placeholder:f.sediu.ph"></label>
@@ -116,7 +122,7 @@
                 <label><span data-i18n="f.reprezentant">Reprezentant legal</span><input name="reprezentant" required placeholder="Nume și prenume" data-i18n-attr="placeholder:f.reprezentant.ph"></label>
                 <label><span data-i18n="f.calitate">Funcția</span><input name="calitate" required placeholder="Administrator"></label>
                 <label><span data-i18n="f.suma">Suma (lei)</span><input name="suma" type="number" min="1" step="0.01" required inputmode="decimal"></label>
-                <label data-doar="f177" hidden><span data-i18n="f.an_fiscal">Anul fiscal al impozitului redirecționat</span><input name="an_fiscal" type="number" min="2025" max="2100" step="1" required disabled inputmode="numeric" placeholder="2026"></label>
+                <label data-doar="f177" hidden><span data-i18n="f.an_fiscal">Anul pentru care redirecționați impozitul</span><input name="an_fiscal" type="number" min="2025" max="2100" step="1" required disabled inputmode="numeric" placeholder="2026"></label>
                 <label data-doar="transfer"><span data-i18n="f.data_plata">Plata până la data de <span class="opt">(opțional)</span></span><input name="data_plata" type="date"></label>
                 <label><span data-i18n="f.contact">Persoana de contact</span><input name="contact" required autocomplete="name"></label>
                 <label><span data-i18n="f.email">Email (aici primiți contractul semnat)</span><input name="email" type="email" required autocomplete="email"></label>
@@ -133,8 +139,8 @@
           <li class="step">
             <span class="num">2</span>
             <div class="body">
-              <h2 data-i18n="co.s2">Trimite contractul semnat</h2>
-              <p data-i18n="co.s2text">Butonul deschide aplicația de email cu destinatarul, subiectul și datele firmei deja completate. Atașați contractul semnat și trimiteți emailul.</p>
+              <h3 data-i18n="cf.s2">Semnați și trimiteți contractul</h3>
+              <p data-i18n="cf.s2T">Butonul deschide emailul, cu datele deja completate. Atașați contractul semnat și apăsați Trimite.</p>
               <button type="submit" class="btn" id="send-contract" data-i18n="co.send">Trimite contractul pentru semnare</button>
               <p class="status" id="send-status" role="status"></p>
               <p class="fine"><span data-i18n="co.s2fine">Dacă nu se deschide nicio aplicație de email, trimiteți contractul semnat la <a href="mailto:contact@brateprietene.ro">contact@brateprietene.ro</a>.</span> <button type="button" class="copy" data-copy="contact@brateprietene.ro" data-i18n="co.copyMail">Copiază adresa</button></p>
@@ -143,37 +149,29 @@
           <li class="step assoc">
             <span class="num">3</span>
             <div class="body">
-              <span class="badge" data-i18n="co.s3badge">Pasul asociației</span>
-              <h2 data-i18n="co.s3">Primiți contractul semnat de asociație</h2>
-              <p data-i18n="co.s3text">Asociația semnează contractul și vi-l trimite înapoi pe adresa de email din formular.</p>
-              <p class="warn" data-doar="transfer" data-i18n="co.s3warn">Virați suma numai după ce primiți contractul semnat de ambele părți.</p>
+              <h3 data-i18n="cf.s3">Primiți contractul semnat de asociație</h3>
+              <p data-i18n="cf.s3T">Vi-l trimitem la adresa de email din formular. Așteptați-l înainte de pasul 4.</p>
             </div>
           </li>
           <li class="step" data-doar="transfer">
             <span class="num">4</span>
             <div class="body">
-              <h2 data-i18n="co.s4">Virează suma</h2>
-              <p data-i18n="co.s4text">Virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania. Suma se scade din impozitul pe profit, în limitele legale, prin declarația anuală de impozit pe profit (formularul 101).</p>
+              <h3 data-i18n="cf.s4A">Virați suma</h3>
+              <p data-i18n="cf.s4AT">Virați suma în contul din contract: IBAN RO03 BTRL RONC RT0D E838 3501, Banca Transilvania. Dați contabilului contractul și dovada plății.</p>
             </div>
           </li>
           <li class="step" data-doar="f177" hidden>
             <span class="num">4</span>
             <div class="body">
-              <h2 data-i18n="co.b2">Depuneți Formularul 177 în SPV</h2>
-              <p data-i18n="co.b2text">După ce contractul e semnat de ambele părți, depuneți Formularul 177 în Spațiul Privat Virtual, până la termenul declarației anuale de impozit pe profit (de regulă 25 iunie).</p>
-            </div>
-          </li>
-          <li class="step assoc" data-doar="f177" hidden>
-            <span class="num">5</span>
-            <div class="body">
-              <span class="badge" data-i18n="co.b3badge">Pasul ANAF</span>
-              <h2 data-i18n="co.b3">ANAF virează suma asociației</h2>
-              <p data-i18n="co.b3text">ANAF virează suma în contul asociației dacă impozitul pe profit al firmei este plătit. Varianta nu se aplică firmelor care datorează impozitul minim pe cifra de afaceri. Ele pot scădea însă, în limitele legii, sponsorizarea făcută prin transfer direct.</p>
+              <h3 data-i18n="cf.s4B">Depuneți Formularul 177</h3>
+              <p data-i18n="cf.s4BT">Dați contabilului contractul: în el sunt numărul, data, suma, CIF-ul și IBAN-ul asociației, cerute în formular. El îl depune, iar ANAF ne virează suma.</p>
             </div>
           </li>
         </ol>
         <p class="fine" data-i18n="co.privacy">Datele introduse rămân pe dispozitivul dumneavoastră: contractul se generează în browser, iar emailul îl trimiteți chiar dumneavoastră.</p>
       </form>
+      <details class="co-surse"><summary data-i18n="cf.src">Surse și verificare</summary><p data-i18n="cf.reg">Scăderea din impozit cere ca asociația să fie înscrisă în Registrul entităților pentru care se acordă deduceri fiscale. Suntem înscriși. Puteți verifica pe <a href="https://www.anaf.ro/portal/servicii-online/cele-mai-utilizate-servicii/informatii-despre-operatorii-economici" target="_blank" rel="noopener">anaf.ro</a>, după CIF-ul 54572354.</p><p data-i18n="cf.srcT">Surse oficiale: <a href="https://static.anaf.ro/static/10/Brasov/Brasov/sponsorizare_2022.pdf" target="_blank" rel="noopener">limitele de 20% și 0,75%</a> (Codul fiscal, art. 25 alin. (4) lit. i); <a href="https://static.anaf.ro/static/10/Cluj/cj_imp_micro_20dec2024.pdf" target="_blank" rel="noopener">microîntreprinderile</a>; <a href="https://static.anaf.ro/static/10/Anaf/legislatie/L_296_2023.pdf" target="_blank" rel="noopener">impozitul minim pe cifra de afaceri</a> (Legea 296/2023); <a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_3562_2024.pdf" target="_blank" rel="noopener">procedura Formularului 177</a> și <a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_773_2026.pdf" target="_blank" rel="noopener">modificarea ei din 2026</a>; <a href="https://static.anaf.ro/static/10/Anaf/legislatie/OUG_8_2026.pdf" target="_blank" rel="noopener">termenul de 25 iunie</a> (OUG 8/2026). Informații generale, verificate la 31 decembrie 2026.</p></details>
+      <p class="fine" data-i18n="cf.pf">Nu reprezentați o firmă? Ca persoană fizică, puteți redirecționa 3,5% din impozitul pe venit <a href="redirectioneaza-3-5" data-i18n-link="redirectioneaza-3-5">prin Formularul 230</a>.</p>
     </div>
   </section>
 
@@ -224,10 +222,10 @@
     <p class="foot-legal"><a href="confidentialitate" data-i18n-link="confidentialitate" data-i18n="footer.privacy">Politica de confidențialitate</a> <a href="disclaimer" data-i18n-link="disclaimer" data-i18n="footer.disclaimer">Termeni și condiții</a> <a href="feedback" data-i18n-link="feedback" data-i18n="footer.feedback">Feedback</a></p></div>
 </footer>
 
-<script src="assets/i18n.js?v=202612310827"></script>
-<script src="assets/ui.js?v=202612310827"></script>
-<script src="assets/transfer.js?v=202612310827"></script>
-<script src="assets/contract.js?v=202612310827" defer></script>
-<script src="assets/sponsor.js?v=202612310827" defer></script>
+<script src="assets/i18n.js?v=202612310910"></script>
+<script src="assets/ui.js?v=202612310910"></script>
+<script src="assets/transfer.js?v=202612310910"></script>
+<script src="assets/contract.js?v=202612310910" defer></script>
+<script src="assets/sponsor.js?v=202612310910" defer></script>
 </body>
 </html>
