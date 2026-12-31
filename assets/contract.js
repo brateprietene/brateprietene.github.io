@@ -15,6 +15,8 @@
   // Versiunea modelului de contract. Schimb-o la orice modificare a clauzelor de mai jos.
   const MODEL = 'v2026.12-3';
   // Varianta cu plata prin Formularul 177: diferă numai art. 2.1, ultima frază din 4.1 și art. 4.8.
+  // Surse (citite la 31 dec 2026): formularul https://static.anaf.ro/static/10/Anaf/formulare/177_A2_OPANAF_3562_2024.pdf
+  // și virarea către beneficiar, condițiile și respingerea https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_773_2026.pdf
   const MODEL_177 = 'v2027.01-F177-1';
 
   const val = (x) => {
@@ -49,7 +51,7 @@
       P(['1.2. ', [ASOC.nume, true], `, persoană juridică cu scop nepatrimonial, cu sediul în ${ASOC.sediu}, cod fiscal ${ASOC.cf}, cont IBAN ${ASOC.iban} deschis la ${ASOC.banca}, reprezentată legal prin `, [ASOC.reprezentant, true], ' în calitate de președinte, denumită în continuare ', ['BENEFICIAR', true], '.']),
 
       H('Articolul 2 - Obiectul contractului'),
-      P([f177 ? `2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează prin redirecționarea impozitului pe profit datorat de sponsor pentru anul fiscal ${val(f.an_fiscal)}, pe baza Formularului 177 „Cerere privind redirecționarea impozitului pe profit”, depus de sponsor. Suma se virează de organul fiscal în contul beneficiarului indicat la art. 1.2.`
+      P([f177 ? `2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează prin redirecționarea impozitului pe profit datorat de sponsor pentru anul fiscal ${val(f.an_fiscal)}, pe baza Formularului 177 „Cerere privind redirecționarea impozitului pe profit”, depus de sponsor, potrivit art. 42 alin. (4) din Legea nr. 227/2015 privind Codul fiscal și procedurii aprobate prin Ordinul președintelui ANAF nr. 3562/2024, cu modificările ulterioare. Suma se virează în contul beneficiarului indicat la art. 1.2, în condițiile acestei proceduri.`
         : `2.1. Obiectul contractului constă în sponsorizarea în lei a beneficiarului de către sponsor. Valoarea contractului este de ${suma(f.suma)} RON. Plata se efectuează în lei, în contul indicat de către beneficiar, prin ordin de plată, până la data de ${data(f.data_plata)}.`]),
       P(['2.2. Contractul se încheie în conformitate cu prevederile Legii nr. 32/1994 și are ca scop susținerea activității desfășurate de beneficiar.']),
       P(['2.3. Domeniul de activitate al beneficiarului: social-umanitar.']),
