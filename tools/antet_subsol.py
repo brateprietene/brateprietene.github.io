@@ -12,9 +12,10 @@ import pathlib, re, sys
 RAD = pathlib.Path(__file__).resolve().parent.parent
 ANTET = re.compile(r'<header>.*?</header>', re.S)
 SUBSOL = re.compile(r'<footer id="contact">.*?</footer>', re.S)
-# pagina curentă în meniu; „true” = secțiunea din care face parte pagina
-CURENT = {'cere-sprijin': ('cere-sprijin', 'page'), 'acc': ('cere-sprijin', 'true'), 'resurse': ('cere-sprijin', 'true'),
+# pagina curentă în meniu
+CURENT = {'cere-sprijin': ('cere-sprijin', 'page'), 'acc': ('acc', 'page'), 'resurse': ('resurse', 'page'),
           'despre-noi': ('despre-noi', 'page'), 'transparenta': ('transparenta', 'page')}
+PACIENTI = ('cere-sprijin', 'acc', 'resurse')  # paginile din lista „Pentru pacienți”
 # starea ANAF din subsol o scrie tools/anaf.py în fiecare pagină; aici se păstrează cea din index.html
 
 
@@ -25,6 +26,8 @@ def antet(sursa, pagina):
         vechi = f'<a href="{link}" data-i18n-link="{link}"'
         assert a.count(vechi) == 1, f'{link}: nu e o singură dată în meniu'
         a = a.replace(vechi, f'{vechi} aria-current="{fel}"')
+    if pagina in PACIENTI:
+        a = a.replace('class="nav-grup"', 'class="nav-grup activ"')
     return a
 
 

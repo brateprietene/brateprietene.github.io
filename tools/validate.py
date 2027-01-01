@@ -449,6 +449,19 @@ for f in _pagini:
         if not exista(cale):
             e(f'{f.relative_to(R)}: linkul „{val}” ({atr}) nu duce la niciun fișier')
 
+# ---------- căutarea: textele sunt la zi (tools/cautare.py) ----------
+for l in ('ro', 'en', 'de'):
+    cx = json.loads((R / f'content/cautare-{l}.json').read_text(encoding='utf-8'))
+    art = [a for a in json.loads((R / 'content/articole.json').read_text(encoding='utf-8'))]
+    if l != 'ro':
+        trad = json.loads((R / 'content/articole-en.json').read_text(encoding='utf-8'))
+        art = [a for a in art if a['slug'] in trad]
+    if {x['url'] for x in cx if x['tip'] == 'articol'} != {'/articole/' + a['slug'] for a in art}:
+        e(f'content/cautare-{l}.json: articolele nu sunt la zi. Rulați python3 tools/pregateste.py')
+    lk = json.loads((R / 'content/linkuri.json').read_text(encoding='utf-8'))[l]['linkuri']
+    if {(x['url'], x['titlu'], x['rezumat']) for x in cx if x['tip'] == 'resursa'} != {(x['url'], x['titlu'], x['descriere']) for x in lk}:
+        e(f'content/cautare-{l}.json: resursele nu sunt la zi. Rulați python3 tools/pregateste.py')
+
 # ---------- CSP: fiecare script inline are hash-ul în politica paginii ----------
 import subprocess
 r = subprocess.run([sys.executable, str(R / 'tools/csp.py'), '--check'], capture_output=True, text=True)
