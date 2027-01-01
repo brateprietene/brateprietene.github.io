@@ -300,11 +300,11 @@ def sari_la_continut(b):
 
 @test
 def resurse(b):
-    """Resurse: două grupuri, în fiecare limbă"""
+    """Resurse: cinci grupuri, în fiecare limbă"""
     ctx2, p2, er2, _ = pagina_noua(b)
     for limba in ('ro', 'en', 'de'):
         p2.goto(f'{BAZA}/resurse?lang={limba}'); gata(p2)
-        ok(f'{limba.upper()} /resurse: două grupuri, 9 resurse', p2.locator('#linkuri-lista h2').count() == 2 and p2.locator('#linkuri-lista li').count() == 9)
+        ok(f'{limba.upper()} /resurse: cinci grupuri, 22 de resurse', p2.locator('#linkuri-lista h2').count() == 5 and p2.locator('#linkuri-lista li').count() == 22)
 
 
 @test

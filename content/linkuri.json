@@ -2,6 +2,9 @@
   "ro": {
     "grupuri": {
       "acc": "ACC, studii clinice și tratament",
+      "cnas": "Ghiduri oficiale pe tipuri de cancer (CNAS)",
+      "drepturi": "Drepturi și acte",
+      "medicamente": "Medicamente, studii și medici în România",
       "ro": "Sprijin pentru pacienți în România"
     },
     "linkuri": [
@@ -58,12 +61,93 @@
         "url": "https://deprehub.ro/obtine-suport/helpline/",
         "descriere": "0374 456 420: linie gratuită, confidențială și non-stop pentru adulți. Pentru urgențe, sunați la 112.",
         "grup": "ro"
+      },
+      {
+        "titlu": "Cancerul de sân: traseul pacientei",
+        "url": "https://cnas.ro/wp-content/uploads/2026/10/Traseul_pacientei_cancer_de_san.pdf",
+        "descriere": "Ghid CNAS, pas cu pas: de la medicul de familie la diagnostic, tratament și recuperare, cu ce plătește asigurarea de sănătate și ce drepturi au persoanele neasigurate. PDF.",
+        "grup": "cnas"
+      },
+      {
+        "titlu": "Cancerul pulmonar: ghidul pacientului",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Ghidul_pacientului_Cancerul_pulmonar.pdf",
+        "descriere": "Ghid CNAS: primele semne, investigațiile, tratamentul prin Programul Național de Oncologie, controalele și sprijinul psihologic pentru pacienți și cei care îi îngrijesc. PDF.",
+        "grup": "cnas"
+      },
+      {
+        "titlu": "Cancerul ovarian: traseul pacientei",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Traseul_pacientei_cancer_ovarian.pdf",
+        "descriere": "Ghid CNAS: semnele de alarmă, investigațiile, testarea genetică, tratamentul și monitorizarea, inclusiv pentru persoanele neasigurate. PDF.",
+        "grup": "cnas"
+      },
+      {
+        "titlu": "Cancerul de col uterin: traseul pacientei",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Traseul_pacientei_cancer_col_uterin.pdf",
+        "descriere": "Ghid CNAS: vaccinarea HPV, screeningul, semnele de alarmă, diagnosticul, tratamentul și recuperarea, inclusiv pentru persoanele neasigurate. PDF.",
+        "grup": "cnas"
+      },
+      {
+        "titlu": "Ghidul asiguratului (CNAS)",
+        "url": "https://cnas.ro/wp-content/uploads/2025/01/Ghidul-asiguratului-ed-3-pt-site.pdf",
+        "descriere": "Cine este asigurat, ce servicii se decontează, medicamente compensate, concediu medical și tratament în alte țări din UE. Ediția din ianuarie 2025: unele reguli s-au putut schimba, deci confirmați la casa de asigurări. PDF.",
+        "grup": "drepturi"
+      },
+      {
+        "titlu": "Pensia de invaliditate",
+        "url": "https://www.cnpp.ro/pensia-de-invaliditate",
+        "descriere": "Casa Națională de Pensii Publice: cine are dreptul, ce acte sunt necesare, cum se face evaluarea medicală și formularele.",
+        "grup": "drepturi"
+      },
+      {
+        "titlu": "Certificatul de handicap",
+        "url": "https://anpd.gov.ro/web/dizabilitate/evaluarea-in-grad-de-handicap/",
+        "descriere": "Autoritatea pentru persoanele cu dizabilități: ce conține dosarul, unde se depune (DGASPC sau primărie), cât durează evaluarea și cum se face contestația.",
+        "grup": "drepturi"
+      },
+      {
+        "titlu": "Tratament în străinătate aprobat de Ministerul Sănătății",
+        "url": "https://www.dspcluj.ro/page/tratamente-in-strainatate",
+        "descriere": "Pentru boli care nu pot fi tratate în țară: condițiile și actele pentru dosar. Pagina este a DSP Cluj, pentru cei cu domiciliul în județ; din alte județe, adresați-vă DSP-ului de acolo.",
+        "grup": "drepturi"
+      },
+      {
+        "titlu": "Nu găsiți un medicament?",
+        "url": "https://www.anm.ro/medicamente-de-uz-uman/informeaza-despre-lipsa-unui-medicament/",
+        "descriere": "Pagina prin care puteți anunța Agenția Națională a Medicamentului că un medicament lipsește. Vorbiți și cu medicul sau farmacistul, ca să nu întrerupeți tratamentul.",
+        "grup": "medicamente"
+      },
+      {
+        "titlu": "Raportarea unei reacții adverse",
+        "url": "https://adr.anm.ro/",
+        "descriere": "Formularul Agenției Naționale a Medicamentului, deschis și pacienților. Raportarea nu înlocuiește medicul: spuneți-i despre reacție, iar în urgențe sunați la 112.",
+        "grup": "medicamente"
+      },
+      {
+        "titlu": "Studii Clinice România",
+        "url": "https://studiiclinice.anm.ro/",
+        "descriere": "Portalul național de informare despre studiile clinice desfășurate în România.",
+        "grup": "medicamente"
+      },
+      {
+        "titlu": "Registrul medicilor din România",
+        "url": "https://regmed.cmr.ro/",
+        "descriere": "Registrul public al membrilor Colegiului Medicilor din România.",
+        "grup": "medicamente"
+      },
+      {
+        "titlu": "Institutul Oncologic Cluj: informații pentru pacienți",
+        "url": "https://iocn.ro/informatii-utile-pentru-pacientii-iocn/",
+        "descriere": "Cum ajungeți, telefoane, programare online, accesul cu mașina pentru pacienții greu de transportat și serviciile din spital.",
+        "grup": "medicamente"
       }
     ]
   },
   "en": {
     "grupuri": {
       "acc": "ACC, clinical trials and treatment",
+      "cnas": "Official guides by cancer type (CNAS, Romania)",
+      "drepturi": "Rights and paperwork in Romania",
+      "medicamente": "Medicines, trials and doctors in Romania",
       "ro": "Support for patients in Romania"
     },
     "linkuri": [
@@ -111,12 +195,80 @@
         "titlu": "DepreHUB – emotional support by phone",
         "url": "https://deprehub.ro/obtine-suport/helpline/",
         "descriere": "0374 456 420: a free, confidential, 24/7 line for adults in Romania. In an emergency, call 112."
+      },
+      {
+        "titlu": "Breast cancer: the patient pathway",
+        "url": "https://cnas.ro/wp-content/uploads/2026/10/Traseul_pacientei_cancer_de_san.pdf",
+        "descriere": "Step-by-step guide from the Romanian health insurance house (CNAS): from the family doctor to diagnosis, treatment and recovery, what the insurance pays for and what uninsured people are entitled to. PDF in Romanian."
+      },
+      {
+        "titlu": "Lung cancer: patient guide",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Ghidul_pacientului_Cancerul_pulmonar.pdf",
+        "descriere": "CNAS guide: first signs, tests, treatment through the National Oncology Programme, follow-up, and psychological support for patients and caregivers. PDF in Romanian."
+      },
+      {
+        "titlu": "Ovarian cancer: the patient pathway",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Traseul_pacientei_cancer_ovarian.pdf",
+        "descriere": "CNAS guide: warning signs, tests, genetic testing, treatment and follow-up, including for uninsured people. PDF in Romanian."
+      },
+      {
+        "titlu": "Cervical cancer: the patient pathway",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Traseul_pacientei_cancer_col_uterin.pdf",
+        "descriere": "CNAS guide: HPV vaccination, screening, warning signs, diagnosis, treatment and recovery, including for uninsured people. PDF in Romanian."
+      },
+      {
+        "titlu": "Insured person’s guide (CNAS)",
+        "url": "https://cnas.ro/wp-content/uploads/2025/01/Ghidul-asiguratului-ed-3-pt-site.pdf",
+        "descriere": "Who is insured in Romania, which services are covered, subsidised medicines, sick leave and treatment in other EU countries. January 2025 edition: some rules may have changed, so check with your insurance house. PDF in Romanian."
+      },
+      {
+        "titlu": "Disability pension",
+        "url": "https://www.cnpp.ro/pensia-de-invaliditate",
+        "descriere": "Romania’s National House of Public Pensions: who is entitled, which documents are needed, how the medical assessment works, and the forms. In Romanian."
+      },
+      {
+        "titlu": "Disability certificate",
+        "url": "https://anpd.gov.ro/web/dizabilitate/evaluarea-in-grad-de-handicap/",
+        "descriere": "Romania’s disability authority: what the application must include, where to submit it, how long the assessment takes and how to appeal. In Romanian."
+      },
+      {
+        "titlu": "Treatment abroad approved by the Romanian Ministry of Health",
+        "url": "https://www.dspcluj.ro/page/tratamente-in-strainatate",
+        "descriere": "For conditions that cannot be treated in Romania: requirements and documents. The page belongs to the Cluj public health authority (DSP), for residents of the county; elsewhere, contact your own county’s DSP. In Romanian."
+      },
+      {
+        "titlu": "Can’t find a medicine?",
+        "url": "https://www.anm.ro/medicamente-de-uz-uman/informeaza-despre-lipsa-unui-medicament/",
+        "descriere": "The page for telling Romania’s medicines agency that a medicine is unavailable. Also talk to your doctor or pharmacist so your treatment is not interrupted. In Romanian."
+      },
+      {
+        "titlu": "Reporting a side effect",
+        "url": "https://adr.anm.ro/",
+        "descriere": "The form of Romania’s medicines agency, open to patients too. Reporting does not replace your doctor: tell them about the reaction, and call 112 in an emergency. In Romanian."
+      },
+      {
+        "titlu": "Clinical trials in Romania",
+        "url": "https://studiiclinice.anm.ro/",
+        "descriere": "The national information portal on clinical trials conducted in Romania. In Romanian."
+      },
+      {
+        "titlu": "Romanian register of doctors",
+        "url": "https://regmed.cmr.ro/",
+        "descriere": "The public register of members of the Romanian College of Physicians. In Romanian."
+      },
+      {
+        "titlu": "Cluj Oncology Institute: patient information",
+        "url": "https://iocn.ro/informatii-utile-pentru-pacientii-iocn/",
+        "descriere": "How to get there, phone numbers, online booking, car access for patients who are hard to transport, and services in the hospital. In Romanian."
       }
     ]
   },
   "de": {
     "grupuri": {
       "acc": "ACC, klinische Studien und Behandlung",
+      "cnas": "Offizielle Leitfäden nach Krebsart (CNAS, Rumänien)",
+      "drepturi": "Rechte und Unterlagen in Rumänien",
+      "medicamente": "Medikamente, Studien und Ärzte in Rumänien",
       "ro": "Unterstützung für Patienten in Rumänien"
     },
     "linkuri": [
@@ -164,6 +316,71 @@
         "titlu": "DepreHUB – emotionale Unterstützung am Telefon",
         "url": "https://deprehub.ro/obtine-suport/helpline/",
         "descriere": "0374 456 420: kostenlose, vertrauliche Leitung rund um die Uhr für Erwachsene in Rumänien. Im Notfall wählen Sie 112."
+      },
+      {
+        "titlu": "Brustkrebs: der Weg der Patientin",
+        "url": "https://cnas.ro/wp-content/uploads/2026/10/Traseul_pacientei_cancer_de_san.pdf",
+        "descriere": "Leitfaden der rumänischen Krankenkasse (CNAS), Schritt für Schritt: vom Hausarzt über Diagnose und Behandlung bis zur Rehabilitation, was die Versicherung zahlt und welche Rechte Nichtversicherte haben. PDF auf Rumänisch."
+      },
+      {
+        "titlu": "Lungenkrebs: Leitfaden für Patienten",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Ghidul_pacientului_Cancerul_pulmonar.pdf",
+        "descriere": "CNAS-Leitfaden: erste Anzeichen, Untersuchungen, Behandlung über das Nationale Onkologieprogramm, Kontrollen und psychologische Unterstützung für Patienten und Angehörige. PDF auf Rumänisch."
+      },
+      {
+        "titlu": "Eierstockkrebs: der Weg der Patientin",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Traseul_pacientei_cancer_ovarian.pdf",
+        "descriere": "CNAS-Leitfaden: Warnzeichen, Untersuchungen, Gentest, Behandlung und Nachsorge, auch für Nichtversicherte. PDF auf Rumänisch."
+      },
+      {
+        "titlu": "Gebärmutterhalskrebs: der Weg der Patientin",
+        "url": "https://cnas.ro/wp-content/uploads/2026/11/Traseul_pacientei_cancer_col_uterin.pdf",
+        "descriere": "CNAS-Leitfaden: HPV-Impfung, Früherkennung, Warnzeichen, Diagnose, Behandlung und Rehabilitation, auch für Nichtversicherte. PDF auf Rumänisch."
+      },
+      {
+        "titlu": "Leitfaden für Versicherte (CNAS)",
+        "url": "https://cnas.ro/wp-content/uploads/2025/01/Ghidul-asiguratului-ed-3-pt-site.pdf",
+        "descriere": "Wer in Rumänien versichert ist, welche Leistungen bezahlt werden, Zuzahlungen bei Medikamenten, Krankschreibung und Behandlung in anderen EU-Ländern. Ausgabe Januar 2025: Einige Regeln können sich geändert haben, fragen Sie bei der Krankenkasse nach. PDF auf Rumänisch."
+      },
+      {
+        "titlu": "Invaliditätsrente",
+        "url": "https://www.cnpp.ro/pensia-de-invaliditate",
+        "descriere": "Die rumänische Rentenkasse: wer Anspruch hat, welche Unterlagen nötig sind, wie die medizinische Begutachtung abläuft, und die Formulare. Auf Rumänisch."
+      },
+      {
+        "titlu": "Bescheinigung über den Behinderungsgrad",
+        "url": "https://anpd.gov.ro/web/dizabilitate/evaluarea-in-grad-de-handicap/",
+        "descriere": "Die rumänische Behörde für Menschen mit Behinderungen: welche Unterlagen nötig sind, wo man sie einreicht, wie lange die Begutachtung dauert und wie man Widerspruch einlegt. Auf Rumänisch."
+      },
+      {
+        "titlu": "Vom rumänischen Gesundheitsministerium genehmigte Behandlung im Ausland",
+        "url": "https://www.dspcluj.ro/page/tratamente-in-strainatate",
+        "descriere": "Für Krankheiten, die in Rumänien nicht behandelt werden können: Bedingungen und Unterlagen. Die Seite gehört dem Gesundheitsamt (DSP) Cluj und gilt für Einwohner des Kreises; sonst ist das DSP des eigenen Kreises zuständig. Auf Rumänisch."
+      },
+      {
+        "titlu": "Ein Medikament ist nicht erhältlich?",
+        "url": "https://www.anm.ro/medicamente-de-uz-uman/informeaza-despre-lipsa-unui-medicament/",
+        "descriere": "Hier melden Sie der rumänischen Arzneimittelbehörde, dass ein Medikament fehlt. Sprechen Sie auch mit Arzt oder Apotheker, damit die Behandlung nicht unterbrochen wird. Auf Rumänisch."
+      },
+      {
+        "titlu": "Eine Nebenwirkung melden",
+        "url": "https://adr.anm.ro/",
+        "descriere": "Das Formular der rumänischen Arzneimittelbehörde, auch für Patienten. Die Meldung ersetzt nicht den Arzt: Informieren Sie ihn, und wählen Sie im Notfall 112. Auf Rumänisch."
+      },
+      {
+        "titlu": "Klinische Studien in Rumänien",
+        "url": "https://studiiclinice.anm.ro/",
+        "descriere": "Das nationale Informationsportal zu klinischen Studien in Rumänien. Auf Rumänisch."
+      },
+      {
+        "titlu": "Ärzteregister Rumäniens",
+        "url": "https://regmed.cmr.ro/",
+        "descriere": "Das öffentliche Register der Mitglieder der rumänischen Ärztekammer. Auf Rumänisch."
+      },
+      {
+        "titlu": "Onkologisches Institut Cluj: Informationen für Patienten",
+        "url": "https://iocn.ro/informatii-utile-pentru-pacientii-iocn/",
+        "descriere": "Anfahrt, Telefonnummern, Online-Termine, Zufahrt für schwer transportfähige Patienten und Angebote im Krankenhaus. Auf Rumänisch."
       }
     ]
   }
