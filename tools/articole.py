@@ -251,6 +251,7 @@ def pagini(articole, l, traduse):
                 '\n    </ol>\n'
                 '    <button type="button" class="btn outline at-more" id="at-more" hidden data-i18n="art.older">Arată articole mai vechi</button>\n'
                 f'    <script type="application/json" id="art-index" data-lang="{l}">{index_json}</script>\n'
+                '    <script src="../assets/cautare-motor.js?v=1" defer></script>\n'
                 '    <script src="../assets/articole-cautare.js?v=1" defer></script>\n'
                 '  </div>\n</main>')
     pag = (construieste_head(head, T['articole'], desc, f'{BAZA}/articole/', 'website', alternative('') if traduse else '') +

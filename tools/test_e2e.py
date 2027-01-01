@@ -307,6 +307,39 @@ def resurse(b):
         ok(f'{limba.upper()} /resurse: cinci grupuri, 22 de resurse', p2.locator('#linkuri-lista h2').count() == 5 and p2.locator('#linkuri-lista li').count() == 22)
 
 
+@test(('ro',), ('en',), ('de',))
+def cautare(b, l):
+    """Căutarea din tot site-ul: se deschide din prima pagină și din meniu, găsește ce trebuie, nu trimite ce scrie omul"""
+    ctx, p, erori, externe = pagina_noua(b, viewport={'width': 390, 'height': 800})
+    cereri = []
+    p.on('request', lambda r: cereri.append(r.url))
+    p.goto(f'{BAZA}/?lang={l}'); gata(p)
+    ok(f'{l}: căutarea nu descarcă nimic înainte de deschidere', not [u for u in cereri if 'cautare' in u])
+    p.click('.hero-cauta'); p.wait_for_selector('.ct-dialog[open]'); gata(p)
+    ok(f'{l}: cursorul e în câmp, iar fereastra încape pe telefon', p.evaluate("document.activeElement.id === 'ct-q' && document.querySelector('.ct-dialog').scrollWidth <= innerWidth"))
+
+    def cauta(q):
+        p.fill('#ct-q', q); p.wait_for_timeout(300); gata(p)
+        return p.evaluate("[...document.querySelectorAll('.ct-rez a')].map(a => a.href)")
+    for q, parte in {'ro': (('pensie de boala', 'cnpp.ro'), ('nu am asigurare', 'Ghidul-asiguratului'), ('screning', '/articole/screening'), ('vreau sa mor', 'deprehub.ro'),
+                            ('cancer de sân', 'cancer_de_san.pdf'), ('unde merg banii', '/transparenta'), ('acc', '/acc')),
+                     'en': (('no insurance', 'cancer_de_san.pdf'), ('second opinion', '/en/articole/a-doua-opinie'), ('side effects', 'adr.anm.ro'), ('depressed', 'deprehub.ro')),
+                     'de': (('Nebenwirkungen', 'adr.anm.ro'), ('Rauchen', '/de/articole/renuntarea-la-fumat'), ('Brustkrebs', 'cancer_de_san.pdf'), ('deprimiert', 'deprehub.ro'))}[l]:
+        r = cauta(q)
+        ok(f'{l}: „{q}” găsește {parte}', any(parte in u for u in r), str(r[:4]))
+    r = cauta('xyzqq')
+    ok(f'{l}: fără rezultate, apare mesajul și linkul spre sprijin', len(r) == 1 and 'cere-sprijin' in r[0] and p.inner_text('.ct-status') != '')
+    ok(f'{l}: ce scrie omul nu apare în nicio cerere și nici în adresă', not [u for u in cereri + [p.url] if 'xyzqq' in u or 'insurance' in u] and not externe, str(externe))
+    p.keyboard.press('Escape')
+    ok(f'{l}: Escape închide și redă cursorul butonului', p.evaluate("!document.querySelector('.ct-dialog').open && document.activeElement.classList.contains('hero-cauta')"))
+    pagina = '/acc' if l == 'ro' else f'/{l}/acc'
+    p.goto(BAZA + pagina); gata(p); p.click('.search-toggle'); p.wait_for_selector('.ct-dialog[open]'); gata(p)
+    ok(f'{l}: lupa din meniu merge și pe {pagina}', cauta('ACC') != [])
+    p.goto(f'{BAZA}/faq?lang={l}#i3'); gata(p)
+    ok(f'{l}: /faq#i3 deschide a treia întrebare', p.evaluate("[...document.querySelectorAll('.faq-list details')].findIndex(d => d.open)") == 2)
+    ok(f'{l}: căutare fără erori', not erori, str(erori))
+
+
 @test
 def spatiere_320(b):
     """320 px, cu spațierea textului mărită de cititor (WCAG 1.4.12): nimic nu iese din ecran"""
@@ -385,9 +418,9 @@ def traduceri(b):
     ctx2, p2, er2, _ = pagina_noua(b)
     p2.goto(BAZA + '/disclaimer?lang=ro'); gata(p2)
     p2.evaluate("window.I18N.seteaza('en')"); gata(p2); p2.wait_for_timeout(300)
-    ok('schimbarea limbii pe loc: meniul devine englez', p2.locator('#main-nav a').first.inner_text().strip() == 'For patients' and not er2, str(er2))
+    ok('schimbarea limbii pe loc: meniul devine englez', p2.locator('#main-nav .nav-grup-btn').inner_text().strip() == 'For patients' and not er2, str(er2))
     p2.evaluate("window.I18N.seteaza('ro')"); p2.wait_for_timeout(200)
-    ok('schimbarea limbii pe loc: revine la română', p2.locator('#main-nav a').first.text_content().strip() == 'Pentru pacienți')
+    ok('schimbarea limbii pe loc: revine la română', p2.locator('#main-nav .nav-grup-btn').text_content().strip() == 'Pentru pacienți')
 
 
 @test
@@ -852,6 +885,23 @@ def tabele_intregi(b):
     ok('360 px: niciun tabel nu e tăiat și nu cere derulare laterală (RO/EN/DE)', not taiate, '; '.join(taiate[:5]))
 
 
+@test(('ro',), ('en',), ('de',))
+def meniu_pacienti(b, l):
+    """„Pentru pacienți”: toate cele trei pagini se văd în listă, pe calculator și pe telefon"""
+    ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
+    p.goto(f'{BAZA}/?lang={l}'); gata(p)
+    ok(f'{l}: lista e închisă la început', not p.locator('#nav-pacienti').is_visible())
+    p.click('.nav-grup-btn')
+    ok(f'{l}: un clic arată cele trei pagini, fiecare cu descriere', p.locator('#nav-pacienti a:visible').count() == 3 and all(x.inner_text() for x in p.locator('#nav-pacienti span').all()))
+    p.keyboard.press('Escape')
+    ok(f'{l}: Escape închide lista', not p.locator('#nav-pacienti').is_visible())
+    p.click('.nav-grup-btn'); p.click('#nav-pacienti a[href$="resurse"]'); gata(p)
+    ok(f'{l}: ajunge la Resurse în două clicuri, iar pagina e marcată în meniu', 'resurse' in p.url and p.locator('.nav-grup.activ a[aria-current=page]').get_attribute('data-i18n-link') == 'resurse')
+    p.set_viewport_size({'width': 390, 'height': 800}); p.click('.menu-toggle')
+    ok(f'{l}: pe telefon, cele trei pagini apar direct în meniu', p.locator('#nav-pacienti a:visible').count() == 3)
+    ok(f'{l}: meniu fără erori', not erori, str(erori))
+
+
 @test
 def structura(b):
     """Structura din dec. 2026 (Newsletter în meniu din 1 ian. 2027): meniu cu 5 intrări, drumul pacientului, subsol, pagina 404"""
@@ -860,7 +910,7 @@ def structura(b):
                             ('de', ['Für Patienten', 'Über uns', 'Transparenz', 'Artikel', 'Newsletter'])):
         ctx, p, erori, _ = pagina_noua(b, viewport={'width': 1280, 'height': 800})
         p.goto(f'{BAZA}/?lang={limba}'); gata(p)
-        m = [x.inner_text() for x in p.locator('.main-nav > a').all() if x.is_visible()]
+        m = [x.inner_text() for x in p.locator('.main-nav > a, .nav-grup-btn').all() if x.is_visible()]
         ok(f'{limba.upper()}: meniul are intrările stabilite', m == asteptat, str(m))
         ok(f'{limba.upper()}: butonul pentru pacienți e sus pe prima pagină și duce la Cere sprijin',
            p.locator('.hero a.btn[href$="cere-sprijin"]').is_visible())

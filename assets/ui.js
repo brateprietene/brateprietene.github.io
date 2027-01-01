@@ -91,6 +91,20 @@
     window.addEventListener('resize', () => { if (window.innerWidth > 1220) inchide(false); });
   }
 
+  // „Pentru pacienți”: pe ecran lat, lista se deschide la clic; pe telefon e mereu desfășurată (CSS)
+  document.querySelectorAll('.nav-grup').forEach((g) => {
+    const b = g.querySelector('.nav-grup-btn');
+    const ingust = window.matchMedia('(max-width: 1220px)');
+    const pune = (da) => b.setAttribute('aria-expanded', String(da || ingust.matches));
+    const latime = () => { b.disabled = ingust.matches; pune(ingust.matches); }; // pe telefon e doar titlul listei
+    ingust.addEventListener('change', latime);
+    latime();
+    b.addEventListener('click', () => pune(b.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => { if (!g.contains(e.target) || e.target.closest('.nav-grup a')) pune(false); });
+    g.addEventListener('focusout', (e) => { if (e.relatedTarget && !g.contains(e.relatedTarget)) pune(false); });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ingust.matches && b.getAttribute('aria-expanded') === 'true') { pune(false); b.focus(); } });
+  });
+
   // Anul din subsol
   const an = document.getElementById('y');
   if (an) an.textContent = new Date().getFullYear();
@@ -330,4 +344,47 @@
   };
   aplica();
   if (window.I18N && window.I18N.onChange) window.I18N.onChange(aplica);
+})();
+
+/* Căutarea din tot site-ul: butoanele cu data-cauta (lupa din meniu, câmpul de pe prima pagină) și tasta „/”.
+   Codul și textele se descarcă numai la prima deschidere. */
+(function () {
+  'use strict';
+  const V = ((document.currentScript && document.currentScript.src) || '').split('?')[1] || '';
+  let gata = null;
+  const script = (nume) => new Promise((da, nu) => {
+    const s = document.createElement('script');
+    s.src = `/assets/${nume}.js${V ? '?' + V : ''}`;
+    s.onload = da;
+    s.onerror = () => { s.remove(); nu(new Error(nume)); };
+    document.head.appendChild(s);
+  });
+  const incarca = () => (gata = gata || (window.MOTOR ? Promise.resolve() : script('cautare-motor')).then(() => script('cautare')).catch((e) => { gata = null; throw e; }));
+  const deschide = () => incarca().then(() => window.CAUTARE.deschide()).catch((e) => console.error(e));
+  document.querySelectorAll('[data-cauta]').forEach((b) => {
+    b.addEventListener('click', deschide);
+    // descărcarea începe când degetul sau cursorul atinge butonul, ca fereastra să se deschidă imediat
+    ['pointerenter', 'pointerdown', 'focus'].forEach((ev) => b.addEventListener(ev, () => incarca().catch(() => {}), { once: true, passive: true }));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+    deschide();
+  });
+})();
+
+/* Întrebări frecvente: /faq#i3 (din căutare) deschide a treia întrebare */
+(function () {
+  'use strict';
+  const arata = () => {
+    const m = /^#i(\d+)$/.exec(location.hash);
+    const d = m && document.querySelectorAll('.faq-list details')[m[1] - 1];
+    if (!d) return;
+    d.open = true;
+    d.querySelector('summary').focus({ preventScroll: true });
+    d.scrollIntoView({ block: 'center', behavior: 'instant' });
+  };
+  window.addEventListener('load', arata);
+  window.addEventListener('hashchange', arata);
+  if (window.I18N && window.I18N.onChange) window.I18N.onChange(arata);
 })();

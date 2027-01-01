@@ -1,0 +1,38 @@
+{
+  "_": "Căutarea din tot site-ul (tools/cautare.py). pagini: ce pagini apar în rezultate; text = se caută și în textul lor, nu doar în titlu și descriere. cuvinte: cum ar putea întreba un om, pe lângă cuvintele din titlu și descriere. Resursele se recunosc după o parte din adresă.",
+  "pagini": [
+    {"p": "cere-sprijin", "text": true, "ro": "ajutor bolnav diagnostic familie campanie", "en": "help patient diagnosis family fundraising", "de": "Hilfe Patient Diagnose Familie Spendenaktion"},
+    {"p": "acc", "text": true, "ro": "carcinom adenoid chistic glande salivare parotida tumora rara", "en": "adenoid cystic carcinoma salivary glands parotid rare tumour", "de": "adenoid-zystisches Karzinom Speicheldrüsen seltener Tumor"},
+    {"p": "resurse", "ro": "linkuri ghiduri institutii oficiale", "en": "links guides official institutions", "de": "Links Leitfäden offizielle Stellen"},
+    {"p": "povestea-lui-alex", "ro": "Alex poveste", "en": "Alex story", "de": "Alex Geschichte"},
+    {"p": "despre-noi", "ro": "asociatia echipa contact", "en": "association team contact", "de": "Verein Team Kontakt"},
+    {"p": "transparenta", "ro": "unde merg banii bani cheltuieli raport financiar donatii", "en": "where money goes spending financial report donations", "de": "Geld Ausgaben Finanzbericht Spenden"},
+    {"p": "redirectioneaza-3-5", "ro": "formular 230 impozit salariu doneaza donez donatie", "en": "form 230 income tax salary donate", "de": "Formular 230 Einkommensteuer spenden"},
+    {"p": "sponsorizare-firme", "ro": "firma companie contract formular 177 impozit profit", "en": "company contract form 177 profit tax", "de": "Firma Unternehmen Vertrag Formular 177"},
+    {"p": "feedback", "ro": "problema idee sugestie eroare", "en": "problem idea suggestion bug", "de": "Problem Idee Vorschlag Fehler"}
+  ],
+  "cuvinte": [
+    {"u": "accrf.org", "ro": "ACC medici experienta cercetare", "en": "ACC doctors research", "de": "ACC Ärzte Forschung"},
+    {"u": "clinicaltrials.gov", "ro": "tratament nou experimental inscriere studiu", "en": "new experimental treatment enrol", "de": "neue experimentelle Behandlung Teilnahme"},
+    {"u": "euclinicaltrials.eu", "ro": "tratament nou experimental inscriere studiu Europa", "en": "new experimental treatment enrol Europe", "de": "neue experimentelle Behandlung Teilnahme Europa"},
+    {"u": "euracan.eu", "ro": "centru specializat spital doctor cancer rar", "en": "specialised centre hospital doctor", "de": "Fachzentrum Krankenhaus Arzt"},
+    {"u": "europa.eu/youreurope", "ro": "strainatate S2 E112 decontare rambursare", "en": "abroad S2 E112 reimbursement", "de": "Ausland S2 E112 Erstattung"},
+    {"u": "restartlaviata.ro", "ro": "psiholog grup de suport sunt singur", "en": "psychologist support group lonely", "de": "Psychologe Selbsthilfe allein"},
+    {"u": "susinima.eu", "ro": "psiholog nutritionist cazare a doua opinie", "en": "psychologist nutritionist accommodation second opinion", "de": "Psychologe Ernährung Unterkunft Zweitmeinung"},
+    {"u": "oamenibuni", "ro": "psiholog suport indrumare", "en": "psychologist support guidance", "de": "Psychologe Unterstützung"},
+    {"u": "deprehub.ro", "ro": "telefon criza depresie deprimat deprimata anxietate frica teama trist trista plans singur singura suicid sinucidere sinucid omor vreau sa mor nu mai pot", "en": "phone crisis depression depressed anxiety fear sad lonely suicide suicidal kill myself want to die", "de": "Telefon Krise Depression depressiv deprimiert Angst traurig einsam Suizid Selbstmord umbringen sterben"},
+    {"u": "cancer_de_san.pdf", "ro": "sanul nodul mamografie fara asigurare neasigurat", "en": "lump mammogram without insurance", "de": "Knoten Mammografie ohne Versicherung"},
+    {"u": "Cancerul_pulmonar.pdf", "ro": "plaman plamani tuse fara asigurare neasigurat", "en": "lungs cough without insurance", "de": "Lunge Husten ohne Versicherung"},
+    {"u": "cancer_ovarian.pdf", "ro": "ovare test genetic BRCA fara asigurare neasigurat", "en": "ovaries genetic test BRCA without insurance", "de": "Eierstöcke Gentest BRCA ohne Versicherung"},
+    {"u": "cancer_col_uterin.pdf", "ro": "HPV vaccin Babes Papanicolau fara asigurare neasigurat", "en": "HPV vaccine Pap smear cervix without insurance", "de": "HPV Impfung Pap-Abstrich ohne Versicherung"},
+    {"u": "Ghidul-asiguratului", "ro": "fara asigurare neasigurat CNAS casa de asigurari bilet de trimitere reteta compensata concediu medical card de sanatate", "en": "without insurance referral prescription sick leave health card", "de": "ohne Versicherung Überweisung Rezept Krankschreibung Gesundheitskarte"},
+    {"u": "cnpp.ro", "ro": "pensie de boala pensionare medicala incapacitate de munca", "en": "sick pension unable to work", "de": "Krankheitsrente Erwerbsunfähigkeit"},
+    {"u": "anpd.gov.ro", "ro": "dizabilitate grad de handicap indemnizatie insotitor comisie DGASPC", "en": "disability degree allowance", "de": "Behinderung Grad Kommission"},
+    {"u": "dspcluj.ro", "ro": "operatie in strainatate Minister decontare bani tratament afara", "en": "surgery abroad ministry funding", "de": "Operation Ausland Ministerium Finanzierung"},
+    {"u": "lipsa-unui-medicament", "ro": "lipsa medicament nu gasesc farmacie stoc citostatice", "en": "shortage pharmacy out of stock", "de": "Lieferengpass Apotheke nicht verfügbar"},
+    {"u": "adr.anm.ro", "ro": "efecte secundare efect advers medicament", "en": "side effects adverse reaction drug", "de": "Nebenwirkungen Medikament"},
+    {"u": "studiiclinice.anm.ro", "ro": "tratament nou experimental inscriere studiu clinic", "en": "new experimental treatment enrol", "de": "neue experimentelle Behandlung Teilnahme"},
+    {"u": "regmed.cmr.ro", "ro": "verific doctor medic oncolog", "en": "check doctor oncologist", "de": "Arzt prüfen Onkologe"},
+    {"u": "iocn.ro", "ro": "IOCN Cluj spital oncologie programare telefon parcare Chiricuta", "en": "IOCN Cluj hospital oncology appointment phone parking", "de": "IOCN Cluj Krankenhaus Onkologie Termin Telefon Parken"}
+  ]
+}
