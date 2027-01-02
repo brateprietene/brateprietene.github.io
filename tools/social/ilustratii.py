@@ -97,7 +97,7 @@ s+=f'<ellipse cx="380" cy="735" rx="42" ry="22" fill="#FFF3E0"/><ellipse cx="470
 s+='<text x="520" y="520" font-family="Lora" font-style="italic" font-weight="500" font-size="44" fill="#6f8da0">z</text><text x="556" y="478" font-family="Lora" font-style="italic" font-weight="500" font-size="60" fill="#6f8da0">z</text>'
 s+='<g transform="translate(885,770) rotate(9)"><rect x="-105" y="-66" width="210" height="132" rx="12" fill="#fff" stroke="#3F7A4A" stroke-width="6"/><path d="M-100,-60 L0,20 L100,-60" fill="none" stroke="#3F7A4A" stroke-width="6"/>'+heart(0,8,1.0,'#D9775A')+'</g>'
 s+=mug(150,935,'#A9573A')
-S['27']=dict(svg=s,t='Un singur email pe lună.<br><em>Nu-ți trezim pisica.</em>',p='<b>brateprietene.ro/newsletter</b>',c='l')
+S['27']=dict(svg=s,t='De regulă, un email pe lună.<br><em>Nu-ți trezim pisica.</em>',p='<b>brateprietene.ro/newsletter</b>',c='l')
 
 # 5 Antichitate
 s='<defs><linearGradient id="g5" x2="0" y2="1"><stop offset="0" stop-color="#FBE3BE"/><stop offset="1" stop-color="#F3AE7B"/></linearGradient></defs><rect width="1080" height="1080" fill="url(#g5)"/><circle cx="760" cy="520" r="96" fill="#FFF1CF"/>'
