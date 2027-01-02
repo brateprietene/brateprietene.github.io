@@ -282,7 +282,7 @@
     if (!inRomana()) { invitatie.remove(); invitatie = null; return; }
     invitatie.setAttribute('aria-label', t('nl.dialogTitle', 'Newsletter'));
     invitatie.querySelector('strong').textContent = 'Prima dată aici?';
-    invitatie.querySelector('.nl-invite-text').textContent = 'Primește noutățile noastre pe email, o dată pe lună.';
+    invitatie.querySelector('.nl-invite-text').textContent = 'Primește noutățile noastre pe email, de regulă o dată pe lună.';
     invitatie.querySelector('.nl-invite-go').textContent = t('nl.button', 'Abonează-te');
     invitatie.querySelector('.nl-invite-x').setAttribute('aria-label', t('nl.close', 'Închide'));
   }

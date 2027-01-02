@@ -309,7 +309,7 @@ def pagini(articole, l, traduse):
                 f'      {disclaimer}\n    </article>\n'
                 '    <aside class="art-nl" aria-labelledby="art-nl-titlu"><div class="nl-band"><div>'
                 '<h2 id="art-nl-titlu" data-i18n="nl.title">Primește noutățile pe email</h2>'
-                '<p data-i18n="nl.text">Un email pe lună: articolele publicate, noutăți despre asociație, proiecte și campanii, plus redirecționarea impozitului, când e momentul.</p></div>'
+                '<p data-i18n="nl.text">De regulă, un email pe lună: articolele publicate, noutăți despre asociație, proiecte și campanii, plus redirecționarea impozitului, când e momentul. Rar, și câte un anunț important între ediții.</p></div>'
                 '<a class="btn" href="#newsletter" data-newsletter data-i18n="nl.button">Abonează-te</a></div></aside>\n'
                 f'    <section class="art-more" aria-labelledby="altele"><h2 id="altele" data-i18n="art.more">Alte articole</h2>\n'
                 f'      <ul class="art-list">' + ''.join(card(x, '', l) for x in altele) + '</ul>\n    </section>\n'
