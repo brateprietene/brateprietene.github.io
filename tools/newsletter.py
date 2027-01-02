@@ -200,7 +200,7 @@ def construieste(luna, test=False):
     r.append(rand(h2('Cunoști pe cineva căruia i-ar folosi?')
                   + p('Poate un prieten care nu stă pe Facebook sau o mamă care are doar email. Trimite-i linkul de abonare: '
                       f'<a href="{SITE}/newsletter" style="color:{ALBASTRU};text-decoration:underline;">brateprietene.ro/newsletter</a>. '
-                      'Un email pe lună, gratuit.')))
+                      'De regulă, un email pe lună, gratuit.')))
 
     r.append(rand(p('Mulțumim că ne citești. Dacă ai o întrebare sau o idee, răspunde la acest email sau scrie-ne la '
                     f'<a href="mailto:contact@brateprietene.ro" style="color:{ALBASTRU};text-decoration:underline;">contact@brateprietene.ro</a>.')

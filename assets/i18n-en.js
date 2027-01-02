@@ -291,7 +291,7 @@
   'footer.privacy': 'Privacy policy',
   'privacy.note': 'This privacy policy is available in Romanian. For questions in English, write to contact@brateprietene.ro.',
   'nl.title': 'Get our news by email',
-  'nl.text': 'One email a month: newly published articles, news about the association, projects and campaigns, plus the tax-redirection form when it is time. The newsletter is in Romanian.',
+  'nl.text': 'Usually one email a month: newly published articles, news about the association, projects and campaigns, plus the tax-redirection form when it is time. Now and then, an important announcement in between. The newsletter is in Romanian.',
   'nl.button': 'Subscribe',
   'nl.dialogTitle': 'Subscribe to the newsletter',
   'nl.close': 'Close',
@@ -338,7 +338,7 @@
   'thanks.title': 'Thank you for your donation!',
   'thanks.text': 'Your payment has been received and goes to the Brațe Prietene Association’s account. Every contribution helps us keep the treatment going.',
   'thanks.receipt': 'Stripe will email you a receipt for the payment. If you can’t find it within a few minutes, please also check your <strong>Spam</strong> or <strong>Promotions</strong> folder.',
-  'thanks.nl': 'Would you like to know what happens next? Once a month we can email you how much was raised, how the money was used and which new articles we published (in Romanian). Subscribing is optional and separate from your donation.',
+  'thanks.nl': 'Would you like to know what happens next? Usually once a month, we can email you how much was raised, how the money was used and which new articles we published (in Romanian). Subscribing is optional and separate from your donation.',
   'thanks.nlBtn': 'Subscribe to the newsletter',
   'thanks.home': 'Back to the website',
   'thanks.story': 'Read Alex’s story',
@@ -503,7 +503,7 @@
   'how.taxText': 'If you have salary income in Romania, you can direct 3.5% of your income tax to the association with Form 230 (<a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_103_2025.pdf" target="_blank" rel="noopener">ANAF procedure, in Romanian</a>). It costs you nothing: the amount comes from the tax you pay anyway.',
   'how.firmsText': 'Companies can support the association with a sponsorship contract. Those that pay corporate income tax in Romania can deduct the sponsorship from that tax, within the limits set by law (<a href="https://static.anaf.ro/static/10/Brasov/Brasov/sponsorizare_2022.pdf" target="_blank" rel="noopener">source: ANAF, in Romanian</a>).',
   'how.abroad': 'Living outside Romania? Only Romanian income tax can be redirected, but you can follow our news and tell a company or a friend in Romania about us.',
-  'how.nl': 'Want to know what the association is doing? The newsletter (in Romanian) is free and comes once a month.',
+  'how.nl': 'Want to know what the association is doing? The newsletter (in Romanian) is free and usually comes once a month.',
   'how.nlLink': 'Subscribe',
   'js.involve': 'How you can help'
 };

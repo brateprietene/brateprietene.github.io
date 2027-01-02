@@ -291,7 +291,7 @@
   'footer.privacy': 'Datenschutzerklärung',
   'privacy.note': 'Diese Datenschutzerklärung ist auf Rumänisch verfügbar. Für Fragen auf Deutsch oder Englisch schreiben Sie an contact@brateprietene.ro.',
   'nl.title': 'Neuigkeiten per E-Mail',
-  'nl.text': 'Eine E-Mail im Monat: neu veröffentlichte Artikel, Neuigkeiten aus dem Verein, Projekte und Kampagnen und, wenn es so weit ist, die Umlenkung der Einkommensteuer. Der Newsletter erscheint auf Rumänisch.',
+  'nl.text': 'In der Regel eine E-Mail im Monat: neu veröffentlichte Artikel, Neuigkeiten aus dem Verein, Projekte und Kampagnen und, wenn es so weit ist, die Umlenkung der Einkommensteuer. Selten auch eine wichtige Mitteilung zwischen den Ausgaben. Der Newsletter erscheint auf Rumänisch.',
   'nl.button': 'Abonnieren',
   'nl.dialogTitle': 'Newsletter abonnieren',
   'nl.close': 'Schließen',
@@ -338,7 +338,7 @@
   'thanks.title': 'Vielen Dank für Ihre Spende!',
   'thanks.text': 'Ihre Zahlung ist eingegangen und geht auf das Konto des Vereins Brațe Prietene. Jeder Beitrag hilft uns, die Behandlung fortzusetzen.',
   'thanks.receipt': 'Den Zahlungsbeleg erhalten Sie von Stripe per E-Mail. Falls Sie ihn nach einigen Minuten nicht finden, sehen Sie bitte auch im Ordner <strong>Spam</strong> oder <strong>Werbung</strong> nach.',
-  'thanks.nl': 'Möchten Sie wissen, wie es weitergeht? Einmal im Monat schreiben wir Ihnen, wie viel gesammelt wurde, wie das Geld verwendet wurde und welche neuen Artikel erschienen sind (auf Rumänisch). Das Abonnement ist freiwillig und unabhängig von Ihrer Spende.',
+  'thanks.nl': 'Möchten Sie wissen, wie es weitergeht? In der Regel einmal im Monat schreiben wir Ihnen, wie viel gesammelt wurde, wie das Geld verwendet wurde und welche neuen Artikel erschienen sind (auf Rumänisch). Das Abonnement ist freiwillig und unabhängig von Ihrer Spende.',
   'thanks.nlBtn': 'Newsletter abonnieren',
   'thanks.home': 'Zurück zur Website',
   'thanks.story': 'Alex’ Geschichte lesen',
@@ -503,7 +503,7 @@
   'how.taxText': 'Wenn Sie in Rumänien Lohneinkünfte haben, können Sie mit dem Formular 230 (<a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_103_2025.pdf" target="_blank" rel="noopener">ANAF-Verfahren, auf Rumänisch</a>) 3,5 % Ihrer Einkommensteuer dem Verein zuweisen. Es kostet Sie nichts: Der Betrag stammt aus der Steuer, die Sie ohnehin zahlen.',
   'how.firmsText': 'Unternehmen können den Verein mit einem Sponsoringvertrag unterstützen. Wer in Rumänien Körperschaftsteuer zahlt, kann das Sponsoring im gesetzlichen Rahmen von dieser Steuer abziehen (<a href="https://static.anaf.ro/static/10/Brasov/Brasov/sponsorizare_2022.pdf" target="_blank" rel="noopener">Quelle: ANAF, auf Rumänisch</a>).',
   'how.abroad': 'Sie leben nicht in Rumänien? Umleiten lässt sich nur rumänische Einkommensteuer, aber Sie können unsere Neuigkeiten verfolgen und einem Unternehmen oder Freunden in Rumänien von uns erzählen.',
-  'how.nl': 'Möchten Sie wissen, was der Verein macht? Der Newsletter (auf Rumänisch) ist kostenlos und kommt einmal im Monat.',
+  'how.nl': 'Möchten Sie wissen, was der Verein macht? Der Newsletter (auf Rumänisch) ist kostenlos und kommt in der Regel einmal im Monat.',
   'how.nlLink': 'Abonnieren',
   'js.involve': 'So können Sie helfen'
 };
