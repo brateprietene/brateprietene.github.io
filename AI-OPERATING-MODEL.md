@@ -52,6 +52,20 @@ Niciun agent nu este autorizat să inventeze că a delegat, a verificat, a publi
 
 Rolul complet, protocolul, gravitățile, cazurile obligatorii și urmărirea constatărilor: [tools/AUDITOR-INDEPENDENT.md](tools/AUDITOR-INDEPENDENT.md).
 
+### Funcțiile editoriale și cine le îndeplinește
+
+Nu există agenți separați pentru fiecare funcție de mai jos; le îndeplinesc rolurile de sus. Toți citesc [standardul editorial pentru social media](docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md) înainte să scrie, să rescrie, să verifice, să aprobe sau să programeze o postare.
+
+| Funcția | Cine | Ce face |
+|---|---|---|
+| Social Media Manager (calendar, Buffer, programare) | Claude ține calendarul și briefurile; programează cine a primit aprobarea | nu programează fără checklist trecut și aprobarea publicării |
+| Social Media Editor (redactare, imagini) | Muse | scrie după șablonul potrivit, adaptat, și trimite rezultatul checklistului |
+| Marketing / strategie de conținut | Claude propune, Alex hotărăște | alege tipul, obiectivul și îndemnul postării |
+| Verificare medicală | Claude, documentar, față de surse; auditorul, prin sondaj | **nu e revizie de medic**, pentru că asociația nu are; ce ar cere un medic se scoate |
+| Verificare juridică și financiară | Claude, documentar; avocatul și contabila, prin Alex, pentru ce rămâne deschis | ce nu se confirmă nu se publică |
+| Verificare independentă | ChatGPT, la auditul săptămânal; Codex, dacă i se dă un text | compară postările cu standardul, nu le modifică |
+| Aprobarea publicării | numai Alex | pe ciorna finală, cu imagini, zi și oră |
+
 ### Când apare un rol nou
 
 Un rol sau un agent nou se adaugă numai dacă sunt îndeplinite toate trei:
@@ -90,11 +104,11 @@ Agenții nu văd conversațiile celorlalți. Orice sarcină dată lui Muse, Code
 ## 4. Fluxul de lucru — social media
 
 1. Alex transmite obiectivul sau tema lui Claude.
-2. Claude scrie brieful ca idee în Buffer, după `tools/social/BRIEF.md`: publicul, ideea, firul, faptele permise cu sursa lor și limitele. Nu scrie postarea.
-3. Muse face textele și imaginile, numai cu faptele din brief.
+2. Claude citește [standardul editorial](docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md) și scrie brieful ca idee în Buffer, după [tools/social/BRIEF.md](tools/social/BRIEF.md): tipul postării, publicul, ideea, firul, faptele permise cu sursa lor și limitele. Nu scrie postarea.
+3. Muse face textele și imaginile după standard, numai cu faptele din brief, și trece checklistul din secțiunea 10.
 4. Muse salvează materialele în Drafts Buffer. Nu le pune în coada activă și nu le publică.
-5. Claude compară ciorna cu brieful, cu sursele și cu regulile aplicabile din `tools/AUDIT-ECHIPA.md` și îi spune lui Alex ce e de corectat, fără să o modifice.
-6. Alex aprobă explicit conținutul și, dacă este relevant, data și ora.
+5. Claude compară ciorna cu brieful, cu sursele, cu checklistul standardului și cu regulile aplicabile din `tools/AUDIT-ECHIPA.md`, fără să o modifice. Corecturile le stabilește cu Muse, cum scrie în `tools/social/BRIEF.md`. Judecă textul și imaginea împreună.
+6. Alex aprobă explicit publicarea ciornei finale: text, imagini, rețea, zi și oră. Buffer publică singur la ora programată, deci aprobarea vine înainte de programare.
 7. Numai după aprobare, cel care a primit-o (Muse sau Claude) programează exact materialul aprobat, fără nicio schimbare.
 8. Claude urmărește rezultatele și propune îmbunătățiri; schimbările de strategie sau de poziție ale asociației se escaladează la Alex.
 

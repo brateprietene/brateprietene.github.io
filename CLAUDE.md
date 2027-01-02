@@ -37,6 +37,7 @@ La prima publicare de pe un calculator: verifică `gh auth status`. Dacă nu e a
 - Zelle nu mai apare nicăieri, în afară de istoricul vechi.
 - Alex e principalul beneficiar, nu singurul.
 - Linkurile Stripe, IBAN-urile, datele legale, clauzele contractului și numele `data-track` nu se schimbă fără confirmarea lui explicită. Clauzele contractului au nevoie și de acordul Georgianei.
+- Orice lucru la o postare (brief, rescriere, verificare, programare) începe cu [standardul editorial](docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md) și nu ajunge la Alex fără rezultatul checklistului din secțiunea 10; pașii sunt în [tools/social/BRIEF.md](tools/social/BRIEF.md) (regula lui Alex, 1 ian 2027).
 - Povestea lui Alex se schimbă doar cu aprobarea lui. Nu publica detalii despre studiul clinic, numele medicamentului, rezultate medicale sau numele medicilor.
 - Pe site apare doar orașul; adresa completă, numai în politica de confidențialitate și în contract.
 - Textele medicale și cifrele se schimbă doar cu sursa exactă verificată. Nu avem medic care să revizuiască.
@@ -55,5 +56,6 @@ Româna e în HTML. Engleza și germana sunt în `assets/i18n-en.js` și `assets
 - Newsletter: [tools/NEWSLETTER.md](tools/NEWSLETTER.md)
 - Review cu Codex: [tools/REVIEW-CODEX.md](tools/REVIEW-CODEX.md)
 - Auditorul independent (ChatGPT): [tools/AUDITOR-INDEPENDENT.md](tools/AUDITOR-INDEPENDENT.md)
-- Postări: Claude scrie brieful, Muse face postarea, Alex aprobă: [tools/social/BRIEF.md](tools/social/BRIEF.md); reguli pentru imagini: [tools/social/README.md](tools/social/README.md)
+- Standardul editorial al postărilor: [docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md](docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md)
+- Drumul unei postări (Claude scrie brieful, Muse face postarea, Alex aprobă): [tools/social/BRIEF.md](tools/social/BRIEF.md); reguli pentru imagini: [tools/social/README.md](tools/social/README.md)
 - Biblioteci incluse: [tools/BIBLIOTECI.md](tools/BIBLIOTECI.md)
