@@ -166,6 +166,31 @@ def tabele_360(b):
         ctx.close()
 
 
+@test
+def text_marit_android(b):
+    """Browserul din Instagram/Facebook pe Android mărește literele de 1,5–2 ori: titlul și numele asociației nu se rup, nimic nu iese din ecran"""
+    for m in (1.5, 2):
+        ctx, p, erori, _ = pagina_noua(b, viewport={'width': 360, 'height': 780})
+        # imităm telefonul: proba din ui.js vede literele mărite, apoi le mărim pe toate
+        p.add_init_script("""(() => { const g = window.getComputedStyle; window.getComputedStyle = function (e, x) {
+            const c = g.call(window, e, x); return e.style && e.style.fontSize === '100px' ? { fontSize: (100 * %s) + 'px' } : c; }; })()""" % m)
+        p.goto(f'{BAZA}/redirectioneaza-3-5?lang=ro'); gata(p)
+        r = p.evaluate("""m => { const l = [...document.body.querySelectorAll('*')].filter(e => !e.closest('svg'));
+            const f = l.map(e => parseFloat(getComputedStyle(e).fontSize));
+            l.forEach((e, i) => e.style.setProperty('font-size', f[i] * m + 'px', 'important'));
+            const randuri = (e, cuvant) => { const w = document.createTreeWalker(e, 4); let t; while ((t = w.nextNode())) { const k = t.data.indexOf(cuvant);
+                if (k >= 0) { const d = document.createRange(); d.setStart(t, k); d.setEnd(t, k + cuvant.length); return new Set([...d.getClientRects()].map(x => Math.round(x.top))).size; } } return 0; };
+            return { titlu: randuri(document.querySelector('h1'), 'Redirecționează'), nume: randuri(document.querySelector('.brand span'), 'Asociația'),
+                     nume2: randuri(document.querySelector('.brand span'), 'Prietene'), lat: document.documentElement.scrollWidth }; }""", m)
+        ok(f'litere mărite de {m} ori: cuvintele nu se rup și pagina încape', r == {'titlu': 1, 'nume': 1, 'nume2': 1, 'lat': r['lat']} and r['lat'] <= 361, str(r))
+        ok(f'litere mărite de {m} ori: fără erori JS', not erori, '; '.join(erori))
+        ctx.close()
+    ctx, p, _, _ = pagina_noua(b, viewport={'width': 360, 'height': 780})
+    p.goto(f'{BAZA}/redirectioneaza-3-5?lang=ro'); gata(p)
+    ok('literele obișnuite nu schimbă mărimea paginii', not p.evaluate('document.documentElement.style.zoom'))
+    ctx.close()
+
+
 @test(('ro',), ('en',))
 def toate_paginile(b, limba):
     """Toate paginile (RO și EN): fără erori JS și fără resurse blocate de CSP; analiza nu se încarcă implicit"""

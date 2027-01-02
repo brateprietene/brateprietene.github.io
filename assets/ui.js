@@ -7,6 +7,20 @@
   const faraMiscare = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.querySelector('header');
 
+  // Browserul din aplicațiile de Android (Instagram, Facebook) mărește numai literele, după setarea telefonului,
+  // nu și spațiul din jur: numele asociației și titlurile se rupeau la mijloc de cuvânt. Micșorăm pagina întreagă,
+  // dar textul rămâne mai mare decât de obicei, ca să ajute cine are nevoie (1,5 devine 1,15; 2 devine 1,3).
+  const proba = document.createElement('span');
+  proba.style.cssText = 'position:absolute;visibility:hidden;font-size:100px';
+  document.body.appendChild(proba);
+  const marire = parseFloat(getComputedStyle(proba).fontSize) / 100;
+  proba.remove();
+  if (marire > 1.05) {
+    const z = ((1 + (marire - 1) * 0.3) / marire).toFixed(3);
+    document.documentElement.style.zoom = z;
+    document.documentElement.style.setProperty('--z', z);   // ferestrele cât ecranul (100vw) rămân cât ecranul
+  }
+
   // Antetul: mai compact și cu umbră după ce începi să derulezi.
   // Spațiul rezervat sus are mereu înălțimea antetului complet, deci pagina nu se mișcă.
   let compact = false;
