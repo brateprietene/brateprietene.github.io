@@ -214,28 +214,28 @@ Păstrează același nucleu factual, dar adaptează prezentarea:
 - Nu presupune că un link din descriere este clicabil; explică traseul real către resursă.
 - Nu publica automat același text fără verificarea formatării, linkurilor și CTA-ului pe fiecare canal.
 - Textul din imagine trebuie să fie scurt, lizibil și identic ca sens cu afirmația centrală din postare.
-- Adaugă text alternativ/descrire accesibilă pentru imagini atunci când platforma și fluxul permit.
+- Adaugă text alternativ/descriere accesibilă pentru imagini atunci când platforma și fluxul permit.
 
 ## 10. Checklist obligatoriu înainte de programare
 
 Bifează fiecare punct. Dacă un punct relevant nu trece, corectează sau escaladează postarea.
 
-- [ ] Titlul reflectă corect conținutul și nu este clickbait.
-- [ ] Ideea principală apare devreme.
-- [ ] Postarea are un singur obiectiv principal.
-- [ ] Fiecare paragraf are o idee clară și este ușor de citit pe telefon.
-- [ ] Termenii tehnici și acronimele sunt explicați.
-- [ ] Toate cifrele, datele, citatele și afirmațiile verificabile au surse.
-- [ ] Sursele sunt primare/oficiale unde este posibil, actuale și funcționale.
-- [ ] Condițiile, excepțiile și limitele importante sunt vizibile.
-- [ ] Nu există afirmații medicale, juridice sau financiare exagerate ori neconfirmate.
-- [ ] Nu există presiune emoțională, culpabilizare sau solicitări de date sensibile.
-- [ ] Imaginea susține mesajul și nu induce în eroare.
-- [ ] CTA-ul este clar și unic; întrebarea de engagement este sigură.
-- [ ] Textul este adaptat canalului și formatării.
-- [ ] Linkurile și informațiile de contact au fost testate.
-- [ ] Postarea a trecut revizia de specialitate necesară.
-- [ ] Aprobarea utilizatorului pentru publicare a fost obținută.
+- [ ] **1.** Titlul reflectă corect conținutul și nu este clickbait.
+- [ ] **2.** Ideea principală apare devreme.
+- [ ] **3.** Postarea are un singur obiectiv principal.
+- [ ] **4.** Fiecare paragraf are o idee clară și este ușor de citit pe telefon.
+- [ ] **5.** Termenii tehnici și acronimele sunt explicați.
+- [ ] **6.** Toate cifrele, datele, citatele și afirmațiile verificabile au surse.
+- [ ] **7.** Sursele sunt primare/oficiale unde este posibil, actuale și funcționale.
+- [ ] **8.** Condițiile, excepțiile și limitele importante sunt vizibile.
+- [ ] **9.** Nu există afirmații medicale, juridice sau financiare exagerate ori neconfirmate.
+- [ ] **10.** Nu există presiune emoțională, culpabilizare sau solicitări de date sensibile.
+- [ ] **11.** Imaginea susține mesajul și nu induce în eroare.
+- [ ] **12.** CTA-ul este clar și unic; întrebarea de engagement este sigură.
+- [ ] **13.** Textul este adaptat canalului și formatării.
+- [ ] **14.** Linkurile și informațiile de contact au fost testate.
+- [ ] **15.** Postarea a trecut revizia de specialitate necesară.
+- [ ] **16.** Aprobarea utilizatorului pentru publicare a fost obținută.
 
 ## 11. Flux de lucru pentru agenți AI
 
@@ -311,6 +311,30 @@ O postare este gata doar dacă un cititor din publicul vizat poate răspunde uș
 5. De unde provin informațiile și cât de sigure sunt?
 
 Dacă textul este corect, dar greu de parcurs, simplifică-l. Dacă este ușor de citit, dar nu este suficient verificat, nu îl publica. Dacă este emoționant, dar pune presiune sau expune inutil o persoană, rescrie-l.
+
+## 14. Aplicarea la Brațe Prietene
+
+Standardul spune cum arată o postare bună. Celelalte reguli stau fiecare într-un singur loc:
+
+| Ce | Unde |
+|---|---|
+| Drumul postării, Buffer, brieful, mesajele dintre Claude și Muse | [tools/social/BRIEF.md](../tools/social/BRIEF.md) |
+| Verificarea medicală, juridică și a cifrelor; raportul către Alex | [tools/AUDIT-ECHIPA.md](../tools/AUDIT-ECHIPA.md) |
+| Cum arată imaginile; soluțiile testate | [tools/social/README.md](../tools/social/README.md) |
+| Cine îndeplinește fiecare funcție; ce aprobă Alex | [AI-OPERATING-MODEL.md](../AI-OPERATING-MODEL.md) |
+
+Precizări, ca standardul să se potrivească cu felul în care lucrăm:
+
+1. **Aprobarea publicării.** Buffer publică singur la ora programată. De aceea aprobarea pentru publicare se cere înainte de programare, pe ciorna finală a fiecărei rețele: text, imagini, zi și oră, cu cuvântul „publicare” în întrebare. Un „da” la o idee, la un brief, la un text arătat separat sau la o corectură nu e aprobare pentru publicare. Orice schimbare de după cere aprobare nouă.
+2. **Revizia de specialitate (punctul 15).** Asociația nu are medic. Agentul face o verificare documentară, față de sursă; ce ar cere validarea unui medic se scoate din text și din imagine. Întrebările juridice și contabile rămase merg la avocat și la contabilă, prin Alex, și nu se publică până la răspuns. Punctul trece numai dacă nu a rămas nimic din toate acestea.
+3. **Șablonul C.** Numai cu aprobarea lui Alex pentru exact acel text. Nu se pomenesc studiul clinic, medicamentul, rezultatele medicale sau medicii.
+4. **Șablonul D** nu se folosește cât timp strângerea de fonduri e în pauză, și nici îndemnul „donează” ([tools/STRANGERE-FONDURI.md](../tools/STRANGERE-FONDURI.md)). Formularul 230 și sponsorizările nu sunt donații directe și rămân permise.
+5. **Șablonul E** se folosește numai dacă Alex cere anume o postare: raportul lunar apare doar pe pagina Transparență.
+6. **Îndemnul** e unul singur, potrivit subiectului, fără o frază fixă repetată la fiecare postare. Poate fi chiar întrebarea pentru cititori.
+7. **Întrebarea pentru cititori** apare, de regulă, la postările informative. Lipsește când ar fi forțată sau ar împinge oamenii să scrie lucruri intime; brieful spune atunci de ce.
+8. **Emoji.** Marcajele fixe (✅ Ce funcționează, ⚖️ Spus corect, 💬 întrebarea, 📚 Surse, ⚠️ nota de la final) ajută la orientare și nu intră în reperul de 0–3.
+9. **TODO_VERIFY** se scrie numai în brief, în ideile din Buffer sau în rapoarte, niciodată în textul ori în imaginea unei ciorne. O ciornă care îl conține nu se programează.
+10. **Structura se adaptează.** Secțiunile 3, 5 și 12 sunt repere: se pot uni, scurta, reordona sau lăsa fără subtitlu, iar un episod de serie poate curge ca o poveste. Nu se negociază secțiunile 2, 7 și 8, checklistul și aprobarea.
 
 ---
 

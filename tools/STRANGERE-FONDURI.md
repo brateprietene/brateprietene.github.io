@@ -20,5 +20,5 @@ PR-ul „Campania pentru Alex se încheie” (ramura `campanie-alex-incheiata`).
 2. Linkurile Stripe și IBAN-urile se iau din `content/plati.json`. Înainte, Alex verifică în Stripe că linkurile sunt active (le poate dezactiva și reactiva din dashboard).
 3. Textele noi spun pentru cine și pentru ce se strâng banii; povestea și cifrele, numai cu aprobarea lui Alex.
 4. Intrare nouă în istoricul de la Transparență (`content/transparenta.json`), cu data zilei în care se publică. Istoricul vechi nu se rescrie.
-5. Newsletterul și briefurile pentru Muse (`tools/social/BRIEF.md`, blocul obligatoriu) pot pomeni din nou donațiile.
+5. Newsletterul și briefurile pentru Muse (`tools/social/BRIEF.md`, blocul obligatoriu) pot pomeni din nou donațiile, după șablonul D din [standardul editorial](../docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md); se actualizează și secțiunea lui 14, punctul 4.
 6. Testele (`python3 tools/pregateste.py --teste`), review Codex, aprobarea lui Alex (`tools/risc.py`), apoi `tools/publica.py`.

@@ -33,7 +33,7 @@ Codex răspunde la „e corectă modificarea aceasta?”. Auditorul răspunde la
 - **G. Cod și securitate:** arhitectură, vulnerabilități, dependențe, teste, integritatea datelor, regresii.
 - **H. GitHub și publicare:** dacă regulile sunt aplicate efectiv, nu doar scrise; SHA-ul exact al testelor și review-ului; căile prin care `main` se poate schimba fără control; dovezile din spatele unui PASS.
 - **I. Guvernanța AI:** roluri suprapuse sau lipsă, agenți care își validează propria muncă, permisiuni, costuri, automatizare excesivă.
-- **J. Comunicare și reputație:** corectitudine, empatie, fără manipulare, coerența dintre postări și site, valoarea pentru cititor.
+- **J. Comunicare și reputație:** corectitudine, empatie, fără manipulare, coerența dintre postări și site, valoarea pentru cititor. La sondajul din postări folosește checklistul din secțiunea 10 a [standardului editorial](../docs/SOCIAL-MEDIA-EDITORIAL-STANDARD.md) și spune ce puncte nu trec; nu modifică postările.
 
 ## Protocolul
 
